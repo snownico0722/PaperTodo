@@ -1,0 +1,125 @@
+name: PaperTodo .NET 10 and 11 benchmark
+
+on:
+  push:
+    branches:
+      - codex/benchmark-dotnet11-20261202
+    paths:
+      - '.github/workflows/dotnet11-benchmark.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Compare both desktop runtimes on Windows
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: 'true'
+      DOTNET_ROLL_FORWARD: 'LatestPatch'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.100
+      - name: Build both targets
+        id: build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $results = Join-Path $PWD 'benchmark-results'
+          New-Item -ItemType Directory $results -Force | Out-Null
+          git rev-parse HEAD HEAD^ | Tee-Object "$results\commits.txt"
+          dotnet --info | Tee-Object "$results\runner.txt"
+          Get-CimInstance Win32_Processor | Select-Object Name, NumberOfLogicalProcessors | Format-List | Out-String | Tee-Object "$results\runner.txt" -Append
+          $project = 'tools/PaperTodo.DesktopBenchmarks/PaperTodo.DesktopBenchmarks.csproj'
+          $app = 'PaperTodo.csproj'
+          $target = 'net10.0-windows10.0.17763.0'
+
+          # Record process memory at the existing startup-ready point in both versions.
+          $lifecyclePath = 'tools/PaperTodo.DesktopBenchmarks/LifecycleMeasurements.cs'
+          $lifecycle = Get-Content -Raw -LiteralPath $lifecyclePath
+          $memoryLocation = 'var visible = windows.Values.Count(window => window.HasVisibleSurface);'
+          $sampleLocation = 'count, visible,'
+          if (!$lifecycle.Contains($memoryLocation) -or !$lifecycle.Contains($sampleLocation)) {
+            throw 'Lifecycle probe anchors are missing.'
+          }
+          $lifecycle = $lifecycle.Replace($memoryLocation, $memoryLocation + [Environment]::NewLine + @'
+              using var measuredProcess = Process.GetCurrentProcess();
+              measuredProcess.Refresh();
+              var privateBytes = measuredProcess.PrivateMemorySize64;
+              var workingSetBytes = measuredProcess.WorkingSet64;
+          '@)
+          $lifecycle.Replace($sampleLocation, 'count, visible, privateBytes, workingSetBytes,') |
+            Set-Content -LiteralPath $lifecyclePath -Encoding utf8 -NoNewline
+
+          $failures = @()
+          foreach ($major in @(10, 11)) {
+            $framework = "net$major.0-windows10.0.17763.0"
+            if ($major -eq 11) {
+              foreach ($file in @($app, $project)) {
+                $xml = Get-Content -Raw -LiteralPath $file
+                if (!$xml.Contains("<TargetFramework>$target</TargetFramework>")) {
+                  throw "Expected target not found in $file"
+                }
+                $xml.Replace("<TargetFramework>$target</TargetFramework>", "<TargetFramework>$framework</TargetFramework>") |
+                  Set-Content -LiteralPath $file -Encoding utf8 -NoNewline
+              }
+              if (Test-Path obj) { Remove-Item -LiteralPath obj -Recurse -Force }
+            }
+
+            dotnet build $project -c Release --no-incremental 2>&1 | Tee-Object "$results\build-net$major.log"
+            if ($LASTEXITCODE -ne 0) {
+              $failures += "Build failed on .NET $major"
+              continue
+            }
+
+            $source = Join-Path (Split-Path $project) "bin\Release\$framework"
+            $destination = Join-Path $env:RUNNER_TEMP "papertodo-net$major"
+            New-Item -ItemType Directory $destination -Force | Out-Null
+            Copy-Item -Path "$source\*" -Destination $destination -Recurse -Force
+          }
+          if ($failures.Count -gt 0) { throw ($failures -join '; ') }
+      - name: Measure startup, preview and memory
+        if: always() && steps.build.outcome != 'skipped'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $results = Join-Path $PWD 'benchmark-results'
+          $failures = @()
+          foreach ($mode in @('lifecycle', 'preview', 'memory')) {
+            foreach ($round in @(1, 2)) {
+              $order = if ($round -eq 1) { @(10, 11) } else { @(11, 10) }
+              foreach ($major in $order) {
+                $program = Join-Path $env:RUNNER_TEMP "papertodo-net$major\PaperTodo.DesktopBenchmarks.exe"
+                if (!(Test-Path -LiteralPath $program)) {
+                  $failures += ".NET $major benchmark executable is missing"
+                  continue
+                }
+                Write-Host "=== .NET $major / $mode / round $round ==="
+                & $program "--$mode" 2>&1 | Tee-Object "$results\net$major-$mode-$round.log"
+                if ($LASTEXITCODE -ne 0) {
+                  $failures += ".NET $major $mode round $round failed"
+                }
+              }
+            }
+          }
+          if ($failures.Count -gt 0) { throw ($failures -join '; ') }
+      - name: Preserve benchmark output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: papertodo-dotnet-benchmark-output
+          path: benchmark-results/
+          retention-days: 7
