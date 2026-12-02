@@ -82,7 +82,7 @@
     <!-- Keep restore inputs independent of publish options, including publishing without restoring. -->
     <PackageReference Include="Fody" Version="6.9.3" PrivateAssets="all" />
     <PackageReference Include="Costura.Fody" Version="6.2.0" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
     <PackageReference Include="ModelContextProtocol" Version="2.3.1" />
     <!-- DirectComposition wraps live layered WPF capsule HWNDs without per-frame pixel copies or
