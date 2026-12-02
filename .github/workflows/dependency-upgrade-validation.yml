@@ -1,42 +1,42 @@
-name: Dependency upgrade validation
+name: Compare paper binding input checks
 on:
   push:
     branches: [codex/verify-papertodo-dependency-upgrade]
 permissions:
   contents: read
 jobs:
-  validate:
+  paper-bindings:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: main baseline
+            revision: f40cba2aa99e57645e43366db033bfc4cd8517fb
+          - version: dependency candidate
+            revision: 8403835af32ad7451b54fcdac66eac975c6def0b
+    name: Paper bindings (${{ matrix.version }})
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ matrix.revision }}
           fetch-depth: 0
           submodules: recursive
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
-      - name: Rebuild CloudGenshin sample
+      - name: Build existing lifecycle checks
+        shell: pwsh
+        run: dotnet build tests/PaperTodo.LifecycleChecks/PaperTodo.LifecycleChecks.csproj -c Release
+      - name: Repeat the native paper binding fixture
         shell: pwsh
         run: |
-          ./plugin-samples/Build-And-Install-NativePlugin.ps1 -ProjectPath plugin-samples/PaperTodo.Plugin.CloudGenshin/PaperTodo.Plugin.CloudGenshin.csproj
-          foreach ($name in @('PaperTodo.Plugin.CloudGenshin.dll','PaperTodo.Plugin.CloudGenshin.deps.json')) {
-            $file = Get-Item (Join-Path 'plugins/sample.cloudgenshin.native' $name)
-            $encoded = [Convert]::ToBase64String([IO.File]::ReadAllBytes($file.FullName))
-            Write-Host "DEPENDENCY_BUILD_HASH $name $((Get-FileHash $file.FullName).Hash)"
-            for ($offset = 0; $offset -lt $encoded.Length; $offset += 3072) {
-              $chunk = $encoded.Substring($offset, [Math]::Min(3072, $encoded.Length - $offset))
-              Write-Host "DEPENDENCY_BUILD_FILE $name $offset $chunk"
-            }
+          $failures = 0
+          foreach ($pass in 1..3) {
+            Write-Host "Paper bindings pass $pass"
+            dotnet run --no-build --project tests/PaperTodo.LifecycleChecks/PaperTodo.LifecycleChecks.csproj -c Release -- --case paper-bindings
+            if ($LASTEXITCODE -ne 0) { $failures++ }
           }
-      - name: Publish both Windows release package variants
-        shell: pwsh
-        run: |
-          foreach ($selfContained in @('true','false')) {
-            $output = Join-Path $env:RUNNER_TEMP "dependency-publish-$selfContained"
-            dotnet publish ./PaperTodo.csproj -c Release -r win-x64 --self-contained $selfContained -o $output -p:PublishSingleFile=true -p:PublishReadyToRun=false -p:IncludeNativeLibrariesForSelfExtract=true "-p:EnableCompressionInSingleFile=$selfContained" -p:PublishTrimmed=false -p:EmbedAllSources=false -p:EmbedUntrackedSources=false -p:DebugType=none -p:DebugSymbols=false
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            $exe = Get-Item (Join-Path $output 'PaperTodo.exe')
-            if ($exe.Length -eq 0) { throw "Empty executable: $output" }
-            Write-Host "DEPENDENCY_BUILD_PACKAGE self-contained=$selfContained bytes=$($exe.Length)"
-          }
+          Write-Host "PAPER_BINDINGS_FAILURES=$failures of 3"
+          if ($failures -ne 0) { exit 1 }
