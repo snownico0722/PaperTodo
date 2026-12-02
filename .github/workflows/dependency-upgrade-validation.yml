@@ -1,0 +1,41 @@
+name: Dependency upgrade validation
+on:
+  push:
+    branches: [codex/verify-papertodo-dependency-upgrade]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Rebuild CloudGenshin sample
+        shell: pwsh
+        run: |
+          ./plugin-samples/Build-And-Install-NativePlugin.ps1 -ProjectPath plugin-samples/PaperTodo.Plugin.CloudGenshin/PaperTodo.Plugin.CloudGenshin.csproj
+          foreach ($name in @('PaperTodo.Plugin.CloudGenshin.dll','PaperTodo.Plugin.CloudGenshin.deps.json')) {
+            $file = Get-Item (Join-Path 'plugins/sample.cloudgenshin.native' $name)
+            $encoded = [Convert]::ToBase64String([IO.File]::ReadAllBytes($file.FullName))
+            Write-Host "DEPENDENCY_BUILD_HASH $name $((Get-FileHash $file.FullName).Hash)"
+            for ($offset = 0; $offset -lt $encoded.Length; $offset += 3072) {
+              $chunk = $encoded.Substring($offset, [Math]::Min(3072, $encoded.Length - $offset))
+              Write-Host "DEPENDENCY_BUILD_FILE $name $offset $chunk"
+            }
+          }
+      - name: Publish both Windows release package variants
+        shell: pwsh
+        run: |
+          foreach ($selfContained in @('true','false')) {
+            $output = Join-Path $env:RUNNER_TEMP "dependency-publish-$selfContained"
+            dotnet publish ./PaperTodo.csproj -c Release -r win-x64 --self-contained $selfContained -o $output -p:PublishSingleFile=true -p:PublishReadyToRun=false -p:IncludeNativeLibrariesForSelfExtract=true "-p:EnableCompressionInSingleFile=$selfContained" -p:PublishTrimmed=false -p:EmbedAllSources=false -p:EmbedUntrackedSources=false -p:DebugType=none -p:DebugSymbols=false
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $exe = Get-Item (Join-Path $output 'PaperTodo.exe')
+            if ($exe.Length -eq 0) { throw "Empty executable: $output" }
+            Write-Host "DEPENDENCY_BUILD_PACKAGE self-contained=$selfContained bytes=$($exe.Length)"
+          }
