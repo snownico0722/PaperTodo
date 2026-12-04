@@ -41,7 +41,7 @@ public sealed partial class AppController
         _workspace.BindPersistence();
         _store = _workspace.Store;
         State = _workspace.State;
-        _imageStore = new NoteImageStore(_workspace.Paths.Images);
+        _imageStore = new NoteImageStore(_workspace.Paths.Images, _workspace.Paths.Number);
     }
 
     private WorkspaceRecoveryChoice ConfirmWorkspaceRecovery(StateStore store, DateTime? timestampUtc,
@@ -401,7 +401,7 @@ public sealed partial class AppController
                 main: previous.Paths.Number == 1 ? previous.State : null);
             var needsInitialSave = candidate.Store.NeedsStartupRecoverySave;
             var originalHideFromTaskbar = candidate.State.HidePapersFromTaskbar;
-            candidateImages = new NoteImageStore(candidate.Paths.Images);
+            candidateImages = new NoteImageStore(candidate.Paths.Images, candidate.Paths.Number);
             candidateImages.Load();
             ProtectWorkspaceImageReferences(candidate, candidateImages);
             candidatePluginData = new PaperBodyPluginDataStore(_paperBodyPlugins.PluginRoot, number)

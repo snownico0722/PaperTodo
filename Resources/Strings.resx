@@ -206,6 +206,60 @@
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>图片数据文件无法加载。为避免覆盖现有图片，当前已停止写入图片数据。</value>
   </data>
+  <data name="ImageStoreFailureDetails" xml:space="preserve">
+    <value>{0}&#xA;工作区 {1}&#xA;失败操作 {2}&#xA;文件 {3}</value>
+  </data>
+  <data name="ImageStoreNativeErrorCode" xml:space="preserve">
+    <value>LMDB 错误码 {0}</value>
+  </data>
+  <data name="ImageStoreMissing" xml:space="preserve">
+    <value>缺少此工作区原有的图片库。请找回对应文件后重启 PaperTodo。</value>
+  </data>
+  <data name="ImageStoreProtectionUnverified" xml:space="preserve">
+    <value>无法确认现有数据是否仍引用旧图片，暂时无法创建新图片库。</value>
+  </data>
+  <data name="ImageStoreUnloaded" xml:space="preserve">
+    <value>图片库文件在工作区加载后出现。请重新打开此工作区以读取图片索引。</value>
+  </data>
+  <data name="ImageStoreAccessDenied" xml:space="preserve">
+    <value>Windows 拒绝访问图片库。请检查图片库文件或所在目录的权限。</value>
+  </data>
+  <data name="ImageStoreBusy" xml:space="preserve">
+    <value>图片库文件被占用。请关闭占用它的程序后重试。</value>
+  </data>
+  <data name="ImageStoreInvalidDatabase" xml:space="preserve">
+    <value>图片库的格式、结构或索引异常。请保留当前文件。</value>
+  </data>
+  <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
+    <value>无法加载图片库所需的原生组件。请检查 PaperTodo 程序包是否完整。</value>
+  </data>
+  <data name="ImageStoreFailureUnknown" xml:space="preserve">
+    <value>无法完成图片库操作。</value>
+  </data>
+  <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
+    <value>无法读取引用的图片 {0}。</value>
+  </data>
+  <data name="ImageStoreOperationCheck" xml:space="preserve">
+    <value>检查图片库文件</value>
+  </data>
+  <data name="ImageStoreOperationOpen" xml:space="preserve">
+    <value>打开图片库</value>
+  </data>
+  <data name="ImageStoreOperationCreate" xml:space="preserve">
+    <value>创建图片库</value>
+  </data>
+  <data name="ImageStoreOperationReadIndex" xml:space="preserve">
+    <value>读取或验证图片索引</value>
+  </data>
+  <data name="ImageStoreOperationProtect" xml:space="preserve">
+    <value>检查旧图片引用</value>
+  </data>
+  <data name="ImageStoreOperationReadImage" xml:space="preserve">
+    <value>读取原图片</value>
+  </data>
+  <data name="ImageStoreOperationWrite" xml:space="preserve">
+    <value>写入图片</value>
+  </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>无法确定要绑定的笔记。</value>
   </data>

@@ -199,6 +199,60 @@ Error: {0}</value>
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>The image data file could not be loaded. To avoid overwriting existing images, image writes are disabled.</value>
   </data>
+  <data name="ImageStoreFailureDetails" xml:space="preserve">
+    <value>{0}&#xA;Workspace {1}&#xA;Failed operation {2}&#xA;File {3}</value>
+  </data>
+  <data name="ImageStoreNativeErrorCode" xml:space="preserve">
+    <value>LMDB error code {0}</value>
+  </data>
+  <data name="ImageStoreMissing" xml:space="preserve">
+    <value>This workspace’s existing image database is missing. Restore the matching file and restart PaperTodo.</value>
+  </data>
+  <data name="ImageStoreProtectionUnverified" xml:space="preserve">
+    <value>PaperTodo could not verify whether existing data still references old images. Creating an image database is temporarily blocked.</value>
+  </data>
+  <data name="ImageStoreUnloaded" xml:space="preserve">
+    <value>The image database appeared after the workspace loaded. Reopen this workspace to load its image index.</value>
+  </data>
+  <data name="ImageStoreAccessDenied" xml:space="preserve">
+    <value>Windows denied access to the image database. Check the permissions on the file or its folder.</value>
+  </data>
+  <data name="ImageStoreBusy" xml:space="preserve">
+    <value>The image database file is in use. Close the program using it and retry.</value>
+  </data>
+  <data name="ImageStoreInvalidDatabase" xml:space="preserve">
+    <value>The image database format, structure or index is invalid. Keep the current file.</value>
+  </data>
+  <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
+    <value>The native component for the image database could not be loaded. Check that the PaperTodo package is complete.</value>
+  </data>
+  <data name="ImageStoreFailureUnknown" xml:space="preserve">
+    <value>The image database operation could not be completed.</value>
+  </data>
+  <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
+    <value>The referenced image {0} could not be read.</value>
+  </data>
+  <data name="ImageStoreOperationCheck" xml:space="preserve">
+    <value>checking the image database file</value>
+  </data>
+  <data name="ImageStoreOperationOpen" xml:space="preserve">
+    <value>opening the image database</value>
+  </data>
+  <data name="ImageStoreOperationCreate" xml:space="preserve">
+    <value>creating the image database</value>
+  </data>
+  <data name="ImageStoreOperationReadIndex" xml:space="preserve">
+    <value>reading or validating the image index</value>
+  </data>
+  <data name="ImageStoreOperationProtect" xml:space="preserve">
+    <value>checking existing image references</value>
+  </data>
+  <data name="ImageStoreOperationReadImage" xml:space="preserve">
+    <value>reading the source image</value>
+  </data>
+  <data name="ImageStoreOperationWrite" xml:space="preserve">
+    <value>writing images</value>
+  </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>The note to bind this image to could not be determined.</value>
   </data>

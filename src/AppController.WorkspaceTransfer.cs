@@ -92,7 +92,7 @@ public sealed partial class AppController
 
             if (moved.Type == PaperTypes.Note && MarkdownImageReferences.Enumerate(moved.Content).Any())
             {
-                using var images = new NoteImageStore(target.Paths.Images);
+                using var images = new NoteImageStore(target.Paths.Images, target.Paths.Number);
                 images.Load();
                 ProtectWorkspaceImageReferences(target, images);
                 moved.Content = _imageStore.CopyImageReferencesTo(images, moved.Id, moved.Content);

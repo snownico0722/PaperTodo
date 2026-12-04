@@ -199,6 +199,60 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>画像データファイルを読み込めませんでした。既存画像の上書きを避けるため、画像データの書き込みを停止しています。</value>
   </data>
+  <data name="ImageStoreFailureDetails" xml:space="preserve">
+    <value>{0}&#xA;ワークスペース {1}&#xA;失敗した操作 {2}&#xA;ファイル {3}</value>
+  </data>
+  <data name="ImageStoreNativeErrorCode" xml:space="preserve">
+    <value>LMDB エラーコード {0}</value>
+  </data>
+  <data name="ImageStoreMissing" xml:space="preserve">
+    <value>このワークスペースの画像データベースが見つかりません。対応するファイルを戻し、PaperTodo を再起動してください。</value>
+  </data>
+  <data name="ImageStoreProtectionUnverified" xml:space="preserve">
+    <value>既存データが以前の画像を参照しているか確認できないため、新しい画像データベースの作成を一時停止しました。</value>
+  </data>
+  <data name="ImageStoreUnloaded" xml:space="preserve">
+    <value>ワークスペースの読み込み後に画像データベースが見つかりました。ワークスペースを開き直して画像インデックスを読み込んでください。</value>
+  </data>
+  <data name="ImageStoreAccessDenied" xml:space="preserve">
+    <value>Windows が画像データベースへのアクセスを拒否しました。ファイルまたはフォルダーのアクセス許可を確認してください。</value>
+  </data>
+  <data name="ImageStoreBusy" xml:space="preserve">
+    <value>画像データベースのファイルは使用中です。使用中のアプリを閉じてから再試行してください。</value>
+  </data>
+  <data name="ImageStoreInvalidDatabase" xml:space="preserve">
+    <value>画像データベースの形式、構造、またはインデックスに問題があります。現在のファイルを保管してください。</value>
+  </data>
+  <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
+    <value>画像データベースに必要なネイティブコンポーネントを読み込めませんでした。PaperTodo のパッケージが揃っているか確認してください。</value>
+  </data>
+  <data name="ImageStoreFailureUnknown" xml:space="preserve">
+    <value>画像データベースの操作を完了できませんでした。</value>
+  </data>
+  <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
+    <value>参照先の画像 {0} を読み込めませんでした。</value>
+  </data>
+  <data name="ImageStoreOperationCheck" xml:space="preserve">
+    <value>画像データベースファイルの確認</value>
+  </data>
+  <data name="ImageStoreOperationOpen" xml:space="preserve">
+    <value>画像データベースを開く</value>
+  </data>
+  <data name="ImageStoreOperationCreate" xml:space="preserve">
+    <value>画像データベースの作成</value>
+  </data>
+  <data name="ImageStoreOperationReadIndex" xml:space="preserve">
+    <value>画像インデックスの読み込みまたは検証</value>
+  </data>
+  <data name="ImageStoreOperationProtect" xml:space="preserve">
+    <value>既存の画像参照の確認</value>
+  </data>
+  <data name="ImageStoreOperationReadImage" xml:space="preserve">
+    <value>元の画像の読み込み</value>
+  </data>
+  <data name="ImageStoreOperationWrite" xml:space="preserve">
+    <value>画像の書き込み</value>
+  </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>画像を関連付けるメモを特定できません。</value>
   </data>
