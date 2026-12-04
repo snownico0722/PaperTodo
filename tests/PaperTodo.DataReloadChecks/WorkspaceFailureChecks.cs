@@ -94,8 +94,10 @@ internal static partial class Program
                     Require(controller.WorkspaceNumber == 1 && !Field<bool>(controller, "_hasShownSaveFailure") &&
                             !Application.Current.Windows.OfType<Window>().Any(window => window.Title == Strings.Get("SaveFailureTitle")),
                         "failed target save queued a second save-failure dialog");
-                    Require(FailureDialogNodes(dialog).OfType<TextBlock>().Any(block =>
-                        block.Text == Strings.Get("WorkspaceFailureDiskFull")), "disk-full cause was lost during rollback");
+                    var expected = Strings.Format("WorkspaceRecoveryWriteFailed", 2, second.FilePath,
+                        Strings.Get("WorkspaceFailureDiskFull"));
+                    Require(FailureDialogNodes(dialog).OfType<TextBlock>().Any(block => block.Text == expected),
+                        "recovery write-back failure did not display its file and disk-full cause");
                     failSave = false;
                     ClickFailureAction(dialog, "WorkspaceFailureRetry");
                 }), "failed recovery save could not be retried");
