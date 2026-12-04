@@ -88,6 +88,30 @@ public sealed partial class AppController
         ReportWorkspaceError(Strings.Format("WorkspaceStartupFallback", error));
     }
 
+    private void NotifyVerifiedWorkspaceRecoveries()
+    {
+        if (IsExiting || _workspaceSwitching || _trayIcon is not { } tray) return;
+
+        var notices = _workspaceCatalog.TakeVerifiedRecoveries().Select(receipt =>
+            Strings.Format("WorkspaceRecoveryCompletedDetails",
+                receipt.WorkspaceNumber,
+                Strings.Get(receipt.SourceKey),
+                receipt.SourceName,
+                receipt.SnapshotTimeUtc?.ToLocalTime().ToString("g", UiLanguages.EffectiveCulture) ??
+                    Strings.Get("WorkspaceRecoverySnapshotTimeUnknown"))).ToArray();
+        if (notices.Length == 0) return;
+
+        try
+        {
+            tray.ShowBalloonTip(Strings.Get("WorkspaceRecoveryCompletedTitle"),
+                string.Join(Environment.NewLine, notices), BalloonIcon.Info);
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceWarning("The verified workspace recovery notice could not be shown: {0}", ex);
+        }
+    }
+
     // Shared by the settings page and the tray. Creating a slot only updates the
     // catalog; its document and presentation are initialized on first switch.
     internal async Task<int> CreateWorkspaceAsync()
@@ -477,6 +501,7 @@ public sealed partial class AppController
                 StartStateBackupPolicy();
                 RefreshWorkspaceControls();
                 if (reopenSettings && _settingsWindow == null) ShowSettingsWindow(settingsPage);
+                NotifyVerifiedWorkspaceRecoveries();
             }
             ResumeExitAfterDataReload();
             if (committed && !IsExiting && (stoppedScripts.ScriptsStopped || stoppedScripts.SessionsClosed))

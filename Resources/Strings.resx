@@ -1731,6 +1731,30 @@
   <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>胶囊自由队列</value></data>
   <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>开启后，可以将单个胶囊拖离原队列，让它形成新的独立队列。
 按住 Ctrl 拖动，或者直接拖动队列的主胶囊，可以整体移动一组胶囊。</value></data>
+  <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
+    <value>工作区恢复完成</value>
+  </data>
+  <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
+    <value>工作区 {0} 已从{1}恢复并验证。&#xA;快照 {2}&#xA;时间 {3}</value>
+  </data>
+  <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
+    <value>固定备份</value>
+  </data>
+  <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
+    <value>临时快照</value>
+  </data>
+  <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
+    <value>历史备份</value>
+  </data>
+  <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
+    <value>无法读取</value>
+  </data>
+  <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
+    <value>工作区 {0} 恢复写回失败。&#xA;文件 {1}&#xA;{2}</value>
+  </data>
+  <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
+    <value>工作区 {0} 的恢复数据已写回，但重新读取或验证失败。&#xA;文件 {1}&#xA;{2}</value>
+  </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>恢复工作区</value>
   </data>

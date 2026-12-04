@@ -1655,6 +1655,30 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="TodoExportCurrent" xml:space="preserve"><value>この ToDo をエクスポート</value></data>
   <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>カプセルの自由キュー</value></data>
   <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>有効にすると、カプセルを元の列から引き離して独立した列を作れます。Ctrl を押しながらドラッグするか、その列のメインカプセルをドラッグすると、列全体を移動できます。</value></data>
+  <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
+    <value>ワークスペースの復元が完了しました</value>
+  </data>
+  <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
+    <value>ワークスペース {0} を{1}から復元し、検証しました。&#xA;スナップショット {2}&#xA;日時 {3}</value>
+  </data>
+  <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
+    <value>固定バックアップ</value>
+  </data>
+  <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
+    <value>一時スナップショット</value>
+  </data>
+  <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
+    <value>履歴バックアップ</value>
+  </data>
+  <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
+    <value>取得できません</value>
+  </data>
+  <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
+    <value>ワークスペース {0} の復元データを書き戻せませんでした。&#xA;ファイル {1}&#xA;{2}</value>
+  </data>
+  <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
+    <value>ワークスペース {0} の復元データは書き戻されましたが、再読み込みまたは検証に失敗しました。&#xA;ファイル {1}&#xA;{2}</value>
+  </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>ワークスペースを復元</value>
   </data>

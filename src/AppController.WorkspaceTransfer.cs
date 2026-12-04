@@ -171,6 +171,7 @@ public sealed partial class AppController
             {
                 ResumeCoreHistoryBackupTimer();
                 RefreshWorkspaceControls();
+                NotifyVerifiedWorkspaceRecoveries();
             }
             ResumeExitAfterDataReload();
         }

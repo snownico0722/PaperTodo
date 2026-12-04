@@ -1655,6 +1655,30 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
   <data name="TodoExportCurrent" xml:space="preserve"><value>현재 할 일 내보내기</value></data>
   <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>캡슐 자유 대기열</value></data>
   <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>켜면 캡슐 하나를 원래 대기열에서 멀리 끌어 독립적인 대기열로 만들 수 있습니다. Ctrl을 누른 채 드래그하거나 대기열의 메인 캡슐을 끌면 그룹 전체를 이동할 수 있습니다.</value></data>
+  <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
+    <value>작업 공간 복구 완료</value>
+  </data>
+  <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
+    <value>작업 공간 {0}을(를) {1}에서 복구하고 확인했습니다.&#xA;스냅숏 {2}&#xA;시간 {3}</value>
+  </data>
+  <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
+    <value>고정 백업</value>
+  </data>
+  <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
+    <value>임시 스냅숏</value>
+  </data>
+  <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
+    <value>이전 백업</value>
+  </data>
+  <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
+    <value>확인할 수 없음</value>
+  </data>
+  <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
+    <value>작업 공간 {0}의 복구 데이터를 기록하지 못했습니다.&#xA;파일 {1}&#xA;{2}</value>
+  </data>
+  <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
+    <value>작업 공간 {0}의 복구 데이터를 기록했지만 다시 읽거나 확인하는 데 실패했습니다.&#xA;파일 {1}&#xA;{2}</value>
+  </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>작업 공간 복원</value>
   </data>

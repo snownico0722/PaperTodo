@@ -679,6 +679,8 @@ These archives store the original contents of existing `data.json` and `data2.js
 
 **Automatic recovery on startup and workspace switches:** PaperTodo loads a healthy primary file, then a healthy fixed backup, then the latest complete temporary snapshot if both are missing or damaged. If the fixed backup cannot be read, the prompt explains the error and offers Retry or Rebuild without automatically searching other sources. When old data remains but no automatic source is usable, PaperTodo offers the latest valid historical backup with its time and target workspace number. Rebuilding explicitly resets that workspace's notes, todos and settings; dismissing the prompt does not authorize replacement. Recovery only covers core data, not images or plugin data, and changes after the backup may be lost.
 
+Once recovered data is written back and verified, a tray notification shows the workspace number, recovery source, and snapshot time. A recovery failure identifies whether write-back or readback verification failed.
+
 To choose an older backup manually or restore images and plugins as well:
 
 1. **Exit PaperTodo from the tray** and copy the entire current folder to another location as a recovery snapshot, keeping the original files intact.
