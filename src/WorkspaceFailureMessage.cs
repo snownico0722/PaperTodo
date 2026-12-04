@@ -13,7 +13,11 @@ internal sealed class StateRecoveryException(string messageKey, Exception? cause
 
 internal sealed class WorkspaceRecoveryCommitException(
     string messageKey, int workspaceNumber, string filePath, Exception cause)
-    : IOException(Strings.Format(messageKey, workspaceNumber, filePath, WorkspaceFailureMessage.For(cause)), cause);
+    : IOException(null, cause)
+{
+    public override string Message =>
+        Strings.Format(messageKey, workspaceNumber, filePath, WorkspaceFailureMessage.For(InnerException!));
+}
 
 internal static class WorkspaceFailureMessage
 {
