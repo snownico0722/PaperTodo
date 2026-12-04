@@ -309,6 +309,8 @@ Bold, italic, strikethrough, and links can be combined, and plain `http://` / `h
 
 Images appear as Markdown references in the text while their binary data is stored in the current workspace's image database: `note-assets.lmdb` for the main workspace (1), and `note-assets2.lmdb`–`note-assets5.lmdb` for secondary workspaces 2–5. Right-click a rendered image to copy it or delete its reference. Always back up and migrate a workspace's text data and image database together.
 
+When an image database operation fails, the message shows the workspace, operation, and file path. It identifies confirmed causes such as a missing image database or Windows access denial.
+
 Select note content with images to copy or cut it and paste it into another workspace. Repeated references count as one image. If the distinct images total more than 24 MiB, cutting leaves the original selection in place so you can try a smaller one. Images that cannot be imported on paste are kept as text.
 
 **Local AI image import and MCP reads**: With MCP enabled and additive writes allowed, you can **append an image to an existing built-in Markdown note**. Images follow the existing format, compression, dimension, and image-database capacity limits. The result includes an image ID and Markdown reference.
@@ -678,6 +680,8 @@ These archives store the original contents of existing `data.json` and `data2.js
 #### Recovering from Damaged or Unwanted Changes
 
 **Automatic recovery on startup and workspace switches:** PaperTodo loads a healthy primary file, then a healthy fixed backup, then the latest complete temporary snapshot if both are missing or damaged. If the fixed backup cannot be read, the prompt explains the error and offers Retry or Rebuild without automatically searching other sources. When old data remains but no automatic source is usable, PaperTodo offers the latest valid historical backup with its time and target workspace number. Rebuilding explicitly resets that workspace's notes, todos and settings; dismissing the prompt does not authorize replacement. Recovery only covers core data, not images or plugin data, and changes after the backup may be lost.
+
+Once recovered data is written back and verified, a tray notification shows the workspace number, recovery source, and snapshot time. A recovery failure identifies whether write-back or readback verification failed.
 
 To choose an older backup manually or restore images and plugins as well:
 

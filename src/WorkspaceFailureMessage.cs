@@ -11,13 +11,23 @@ internal sealed class StateRecoveryException(string messageKey, Exception? cause
     internal string MessageKey { get; } = messageKey;
 }
 
+internal sealed class WorkspaceRecoveryCommitException(
+    string messageKey, int workspaceNumber, string filePath, Exception cause)
+    : IOException(null, cause)
+{
+    public override string Message =>
+        Strings.Format(messageKey, workspaceNumber, filePath, WorkspaceFailureMessage.For(InnerException!));
+}
+
 internal static class WorkspaceFailureMessage
 {
     internal static string For(Exception error)
     {
         var cause = error;
-        while (cause is not StateRecoveryException && cause.InnerException is { } inner)
+        while (cause is not (StateRecoveryException or WorkspaceRecoveryCommitException) &&
+               cause.InnerException is { } inner)
             cause = inner;
+        if (cause is WorkspaceRecoveryCommitException) return cause.Message;
         var key = cause switch
         {
             StateRecoveryException recovery => recovery.MessageKey,
@@ -34,6 +44,7 @@ internal static class WorkspaceFailureMessage
 
     internal static string ForStartup(Exception error)
     {
+        if (error is WorkspaceRecoveryCommitException) return For(error);
         var cause = error.GetBaseException();
         var key = cause switch
         {

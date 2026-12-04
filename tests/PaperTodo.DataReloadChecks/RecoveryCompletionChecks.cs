@@ -20,6 +20,7 @@ internal static partial class Program
                 _ => seeded.BackupPath + ".tmp"
             };
             File.WriteAllBytes(sourcePath, sourceBytes);
+            var snapshotTime = File.GetLastWriteTimeUtc(sourcePath);
             File.WriteAllText(seeded.FilePath, "{corrupt before recovery");
 
             FileStream? lockedPrimary = null;
@@ -42,11 +43,15 @@ internal static partial class Program
             var committedJson = store.SerializeState(restored);
             try
             {
-                Throws<IOException>(() =>
+                var error = Throws<WorkspaceRecoveryCommitException>(() =>
                 {
                     if (asynchronous) store.SaveJsonAsync(committedJson, 10).GetAwaiter().GetResult();
                     else store.SaveJsonSync(committedJson, 10);
                 });
+                Require(WorkspaceFailureMessage.For(error) == Strings.Format("WorkspaceRecoveryReadbackFailed",
+                        number, seeded.FilePath, Strings.Get("WorkspaceFailureBusy")) &&
+                        store.TakeVerifiedRecovery() == null,
+                    "failed readback lost its diagnostic or reported successful recovery");
             }
             finally { lockedPrimary?.Dispose(); }
 
@@ -70,7 +75,10 @@ internal static partial class Program
             external["papers"]![0]!["content"] = "external repair after commit";
             var externalJson = external.ToJsonString();
             File.WriteAllText(store.FilePath, externalJson);
-            Throws<IOException>(() => store.SaveJsonSync(committedJson, 11));
+            var writeError = Throws<WorkspaceRecoveryCommitException>(() => store.SaveJsonSync(committedJson, 11));
+            Require(WorkspaceFailureMessage.ForStartup(writeError) == Strings.Format("WorkspaceRecoveryWriteFailed",
+                    number, seeded.FilePath, Strings.Get("WorkspaceFailurePrimaryChanged")),
+                "write-back refusal did not report its stage and reason");
             Require(File.ReadAllText(store.FilePath) == externalJson,
                 "retry ignored a real external change after the recovery commit");
             File.WriteAllText(store.FilePath, committedJson);
@@ -83,6 +91,12 @@ internal static partial class Program
                     !store.NeedsStartupRecoverySave &&
                     store.TryCollectProtectedImageIds(restored, out _),
                 "recovery remained stuck after the temporary read failure ended");
+            var receipt = store.TakeVerifiedRecovery();
+            Require(receipt == new WorkspaceRecoveryReceipt(number,
+                    sourceKind == "backup" ? "WorkspaceRecoverySourceFixed" : "WorkspaceRecoverySourceTemporary",
+                    Path.GetFileName(sourcePath), snapshotTime) &&
+                    store.TakeVerifiedRecovery() == null,
+                "verified recovery did not report its original source and snapshot time once");
             var remainingSources = RecoverySourcePaths(store, sourceKind);
             Require(sourceKind == "backup"
                     ? remainingSources.Length == 1 &&

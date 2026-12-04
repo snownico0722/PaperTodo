@@ -88,9 +88,9 @@ internal static partial class Program
     {
         if (!condition) throw new InvalidOperationException(message);
     }
-    private static void Throws<T>(Action action) where T : Exception
+    private static T Throws<T>(Action action) where T : Exception
     {
-        try { action(); } catch (T) { return; }
+        try { action(); } catch (T ex) { return ex; }
         throw new InvalidOperationException("Expected " + typeof(T).Name);
     }
     private static string Str(JsonNode? node) => node!.GetValue<string>();
