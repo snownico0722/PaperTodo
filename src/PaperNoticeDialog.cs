@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
+using System.Windows.Threading;
 
 namespace PaperTodo;
 
@@ -18,6 +19,10 @@ internal static class PaperNoticeDialog
             messageText,
             [Strings.Get("CommonOk")], primaryIndex: 0);
     }
+
+    internal static void ShowTransient(Window? owner, string titleText, string messageText) =>
+        ShowCore(owner, titleText, messageText, [Strings.Get("CommonOk")], primaryIndex: 0,
+            showInTaskbar: false, transient: true);
 
     public static bool ShowChoice(
         Window? owner,
@@ -118,7 +123,8 @@ internal static class PaperNoticeDialog
         bool? showInTaskbar = null,
         bool closeOnEscape = true,
         string? windowTitle = null,
-        Action<int>? onSelected = null)
+        Action<int>? onSelected = null,
+        bool transient = false)
     {
         int? selected = null;
         var dialog = new Window
@@ -134,6 +140,7 @@ internal static class PaperNoticeDialog
             AllowsTransparency = true,
             Background = Brushes.Transparent,
             ShowInTaskbar = showInTaskbar ?? (owner == null),
+            ShowActivated = !transient,
             Topmost = topmost ?? owner?.Topmost ?? false,
             FontFamily = AppTypography.UiFontFamily,
             FontSize = AppTypography.Scale(12),
@@ -226,7 +233,18 @@ internal static class PaperNoticeDialog
 
         root.Child = layout;
         dialog.Content = root;
-        dialog.ShowDialog();
+        if (transient)
+        {
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(8) };
+            timer.Tick += (_, _) => dialog.Close();
+            dialog.Closed += (_, _) => timer.Stop();
+            dialog.Show();
+            if (dialog.IsVisible) timer.Start();
+        }
+        else
+        {
+            dialog.ShowDialog();
+        }
         return selected;
     }
 
