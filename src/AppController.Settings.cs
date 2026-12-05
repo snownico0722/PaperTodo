@@ -1738,6 +1738,7 @@ public sealed partial class AppController
 
     private void ApplyGeneralSettingsAfterRestore()
     {
+        RefreshTrayIcon();
         var windows = _windows.Values.ToList();
         foreach (var window in windows)
         {
@@ -2502,6 +2503,9 @@ public sealed partial class AppController
 
     private void ToggleHidePapersFromWindowSwitcher() =>
         SetSettingFromUi("window.hide_from_switcher", !State.HidePapersFromWindowSwitcher);
+
+    private void ToggleHideTrayIcon() =>
+        SetSettingFromUi("window.hide_tray_icon", !State.HideTrayIcon);
 
     private void NormalizePaperSystemVisibilitySettings()
     {

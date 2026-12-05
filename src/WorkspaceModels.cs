@@ -130,6 +130,7 @@ internal static class WorkspaceFieldScopes
             nameof(AppState.ShowTopBarExternalOpenButton), nameof(AppState.TopBarShortcutOrder), nameof(AppState.TopBarPinnedCount),
             nameof(AppState.HiddenTopBarShortcuts), nameof(AppState.TopBarScript),
             nameof(AppState.HidePapersFromTaskbar), nameof(AppState.HidePapersFromWindowSwitcher),
+            nameof(AppState.HideTrayIcon),
             nameof(AppState.HidePapersInCapture), nameof(AppState.HideCapsulesInCapture), nameof(AppState.EnableTodoPaperLinks),
             nameof(AppState.ShowLinkedPaperName), nameof(AppState.AllowLongLinkedPaperTitles), nameof(AppState.ShowLinkedPathExtensionOnly),
             nameof(AppState.HideLinkedPapersFromCapsules), nameof(AppState.RunLinkedScriptCapsulesOnClick), nameof(AppState.MaxTitleLength),

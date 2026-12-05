@@ -51,6 +51,7 @@ internal static class GlobalShortcutCatalog
     public const string Toggle = "startup.toggle";
     public const string NewTodo = "startup.newTodo";
     public const string NewNote = "startup.newNote";
+    public const string OpenMenu = "startup.openMenu";
     public const string Exit = "startup.exit";
     public const string CurrentPaperPassive = "labs.passiveCurrent";
     public const string AllSurfacesPassive = "labs.passiveAll";
@@ -212,6 +213,7 @@ internal static class GlobalShortcutCatalog
             new(Toggle, "ShortcutToggleVisibility", "", GlobalShortcutGroup.General, StartupCommandKind.Toggle),
             new(NewTodo, "ShortcutNewTodo", "", GlobalShortcutGroup.General, StartupCommandKind.NewTodo),
             new(NewNote, "ShortcutNewNote", "", GlobalShortcutGroup.General, StartupCommandKind.NewNote),
+            new(OpenMenu, "ShortcutOpenMenu", "", GlobalShortcutGroup.General, StartupCommandKind.OpenMenu),
             new(Exit, "ShortcutExit", "", GlobalShortcutGroup.General, StartupCommandKind.Exit),
             new(
                 CurrentPaperPassive,

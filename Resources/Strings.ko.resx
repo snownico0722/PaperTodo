@@ -637,6 +637,13 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>작업 표시줄에서 아이콘 숨기기</value>
   </data>
+  <data name="SettingsHideTrayIcon" xml:space="preserve">
+    <value>시스템 트레이 아이콘 숨기기</value>
+  </data>
+  <data name="TipHideTrayIcon" xml:space="preserve">
+    <value>PaperTodo는 백그라운드에서 계속 실행되며 할 일의 알림 시간이 되면 앱 안에 알림을 표시합니다.
+종이나 도킹된 캡슐의 우클릭 메뉴에서 설정을 열 수 있으며 "메인 메뉴 열기" 단축키도 지정할 수 있습니다.</value>
+  </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>펼친 종이가 작업 표시줄에 나타나지 않습니다.
 트레이, 데스크톱 종이, 캡슐로는 계속 열 수 있습니다.
@@ -1194,6 +1201,9 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>종료</value>
+  </data>
+  <data name="ShortcutOpenMenu" xml:space="preserve">
+    <value>메인 메뉴 열기</value>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>로컬 MCP 인터페이스</value></data>
   <data name="LabsMcpEnable" xml:space="preserve"><value>MCP 연결 사용</value></data>
