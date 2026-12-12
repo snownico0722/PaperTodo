@@ -27,6 +27,7 @@ internal static partial class Program
         _ = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var checks = new (string Name, Action Run)[]
         {
+            ("focus-timer-mini-insets-and-duration", FocusTimerControls),
             ("reminder-due-and-delivery-policy", ReminderPolicy),
             ("reminder-five-second-notice-and-suppression", ReminderAdvance),
             ("reminder-snapshots-events-permissions-and-lifetime", ReminderEvents),

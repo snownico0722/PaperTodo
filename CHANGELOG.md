@@ -43,7 +43,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Plugins & Body Types
 
-- **Focus timer.** Adjust the duration with the buttons on either side of the countdown. Buttons in both the full and Mini views have rounded corners. Hover over ⓘ beside the PaperTodo to-do dropdown for details about automatic completion.
+- **Focus timer.** Adjust the duration beside the countdown and hold **+** to keep adding time. The ⓘ at the top right explains session counts and linked to-dos. Completed focus sessions now mark linked to-dos as done by default. Saved opt-outs still apply. Buttons have rounded corners, and the Mini view keeps text and controls clear of the frame.
 - **Paper bottom bar (Plugin API 2.5).** Enable a plugin in Settings → Plugins; it can add items to every matching note or to-do, alongside other plugins. Compact status and action items share the bottom edge with the note zoom indicator.
 
 - **Plugin API 2.4.** Native and Web plugins can customize the capsule content of any paper in the workspace. Native plugins can also draw their own capsule content. Plugins with `notes.append` can add images to existing Markdown notes. Plugins written for 2.1 through 2.3 remain compatible.
