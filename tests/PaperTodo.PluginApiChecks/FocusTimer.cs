@@ -99,7 +99,22 @@ internal static partial class Program
 
         Hold(minus, -7);
         Hold(plus, 7);
+        minus.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        var adjusted = Remaining();
+        session.OnSettingsChanged("""{"focusMinutes":102,"adjustStep":5,"showCompleted":false}""");
+        session.Commit();
+        Assert(Remaining() == adjusted, "Changing the step reset the manual duration.");
+        plus.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Assert(Remaining() == adjusted + 5 * 60, "The new step did not take effect.");
+
         toggle.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        var deadline = JsonSerializer.Deserialize<JsonElement>(saved).GetProperty("endsAtUtc").GetDateTimeOffset();
+        session.OnSettingsChanged("""{"focusMinutes":102,"breakMinutes":8,"adjustStep":7}""");
+        session.Commit();
+        var running = JsonSerializer.Deserialize<JsonElement>(saved);
+        Assert(running.GetProperty("endsAtUtc").GetDateTimeOffset() == deadline &&
+            running.GetProperty("focusMinutes").GetInt32() * 60 == adjusted + 5 * 60 &&
+            running.GetProperty("breakMinutes").GetInt32() == 8, "Break settings changed the active focus session.");
         Assert(!plus.IsEnabled && !minus.IsEnabled, "Starting from Mini left duration adjustment enabled.");
         toggle.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         Assert(plus.IsEnabled && minus.IsEnabled, "Pausing did not restore duration adjustment.");

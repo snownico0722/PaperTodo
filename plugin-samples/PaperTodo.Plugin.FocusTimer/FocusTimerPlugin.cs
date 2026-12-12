@@ -1332,23 +1332,42 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         private void ApplySettings(Settings settings)
         {
-            var previousDuration = DurationSeconds();
-            var remaining = RemainingSeconds();
-            var wasAtStart = !_state.IsRunning && remaining == previousDuration;
-
+            var previous = _settings;
             _settings = settings;
             UpdateHelpText();
-            _state.FocusMinutes = settings.FocusMinutes;
-            _state.BreakMinutes = settings.BreakMinutes;
-            _state.RemainingSeconds = wasAtStart
-                ? DurationSeconds()
-                : Math.Clamp(remaining, 1, DurationSeconds());
-            if (_state.IsRunning)
+
+            // A settings notification contains every option, including unchanged defaults.
+            // Keep manual adjustments and the live deadline when only other options changed.
+            var focusChanged = settings.FocusMinutes != previous.FocusMinutes;
+            var breakChanged = settings.BreakMinutes != previous.BreakMinutes;
+            if (!focusChanged && !breakChanged)
             {
-                _state.EndsAtUtc =
-                    DateTimeOffset.UtcNow.AddSeconds(_state.RemainingSeconds);
+                UpdateView();
+                return;
             }
 
+            var previousDuration = DurationSeconds();
+            var remaining = RemainingSeconds();
+            if (focusChanged)
+            {
+                _state.FocusMinutes = settings.FocusMinutes;
+            }
+            if (breakChanged)
+            {
+                _state.BreakMinutes = settings.BreakMinutes;
+            }
+
+            if (previousDuration != DurationSeconds())
+            {
+                var wasAtStart = !_state.IsRunning && remaining == previousDuration;
+                _state.RemainingSeconds = wasAtStart
+                    ? DurationSeconds()
+                    : Math.Clamp(remaining, 1, DurationSeconds());
+                if (_state.IsRunning)
+                {
+                    _state.EndsAtUtc = DateTimeOffset.UtcNow.AddSeconds(_state.RemainingSeconds);
+                }
+            }
             SaveState();
             UpdateView();
         }
