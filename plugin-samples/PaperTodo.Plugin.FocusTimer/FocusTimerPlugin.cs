@@ -521,7 +521,10 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         private void ApplyResponsiveLayout(double width)
         {
-            var compact = width < 300;
+            // SizeChanged excludes the margin. Use the full slot so changing the
+            // margin cannot switch the layout back on the next measure.
+            var slotWidth = width + _root.Margin.Left + _root.Margin.Right;
+            var compact = slotWidth < 336;
             if (_compactLayout == compact)
             {
                 return;
