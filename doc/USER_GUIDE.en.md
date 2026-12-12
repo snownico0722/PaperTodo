@@ -557,6 +557,8 @@ Re-enabling a plugin already recognized by PaperTodo resumes it according to its
 
 Runnable examples in `plugins/` include a native clock, Pomodoro timer, review archive, Web clock, **Webhook event forwarding**, and **Codex CLI Bridge**. Copy only the plugins you need.
 
+**Focus timer.** Before starting or while paused, use **−** and **+** on either side of the countdown to adjust the current focus or break duration. The remaining time resets to the new duration. Hover over **ⓘ** beside the to-do dropdown for details about automatic completion.
+
 The **Webhook event-forwarding plugin** routes paper, todo, note-change, and upcoming todo-reminder events to HTTP(S) URLs by event type. Route changes take effect immediately. See the [Webhook plugin guide](../plugin-samples/PaperTodo.Plugin.Webhook/README.en.md) for installation, configuration, and forwarding details.
 
 **Codex CLI Bridge** requires Codex CLI to be installed and signed in on your computer:
