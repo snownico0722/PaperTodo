@@ -101,10 +101,11 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
         private readonly ToolTip _headerTip;
         private readonly ComboBox _todoBox;
         private readonly TextBlock _todoStatusText;
+        private readonly Grid _timeRow;
         private readonly TextBlock _timeText;
         private readonly TextBlock _statusText;
         private readonly ProgressBar _progress;
-        private readonly Button _minusButton;
+        private readonly RepeatButton _minusButton;
         private readonly RepeatButton _plusButton;
         private readonly Button _startButton;
         private readonly Button _skipButton;
@@ -226,21 +227,12 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
                 BorderThickness = new Thickness(0)
             };
 
-            _minusButton = MakeButton("−");
-            _plusButton = new RepeatButton
-            {
-                Content = "+",
-                ClickMode = ClickMode.Press,
-                Delay = 400,
-                Interval = 100,
-                Margin = _minusButton.Margin,
-                BorderThickness = _minusButton.BorderThickness,
-                Cursor = Cursors.Hand
-            };
-            var timeRow = new Grid { HorizontalAlignment = HorizontalAlignment.Center };
-            timeRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            timeRow.ColumnDefinitions.Add(new ColumnDefinition());
-            timeRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            _minusButton = MakeDurationButton("−");
+            _plusButton = MakeDurationButton("+");
+            _timeRow = new Grid();
+            _timeRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            _timeRow.ColumnDefinitions.Add(new ColumnDefinition());
+            _timeRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             var countdown = new Viewbox
             {
                 StretchDirection = StretchDirection.DownOnly,
@@ -249,15 +241,15 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             };
             Grid.SetColumn(countdown, 1);
             Grid.SetColumn(_plusButton, 2);
-            timeRow.Children.Add(_minusButton);
-            timeRow.Children.Add(countdown);
-            timeRow.Children.Add(_plusButton);
+            _timeRow.Children.Add(_minusButton);
+            _timeRow.Children.Add(countdown);
+            _timeRow.Children.Add(_plusButton);
 
             var center = new StackPanel
             {
                 VerticalAlignment = VerticalAlignment.Center
             };
-            center.Children.Add(timeRow);
+            center.Children.Add(_timeRow);
             center.Children.Add(_statusText);
             center.Children.Add(_progress);
 
@@ -570,6 +562,19 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
                 (_headerHint.IsMouseOver || _headerHint.IsKeyboardFocused);
         }
 
+        private static RepeatButton MakeDurationButton(string text) => new()
+        {
+            Content = text,
+            ClickMode = ClickMode.Press,
+            Delay = 400,
+            Interval = 100,
+            Margin = new Thickness(3, 0, 3, 0),
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Cursor = Cursors.Hand
+        };
+
         private static Button MakeButton(string text) => new()
         {
             Content = text,
@@ -870,7 +875,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         private void ChangeDuration(int delta)
         {
-            if (_state.IsRunning)
+            if (_disposed || _state.IsRunning || !_root.IsHitTestVisible)
             {
                 return;
             }
@@ -1184,6 +1189,8 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             _completedText.FontFamily = fontFamily;
             _headerTip.FontFamily = fontFamily;
             _todoStatusText.FontFamily = fontFamily;
+            // Keep both press targets stationary when the minute count crosses 100.
+            _timeRow.MaxWidth = 260 * scale;
             _timeText.FontSize = 46 * scale;
             _statusText.FontSize = 12 * scale;
             _completedText.FontSize = 10.5 * scale;
@@ -1205,11 +1212,9 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             var buttonTemplate = BuildButtonTemplate(theme);
             foreach (var button in _buttons)
             {
-                var adjust = button == _minusButton || button == _plusButton;
+                var adjust = button is RepeatButton;
                 if (adjust)
                 {
-                    button.VerticalAlignment = VerticalAlignment.Center;
-                    button.Padding = new Thickness(0);
                     button.Width = button.Height = Math.Clamp(30 * scale, 32, 46);
                 }
                 button.Template = buttonTemplate;
@@ -1442,10 +1447,8 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         public void CancelInteractions()
         {
-            if (_plusButton.IsMouseCaptured)
-            {
-                _plusButton.ReleaseMouseCapture();
-            }
+            if (_minusButton.IsMouseCaptured) _minusButton.ReleaseMouseCapture();
+            if (_plusButton.IsMouseCaptured) _plusButton.ReleaseMouseCapture();
             _todoBox.IsDropDownOpen = false;
             _headerTip.IsOpen = false;
         }

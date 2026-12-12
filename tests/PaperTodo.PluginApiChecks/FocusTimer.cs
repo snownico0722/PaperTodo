@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using PaperTodo;
 using PaperTodo.Plugin;
@@ -23,7 +24,7 @@ internal static partial class Program
         {
             ProviderId = "sample.focus-timer.native", ApiVersion = "2.1",
             StateVersion = 3, TargetStateVersion = 3, StateJson = "{}",
-            SettingsJson = """{"adjustStep":7}""",
+            SettingsJson = """{"focusMinutes":102,"adjustStep":7}""",
             Paper = new()
             {
                 PaperId = "note-a", SetTitle = _ => { }, SetHeaderText = _ => { },
@@ -61,14 +62,54 @@ internal static partial class Program
                 topLeft.Y + item.ActualHeight < mini.ActualHeight, "Mini content touches the host frame.");
         }
 
-        session.View.Measure(new Size(320, 320));
-        session.View.Arrange(new Rect(0, 0, 320, 320));
-        var plus = Elements(session.View).OfType<ButtonBase>().Single(b => Equals(b.Content, "+"));
-        for (var i = 0; i < 3; i++) plus.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-        var state = JsonSerializer.Deserialize<JsonElement>(saved);
-        Assert(state.GetProperty("remainingSeconds").GetInt32() == (25 + 3 * 7) * 60,
-            "Repeated increments did not use the configured step.");
+        var window = new Window
+        {
+            Content = session.View, Width = 320, Height = 340,
+            WindowStyle = WindowStyle.None, ShowInTaskbar = false
+        };
+        window.Show();
+        Pump();
+        var buttons = Elements(session.View).OfType<ButtonBase>().ToArray();
+        var minus = buttons.Single(b => Equals(b.Content, "−"));
+        var plus = buttons.Single(b => Equals(b.Content, "+"));
+        int Remaining() => JsonSerializer.Deserialize<JsonElement>(saved).GetProperty("remainingSeconds").GetInt32();
+        void Hold(ButtonBase button, int step)
+        {
+            var before = Remaining();
+            var position = button.TranslatePoint(new Point(), session.View);
+            Assert(button.Focus(), "Cannot focus duration control.");
+            void Space(RoutedEvent route) => button.RaiseEvent(new KeyEventArgs(
+                Keyboard.PrimaryDevice, PresentationSource.FromVisual(button)!, Environment.TickCount, Key.Space)
+                { RoutedEvent = route });
+            try
+            {
+                Space(Keyboard.KeyDownEvent);
+                Assert(Remaining() == before + step * 60, "Press did not immediately apply one step.");
+                PumpUntil(() => Remaining() != before + step * 60);
+                var delta = Remaining() - before;
+                Assert(delta / (step * 60) >= 2 && delta % (step * 60) == 0,
+                    "Held button did not repeat by the configured step.");
+                window.UpdateLayout();
+                Assert(button.TranslatePoint(new Point(), session.View) == position,
+                    "Changing the minute digit count moved a duration control.");
+            }
+            finally { Space(Keyboard.KeyUpEvent); }
+            Assert(!button.IsPressed && !button.IsMouseCaptured, "Release left the duration button pressed.");
+        }
+
+        Hold(minus, -7);
+        Hold(plus, 7);
         toggle.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-        Assert(!plus.IsEnabled, "Starting from Mini left duration adjustment enabled.");
+        Assert(!plus.IsEnabled && !minus.IsEnabled, "Starting from Mini left duration adjustment enabled.");
+        toggle.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Assert(plus.IsEnabled && minus.IsEnabled, "Pausing did not restore duration adjustment.");
+
+        for (var i = 0; i < 26 && minus.IsEnabled; i++)
+            minus.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Assert(Remaining() == 60 && !minus.IsEnabled && plus.IsEnabled, "Incorrect lower duration limit.");
+        for (var i = 0; i < 26 && plus.IsEnabled; i++)
+            plus.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Assert(Remaining() == 180 * 60 && !plus.IsEnabled && minus.IsEnabled, "Incorrect upper duration limit.");
+        window.Close();
     }
 }
