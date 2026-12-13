@@ -9,7 +9,8 @@ namespace PaperTodo;
 internal readonly record struct MarkdownSourceChange(
     MarkdownSemanticSnapshot OldSnapshot,
     MarkdownSemanticSnapshot NewSnapshot,
-    MarkdownSemanticIncrementalWindow Window);
+    MarkdownSemanticIncrementalWindow Window,
+    int? SingleLineOffset);
 
 /// <summary>
 /// Same-thread semantic cache. Rendered modes start with a full Markdig snapshot.
@@ -117,7 +118,14 @@ internal sealed class MarkdownSemanticDocument : IDisposable
                      edit))
         {
             next = incremental;
-            change = new MarkdownSourceChange(previous, incremental, window);
+            int? singleLineOffset = null;
+            if (edit is { } single && previous.LineCount == next.LineCount &&
+                !_snapshotSource.AsSpan(single.Offset, single.RemovalLength).ContainsAny('\r', '\n') &&
+                !source.AsSpan(single.Offset, single.RemovalLength + source.Length - _snapshotSource.Length).ContainsAny('\r', '\n'))
+            {
+                singleLineOffset = single.Offset;
+            }
+            change = new MarkdownSourceChange(previous, incremental, window, singleLineOffset);
         }
         else
         {

@@ -459,13 +459,26 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
 
         // Only the first edit in a frame has offsets in the current document.
         // Never replay a queued caret range against a different source version.
-        if (change is { Window: var window } &&
+        if (change is { Window: var window } edit &&
             !_redrawQueued && !_localRedrawQueued &&
             !_revealGestureFrozen && !_transientFindReveal.Active &&
             window.NewEnd > window.NewStart &&
             (!CaretReveal.Active ||
              (CaretReveal.CaretOffset >= window.NewStart && CaretReveal.CaretOffset < window.NewEnd)))
         {
+            // The parser's context can cover the entire viewport. For a plain edit
+            // leave unaffected visual lines alone only after comparing their semantics.
+            if (edit.SingleLineOffset is int offset)
+            {
+                var line = _editor.Document.GetLineByOffset(offset);
+                var caret = CaretReveal;
+                if (line.Length > 0 && (!caret.Active || caret.CaretLineZeroBased == line.LineNumber - 1) &&
+                    edit.NewSnapshot.OtherLinesUnchanged(edit.OldSnapshot, window, line.LineNumber - 1))
+                {
+                    ScheduleRedraw(line.Offset, line.Length);
+                    return;
+                }
+            }
             ScheduleRedraw(window.NewStart, window.NewEnd - window.NewStart);
         }
         else

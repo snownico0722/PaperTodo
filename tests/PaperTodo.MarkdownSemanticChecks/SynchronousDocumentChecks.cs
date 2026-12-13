@@ -13,6 +13,7 @@ internal static class SynchronousDocumentChecks
         CheckBatchedChangePublishesFinalSemantics();
         CheckSynchronousFullFallback();
         CheckChangeRanges();
+        CheckSingleLineRedraw();
     }
 
     private static void CheckPublicationIsSynchronous()
@@ -97,6 +98,32 @@ internal static class SynchronousDocumentChecks
             snapshot,
             "synchronous full fallback");
         Console.WriteLine("PASS synchronous full fallback publishes exact semantics before return");
+    }
+
+    private static void CheckSingleLineRedraw()
+    {
+        var document = new TextDocument("Heading\n===\n\n**body**\n\n" + BuildOrdinary98k());
+        using var semantics = new MarkdownSemanticDocument(document);
+        MarkdownSourceChange? latest = null;
+        semantics.SnapshotChanged += change => latest = change;
+        bool OtherLinesUnchanged()
+        {
+            if (latest is not { SingleLineOffset: int offset } change)
+                throw new InvalidOperationException("Expected a single-line incremental edit");
+            var line = document.GetLineByOffset(offset);
+            return change.NewSnapshot.OtherLinesUnchanged(change.OldSnapshot, change.Window, line.LineNumber - 1);
+        }
+
+        document.Insert(document.GetLineByNumber(4).Offset + 3, "x");
+        if (!OtherLinesUnchanged())
+            throw new InvalidOperationException("Inline edit should keep the following lines");
+        document.Insert(document.GetLineByNumber(2).Offset, "x");
+        if (OtherLinesUnchanged())
+            throw new InvalidOperationException("Removing the Setext marker must invalidate the heading above it");
+        document.Insert(0, "\n");
+        if (latest is { SingleLineOffset: not null })
+            throw new InvalidOperationException("Newline edits cannot use a single-line redraw");
+        Console.WriteLine("PASS local redraw distinguishes unchanged neighbors and a Setext change");
     }
 
     private static void CheckChangeRanges()
