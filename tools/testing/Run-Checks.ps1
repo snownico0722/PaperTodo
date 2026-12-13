@@ -99,8 +99,13 @@ if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-
     git -C $vendor checkout --detach (git -C vendor/wpf-notifyicon rev-parse HEAD)
     if ($LASTEXITCODE) { throw 'Tray checkout failed' }
     $project = 'tests/PaperTodo.MarkdownEditingChecks'
+    # Identical window harness on the parent, adapting only its original constructor.
+    $file = Join-Path $project 'MarkdownBenchmark.cs'
+    (Get-Content $file -Raw).Replace('box.Document, mode != MarkdownRenderModes.Off', 'box.Document') |
+        Set-Content (Join-Path $baseline $file) -NoNewline
     dotnet build (Join-Path $baseline $project) -c Release
     if ($LASTEXITCODE) { throw 'Baseline build failed' }
+    $env:DOTNET_TieredCompilation = '0'
     foreach ($path in @($baseline, $repository, $repository, $baseline)) {
         Write-Host "MDPERF root=$path"
         dotnet run --no-build --project (Join-Path $path $project) -c Release -- --benchmark
