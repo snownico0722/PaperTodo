@@ -86,3 +86,21 @@ $results | Format-Table -AutoSize | Out-Host
 $failed = @($results | Where-Object { -not $_.Passed }).Count
 if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
 Write-Host "All $($results.Count) selected check groups passed."
+
+# One-off PR measurement on the same Windows runner. Removed after collecting the comparison.
+if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-lifecycle') {
+    $baseline = Join-Path $env:RUNNER_TEMP 'markdown-baseline'
+    git worktree add --detach $baseline eb1e37a4602789224592179e762b0f409b898f0a
+    if ($LASTEXITCODE) { throw 'Baseline checkout failed' }
+    $vendor = Join-Path $env:RUNNER_TEMP 'tray-source.zip'
+    git -C vendor/wpf-notifyicon archive HEAD --format=zip --output=$vendor
+    Expand-Archive $vendor (Join-Path $baseline 'vendor/wpf-notifyicon') -Force
+    $project = 'tests/PaperTodo.MarkdownEditingChecks'
+    dotnet build (Join-Path $baseline $project) -c Release
+    if ($LASTEXITCODE) { throw 'Baseline build failed' }
+    foreach ($path in @($baseline, $repository, $repository, $baseline)) {
+        Write-Host "MDPERF root=$path"
+        dotnet run --no-build --project (Join-Path $path $project) -c Release -- --benchmark
+        if ($LASTEXITCODE) { throw 'Markdown benchmark failed' }
+    }
+}
