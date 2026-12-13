@@ -179,11 +179,17 @@ public sealed partial class MarkdownTextBox : TextEditor
         RefreshVisualStyle();
     }
 
+    internal event Action? MarkdownRenderModeChanged;
+
     public void SetMarkdownRenderMode(string mode)
     {
-        _markdownRenderMode = MarkdownRenderModes.IsValid(mode)
-            ? mode
-            : MarkdownRenderModes.Basic;
+        var next = MarkdownRenderModes.IsValid(mode) ? mode : MarkdownRenderModes.Basic;
+        if (next != _markdownRenderMode)
+        {
+            _markdownRenderMode = next;
+            UpdateSemanticMode();
+            MarkdownRenderModeChanged?.Invoke();
+        }
         RefreshVisualStyle();
     }
 

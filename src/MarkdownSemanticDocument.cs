@@ -12,8 +12,8 @@ internal readonly record struct MarkdownSourceChange(
     MarkdownSemanticIncrementalWindow Window);
 
 /// <summary>
-/// Per-editor semantic cache owned by the same thread as AvalonEdit's TextDocument. Opening a note
-/// always publishes one exact full-document Markdig snapshot. Completed edits below 8K characters
+/// Same-thread semantic cache. Rendered modes start with a full Markdig snapshot.
+/// Off invalidates on edit and parses only on a semantic request. Edits below 8K characters
 /// are also parsed in full; larger notes use the lightweight local reparse path and synchronously
 /// fall back to a full parse only for the few global reference-definition cases it declines.
 /// There is no worker, semaphore, pending queue, stale generation or concurrent publication path.
@@ -23,19 +23,38 @@ internal sealed class MarkdownSemanticDocument : IDisposable
     internal const int FullParseThresholdChars = 8_000;
 
     private readonly TextDocument _document;
-    private MarkdownSemanticSnapshot _snapshot;
-    private string _snapshotSource;
+    private MarkdownSemanticSnapshot? _snapshot;
+    private string _snapshotSource = string.Empty;
+    private bool _tracking;
     private DocumentChangeEventArgs? _singleChange;
     private bool _batch;
     private bool _disposed;
 
-    public MarkdownSemanticDocument(TextDocument document)
+    public MarkdownSemanticDocument(TextDocument document, bool trackChanges = true)
     {
         _document = document ?? throw new ArgumentNullException(nameof(document));
-        _snapshotSource = _document.Text;
-        _snapshot = MarkdownSemanticSnapshot.Parse(_snapshotSource);
-        _document.Changed += RememberChange;
         _document.TextChanged += OnDocumentTextChanged;
+        SetTracking(trackChanges);
+    }
+
+    internal void SetTracking(bool enabled)
+    {
+        if (_disposed || _tracking == enabled) return;
+        _tracking = enabled;
+        if (enabled)
+        {
+            _snapshotSource = _document.Text;
+            _snapshot ??= MarkdownSemanticSnapshot.Parse(_snapshotSource);
+            _document.Changed += RememberChange;
+        }
+        else
+        {
+            _document.Changed -= RememberChange;
+            _singleChange = null;
+            _batch = false;
+            _snapshot = null;
+            _snapshotSource = string.Empty;
+        }
     }
 
     /// <summary>
@@ -49,7 +68,7 @@ internal sealed class MarkdownSemanticDocument : IDisposable
     {
         if (!_disposed)
         {
-            snapshot = _snapshot;
+            snapshot = _snapshot ??= MarkdownSemanticSnapshot.Parse(_document.Text);
             return true;
         }
 
@@ -72,10 +91,16 @@ internal sealed class MarkdownSemanticDocument : IDisposable
             return;
         }
 
+        if (!_tracking)
+        {
+            _snapshot = null;
+            return;
+        }
+
         var edit = _batch ? null : _singleChange;
         _batch = false;
         _singleChange = null;
-        var previous = _snapshot;
+        var previous = _snapshot!;
         var source = _document.Text;
         MarkdownSemanticSnapshot next;
         MarkdownSourceChange? change = null;

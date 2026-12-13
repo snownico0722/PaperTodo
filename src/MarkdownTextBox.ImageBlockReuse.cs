@@ -89,7 +89,7 @@ public sealed partial class MarkdownTextBox
 
     private void ScheduleImageBlockCachePrune()
     {
-        if (!_imageBlockReuseInitialized || _isImageResizePreview)
+        if (!_imageBlockReuseInitialized || _isImageResizePreview || _cachedImageBlocks.Count == 0)
         {
             return;
         }

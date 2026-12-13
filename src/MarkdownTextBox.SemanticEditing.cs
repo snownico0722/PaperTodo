@@ -100,6 +100,11 @@ public sealed partial class MarkdownTextBox
         out MarkdownListContinuationPlan plan)
     {
         plan = default;
+        // Avoid parsing on plain Enter in Off. Only reject lines that cannot
+        // contain a Markdown list marker; the shared semantic parser owns the rest.
+        if (MarkdownRenderMode == MarkdownRenderModes.Off &&
+            text.AsSpan().IndexOfAny("-+*.)") < 0)
+            return false;
         return TryGetCurrentSemanticSnapshot(out var snapshot) &&
             MarkdownListEditing.TryBuildContinuationPlan(
                 text,

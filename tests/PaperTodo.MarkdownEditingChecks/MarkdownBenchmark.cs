@@ -26,7 +26,7 @@ internal static partial class Program
             var box = new MarkdownTextBox { Text = text, WordWrap = true };
             box.SetMarkdownEditAnimationEnabled(false);
             box.SetMarkdownRenderMode(mode);
-            using var semantics = new MarkdownSemanticDocument(box.Document);
+            using var semantics = new MarkdownSemanticDocument(box.Document, mode != MarkdownRenderModes.Off);
             box.SetSemanticDocument(semantics);
             using var presentation = new MarkdownSemanticPresentation(box, semantics);
             var view = box.TextArea.TextView;

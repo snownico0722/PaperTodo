@@ -18,8 +18,7 @@ public sealed partial class MarkdownTextBox
         out string url)
     {
         url = "";
-        if (Document == null ||
-            !TryGetCurrentSemanticSnapshot(out var snapshot))
+        if (Document == null || _semanticDocument == null)
         {
             return false;
         }
@@ -40,16 +39,18 @@ public sealed partial class MarkdownTextBox
             }
 
             var offset = Math.Clamp(characterIndex, 0, Document.TextLength);
-            if (!TryResolveLinkAtVisualOffset(snapshot, offset, out var link))
+            var off = MarkdownRenderMode == MarkdownRenderModes.Off;
+            if (off)
             {
-                return false;
+                // Only literal HTTP(S) can be opened here. Markdig still decides
+                // whether this is a link (including code and nested contexts).
+                var line = Document.GetLineByOffset(offset);
+                if (Document.IndexOf("http", line.Offset, line.Length, StringComparison.OrdinalIgnoreCase) < 0)
+                    return false;
             }
-
-            var highlightLinks = !string.Equals(
-                MarkdownRenderMode,
-                MarkdownRenderModes.Off,
-                StringComparison.Ordinal);
-            if (!highlightLinks && !IsLiteralBareHttpLink(link))
+            if (!TryGetCurrentSemanticSnapshot(out var snapshot) ||
+                !TryResolveLinkAtVisualOffset(snapshot, offset, out var link) ||
+                (off && !IsLiteralBareHttpLink(link)))
             {
                 return false;
             }

@@ -24,8 +24,17 @@ public sealed partial class MarkdownTextBox
         if (_semanticDocument != null)
         {
             EnableSemanticTracking();
-            EnableSemanticImagePresentation();
+            UpdateSemanticMode();
         }
+    }
+
+    private void UpdateSemanticMode()
+    {
+        if (_semanticDocument == null) return;
+        var enabled = MarkdownRenderMode != MarkdownRenderModes.Off;
+        _semanticDocument.SetTracking(enabled);
+        if (enabled) EnableSemanticImagePresentation();
+        else DisableSemanticImagePresentation();
     }
 
     private bool TryGetCurrentSemanticSnapshot(out MarkdownSemanticSnapshot snapshot)
@@ -52,23 +61,20 @@ public sealed partial class MarkdownTextBox
     {
         var generators = TextArea.TextView.ElementGenerators;
         _semanticImageElementGenerator ??= new MarkdownImageElementGenerator(this, reuseBlocks: false);
-        var reuseIsActive = _reusingImageElementGenerator != null &&
-            generators.Contains(_reusingImageElementGenerator);
-        if (!reuseIsActive && !generators.Contains(_semanticImageElementGenerator))
+        var generator = _reusingImageElementGenerator ?? _semanticImageElementGenerator;
+        if (!generators.Contains(generator))
         {
-            generators.Add(_semanticImageElementGenerator);
+            generators.Add(generator);
+            if (IsLoaded) InitializeImageBlockReuse();
         }
-
-        RefreshTextView();
     }
 
     private void DisableSemanticImagePresentation()
     {
-        if (_semanticImageElementGenerator != null)
-        {
-            TextArea.TextView.ElementGenerators.Remove(_semanticImageElementGenerator);
-        }
-        RefreshTextView();
+        if ((_reusingImageElementGenerator ?? _semanticImageElementGenerator) is { } generator)
+            TextArea.TextView.ElementGenerators.Remove(generator);
+        _imageBlockCachePruneTimer?.Stop();
+        ClearImageBlockCache();
     }
 
     private void EnableSemanticTracking()

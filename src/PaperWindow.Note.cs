@@ -112,7 +112,7 @@ public sealed partial class PaperWindow
         var presenterGeneration = BeginNotePresenterSession();
         var host = new Grid();
 
-        _noteBox = new MarkdownTextBox
+        var box = new MarkdownTextBox
         {
             MaxLength = NoteTextMaxLength,
             Text = _paper.Content ?? "",
@@ -133,9 +133,9 @@ public sealed partial class PaperWindow
             Margin = NoteTypography.ContentPadding,
             FocusVisualStyle = null
         };
-        var box = _noteBox;
-        box.ImageContextMenuFactory = CreateContextMenu;
         box.SetMarkdownRenderMode(_controller.State.MarkdownRenderMode);
+        _noteBox = box;
+        box.ImageContextMenuFactory = CreateContextMenu;
         box.SetImageReferenceTextMode(_controller.State.ImageReferenceTextMode);
         box.SetMarkdownEditAnimationEnabled(_controller.State.MarkdownEditAnimationEnabled);
         box.SetTextZoom(CurrentTextZoom());

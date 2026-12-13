@@ -36,20 +36,61 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
         _listRenderer = new SemanticListRenderer(this);
         _horizontalRuleRenderer = new SemanticHorizontalRuleRenderer(this);
 
-        var textView = editor.TextArea.TextView;
-        textView.LineTransformers.Insert(0, _colorizer);
-        textView.BackgroundRenderers.Insert(0, _backgroundRenderer);
-        textView.BackgroundRenderers.Add(_listRenderer);
-        textView.BackgroundRenderers.Add(_horizontalRuleRenderer);
-        _semanticDocument.SnapshotChanged += OnSnapshotChanged;
-        AttachCaretTracking();
-        _editor.CaretRevealGestureStarted += OnCaretRevealGestureStarted;
-        _editor.CaretRevealGestureEnded += OnCaretRevealGestureEnded;
-        SyncCaretReveal();
-        SyncRevealFade();
-        AttachMarkerSlots();
-        AttachCollapseGenerator();
+        _editor.MarkdownRenderModeChanged += UpdateRenderMode;
+        UpdateRenderMode();
         RedrawAll();
+    }
+
+    private bool _stylesAttached;
+
+    private void UpdateRenderMode()
+    {
+        var full = !_disposed && IsFullMode;
+        if (!full && _collapseGenerator != null)
+        {
+            DetachCaretTracking();
+            _editor.CaretRevealGestureStarted -= OnCaretRevealGestureStarted;
+            _editor.CaretRevealGestureEnded -= OnCaretRevealGestureEnded;
+            DetachMarkerSlots();
+            DetachCollapseGenerator();
+            AbortRevealFade();
+            _lastLineReveal = false;
+            _lastRevealCaretLine = -1;
+            _revealGestureFrozen = false;
+            _collapseTable = null;
+            _queuedLocalRedrawRanges.Clear();
+        }
+
+        var styles = !_disposed && ApplyMarkdownStyle;
+        var view = _editor.TextArea.TextView;
+        if (styles && !_stylesAttached)
+        {
+            view.LineTransformers.Insert(0, _colorizer);
+            view.BackgroundRenderers.Insert(0, _backgroundRenderer);
+            view.BackgroundRenderers.Add(_listRenderer);
+            view.BackgroundRenderers.Add(_horizontalRuleRenderer);
+            _semanticDocument.SnapshotChanged += OnSnapshotChanged;
+        }
+        else if (!styles && _stylesAttached)
+        {
+            _semanticDocument.SnapshotChanged -= OnSnapshotChanged;
+            view.LineTransformers.Remove(_colorizer);
+            view.BackgroundRenderers.Remove(_backgroundRenderer);
+            view.BackgroundRenderers.Remove(_listRenderer);
+            view.BackgroundRenderers.Remove(_horizontalRuleRenderer);
+        }
+        _stylesAttached = styles;
+
+        if (full && _collapseGenerator == null)
+        {
+            AttachCaretTracking();
+            _editor.CaretRevealGestureStarted += OnCaretRevealGestureStarted;
+            _editor.CaretRevealGestureEnded += OnCaretRevealGestureEnded;
+            SyncCaretReveal();
+            SyncRevealFade();
+            AttachMarkerSlots();
+            AttachCollapseGenerator();
+        }
     }
 
     private bool ApplyMarkdownStyle =>
@@ -449,7 +490,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
                 _redrawAllQueued = false;
                 _redrawStart = int.MaxValue;
                 _redrawEnd = 0;
-                if (!_disposed)
+                if (!_disposed && ApplyMarkdownStyle)
                 {
                     if (redrawAll)
                     {
@@ -480,17 +521,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
         }
 
         _disposed = true;
-        _semanticDocument.SnapshotChanged -= OnSnapshotChanged;
-        DetachCaretTracking();
-        _editor.CaretRevealGestureStarted -= OnCaretRevealGestureStarted;
-        _editor.CaretRevealGestureEnded -= OnCaretRevealGestureEnded;
-        DetachMarkerSlots();
-        DetachCollapseGenerator();
-        AbortRevealFade();
-        var textView = _editor.TextArea.TextView;
-        textView.LineTransformers.Remove(_colorizer);
-        textView.BackgroundRenderers.Remove(_backgroundRenderer);
-        textView.BackgroundRenderers.Remove(_listRenderer);
-        textView.BackgroundRenderers.Remove(_horizontalRuleRenderer);
+        _editor.MarkdownRenderModeChanged -= UpdateRenderMode;
+        UpdateRenderMode();
     }
 }
