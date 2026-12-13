@@ -1,3 +1,5 @@
+using ICSharpCode.AvalonEdit.Document;
+
 namespace PaperTodo;
 
 /// <summary>
@@ -27,7 +29,8 @@ internal sealed partial class MarkdownSemanticSnapshot
         MarkdownSemanticSnapshot oldSnapshot,
         string newSource,
         out MarkdownSemanticSnapshot snapshot,
-        out MarkdownSemanticIncrementalWindow window)
+        out MarkdownSemanticIncrementalWindow window,
+        DocumentChangeEventArgs? edit = null)
     {
         ArgumentNullException.ThrowIfNull(oldSource);
         ArgumentNullException.ThrowIfNull(oldSnapshot);
@@ -45,6 +48,7 @@ internal sealed partial class MarkdownSemanticSnapshot
         FindContiguousDifference(
             oldSource,
             newSource,
+            edit,
             out var changedStart,
             out var oldChangedEnd,
             out var newChangedEnd);
@@ -150,19 +154,24 @@ internal sealed partial class MarkdownSemanticSnapshot
     private static void FindContiguousDifference(
         string oldSource,
         string newSource,
+        DocumentChangeEventArgs? edit,
         out int start,
         out int oldEnd,
         out int newEnd)
     {
         var sharedLength = Math.Min(oldSource.Length, newSource.Length);
-        start = 0;
+        // Skip the guaranteed equal prefix/suffix, retaining the same canonical
+        // difference for repeated characters and replacements with shared edges.
+        start = edit?.Offset ?? 0;
         while (start < sharedLength && oldSource[start] == newSource[start])
         {
             start++;
         }
 
-        oldEnd = oldSource.Length;
-        newEnd = newSource.Length;
+        var suffix = edit == null ? 0 :
+            Math.Min(sharedLength - start, oldSource.Length - edit.Offset - edit.RemovalLength);
+        oldEnd = oldSource.Length - suffix;
+        newEnd = newSource.Length - suffix;
         while (oldEnd > start &&
                newEnd > start &&
                oldSource[oldEnd - 1] == newSource[newEnd - 1])

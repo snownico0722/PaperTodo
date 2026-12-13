@@ -1,3 +1,5 @@
+using ICSharpCode.AvalonEdit.Document;
+
 namespace PaperTodo;
 
 /// <summary>
@@ -20,16 +22,19 @@ internal sealed class MarkdownSemanticDocument : IDisposable
 {
     internal const int FullParseThresholdChars = 8_000;
 
-    private readonly ICSharpCode.AvalonEdit.Document.TextDocument _document;
+    private readonly TextDocument _document;
     private MarkdownSemanticSnapshot _snapshot;
     private string _snapshotSource;
+    private DocumentChangeEventArgs? _singleChange;
+    private bool _batch;
     private bool _disposed;
 
-    public MarkdownSemanticDocument(ICSharpCode.AvalonEdit.Document.TextDocument document)
+    public MarkdownSemanticDocument(TextDocument document)
     {
         _document = document ?? throw new ArgumentNullException(nameof(document));
         _snapshotSource = _document.Text;
         _snapshot = MarkdownSemanticSnapshot.Parse(_snapshotSource);
+        _document.Changed += RememberChange;
         _document.TextChanged += OnDocumentTextChanged;
     }
 
@@ -52,6 +57,14 @@ internal sealed class MarkdownSemanticDocument : IDisposable
         return false;
     }
 
+    // Only one primitive change is in snapshot coordinates. For a batch keep the
+    // existing final-text diff rather than composing undo/IME offsets.
+    private void RememberChange(object? sender, DocumentChangeEventArgs change)
+    {
+        _batch |= _singleChange != null;
+        _singleChange = change;
+    }
+
     private void OnDocumentTextChanged(object? sender, EventArgs e)
     {
         if (_disposed)
@@ -59,6 +72,9 @@ internal sealed class MarkdownSemanticDocument : IDisposable
             return;
         }
 
+        var edit = _batch ? null : _singleChange;
+        _batch = false;
+        _singleChange = null;
         var previous = _snapshot;
         var source = _document.Text;
         MarkdownSemanticSnapshot next;
@@ -72,7 +88,8 @@ internal sealed class MarkdownSemanticDocument : IDisposable
                      previous,
                      source,
                      out var incremental,
-                     out var window))
+                     out var window,
+                     edit))
         {
             next = incremental;
             change = new MarkdownSourceChange(previous, incremental, window);
@@ -95,6 +112,8 @@ internal sealed class MarkdownSemanticDocument : IDisposable
         }
 
         _disposed = true;
+        _document.Changed -= RememberChange;
+        _singleChange = null;
         _document.TextChanged -= OnDocumentTextChanged;
         _snapshotSource = string.Empty;
         _snapshot = MarkdownSemanticSnapshot.Empty;
