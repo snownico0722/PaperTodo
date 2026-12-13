@@ -86,29 +86,3 @@ $results | Format-Table -AutoSize | Out-Host
 $failed = @($results | Where-Object { -not $_.Passed }).Count
 if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
 Write-Host "All $($results.Count) selected check groups passed."
-
-# One-off PR measurement on the same Windows runner. Removed after collecting the comparison.
-if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-lifecycle') {
-    $baseline = Join-Path $env:RUNNER_TEMP 'markdown-baseline'
-    git worktree add --detach $baseline eb1e37a4602789224592179e762b0f409b898f0a
-    if ($LASTEXITCODE) { throw 'Baseline checkout failed' }
-    # The tray build reads its own git version history. Use the runner's pinned clone.
-    $vendor = Join-Path $baseline 'vendor/wpf-notifyicon'
-    git clone --local --no-checkout (Resolve-Path 'vendor/wpf-notifyicon').Path $vendor
-    if ($LASTEXITCODE) { throw 'Tray clone failed' }
-    git -C $vendor checkout --detach (git -C vendor/wpf-notifyicon rev-parse HEAD)
-    if ($LASTEXITCODE) { throw 'Tray checkout failed' }
-    $project = 'tests/PaperTodo.MarkdownEditingChecks'
-    # Identical window harness on the parent, adapting only its original constructor.
-    $file = Join-Path $project 'MarkdownBenchmark.cs'
-    (Get-Content $file -Raw).Replace('box.Document, mode != MarkdownRenderModes.Off', 'box.Document') |
-        Set-Content (Join-Path $baseline $file) -NoNewline
-    dotnet build (Join-Path $baseline $project) -c Release
-    if ($LASTEXITCODE) { throw 'Baseline build failed' }
-    $env:DOTNET_TieredCompilation = '0'
-    foreach ($path in @($baseline, $repository, $repository, $baseline)) {
-        Write-Host "MDPERF root=$path"
-        dotnet run --no-build --project (Join-Path $path $project) -c Release -- --benchmark
-        if ($LASTEXITCODE) { throw 'Markdown benchmark failed' }
-    }
-}
