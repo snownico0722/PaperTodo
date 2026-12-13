@@ -12,6 +12,7 @@ internal static class SynchronousDocumentChecks
         CheckPublicationIsSynchronous();
         CheckBatchedChangePublishesFinalSemantics();
         CheckSynchronousFullFallback();
+        CheckChangeRanges();
     }
 
     private static void CheckPublicationIsSynchronous()
@@ -96,6 +97,35 @@ internal static class SynchronousDocumentChecks
             snapshot,
             "synchronous full fallback");
         Console.WriteLine("PASS synchronous full fallback publishes exact semantics before return");
+    }
+
+    private static void CheckChangeRanges()
+    {
+        var source = string.Concat(Enumerable.Repeat("plain paragraph\n\n", 600)) + "**aaaa**";
+        var document = new TextDocument(source);
+        using var semantics = new MarkdownSemanticDocument(document);
+        void AssertCurrent(string label)
+        {
+            if (!semantics.TryGetCurrent(out var current))
+                throw new InvalidOperationException(label);
+            MarkdownEditBehavior.AssertEquivalent(MarkdownSemanticSnapshot.Parse(document.Text), current, label);
+        }
+
+        document.Insert(source.Length - 4, "a");
+        AssertCurrent("repeated suffix");
+        document.Replace(0, 5, "plain title");
+        AssertCurrent("replacement with equal prefix");
+        using (document.RunUpdate())
+        {
+            document.Insert(0, "# ");
+            document.Remove(document.TextLength - 2, 2);
+        }
+        AssertCurrent("distant batch");
+        document.UndoStack.Undo();
+        AssertCurrent("batch undo");
+        document.UndoStack.Redo();
+        AssertCurrent("batch redo");
+        Console.WriteLine("PASS single and compound edit windows preserve semantic line indexes");
     }
 
     private static string BuildOrdinary98k()

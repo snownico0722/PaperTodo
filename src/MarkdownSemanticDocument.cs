@@ -26,7 +26,7 @@ internal sealed class MarkdownSemanticDocument : IDisposable
     private MarkdownSemanticSnapshot? _snapshot;
     private string _snapshotSource = string.Empty;
     private bool _tracking;
-    private DocumentChangeEventArgs? _singleChange;
+    private (int Offset, int RemovalLength)? _singleChange;
     private bool _batch;
     private bool _disposed;
 
@@ -81,7 +81,7 @@ internal sealed class MarkdownSemanticDocument : IDisposable
     private void RememberChange(object? sender, DocumentChangeEventArgs change)
     {
         _batch |= _singleChange != null;
-        _singleChange = change;
+        _singleChange = (change.Offset, change.RemovalLength);
     }
 
     private void OnDocumentTextChanged(object? sender, EventArgs e)

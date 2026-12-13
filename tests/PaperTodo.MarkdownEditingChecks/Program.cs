@@ -24,6 +24,44 @@ internal static partial class Program
         ClipboardImageChecks.Run(Check);
         Check("Line spacing changes wrapped note lines in both modes", CheckNoteLineSpacing);
         Check("All note spacing levels render the installed regular and bold files", CheckCustomFontSpacing);
+        Check("Off defers semantics and repeated mode switches preserve editing state", CheckRenderModes);
+        Check("Off still resolves literal links, excluding code", () =>
+        {
+            const string url = "https://example.com/test";
+            using var editor = new Editor(url + "\n\n`" + url + "`");
+            var box = editor.Box;
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+            Pump();
+            FirstLineWidth(box);
+            bool Hit(int offset)
+            {
+                var segment = new TextSegment { StartOffset = offset, Length = 2 };
+                var rect = ICSharpCode.AvalonEdit.Rendering.BackgroundGeometryBuilder
+                    .GetRectsForSegment(box.TextArea.TextView, segment, true).First();
+                return box.TryGetOpenableLinkFromTextViewPoint(
+                    new Point(rect.X + rect.Width / 2, rect.Y + rect.Height / 2), out _);
+            }
+            Require(Hit(10), "literal URL opens");
+            Require(!Hit(url.Length + 13), "inline code remains inert");
+        });
+        Check("Large edits retain correct layout across queued changes", () =>
+        {
+            var source = "**title**\n\n" + string.Concat(Enumerable.Repeat("plain paragraph\n\n", 700));
+            using var editor = new Editor(source);
+            var box = editor.Box;
+            box.SetPreviewMode(true);
+            Pump();
+            var width = FirstLineWidth(box);
+            box.Document.Insert(3, "longer");
+            Pump();
+            Require(FirstLineWidth(box) > width, "local edit changes width");
+            box.Document.Remove(3, 6);
+            box.Document.Insert(0, "prefix ");
+            box.Document.Remove(0, 7);
+            Pump();
+            Near(width, FirstLineWidth(box), "coalesced edits restore width");
+            Equal(source, box.Text, "source round trip");
+        });
         Check("Full mode preserves quote source and undo history", () =>
         {
             foreach (var source in new[] { "- > a\n  > b", "1. > a\n   > b", "> a\nb", "> a\n> > b\nlazy" })
@@ -304,6 +342,54 @@ internal static partial class Program
             for (var index = 1; index < expected.Count; index++)
                 Require(expected[index - 1].End <= expected[index].Start, $"collapse cells do not overlap at {caret.CaretOffset}");
         }
+    }
+
+    private static void CheckRenderModes()
+    {
+        var box = new MarkdownTextBox { Text = "- item" };
+        box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+        var view = box.TextArea.TextView;
+        (int, int, int) Components() =>
+            (view.LineTransformers.Count, view.BackgroundRenderers.Count, view.ElementGenerators.Count);
+        var plain = Components();
+        using var doc = new MarkdownSemanticDocument(box.Document, trackChanges: false);
+        var changes = 0;
+        doc.SnapshotChanged += _ => changes++;
+        box.SetSemanticDocument(doc);
+        using var presentation = new MarkdownSemanticPresentation(box, doc);
+        Equal(plain, Components(), "Off has no additional visual components");
+        box.CaretOffset = box.Document.TextLength;
+        Require(box.TryHandleSemanticEnter(), "list Enter in Off");
+        Equal("- item" + Environment.NewLine + "- ", box.Text, "Off keeps list continuation");
+        box.Undo();
+        Equal("- item", box.Text, "Off list undo");
+        box.Document.Insert(0, "# ");
+        Equal(0, changes, "Off edits do not publish");
+        box.Select(2, 3);
+        var caret = box.CaretOffset;
+        for (var i = 0; i < 4; i++)
+        {
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);
+            Require(doc.TryGetCurrent(out var current) && current.GetLine(0).HeadingLevel == 1,
+                "resume with current heading");
+            var basic = Components();
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Full);
+            Require(Components().Item3 > basic.Item3, "Full adds inline layout");
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);
+            Equal(basic, Components(), "Full generators released");
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+            Equal(plain, Components(), "Off releases style and image generators");
+        }
+        Pump();
+        Equal(caret, box.CaretOffset, "caret after switching");
+        Equal("- i", box.SelectedText, "selection after switching");
+        box.SetMarkdownRenderMode(MarkdownRenderModes.Full);
+        box.Undo();
+        Equal("- item", box.Text, "undo survives switching");
+        Equal(1, changes, "single synchronous publication on resume");
+        box.Redo();
+        Equal("# - item", box.Text, "redo survives switching");
+        Equal(2, changes, "single publication after redo");
     }
 
     private static void CheckNoteLineSpacing()

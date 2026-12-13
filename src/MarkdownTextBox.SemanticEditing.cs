@@ -102,9 +102,12 @@ public sealed partial class MarkdownTextBox
         plan = default;
         // Avoid parsing on plain Enter in Off. Only reject lines that cannot
         // contain a Markdown list marker; the shared semantic parser owns the rest.
-        if (MarkdownRenderMode == MarkdownRenderModes.Off &&
-            text.AsSpan().IndexOfAny("-+*.)") < 0)
-            return false;
+        if (MarkdownRenderMode == MarkdownRenderModes.Off)
+        {
+            var content = text.AsSpan().TrimStart();
+            if (content.IsEmpty || content[0] is not ('-' or '+' or '*' or '>' or >= '0' and <= '9'))
+                return false;
+        }
         return TryGetCurrentSemanticSnapshot(out var snapshot) &&
             MarkdownListEditing.TryBuildContinuationPlan(
                 text,

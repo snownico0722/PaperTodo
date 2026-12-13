@@ -75,6 +75,7 @@ public sealed partial class MarkdownTextBox
             TextArea.TextView.ElementGenerators.Remove(generator);
         _imageBlockCachePruneTimer?.Stop();
         ClearImageBlockCache();
+        ClearViewportProtectedBitmaps();
     }
 
     private void EnableSemanticTracking()

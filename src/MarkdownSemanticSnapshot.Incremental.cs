@@ -1,5 +1,3 @@
-using ICSharpCode.AvalonEdit.Document;
-
 namespace PaperTodo;
 
 /// <summary>
@@ -30,7 +28,7 @@ internal sealed partial class MarkdownSemanticSnapshot
         string newSource,
         out MarkdownSemanticSnapshot snapshot,
         out MarkdownSemanticIncrementalWindow window,
-        DocumentChangeEventArgs? edit = null)
+        (int Offset, int RemovalLength)? edit = null)
     {
         ArgumentNullException.ThrowIfNull(oldSource);
         ArgumentNullException.ThrowIfNull(oldSnapshot);
@@ -154,7 +152,7 @@ internal sealed partial class MarkdownSemanticSnapshot
     private static void FindContiguousDifference(
         string oldSource,
         string newSource,
-        DocumentChangeEventArgs? edit,
+        (int Offset, int RemovalLength)? edit,
         out int start,
         out int oldEnd,
         out int newEnd)
@@ -168,8 +166,9 @@ internal sealed partial class MarkdownSemanticSnapshot
             start++;
         }
 
-        var suffix = edit == null ? 0 :
-            Math.Min(sharedLength - start, oldSource.Length - edit.Offset - edit.RemovalLength);
+        var suffix = edit is { } single
+            ? Math.Min(sharedLength - start, oldSource.Length - single.Offset - single.RemovalLength)
+            : 0;
         oldEnd = oldSource.Length - suffix;
         newEnd = newSource.Length - suffix;
         while (oldEnd > start &&
