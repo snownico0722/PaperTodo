@@ -177,8 +177,7 @@ internal sealed partial class MarkdownSemanticPresentation
                 var textView = _editor.TextArea.TextView;
                 foreach (var range in ranges)
                 {
-                    // A synchronous text edit may supersede a queued caret redraw. The snapshot
-                    // path also queues a full redraw; clamping here merely keeps the stale callback safe.
+                    // A newer text change clears pending ranges before queuing its redraw.
                     var redrawStart = Math.Clamp(range.Start, 0, textLength);
                     var redrawEnd = Math.Clamp(range.End, redrawStart, textLength);
                     if (redrawEnd > redrawStart)
@@ -257,12 +256,8 @@ internal sealed partial class MarkdownSemanticPresentation
             }
 
             var line = context.VisualLine.FirstDocumentLine;
-            var text = context.Document.GetText(line);
-            var container = MarkdownContainerPrefix.Parse(
-                text,
-                snapshot,
-                line.Offset,
-                line.EndOffset);
+            var container = _owner._markerSlotGenerator?.PrefixFor(context.VisualLine) ??
+                MarkdownContainerPrefix.Parse(context.Document.GetText(line), snapshot, line.Offset, line.EndOffset);
 
             // 真实列表/引用/任务前缀统一由 MarkerSlotElementGenerator 持有；这里仅保留没有
             // 实际 `>` 源码字符的惰性引用续行占位，以及一般 Markdown 控制符的塌缩。

@@ -182,6 +182,17 @@ internal sealed partial class MarkdownSemanticPresentation
     {
         private readonly MarkdownSemanticPresentation _owner;
         private readonly List<MarkerSlotSpec> _specs = new();
+        private MarkdownContainerPrefixInfo? _prefix;
+
+        // Share only during this VisualLine construction, never across document edits.
+        internal MarkdownContainerPrefixInfo? PrefixFor(VisualLine line) =>
+            _prefix != null && ReferenceEquals(CurrentContext.VisualLine, line) ? _prefix : null;
+
+        public override void FinishGeneration()
+        {
+            _prefix = null;
+            base.FinishGeneration();
+        }
 
         public MarkerSlotElementGenerator(MarkdownSemanticPresentation owner)
         {
@@ -204,6 +215,8 @@ internal sealed partial class MarkdownSemanticPresentation
                 snapshot,
                 line.Offset,
                 line.EndOffset);
+            _prefix = container;
+            if (container.Tokens.Count == 0 && container.TaskMarkerStart < 0) return;
             var metrics = _owner.GetMarkerSlotMetrics(context.TextView);
 
             foreach (var token in container.Tokens)

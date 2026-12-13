@@ -45,6 +45,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
 
     private void UpdateRenderMode()
     {
+        if (_redrawQueued) _redrawAllQueued = true;
         var full = !_disposed && IsFullMode;
         if (!full && _collapseGenerator != null)
         {
@@ -456,7 +457,22 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
             _collapseTable = null;
         }
 
-        ScheduleRedraw();
+        // Only the first edit in a frame has offsets in the current document.
+        // Never replay a queued caret range against a different source version.
+        if (change is { Window: var window } &&
+            !_redrawQueued && !_localRedrawQueued &&
+            !_revealGestureFrozen && !_transientFindReveal.Active &&
+            window.NewEnd > window.NewStart &&
+            (!CaretReveal.Active ||
+             (CaretReveal.CaretOffset >= window.NewStart && CaretReveal.CaretOffset < window.NewEnd)))
+        {
+            ScheduleRedraw(window.NewStart, window.NewEnd - window.NewStart);
+        }
+        else
+        {
+            _queuedLocalRedrawRanges.Clear();
+            ScheduleRedraw();
+        }
     }
 
     private void ScheduleRedraw(int start = 0, int length = -1)
@@ -466,7 +482,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
             return;
         }
 
-        // 快照变化请求全量刷新，覆盖此前排队的旧文本偏移；同一帧的光标移动合并到一个行区间。
+        // A full request supersedes any queued window (including after a mode switch).
         _redrawAllQueued |= length < 0;
         if (!_redrawAllQueued)
         {

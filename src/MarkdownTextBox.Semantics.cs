@@ -149,52 +149,37 @@ public sealed partial class MarkdownTextBox
         : VisualLineElementGenerator
     {
 
-        public override int GetFirstInterestedOffset(int startOffset)
+        private MarkdownImageReference _reference;
+        private NoteImageAsset? _asset;
+        private int _imageOffset;
+
+        public override void StartGeneration(ITextRunConstructionContext context)
         {
-            if (!owner.ShouldRenderImages)
-            {
-                return -1;
-            }
-
-            var document = CurrentContext.Document;
-            if (document == null || document.TextLength <= 0)
-            {
-                return -1;
-            }
-
-            var referenceLine = CurrentContext.VisualLine.FirstDocumentLine;
-            return referenceLine.EndOffset >= startOffset &&
-                owner.TryGetImageReferenceForLine(referenceLine, out _, out _)
-                ? referenceLine.EndOffset
-                : -1;
+            base.StartGeneration(context);
+            var line = context.VisualLine.FirstDocumentLine;
+            _imageOffset = line.Length > 0 &&
+                owner.TryGetImageReferenceForLine(line, out _reference, out _asset)
+                ? line.EndOffset : -1;
         }
+
+        public override void FinishGeneration()
+        {
+            _reference = default;
+            _asset = null;
+            base.FinishGeneration();
+        }
+
+        public override int GetFirstInterestedOffset(int startOffset) =>
+            startOffset <= _imageOffset ? _imageOffset : -1;
 
         public override VisualLineElement ConstructElement(int offset)
         {
-            if (!owner.ShouldRenderImages)
-            {
-                return null!;
-            }
+            if (offset != _imageOffset || !owner.ShouldRenderImages) return null!;
 
-            var document = CurrentContext.Document;
-            if (document == null || offset < 0 || offset > document.TextLength)
-            {
-                return null!;
-            }
-
-            var referenceLine = CurrentContext.VisualLine.FirstDocumentLine;
-            if (referenceLine.EndOffset != offset ||
-                !owner.TryGetImageReferenceForLine(
-                    referenceLine,
-                    out var reference,
-                    out var asset))
-            {
-                return null!;
-            }
-
+            var line = CurrentContext.VisualLine.FirstDocumentLine;
             var element = reuseBlocks
-                ? owner.GetOrCreateReusableImageBlock(reference, asset, referenceLine)
-                : owner.CreateImageBlock(reference, asset, referenceLine);
+                ? owner.GetOrCreateReusableImageBlock(_reference, _asset, line)
+                : owner.CreateImageBlock(_reference, _asset, line);
             return new BlockImageElement(element);
         }
     }
