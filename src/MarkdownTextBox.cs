@@ -113,7 +113,7 @@ public sealed partial class MarkdownTextBox : TextEditor
     public int CaretIndex
     {
         get => CaretOffset;
-        set => CaretOffset = Math.Clamp(value, 0, Text.Length);
+        set => CaretOffset = Math.Clamp(value, 0, Document.TextLength);
     }
 
     public Brush? CaretBrush
@@ -499,7 +499,7 @@ public sealed partial class MarkdownTextBox : TextEditor
                 return false;
             }
 
-            charIndex = Math.Clamp(Document.GetOffset(position.Value.Location), 0, Text.Length);
+            charIndex = Math.Clamp(Document.GetOffset(position.Value.Location), 0, Document.TextLength);
             return true;
         }
         catch
@@ -818,7 +818,7 @@ public sealed partial class MarkdownTextBox : TextEditor
         {
             var newLine = NewLineTextFor(line);
             // The trailing delimiter is structural and is excluded by CurrentTextLengthLimit().
-            if (MaxLength > 0 && Text.Length > MaxLength)
+            if (MaxLength > 0 && Document.TextLength > MaxLength)
             {
                 return caretOffset;
             }
@@ -833,7 +833,7 @@ public sealed partial class MarkdownTextBox : TextEditor
             TryGetImageReferenceForLine(line, out _, out _))
         {
             var newLine = NewLineTextFor(line.PreviousLine);
-            if (MaxLength <= 0 || Text.Length + newLine.Length <= CurrentTextLengthLimit())
+            if (MaxLength <= 0 || Document.TextLength + newLine.Length <= CurrentTextLengthLimit())
             {
                 Document.Insert(caretOffset, newLine);
             }

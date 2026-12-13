@@ -598,8 +598,14 @@ internal sealed class MarkdownCollapseTable
             List<MarkdownSemanticSpan> spanOrigins,
             List<MarkdownSemanticLink> linkOrigins)
     {
-        var spanIndex = new Dictionary<MarkdownSemanticSpan, int>(candidates.Count);
-        var linkIndex = new Dictionary<MarkdownSemanticLink, int>(candidates.Count);
+        // A candidate has exactly one origin. Do not reserve two full dictionaries.
+        var spanCount = 0;
+        foreach (var origin in spanOrigins)
+        {
+            if (origin.Length > 0) spanCount++;
+        }
+        var spanIndex = new Dictionary<MarkdownSemanticSpan, int>(spanCount);
+        var linkIndex = new Dictionary<MarkdownSemanticLink, int>(candidates.Count - spanCount);
         for (var index = 0; index < candidates.Count; index++)
         {
             if (spanOrigins[index].Length > 0)

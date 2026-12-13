@@ -386,14 +386,12 @@ internal sealed partial class MarkdownSemanticSnapshot
         int[] lineStarts,
         IReadOnlyList<MarkdownSemanticSpan> spans)
     {
-        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         if (lineStarts.Length == 0 || spans.Count == 0)
         {
-            return new MarkdownLineIndex<MarkdownSemanticSpan>(
-                Array.Empty<MarkdownSemanticSpan>(),
-                ranges);
+            return MarkdownLineIndex<MarkdownSemanticSpan>.Empty;
         }
 
+        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         var positions = ArrayPool<int>.Shared.Rent(lineStarts.Length);
         var lineBounds = ArrayPool<int>.Shared.Rent(spans.Count * 2);
         try
@@ -462,14 +460,12 @@ internal sealed partial class MarkdownSemanticSnapshot
         int[] lineStarts,
         IReadOnlyList<MarkdownSemanticLink> links)
     {
-        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         if (lineStarts.Length == 0 || links.Count == 0)
         {
-            return new MarkdownLineIndex<MarkdownSemanticLink>(
-                Array.Empty<MarkdownSemanticLink>(),
-                ranges);
+            return MarkdownLineIndex<MarkdownSemanticLink>.Empty;
         }
 
+        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         var positions = ArrayPool<int>.Shared.Rent(lineStarts.Length);
         var lineBounds = ArrayPool<int>.Shared.Rent(links.Count * 2);
         try

@@ -39,7 +39,7 @@ public sealed partial class MarkdownTextBox
             return false;
         }
 
-        var candidateLength = Text.Length - Math.Max(0, selectedLength) + text.Length;
+        var candidateLength = Document.TextLength - Math.Max(0, selectedLength) + text.Length;
         return MaxLength <= 0 || candidateLength <= CurrentTextLengthLimit();
     }
 
@@ -105,9 +105,9 @@ public sealed partial class MarkdownTextBox
             return true;
         }
 
-        var start = Math.Clamp(SelectionStart, 0, Text.Length);
-        var selectedLength = Math.Clamp(SelectionLength, 0, Text.Length - start);
-        var projectedLength = checked(Text.Length - selectedLength + replacement.Length);
+        var start = Math.Clamp(SelectionStart, 0, Document.TextLength);
+        var selectedLength = Math.Clamp(SelectionLength, 0, Document.TextLength - start);
+        var projectedLength = checked(Document.TextLength - selectedLength + replacement.Length);
         if (projectedLength <= MaxLength)
         {
             return true;
@@ -116,7 +116,7 @@ public sealed partial class MarkdownTextBox
         // Never make an already-oversized legacy note larger, but always permit an edit that
         // reduces or preserves its length. Most importantly, never "repair" it by deleting a
         // different part of the document after the edit has happened.
-        if (Text.Length > CurrentTextLengthLimit() && projectedLength <= Text.Length)
+        if (Document.TextLength > CurrentTextLengthLimit() && projectedLength <= Document.TextLength)
         {
             return true;
         }
