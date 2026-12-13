@@ -27,8 +27,9 @@ internal static partial class Program
         Check("Off defers semantics and repeated mode switches preserve editing state", CheckRenderModes);
         Check("Off still resolves literal links, excluding code", () =>
         {
-            const string url = "https://example.com/test";
-            using var editor = new Editor(url + "\n\n`" + url + "`");
+            const string plain = "ordinary HTTP text";
+            const string url = "hTtPs://example.com/test";
+            using var editor = new Editor(plain + "\n\n`" + url + "`");
             var box = editor.Box;
             box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
             Pump();
@@ -41,9 +42,15 @@ internal static partial class Program
                 return box.TryGetOpenableLinkFromTextViewPoint(
                     new Point(rect.X + rect.Width / 2, rect.Y + rect.Height / 2), out _);
             }
-            Require(Hit(10), "literal URL opens");
+            Require(!Hit(10) && !editor.HasSnapshot, "ordinary HTTP text does not request semantics");
+            box.Document.Replace(0, plain.Length, url);
+            Pump();
+            FirstLineWidth(box);
+            Require(Hit(10), "a mixed-case literal URL opens after editing the same line");
             Require(!Hit(url.Length + 13), "inline code remains inert");
         });
+        Check("Full edit refreshes the other end of a multiline span", () => CheckFullEditRedraw(false));
+        Check("Full undo clears a reveal beyond the edit window", () => CheckFullEditRedraw(true));
         Check("Large edits retain correct layout across queued changes", () =>
         {
             var source = "**title**\n\n" + string.Concat(Enumerable.Repeat("plain paragraph\n\n", 700));
@@ -344,6 +351,50 @@ internal static partial class Program
         }
     }
 
+    private static void CheckFullEditRedraw(bool undo)
+    {
+        var prefix = undo ? "0123456789" + new string('a', 540) + "\n\n**foo**\n\n" : "X**foo\nbar**\n\n";
+        var source = prefix + string.Concat(Enumerable.Repeat("plain paragraph\n\n", 700));
+        using var editor = new Editor(source);
+        var box = editor.Box;
+        var view = box.TextArea.TextView;
+        var window = new Window { Content = box, Width = 800, Height = 600, ShowActivated = false, ShowInTaskbar = false };
+        double Width()
+        {
+            Pump();
+            window.UpdateLayout();
+            view.EnsureVisualLines();
+            var line = view.VisualLines.Single(v => v.FirstDocumentLine.LineNumber == (undo ? 3 : 2));
+            return line.TextLines.Sum(t => t.WidthIncludingTrailingWhitespace);
+        }
+
+        try
+        {
+            window.Show();
+            box.CaretOffset = 0;
+            var before = Width();
+            if (undo)
+            {
+                box.Document.Remove(0, 10);
+                box.CaretOffset = box.Document.GetLineByNumber(3).Offset + 2;
+                before = Width();
+                Require(box.Undo(), "undo deletion");
+            }
+            else
+            {
+                box.Document.Remove(0, 1);
+            }
+
+            var actual = Width();
+            view.Redraw(DispatcherPriority.Render);
+            var expected = Width();
+            Require(Math.Abs(before - expected) > 0.01, "the unedited row must change");
+            Near(expected, actual, "unedited row matches a fresh layout");
+            Equal(undo ? source : source[1..], box.Text, "layout preserves source");
+        }
+        finally { window.Close(); }
+    }
+
     private static void CheckRenderModes()
     {
         var box = new MarkdownTextBox { Text = "- item" };
@@ -586,6 +637,7 @@ internal static partial class Program
         private readonly MarkdownSemanticDocument _document;
         private readonly MarkdownSemanticPresentation _presentation;
         public MarkdownSemanticPresentation Presentation => _presentation;
+        public bool HasSnapshot => _document.HasCurrentSnapshot;
 
         public Editor(string source, bool fullBeforeSemantics = false)
         {

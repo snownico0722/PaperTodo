@@ -40,14 +40,10 @@ public sealed partial class MarkdownTextBox
 
             var offset = Math.Clamp(characterIndex, 0, Document.TextLength);
             var off = MarkdownRenderMode == MarkdownRenderModes.Off;
-            if (off)
-            {
-                // Only literal HTTP(S) can be opened here. Markdig still decides
-                // whether this is a link (including code and nested contexts).
-                var line = Document.GetLineByOffset(offset);
-                if (Document.IndexOf("http", line.Offset, line.Length, StringComparison.OrdinalIgnoreCase) < 0)
-                    return false;
-            }
+            if (off && !_semanticDocument.HasCurrentSnapshot &&
+                !MayContainHttpLink(Document.GetLineByOffset(offset)))
+                return false;
+
             if (!TryGetCurrentSemanticSnapshot(out var snapshot) ||
                 !TryResolveLinkAtVisualOffset(snapshot, offset, out var link) ||
                 (off && !IsLiteralBareHttpLink(link)))
@@ -68,6 +64,42 @@ public sealed partial class MarkdownTextBox
         {
             return false;
         }
+    }
+
+    private static readonly char[] HttpInitials = ['h', 'H'];
+    private DocumentLine? _lastLineWithoutHttpScheme;
+
+    // A negative hint only, cleared on every edit. The string overload of AvalonEdit's
+    // IndexOf copies the entire line. Scan the rope instead and leave context to Markdig.
+    private bool MayContainHttpLink(DocumentLine line)
+    {
+        if (ReferenceEquals(line, _lastLineWithoutHttpScheme)) return false;
+
+        var end = line.EndOffset;
+        for (var i = line.Offset; i < end; i++)
+        {
+            i = Document.IndexOfAny(HttpInitials, i, end - i);
+            if (i < 0) break;
+            if (HasHttpSchemeAt(Document, i, end)) return true;
+        }
+
+        _lastLineWithoutHttpScheme = line;
+        return false;
+    }
+
+    private static bool HasHttpSchemeAt(TextDocument document, int start, int end)
+    {
+        if (end - start < 7 ||
+            document.GetCharAt(start) is not ('h' or 'H') ||
+            document.GetCharAt(start + 1) is not ('t' or 'T') ||
+            document.GetCharAt(start + 2) is not ('t' or 'T') ||
+            document.GetCharAt(start + 3) is not ('p' or 'P'))
+            return false;
+
+        var colon = start + 4;
+        if (document.GetCharAt(colon) is 's' or 'S') colon++;
+        return colon + 2 < end && document.GetCharAt(colon) == ':' &&
+            document.GetCharAt(colon + 1) == '/' && document.GetCharAt(colon + 2) == '/';
     }
 
     private static bool TryResolveLinkAtVisualOffset(
@@ -91,9 +123,7 @@ public sealed partial class MarkdownTextBox
             return false;
         }
 
-        var source = Document.GetText(link.Start, link.Length);
-        return source.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
-            source.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+        return HasHttpSchemeAt(Document, link.Start, link.End);
     }
 
     private bool IsLinkSegmentHit(Point point, int startOffset, int length)

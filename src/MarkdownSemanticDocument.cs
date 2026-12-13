@@ -65,6 +65,8 @@ internal sealed class MarkdownSemanticDocument : IDisposable
     /// </summary>
     public event Action<MarkdownSourceChange?>? SnapshotChanged;
 
+    internal bool HasCurrentSnapshot => !_disposed && _snapshot != null;
+
     public bool TryGetCurrent(out MarkdownSemanticSnapshot snapshot)
     {
         if (!_disposed)

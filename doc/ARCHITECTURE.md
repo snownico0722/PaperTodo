@@ -601,7 +601,7 @@ same AvalonEdit TextView
 - Markdig AST 解析后立即压平为 PaperTodo 自己的 `MarkdownSemanticSnapshot`；snapshot 持有当前 lines / spans / links 和连续 buffer + per-line range 的 compact span/link 行索引。快照保留 `lineStarts` 供折叠与容器定位复用，空语义集合共享空行索引；live editor 也不长期持有 AST。
 - pipeline 刻意保持最小：precise source location + strikethrough + task list；PaperTodo 既有 bare HTTP(S)、inline HTML 白名单、图片协议等兼容边界在 snapshot/host 层显式处理，不直接启用整包 advanced extensions。
 - Off 在文字变化时丢弃旧语义，不发布渲染更新。列表续写和裸链接命中按需查询同一份 Markdig 快照，本次正文未变时复用。重新进入 Basic 或 Full 时同步恢复当前快照。
-- `MarkdownSemanticPresentation` 在 Basic / Full 挂载着色与背景，只有 Full 挂载标记槽、折叠及光标跟踪。单行修改且解析窗口内其他行的语义、标记和链接按位移对齐后均未变化时，只刷新修改行。其他局部变化重绘解析窗口，同帧已排队的旧范围、查找显灵和无法局部更新的变化采用全视图刷新。图片引用和容器前缀只在一次视觉行构建中共享。
+- `MarkdownSemanticPresentation` 在 Basic / Full 挂载着色与背景，只有 Full 挂载标记槽、折叠及光标跟踪。Full 编辑态文本变化后重绘全视图，仍复用增量语义和折叠表，单纯移动光标保留原有局部刷新。Basic 和 Full 预览态下，单行修改且解析窗口内其他行的语义、标记和链接按位移对齐后均未变化时，只刷新修改行。其他局部变化重绘解析窗口，同帧已排队的旧范围、查找显灵和无法局部更新的变化采用全视图刷新。图片引用和容器前缀只在一次视觉行构建中共享。
 - syntax fading 不修改源码或撤销记录。Basic 保持源码布局；Full 的布局由元素层控制，普通正文仍走 AvalonEdit 原生文本排版。
 - **Full 档 = 编辑器内 WYSIWYG 块级编辑态**：`MarkdownSemanticPresentation` 在 Full 下把块级装饰「常开」与控制符「按活动块显灵」结合。无需留白/缩进的控制符（ATX 标题 `#`、行内 `**`/`*`/`~~`/反引号、链接 `[]()` 非 label 部分、HTML 标签、转义反斜杠）由 `SyntaxCollapseElementGenerator` 在元素层塌缩为 ~0 宽单列（源码仍留在 Document/undo，不参与排版、内容紧凑重排）；任务 `[ ]`/`[x]`、无序列表 `-`/`*`/`+`、引用 `>` 由 `MarkerSlotElementGenerator` 持有稳定槽位，前缀空白和有序列表仍按原生文本排版；围栏等整行标记保留行高。光标所在块的控制符依 `MarkdownSemanticReveal` 纯判定显灵供源编辑；失焦进入整篇只读渲染。不建第二份 rendered document、不做 HTML/DOM/WebView，也不建 source→rendered offset mapping，仍受 D-019 / D-026 约束。Markdown 表格不在当前语法面内。
 - Full 固定槽位对应的引用竖线直接读取 TextView 的实际坐标；有序列表的续行对齐及 Basic 定位保持原行为。省略 `>` 的惰性续行由 `QuoteIndentElement` 占位，并与真实引用共用“引用槽宽 + 原生空格宽”；该元素仍可合并消费同偏移的塌缩语法，保持一份源码和光标边界。
