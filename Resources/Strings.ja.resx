@@ -199,6 +199,60 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>画像データファイルを読み込めませんでした。既存画像の上書きを避けるため、画像データの書き込みを停止しています。</value>
   </data>
+  <data name="ImageStoreFailureDetails" xml:space="preserve">
+    <value>{0}&#xA;ワークスペース {1}&#xA;失敗した操作 {2}&#xA;ファイル {3}</value>
+  </data>
+  <data name="ImageStoreNativeErrorCode" xml:space="preserve">
+    <value>LMDB エラーコード {0}</value>
+  </data>
+  <data name="ImageStoreMissing" xml:space="preserve">
+    <value>このワークスペースの画像データベースが見つかりません。対応するファイルを戻し、PaperTodo を再起動してください。</value>
+  </data>
+  <data name="ImageStoreProtectionUnverified" xml:space="preserve">
+    <value>既存データが以前の画像を参照しているか確認できないため、新しい画像データベースの作成を一時停止しました。</value>
+  </data>
+  <data name="ImageStoreUnloaded" xml:space="preserve">
+    <value>ワークスペースの読み込み後に画像データベースが見つかりました。ワークスペースを開き直して画像インデックスを読み込んでください。</value>
+  </data>
+  <data name="ImageStoreAccessDenied" xml:space="preserve">
+    <value>Windows が画像データベースへのアクセスを拒否しました。ファイルまたはフォルダーのアクセス許可を確認してください。</value>
+  </data>
+  <data name="ImageStoreBusy" xml:space="preserve">
+    <value>画像データベースのファイルは使用中です。使用中のアプリを閉じてから再試行してください。</value>
+  </data>
+  <data name="ImageStoreInvalidDatabase" xml:space="preserve">
+    <value>画像データベースの形式、構造、またはインデックスに問題があります。現在のファイルを保管してください。</value>
+  </data>
+  <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
+    <value>画像データベースに必要なネイティブコンポーネントを読み込めませんでした。PaperTodo のパッケージが揃っているか確認してください。</value>
+  </data>
+  <data name="ImageStoreFailureUnknown" xml:space="preserve">
+    <value>画像データベースの操作を完了できませんでした。</value>
+  </data>
+  <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
+    <value>参照先の画像 {0} を読み込めませんでした。</value>
+  </data>
+  <data name="ImageStoreOperationCheck" xml:space="preserve">
+    <value>画像データベースファイルの確認</value>
+  </data>
+  <data name="ImageStoreOperationOpen" xml:space="preserve">
+    <value>画像データベースを開く</value>
+  </data>
+  <data name="ImageStoreOperationCreate" xml:space="preserve">
+    <value>画像データベースの作成</value>
+  </data>
+  <data name="ImageStoreOperationReadIndex" xml:space="preserve">
+    <value>画像インデックスの読み込みまたは検証</value>
+  </data>
+  <data name="ImageStoreOperationProtect" xml:space="preserve">
+    <value>既存の画像参照の確認</value>
+  </data>
+  <data name="ImageStoreOperationReadImage" xml:space="preserve">
+    <value>元の画像の読み込み</value>
+  </data>
+  <data name="ImageStoreOperationWrite" xml:space="preserve">
+    <value>画像の書き込み</value>
+  </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>画像を関連付けるメモを特定できません。</value>
   </data>
@@ -1655,6 +1709,30 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="TodoExportCurrent" xml:space="preserve"><value>この ToDo をエクスポート</value></data>
   <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>カプセルの自由キュー</value></data>
   <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>有効にすると、カプセルを元の列から引き離して独立した列を作れます。Ctrl を押しながらドラッグするか、その列のメインカプセルをドラッグすると、列全体を移動できます。</value></data>
+  <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
+    <value>ワークスペースの復元が完了しました</value>
+  </data>
+  <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
+    <value>ワークスペース {0} を{1}から復元し、検証しました。&#xA;スナップショット {2}&#xA;日時 {3}</value>
+  </data>
+  <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
+    <value>固定バックアップ</value>
+  </data>
+  <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
+    <value>一時スナップショット</value>
+  </data>
+  <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
+    <value>履歴バックアップ</value>
+  </data>
+  <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
+    <value>取得できません</value>
+  </data>
+  <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
+    <value>ワークスペース {0} の復元データを書き戻せませんでした。&#xA;ファイル {1}&#xA;{2}</value>
+  </data>
+  <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
+    <value>ワークスペース {0} の復元データは書き戻されましたが、再読み込みまたは検証に失敗しました。&#xA;ファイル {1}&#xA;{2}</value>
+  </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>ワークスペースを復元</value>
   </data>

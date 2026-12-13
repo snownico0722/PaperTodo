@@ -11,6 +11,9 @@ internal sealed class WorkspaceRecoveryExitException : OperationCanceledExceptio
 
 internal sealed class WorkspaceRecoveryFallbackException : OperationCanceledException { }
 
+internal sealed record WorkspaceRecoveryReceipt(
+    int WorkspaceNumber, string SourceKey, string SourceName, DateTime? SnapshotTimeUtc);
+
 public sealed partial class StateStore
 {
     private sealed class PendingStartupRecovery
@@ -18,39 +21,62 @@ public sealed partial class StateStore
         internal string? SourcePath { get; set; }
         internal byte[] SourceHash { get; }
         internal byte[]? ExpectedPrimaryHash { get; set; }
+        internal WorkspaceRecoveryReceipt? Receipt { get; }
         internal bool IsTemporary { get; }
         internal List<(string Path, byte[] Hash)> EquivalentTempPaths { get; }
 
         private PendingStartupRecovery(
             string? sourcePath, byte[] sourceHash, byte[]? originalPrimary,
-            bool fromTemporary, IEnumerable<(string Path, byte[] Hash)> equivalentTempPaths)
+            WorkspaceRecoveryReceipt? receipt, bool fromTemporary,
+            IEnumerable<(string Path, byte[] Hash)> equivalentTempPaths)
         {
             SourcePath = sourcePath;
             SourceHash = sourceHash;
             ExpectedPrimaryHash = originalPrimary == null ? null : SHA256.HashData(originalPrimary);
+            Receipt = receipt;
             IsTemporary = fromTemporary;
             EquivalentTempPaths = equivalentTempPaths.ToList();
         }
 
         internal static PendingStartupRecovery FromFixedBackup(
-            string path, byte[] backupBytes, byte[]? originalPrimary) =>
-            new(path, SHA256.HashData(backupBytes), originalPrimary, false, []);
+            string path, byte[] backupBytes, byte[]? originalPrimary, WorkspaceRecoveryReceipt receipt) =>
+            new(path, SHA256.HashData(backupBytes), originalPrimary, receipt, false, []);
 
         internal static PendingStartupRecovery FromHistory(
-            CoreHistoryBackup.WorkspaceSnapshot snapshot, byte[]? originalPrimary) =>
-            new(snapshot.ArchivePath, snapshot.ArchiveHash, originalPrimary, false, []);
+            CoreHistoryBackup.WorkspaceSnapshot snapshot, byte[]? originalPrimary, WorkspaceRecoveryReceipt receipt) =>
+            new(snapshot.ArchivePath, snapshot.ArchiveHash, originalPrimary, receipt, false, []);
 
         internal static PendingStartupRecovery ForEmptyWorkspace(byte[]? originalPrimary) =>
-            new(null, [], originalPrimary, false, []);
+            new(null, [], originalPrimary, null, false, []);
 
         internal static PendingStartupRecovery FromTemporary(
             string path, byte[] tempBytes, byte[]? originalPrimary,
-            (string Path, byte[] Hash)[] equivalentPaths) =>
-            new(path, SHA256.HashData(tempBytes), originalPrimary, true, equivalentPaths);
+            (string Path, byte[] Hash)[] equivalentPaths, WorkspaceRecoveryReceipt receipt) =>
+            new(path, SHA256.HashData(tempBytes), originalPrimary, receipt, true, equivalentPaths);
     }
 
     private PendingStartupRecovery? _pendingStartupRecovery;
+    private WorkspaceRecoveryReceipt? _verifiedRecovery;
     internal bool HasPendingStartupRecovery => _pendingStartupRecovery != null;
+
+    internal WorkspaceRecoveryReceipt? TakeVerifiedRecovery() =>
+        Interlocked.Exchange(ref _verifiedRecovery, null);
+
+    private WorkspaceRecoveryReceipt RecoveryReceipt(string sourceKey, string path, DateTime? timestampUtc) =>
+        new(WorkspaceNumber, sourceKey, Path.GetFileName(path), timestampUtc);
+
+    private static DateTime? TryGetSnapshotTimeUtc(string path)
+    {
+        try
+        {
+            var info = new FileInfo(path);
+            return info.Exists ? info.LastWriteTimeUtc : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
 
     // Probe with the same core reader as Load, without opening a session, staging
     // recovery, or cleaning up files belonging to an inactive workspace.
@@ -123,7 +149,8 @@ public sealed partial class StateStore
     }
 
     private sealed record CompleteInterruptedWrite(
-        string Path, byte[] Bytes, JsonObject Document, AppState State, bool NormalizedCollapsedState);
+        string Path, byte[] Bytes, JsonObject Document, AppState State, bool NormalizedCollapsedState,
+        DateTime LastWriteTimeUtc);
 
     // This is full-snapshot validation, not extraction or merging. Unknown JSON
     // properties stay in Document and participate in equality comparisons.
@@ -174,7 +201,7 @@ public sealed partial class StateStore
                 var bytes = File.ReadAllBytes(item.Path);
                 if (!TryReadCompleteDocument(bytes, out var document, out var state)) continue;
                 latest ??= new CompleteInterruptedWrite(item.Path, bytes, document!, state!,
-                    NormalizedCollapsedStateOnLoad);
+                    NormalizedCollapsedStateOnLoad, item.LastWriteTimeUtc);
                 if (JsonNode.DeepEquals(latest.Document, document))
                     equivalentPaths.Add((item.Path, SHA256.HashData(bytes)));
             }
@@ -292,6 +319,8 @@ public sealed partial class StateStore
             throw new StateRecoveryException("WorkspaceFailureRecoveryUnverified");
 
         _pendingStartupRecovery = null;
+        if (pending.Receipt is { } receipt)
+            Interlocked.Exchange(ref _verifiedRecovery, receipt);
         if (!pending.IsTemporary) return; // Fixed backups and history ZIPs remain intact.
 
         foreach (var (path, hash) in pending.EquivalentTempPaths)

@@ -41,7 +41,7 @@ public sealed partial class AppController
         _workspace.BindPersistence();
         _store = _workspace.Store;
         State = _workspace.State;
-        _imageStore = new NoteImageStore(_workspace.Paths.Images);
+        _imageStore = new NoteImageStore(_workspace.Paths.Images, _workspace.Paths.Number);
     }
 
     private WorkspaceRecoveryChoice ConfirmWorkspaceRecovery(StateStore store, DateTime? timestampUtc,
@@ -86,6 +86,30 @@ public sealed partial class AppController
         // The selected data file may only be busy. Show the existing notice but do
         // not save a new active slot or mutate either workspace on this fallback.
         ReportWorkspaceError(Strings.Format("WorkspaceStartupFallback", error));
+    }
+
+    private void NotifyVerifiedWorkspaceRecoveries()
+    {
+        if (IsExiting || _workspaceSwitching || _trayIcon is not { } tray) return;
+
+        var notices = _workspaceCatalog.TakeVerifiedRecoveries().Select(receipt =>
+            Strings.Format("WorkspaceRecoveryCompletedDetails",
+                receipt.WorkspaceNumber,
+                Strings.Get(receipt.SourceKey),
+                receipt.SourceName,
+                receipt.SnapshotTimeUtc?.ToLocalTime().ToString("g", UiLanguages.EffectiveCulture) ??
+                    Strings.Get("WorkspaceRecoverySnapshotTimeUnknown"))).ToArray();
+        if (notices.Length == 0) return;
+
+        try
+        {
+            tray.ShowBalloonTip(Strings.Get("WorkspaceRecoveryCompletedTitle"),
+                string.Join(Environment.NewLine, notices), BalloonIcon.Info);
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceWarning("The verified workspace recovery notice could not be shown: {0}", ex);
+        }
     }
 
     // Shared by the settings page and the tray. Creating a slot only updates the
@@ -377,7 +401,7 @@ public sealed partial class AppController
                 main: previous.Paths.Number == 1 ? previous.State : null);
             var needsInitialSave = candidate.Store.NeedsStartupRecoverySave;
             var originalHideFromTaskbar = candidate.State.HidePapersFromTaskbar;
-            candidateImages = new NoteImageStore(candidate.Paths.Images);
+            candidateImages = new NoteImageStore(candidate.Paths.Images, candidate.Paths.Number);
             candidateImages.Load();
             ProtectWorkspaceImageReferences(candidate, candidateImages);
             candidatePluginData = new PaperBodyPluginDataStore(_paperBodyPlugins.PluginRoot, number)
@@ -477,6 +501,7 @@ public sealed partial class AppController
                 StartStateBackupPolicy();
                 RefreshWorkspaceControls();
                 if (reopenSettings && _settingsWindow == null) ShowSettingsWindow(settingsPage);
+                NotifyVerifiedWorkspaceRecoveries();
             }
             ResumeExitAfterDataReload();
             if (committed && !IsExiting && (stoppedScripts.ScriptsStopped || stoppedScripts.SessionsClosed))

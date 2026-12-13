@@ -241,6 +241,7 @@ public sealed partial class AppController : IDisposable
         // the ordinary guarded writer. This never runs after a failed/busy load.
         if (_store.NeedsStartupRecoverySave)
             SaveNow(sync: true);
+        NotifyVerifiedWorkspaceRecoveries();
         InitializeGlobalHotkeys();
         _ = Task.Run(ScriptExecutionService.CleanupOldScriptCapsuleTempFiles);
         _ = Application.Current.Dispatcher.BeginInvoke(
@@ -3421,6 +3422,7 @@ public sealed partial class AppController : IDisposable
             if (sync)
             {
                 store.SaveJsonSync(json, version);
+                NotifyVerifiedWorkspaceRecoveries();
                 CompleteStateSaveMaintenance(releaseImageCache: true);
                 _hasShownSaveFailure = false;
             }
@@ -3435,6 +3437,7 @@ public sealed partial class AppController : IDisposable
                         Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                         {
                             _pendingAsyncSaves.Remove((store, version));
+                            NotifyVerifiedWorkspaceRecoveries();
                             if (workspaceGeneration != Interlocked.Read(ref _workspaceGeneration) || IsExiting) return;
                             if (version == Interlocked.Read(ref _saveVersion) &&
                                 stateRevision == Interlocked.Read(ref _stateRevision))

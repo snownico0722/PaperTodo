@@ -127,6 +127,7 @@ public sealed partial class AppController
             attemptedVersion = version;
             var json = _store.SerializeState(State);
             _store.SaveJsonSync(json, version);
+            NotifyVerifiedWorkspaceRecoveries();
             CompleteStateSaveMaintenance(releaseImageCache: !hasPendingMarkdown);
             _hasShownSaveFailure = false;
 

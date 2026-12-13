@@ -550,12 +550,13 @@ internal static partial class Program
             "secondary backup used main filename");
 
         var missingImagePath = Path.Combine(scope.DirectoryPath, "note-assets-missing.lmdb");
-        using var missingImages = new NoteImageStore(missingImagePath);
+        using var missingImages = new NoteImageStore(missingImagePath, 2);
         missingImages.Load();
         missingImages.ProtectPersistedImageReferences(second, secondaryIds);
         Require(missingImages.IsWriteDisabled && !File.Exists(missingImagePath) &&
                 !missingImages.TryGetEncodedImageBytes("202", out _, out _),
             "missing image database must stay untouched and reject unsafe image writes");
+        CheckImageStoreFailure(missingImages, 2, "ImageStoreMissing", "ImageStoreOperationProtect");
 
         // An unrelated missing picture is NOT a reason to disable a healthy LMDB.
         using var partialImages = new NoteImageStore(Path.Combine(scope.DirectoryPath, "note-assets-partial.lmdb"));
@@ -642,6 +643,23 @@ internal static partial class Program
         damagedImages.ProtectPersistedImageReferences(recovered, freshIds, recoveryPending: true);
         Require(damagedImages.IsWriteDisabled && !damagedImages.NeedsRecoveryProtectionRefresh,
             "rechecking image references must not clear a database load failure");
+        CheckImageStoreFailure(damagedImages, 1, "ImageStoreInvalidDatabase", "ImageStoreOperationOpen");
+
+        using (var imageLock = new FileStream(freshImagePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        using (var lockedImages = new NoteImageStore(freshImagePath, 3))
+        {
+            lockedImages.Load();
+            CheckImageStoreFailure(lockedImages, 3, "ImageStoreBusy", "ImageStoreOperationOpen");
+        }
+
+        File.SetAttributes(freshImagePath, FileAttributes.ReadOnly);
+        try
+        {
+            using var readOnlyImages = new NoteImageStore(freshImagePath, 3);
+            readOnlyImages.Load();
+            CheckImageStoreFailure(readOnlyImages, 3, "ImageStoreAccessDenied", "ImageStoreOperationOpen");
+        }
+        finally { File.SetAttributes(freshImagePath, FileAttributes.Normal); }
 
         using var lockedOrphan = new FileStream(orphanPath, FileMode.Open, FileAccess.Read, FileShare.None);
         Require(!recoveringStore.TryReadProtectedImageIds(recovered, out _),
@@ -651,6 +669,17 @@ internal static partial class Program
         uncertain.ProtectPersistedImageReferences(recovered, null);
         Require(uncertain.IsWriteDisabled && !File.Exists(pendingImagePath),
             "an incomplete scan must not permit recreating a missing image library");
+    }
+
+    private static void CheckImageStoreFailure(
+        NoteImageStore store, int workspace, string reasonKey, string operationKey)
+    {
+        var failure = Throws<InvalidOperationException>(() =>
+            store.ImportBitmapSource("note-a", WorkspaceBitmap(255, 0)));
+        var details = Strings.Format("ImageStoreFailureDetails", Strings.Get(reasonKey),
+            workspace, Strings.Get(operationKey), store.FilePath);
+        Require(store.IsWriteDisabled && failure.Message.StartsWith(details, StringComparison.Ordinal),
+            "image store failure lost its reason, operation, workspace or path: " + failure.Message);
     }
 
     private static void WorkspacePluginStores()
