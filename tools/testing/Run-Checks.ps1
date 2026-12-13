@@ -86,3 +86,14 @@ $results | Format-Table -AutoSize | Out-Host
 $failed = @($results | Where-Object { -not $_.Passed }).Count
 if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
 Write-Host "All $($results.Count) selected check groups passed."
+
+# Isolated, opt-in performance measurement. Never runs in normal local checks or other branches.
+if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'test/md499-full-matrix') {
+    $PSNativeCommandUseErrorActionPreference = $false
+    python -X utf8 -u "$PSScriptRoot/Matrix499.py" --repo $repository | Tee-Object -Variable matrixLog | Out-Host
+    $matrixCode = $LASTEXITCODE
+    $matrixLast = @($matrixLog)[-1]
+    if ($matrixCode -ne 0 -or $matrixLast -ne 'MATRIX499 SUMMARY rounds 6 rows 108 unique 54 samples 10800 invalid 0') {
+        throw "Incomplete matrix: exit=$matrixCode last=$matrixLast"
+    }
+}
