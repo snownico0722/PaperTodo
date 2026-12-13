@@ -92,9 +92,12 @@ if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-
     $baseline = Join-Path $env:RUNNER_TEMP 'markdown-baseline'
     git worktree add --detach $baseline eb1e37a4602789224592179e762b0f409b898f0a
     if ($LASTEXITCODE) { throw 'Baseline checkout failed' }
-    $vendor = Join-Path $env:RUNNER_TEMP 'tray-source.zip'
-    git -C vendor/wpf-notifyicon archive HEAD --format=zip --output=$vendor
-    Expand-Archive $vendor (Join-Path $baseline 'vendor/wpf-notifyicon') -Force
+    # The tray build reads its own git version history. Use the runner's pinned clone.
+    $vendor = Join-Path $baseline 'vendor/wpf-notifyicon'
+    git clone --local --no-checkout (Resolve-Path 'vendor/wpf-notifyicon').Path $vendor
+    if ($LASTEXITCODE) { throw 'Tray clone failed' }
+    git -C $vendor checkout --detach (git -C vendor/wpf-notifyicon rev-parse HEAD)
+    if ($LASTEXITCODE) { throw 'Tray checkout failed' }
     $project = 'tests/PaperTodo.MarkdownEditingChecks'
     dotnet build (Join-Path $baseline $project) -c Release
     if ($LASTEXITCODE) { throw 'Baseline build failed' }
