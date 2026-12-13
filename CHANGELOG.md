@@ -53,6 +53,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 - **Optional capsule outline enhancement.** A new **Enable capsule outline enhancement** toggle under **Style & Text** is off by default. Turn it on to add a thin translucent outer rim to active edge capsules. The previous 2 DIP focus stroke is retained; the default now uses that stroke alone, while the opt-in mode restores the additional translucent rim.
 - **Zero-title edge capsules.** Built-in edge capsules with a zero-character title now size to the icon slot and side padding, removing the unused title gap. The full title and spacing return on hover; plugin-drawn capsules keep their declared width.
+- Fixed an issue where the title text and close icon on a regular collapsed capsule kept stale colors after switching theme, color scheme, or skin.
 
 ### v4.0.0-beta2
 

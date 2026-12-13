@@ -195,11 +195,27 @@ public sealed partial class PaperWindow
 
         _capsuleLabelText.Text = _controller.PaperCapsuleTitle(_paper);
         _capsuleLabelText.ToolTip = _controller.PaperTitleText(_paper);
+        _capsuleLabelText.Foreground = WeakTextBrush;
         if (_capsuleIconText != null)
         {
             _capsuleIconText.Text = CapsuleIconText();
             _capsuleIconText.FontSize = CapsuleIconFontSizeForCurrentPaper();
             _capsuleIconText.Foreground = BrightWeakTextBrush;
+        }
+        if (_capsuleCloseGlyph != null)
+        {
+            _capsuleCloseGlyph.Foreground = _capsuleCloseArea?.IsMouseOver == true
+                ? TextBrush
+                : WeakTextBrush;
+        }
+        if (_capsuleCloseArea?.IsMouseOver == true)
+        {
+            _capsuleCloseArea.Background = HoverBrush;
+        }
+        if (_capsuleLeftArea?.IsMouseOver == true &&
+            _capsulePointerState != CapsulePointerState.NativeMoving)
+        {
+            _capsuleLeftArea.Background = HoverBrush;
         }
         if (_capsuleShell != null)
         {

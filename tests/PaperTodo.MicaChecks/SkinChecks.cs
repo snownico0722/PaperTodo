@@ -152,10 +152,97 @@ internal static class SkinChecks
                 Program.Assert(ReferenceEquals(editor, noteProperty.GetValue(window)) && new WindowInteropHelper(window).Handle == handle, "actual editor and HWND preserved");
                 window.SetCollapsedState(true, animate: false, saveGeometry: false); Program.Pump();
                 Program.Assert(!window.IsNativeMicaEffective, "capsule remains on the solid path");
+                if (skin == PaperSkins.Mica)
+                    CheckCollapsedCapsuleThemeRefresh(window, paper, controller);
                 window.SetCollapsedState(false, animate: false, saveGeometry: false); Program.Pump();
             }
         }
         finally { window.CloseForReal(); controller.State.Papers.Remove(paper); }
+    }
+
+    private static void CheckCollapsedCapsuleThemeRefresh(
+        PaperWindow window,
+        PaperData paper,
+        AppController controller)
+    {
+        static Color SolidColor(Brush? brush) => ((SolidColorBrush)brush!).Color;
+
+        static IEnumerable<TextBlock> VisibleTextBlocks(DependencyObject root)
+        {
+            if (root is UIElement element && element.Visibility != Visibility.Visible)
+                yield break;
+            if (root is TextBlock textBlock)
+                yield return textBlock;
+            var count = VisualTreeHelper.GetChildrenCount(root);
+            for (var i = 0; i < count; i++)
+            {
+                foreach (var child in VisibleTextBlocks(VisualTreeHelper.GetChild(root, i)))
+                    yield return child;
+            }
+        }
+
+        var expectedTitle = controller.PaperCapsuleTitle(paper);
+        var originalTheme = controller.State.Theme;
+        var movedCursor = GetCursorPos(out var priorCursor);
+        try
+        {
+            if (movedCursor &&
+                GetWindowRect(new WindowInteropHelper(window).Handle, out var rect) &&
+                priorCursor.X >= rect.Left && priorCursor.X <= rect.Right &&
+                priorCursor.Y >= rect.Top && priorCursor.Y <= rect.Bottom)
+            {
+                _ = SetCursorPos(rect.Right + 20, rect.Bottom + 20);
+                Program.Pump();
+            }
+            else
+            {
+                movedCursor = false;
+            }
+
+            var lightWeak = SolidColor(Theme.WeakTextBrush);
+            var capsuleTexts = VisibleTextBlocks(window).ToList();
+            var foundLabel = capsuleTexts.SingleOrDefault(t => t.Text == expectedTitle);
+            var foundClose = capsuleTexts.SingleOrDefault(t => t.Text == "×");
+            Program.Assert(foundLabel != null && foundClose != null,
+                "collapsed capsule exposes visible title and close glyph text blocks");
+            var labelText = foundLabel!;
+            var closeText = foundClose!;
+            Program.Assert(SolidColor(labelText.Foreground) == lightWeak &&
+                           SolidColor(closeText.Foreground) == lightWeak,
+                "collapsed capsule starts with light theme weak text brushes");
+
+            controller.State.Theme = "dark";
+            Theme.Invalidate();
+            window.UpdateTheme();
+            Program.Pump();
+            var darkWeak = SolidColor(Theme.WeakTextBrush);
+            if (!SystemParameters.HighContrast)
+            {
+                Program.Assert(darkWeak != lightWeak, "Mica dark and light weak text colors must differ");
+            }
+            Program.Assert(SolidColor(labelText.Foreground) == darkWeak &&
+                           SolidColor(closeText.Foreground) == darkWeak,
+                "collapsed capsule label and close glyph refresh brushes when switching to dark theme");
+
+            controller.State.Theme = "light";
+            Theme.Invalidate();
+            window.UpdateTheme();
+            Program.Pump();
+            Program.Assert(SolidColor(labelText.Foreground) == lightWeak &&
+                           SolidColor(closeText.Foreground) == lightWeak,
+                "collapsed capsule label and close glyph refresh brushes when switching back to light theme");
+        }
+        finally
+        {
+            if (movedCursor)
+            {
+                _ = SetCursorPos(priorCursor.X, priorCursor.Y);
+            }
+            controller.State.Theme = originalTheme;
+            Theme.Invalidate();
+            window.UpdateTheme();
+            Program.Pump();
+        }
     }
 
     private static void CheckRestoredEdgeResize(AppController controller)
