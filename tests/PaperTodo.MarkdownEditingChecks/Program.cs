@@ -15,6 +15,11 @@ internal static partial class Program
             return clipboardResult;
 
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        if (args is ["--benchmark"])
+        {
+            RunMarkdownBenchmark();
+            return 0;
+        }
         var failures = 0;
         ClipboardImageChecks.Run(Check);
         Check("Line spacing changes wrapped note lines in both modes", CheckNoteLineSpacing);
