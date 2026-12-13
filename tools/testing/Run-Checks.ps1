@@ -86,3 +86,14 @@ $results | Format-Table -AutoSize | Out-Host
 $failed = @($results | Where-Object { -not $_.Passed }).Count
 if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
 Write-Host "All $($results.Count) selected check groups passed."
+
+# Run the opt-in comparison only on this temporary test branch.
+if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'test/md499-fix-probe') {
+    $PSNativeCommandUseErrorActionPreference = $false
+    python -X utf8 -u "$PSScriptRoot/Probe499.py" --repo $repository --samples 40 | Tee-Object -Variable md499Log | Out-Host
+    $code499 = $LASTEXITCODE
+    $last499 = @($md499Log)[-1]
+    if ($code499 -ne 0 -or $last499 -ne 'MD499 SUMMARY layout_mismatches 0 errors_or_inconclusive 0') {
+        throw "MD499 failed or inconclusive: exit=$code499 last=$last499"
+    }
+}
