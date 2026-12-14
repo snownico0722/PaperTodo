@@ -1,0 +1,403 @@
+using ICSharpCode.AvalonEdit.Document;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using ICSharpCode.AvalonEdit.Rendering;
+using PaperTodo;
+
+internal static partial class Program
+{
+    private const BindingFlags Instance499 = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+    private static object Member499(object x, string name) =>
+        x.GetType().GetField(name,Instance499)?.GetValue(x) ??
+        x.GetType().GetProperty(name,Instance499)?.GetValue(x) ??
+        throw new Exception("Missing " + name);
+    private static string Fill499(string paragraph,int n=98000) =>
+        string.Concat(Enumerable.Repeat(paragraph,n/paragraph.Length+1))[..n];
+    private sealed class Note499 : IDisposable
+    {
+        internal readonly PaperWindow Window;
+        internal readonly MarkdownTextBox Box;
+        internal readonly AppController Controller;
+        internal readonly PaperData Paper;
+        internal Note499(AppController c, string source, string mode, bool animation=false)
+        {
+            Controller=c;
+            c.State.MarkdownRenderMode=mode;
+            c.State.MarkdownEditAnimationEnabled=animation;
+            Paper=new PaperData { Type=PaperTypes.Note, Width=800,Height=600,X=10,Y=10,Content=source };
+            c.State.Papers.Add(Paper);
+            Window=new PaperWindow(Paper,c);
+            Window.ShowActivated=false;
+            Window.Show();
+            Box=(MarkdownTextBox)Member499(Window,"_noteBox");
+            Layout();
+            Require(Box.MaxLength==100000 && Box.TextArea.TextView.VisualLines.Count>0,"real note / visible view");
+        }
+        internal void Edit(int pos)
+        {
+            OffSafeProbe.Edit();
+            Box.CaretOffset=pos;
+            Box.Select(pos,0);
+            Layout();
+            Require(!Box.IsReadOnly && !Box.IsPreviewMode,"host editor not writable");
+        }
+        internal void Layout()
+        {
+            Pump();
+            Window.UpdateLayout();
+            Box.TextArea.TextView.EnsureVisualLines();
+        }
+        public void Dispose()
+        {
+            Window.CloseForReal();Controller.State.Papers.Remove(Paper);Pump();
+        }
+    }
+    private static void Type499(MarkdownTextBox box,string value)
+    {
+        var area=box.TextArea;
+        var text=new TextComposition(InputManager.Current,area,value);
+        var preview=new TextCompositionEventArgs(Keyboard.PrimaryDevice,text) {
+            RoutedEvent=TextCompositionManager.PreviewTextInputEvent,Source=area };
+        area.RaiseEvent(preview);
+        Require(!preview.Handled,"preview rejected text");
+        var input=new TextCompositionEventArgs(Keyboard.PrimaryDevice,text) {
+            RoutedEvent=TextCompositionManager.TextInputEvent,Source=area };
+        area.RaiseEvent(input);
+        Require(input.Handled,"text not handled");
+    }
+
+
+    private static string tag499="", trial499="";
+    private static int keyFallback, realCtrl;
+    private static void Log499(string s) => Console.WriteLine($"SAFE499 {tag499} {trial499} {s}");
+    private static MarkdownSemanticDocument Semantic(Note499 n) =>
+        (MarkdownSemanticDocument)Member499(n.Box,"_semanticDocument");
+    private sealed class Samples(string name)
+    {
+        readonly List<double> timings=new();
+        readonly List<long> allocations=new();
+        int full,cache,local,urlCache,rejected;
+        public void Measure(int i,Action run)
+        {
+            OffSafeProbe.Reset();
+            long bytes=GC.GetAllocatedBytesForCurrentThread();
+            long t=Stopwatch.GetTimestamp();
+            run();
+            double value=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
+            bytes=GC.GetAllocatedBytesForCurrentThread()-bytes;
+            if(i<0)return;
+            timings.Add(value);allocations.Add(bytes);
+            full+=OffSafeProbe.Full;cache+=OffSafeProbe.Cache;local+=OffSafeProbe.Local;
+            urlCache+=OffSafeProbe.UrlCache;rejected+=OffSafeProbe.Rejected;
+        }
+        public void Print()
+        {
+            double Q(double q)=>timings.Order().ElementAt((int)Math.Ceiling(timings.Count*q)-1);
+            Log499($"group={name} n={timings.Count} p50={Q(.5):F4} p95={Q(.95):F4} p99={Q(.99):F4} bytes={allocations.Average():F1} full={full} cache={cache} local={local} urlCache={urlCache} rejected={rejected}");
+            Log499("raw="+name+" "+string.Join(",",timings.Zip(allocations,(ms,b)=>$"{ms:F4}:{b}")));
+        }
+    }
+
+    private const string Url = "hTtPs://example.com/test";
+    private const string Plain = "plain paragraph\n\n";
+    private const string Rich = "段落含 **粗体** 和 [链接](https://example.org)\n\n";
+    private static string Intro(string paragraph=Plain) =>
+        string.Concat(Enumerable.Repeat(paragraph,96000/paragraph.Length));
+    private static Point Over(Note499 n,int p)
+    {
+        var view=n.Box.TextArea.TextView;
+        var segment=new TextSegment { StartOffset=p, Length=2 };
+        var rect=BackgroundGeometryBuilder.GetRectsForSegment(view,segment,true).First();
+        return new Point(rect.X+rect.Width/2,rect.Y+rect.Height/2);
+    }
+
+    private static bool RoutedEnter(Note499 n)
+    {
+        var area=n.Box.TextArea;
+        var source=PresentationSource.FromVisual(area) ?? throw new InvalidOperationException("no HWND");
+        var args=new KeyEventArgs(Keyboard.PrimaryDevice,source,Environment.TickCount,Key.Enter)
+            { RoutedEvent=Keyboard.PreviewKeyDownEvent,Source=area };
+        area.RaiseEvent(args);
+        return args.Handled;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetKeyboardState([Out]byte[] keys);
+    [DllImport("user32.dll")]
+    private static extern bool SetKeyboardState(byte[] keys);
+
+    // Virtual Ctrl affects only this test's thread queue and is restored before pumping.
+    // No SendInput, browser launch, or physical mouse manipulation.
+    private static string RoutedLink(Note499 n,Point point,bool hover,bool? useCtrl=null)
+    {
+        var box=n.Box;
+        bool ctrl=useCtrl ?? !box.IsPreviewMode;
+        var saved=new byte[256];
+        OffSafeProbe.Point=point;
+        OffSafeProbe.Hovered=null;
+        OffSafeProbe.Opened=null;
+        bool restore=false;
+        try
+        {
+            if(ctrl)
+            {
+                if(GetKeyboardState(saved))
+                {
+                    var simulated=new byte[256];
+                    simulated[0x11]=simulated[0xa2]=0x80;
+                    restore=SetKeyboardState(simulated);
+                }
+                if(Keyboard.Modifiers.HasFlag(ModifierKeys.Control))realCtrl++;
+                else {OffSafeProbe.Keys=ModifierKeys.Control;keyFallback++;}
+            }
+            if(hover)
+            {
+                var e=new MouseEventArgs(Mouse.PrimaryDevice,Environment.TickCount)
+                    {RoutedEvent=Mouse.MouseMoveEvent,Source=box};
+                box.RaiseEvent(e);
+                if(!ctrl && !box.IsPreviewMode)
+                {
+                    Require(OffSafeProbe.Hovered==null,"no hover probe without Ctrl");
+                    return "";
+                }
+                return OffSafeProbe.Hovered ?? throw new Exception("hover handler not reached");
+            }
+            var down=new MouseButtonEventArgs(Mouse.PrimaryDevice,Environment.TickCount,MouseButton.Left)
+                {RoutedEvent=UIElement.PreviewMouseLeftButtonDownEvent,Source=box};
+            box.RaiseEvent(down);
+            string result=OffSafeProbe.Opened ?? "";
+            Require(result.Length==0||down.Handled,"click intercepted");
+            var up=new MouseButtonEventArgs(Mouse.PrimaryDevice,Environment.TickCount,MouseButton.Left)
+                {RoutedEvent=UIElement.MouseLeftButtonUpEvent,Source=box};
+            box.RaiseEvent(up);
+            return result;
+        }
+        finally
+        {
+            if(restore)Require(SetKeyboardState(saved),"restore Ctrl");
+            OffSafeProbe.Point=null;OffSafeProbe.Keys=null;
+        }
+    }
+
+    private static string DirectLink(Note499 n,Point p,bool hover)
+    {
+        string url;
+        bool ok=hover ? n.Box.TryGetOpenableLinkFromTextViewPointFast(p,out url)
+                      : n.Box.TryGetOpenableLinkFromTextViewPoint(p,out url);
+        return ok?url:"";
+    }
+    private static void Enter499(AppController c, string name,string source,bool list)
+    {
+        using var n=new Note499(c,source,MarkdownRenderModes.Off);
+        n.Edit(source.Length);
+        var box=n.Box;
+        var enter=new Samples("enter."+name);
+        var typing=new Samples("type."+name);
+        for(int i=-4;i<50;++i)
+        {
+            int start=box.CaretOffset;
+            bool handled=false;
+            enter.Measure(i,() => { handled=RoutedEnter(n); n.Layout(); });
+            Require(handled && box.CaretOffset>start,"Enter "+name);
+            var addition=box.Document.GetText(start,box.CaretOffset-start);
+            Require(addition.TrimEnd(' ','-') is "\r\n" or "\n" or "\r","newline: "+name);
+            Require(addition.EndsWith("- ")==list,"list continuation: "+name);
+            typing.Measure(i,() => { Type499(box,"x");n.Layout(); });
+        }
+        enter.Print();typing.Print();
+    }
+    private static void NewLink499(AppController c, bool preview, bool hover)
+    {
+        var source=Url+"\n\n"+Intro()+"tail";
+        var tag=(preview?"preview":"edit")+"."+(hover?"hover":"click");
+        var samples=new Samples(tag+".open");
+        var warmed=new Samples(tag+".warm");
+        for(int i=-2;i<25;++i)
+        {
+            using var n=new Note499(c,source,MarkdownRenderModes.Off);
+            if(!preview)n.Edit(1);else {OffSafeProbe.Preview();n.Layout();}
+            var p=Over(n,10);
+            string url="";
+            Require(!Semantic(n).HasCurrentSnapshot,"cold on first link");
+            samples.Measure(i,() => {url=RoutedLink(n,p,hover);n.Layout();});
+            Require(url.Contains("example.com/test"),"open "+tag+" "+url);
+            warmed.Measure(i,() => {url=RoutedLink(n,p,hover);n.Layout();});
+            Require(url.Contains("example.com/test"),"warm "+tag);
+        }
+        samples.Print();warmed.Print();
+    }
+    private static void Link499(AppController c,string name,string head,int at,bool preview,
+        bool hover,bool expected,bool changeUrl=false,bool afterSwitch=false,string paragraph=Plain)
+    {
+        var source=head+"\n\n"+Intro(paragraph)+"tail";
+        using var n=new Note499(c,source,MarkdownRenderModes.Off);
+        var box=n.Box;
+        if(!preview)n.Edit(1);else {OffSafeProbe.Preview();n.Layout();}
+        var samples=new Samples(name);
+        string actual="";
+        for(int i=-4;i<50;++i)
+        {
+            var tail=i%2==0?"x":"y";
+            if(afterSwitch)
+            {
+                box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);n.Layout();
+                box.SetMarkdownRenderMode(MarkdownRenderModes.Off);n.Layout();
+            }
+            else
+            {
+                box.Document.Replace(changeUrl?head.Length-1:box.Document.TextLength-1,1,tail);
+                n.Layout();
+            }
+            Require(!Semantic(n).HasCurrentSnapshot,"invalidated before "+name);
+            var p=Over(n,at);
+            samples.Measure(i,()=>{actual=RoutedLink(n,p,hover);n.Layout();});
+            Require((actual.Length>0)==expected && (!changeUrl || actual.EndsWith(tail)),"hit "+name+" "+actual);
+        }
+        samples.Print();
+    }
+
+    private static Dictionary<string,string> Facts499(AppController c)
+    {
+        var facts=new Dictionary<string,string>();
+        foreach(string tail in new[] {"- text","- ","- 中文","1. first","2) next","* abc","+ plus",
+            "- [ ] task","2026 title","-no","--","---","- one\n  - inner","> - quote","- > quote",
+            "    - code","~~~\n- fenced","\\- escaped","[ref]: http://example.org\n\n- [ref]",
+            "sentence\n- second","- abc\r\n- after","- one\n    1. one","   - leading","- "+new string('x',511),"- "+new string('x',510),"- "+new string('字',400),"- x\r- y","- x\r\n- z","<pre>\n\n- h","- x\n\n    - code","~~~\n\n- fence","- x\n  wrapped\n- y"})
+        {
+            string source=Intro(Rich)[..9000]+"\n\n"+tail;
+            using var n=new Note499(c,source,MarkdownRenderModes.Off);
+            n.Edit(source.Length);
+            var b=n.Box;
+            Require(RoutedEnter(n),"check Enter");
+            n.Layout();
+            facts["enter."+facts.Count]=b.Text[9000..]+"@"+b.CaretOffset;
+            b.Undo();n.Layout();
+            Require(b.Text==source,"Enter undo "+tail);
+        }
+        foreach(string head in new[]{Url,"http://example.com/a","abc "+Url+" xyz","\x60"+Url+"\x60","~~~\n"+Url+"\n~~~",
+            "    "+Url,"["+Url+"](http://example.org)","<"+Url+">","\\"+Url,"**"+Url+"**",
+            "> "+Url,"- "+Url,"text here "+Url+" extra","other\n\n"+Url,"\u3000"+Url,
+            Url+".","first\n\n"+Url+"?k=a&v=2",Url+" "+Url,"[ref]: "+Url, Url+"#hash", Url+"?key=value", Url+".txt", "http://a.b", Url+"/_a", Url+"/%20", "first\n\n"+Url, Url+"\nnot blank"})
+        {
+            var source=head+"\n\n"+Intro(Rich)[..9000];
+            using var n=new Note499(c,source,MarkdownRenderModes.Off);
+            n.Edit(0);
+            var b=n.Box;
+            var at=Math.Max(2,head.IndexOf("example.",StringComparison.Ordinal));
+            foreach(int offset in new[]{at,0})
+            {
+                var p=Over(n,offset);
+                string first=DirectLink(n,p,true), second=DirectLink(n,p,false);
+                Require(first==second,"hover/click disagree");
+                facts["url."+facts.Count]=first;
+            }
+            b.Document.Insert(0,"~~~\n"); n.Layout();
+            facts["urlFence."+facts.Count]=DirectLink(n,Over(n,at+4),false);
+            b.Undo(); n.Layout();
+            facts["urlUndo."+facts.Count]=DirectLink(n,Over(n,at),true);
+        }
+        return facts;
+    }
+
+    private static void GateChecks(AppController c)
+    {
+        using(var n=new Note499(c,Url+"\n\n"+Intro(Rich),MarkdownRenderModes.Off))
+        {
+            var p=Over(n,10);
+            Require(n.Box.IsPreviewMode,"initial preview");
+            Require(RoutedLink(n,p,true).EndsWith("/test"),"preview hover");
+            Require(RoutedLink(n,p,false).EndsWith("/test"),"preview click");
+            n.Edit(0); p=Over(n,10);
+            Require(RoutedLink(n,p,true,false)=="" && RoutedLink(n,p,false,false)=="","no ctrl");
+            Require(RoutedLink(n,p,true,true).EndsWith("/test"),"edit ctrl hover");
+            Require(RoutedLink(n,p,false,true).EndsWith("/test"),"edit ctrl click");
+            n.Box.Document.Replace(Url.Length-1,1,"v"); n.Layout();
+            Require(RoutedLink(n,Over(n,10),false).EndsWith("/tesv"),"edited click");
+            n.Box.Undo();n.Layout();
+            Require(RoutedLink(n,Over(n,10),false).EndsWith("/test"),"undo URL");
+            n.Box.SetMarkdownRenderMode(MarkdownRenderModes.Full);n.Layout();
+            n.Box.SetMarkdownRenderMode(MarkdownRenderModes.Off);n.Layout();
+            Require(RoutedLink(n,Over(n,10),true).EndsWith("/test"),"reopen");
+            Log499("routes=PASS previewBoth editNoControl editCtrlBoth editUndo editSwitch");
+        }
+        string prefix="\x60link "+Url+"\n"+Fill499("some text\n",5600)+"more words";
+        using(var n=new Note499(c,prefix+"x\n\n"+Intro()[..5000],MarkdownRenderModes.Off))
+        {
+            n.Edit(0);
+            Require(RoutedLink(n,Over(n,15),true).Contains("example.com/test"),"open first");
+            n.Box.Document.Replace(prefix.Length,1,"\x60");n.Layout();
+            string hover=RoutedLink(n,Over(n,15),true),click=RoutedLink(n,Over(n,15),false);
+            Require(hover=="" && click=="" && MarkdownSemanticSnapshot.Parse(n.Box.Text).Links.Count==0,"code blocks link");
+            n.Box.Undo();n.Edit(0);n.Box.ScrollToLine(1);n.Layout();
+            Require(RoutedLink(n,Over(n,15),true).Contains("example.com/test"),"restore");
+            Log499("remote=PASS start:true hover:false click:false undo:true");
+        }
+        foreach(var mode in new[]{MarkdownRenderModes.Basic,MarkdownRenderModes.Full})
+        {
+            using var n=new Note499(c,"- current item\n\n"+Intro()[..10000],mode);
+            n.Edit(14);
+            Require(RoutedEnter(n),"rendered Enter");
+            n.Layout();
+            Require(n.Box.Document.GetText(n.Box.CaretOffset-2,2)=="- ","rendered list continuation");
+            Require(n.Box.Undo(),"rendered undo");
+            n.Layout();
+            Require(Semantic(n).HasCurrentSnapshot,"tracked");
+            Log499($"rendered={mode} EnterUndo=PASS");
+        }
+        foreach(var head in new[]{"http://example.org/"+new string('a',180),
+                 "https://example.org/"+new string('x',470)})
+        {
+            using var n=new Note499(c,head+"\n\n"+Intro(),MarkdownRenderModes.Off);
+            n.Edit(0);
+            int position=head.Length-14;
+            Require(RoutedLink(n,Over(n,position),true).Length>0,"wrapped long token");
+            Require(RoutedLink(n,Over(n,position),false).Length>0,"wrapped long click");
+        }
+        Log499("wrapped=PASS lookBehindLimit fallbackOrResolve");
+    }
+
+    private static int RunOffSafe(string variant,string trial)
+    {
+        CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        tag499=variant;trial499=trial;
+        if(!File.Exists(Path.Combine(AppContext.BaseDirectory,".owned499")))throw new Exception("fresh fixture only");
+        using var c=new AppController();
+        Log499($"os={Environment.OSVersion} dotnet={Environment.Version} plain={Intro().Length} rich={Intro(Rich).Length}");
+        if(trial=="control")
+        {
+            var facts=Facts499(c);
+            Log499("facts="+facts.Count);
+            File.WriteAllText("control.json",System.Text.Json.JsonSerializer.Serialize(facts));
+            GateChecks(c);
+        }
+        else
+        {
+            Enter499(c,"ordinary",Intro()+"words",false);
+            Enter499(c,"short",Intro()+"- item one\n- item two",true);
+            Enter499(c,"oneList",string.Concat(Enumerable.Repeat("- entry\n",12000))+"- item two",true);
+            Enter499(c,"mixed",Intro(Rich)+"- item one\n- item two",true);
+            Enter499(c,"closedFence","~~~\ncode\n~~~\n\n"+Intro(Rich)+"- item one\n- item two",true);
+            foreach(bool preview in new[]{false,true})foreach(bool hover in new[]{true,false})
+                NewLink499(c,preview,hover);
+            Link499(c,"edit.hover.remote",Url,10,false,true,true);
+            Link499(c,"edit.click.local",Url,10,false,false,true,true);
+            Link499(c,"edit.hover.mixed",Url,10,false,true,true,paragraph:Rich);
+            Link499(c,"preview.hover.switch",Url,10,true,true,true,afterSwitch:true);
+            Link499(c,"preview.hover.negative","ordinary HTTP text",9,true,true,false);
+            Link499(c,"preview.hover.sameLine","ordinary words "+Url,4,true,true,false);
+            Link499(c,"preview.hover.sameLink","ordinary words "+Url,22,true,true,true);
+            Link499(c,"preview.hover.inline","\x60"+Url+"\x60",10,true,true,false);
+            Link499(c,"preview.click.http","http://example.com/test",9,true,false,true);
+        }
+        Log499($"DONE ctrlThreadState={realCtrl} ctrlOverrides={keyFallback}");
+        return 0;
+    }
+}
