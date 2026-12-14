@@ -60,24 +60,41 @@ internal static class OffSafeProbe
     internal static ModifierKeys? Keys;
     internal static string? Opened,Hovered;
     internal static int Full,Cache,Local,UrlCache,Rejected;
-    internal static void Reset() => Full=Cache=Local=UrlCache=Rejected=0;
+    internal static bool Bypass;
+    internal static double FullMs,GuardMs;
+    internal static void Reset() { Full=Cache=Local=UrlCache=Rejected=0; FullMs=GuardMs=0; }
 }
 '''
     p.write_text(s,encoding='utf-8')
     p=folder/'src/MarkdownSemanticDocument.cs'
     change(p,'            snapshot = _snapshot ??= MarkdownSemanticSnapshot.Parse(_document.Text);',
-        '''            if(!_tracking) { if(_snapshot==null) OffSafeProbe.Full++; else OffSafeProbe.Cache++; }
-            snapshot = _snapshot ??= MarkdownSemanticSnapshot.Parse(_document.Text);''')
+        '''            var timed = !_tracking && _snapshot == null;
+            if(!_tracking) { if(timed) OffSafeProbe.Full++; else OffSafeProbe.Cache++; }
+            var before = System.Diagnostics.Stopwatch.GetTimestamp();
+            snapshot = _snapshot ??= MarkdownSemanticSnapshot.Parse(_document.Text);
+            if(timed)OffSafeProbe.FullMs += System.Diagnostics.Stopwatch.GetElapsedTime(before).TotalMilliseconds;''')
     if tag=='candidate':
         p=folder/'src/MarkdownTextBox.SemanticEditing.cs'
         change(p,'out plan))\n                return true;', 'out plan)) { OffSafeProbe.Local++; return true; }')
+        change(p,'if (_semanticDocument is { HasCurrentSnapshot: false }','if (!OffSafeProbe.Bypass && _semanticDocument is { HasCurrentSnapshot: false }')
+        change(p,'PlainDashItem(text) && IsIsolatedDashTail(Document.Text) &&','PlainDashItem(text) && ProbeDashGuard() &&')
+        change(p,'    private static bool IsIsolatedDashTail(','''    private bool ProbeDashGuard()
+    {
+        var before = System.Diagnostics.Stopwatch.GetTimestamp();
+        bool answer = IsIsolatedDashTail(Document.Text);
+        OffSafeProbe.GuardMs += System.Diagnostics.Stopwatch.GetElapsedTime(before).TotalMilliseconds;
+        return answer;
+    }
+    private static bool IsIsolatedDashTail(''')
         p=folder/'src/MarkdownTextBox.LinkHover.cs'
         change(p,'if (_offOpeningUrl != null) return _offOpeningUrl;',
                'if (_offOpeningUrl != null) { OffSafeProbe.UrlCache++; return _offOpeningUrl; }')
         change(p,'return _offOpeningUrl = single;','OffSafeProbe.Local++; return _offOpeningUrl = single;')
         change(p,'if (!MayContainHttpLink(line) || !MayHitBareHttpToken(line, offset))\n                    return false;',
             '''if (!MayContainHttpLink(line)) return false;
-                if (!MayHitBareHttpToken(line, offset)) { OffSafeProbe.Rejected++; return false; }''')
+                if (!OffSafeProbe.Bypass && !MayHitBareHttpToken(line, offset)) { OffSafeProbe.Rejected++; return false; }''')
+        change(p,"if (!MayContainHttpLink(line)) return false;", "if (!MayContainHttpLink(line)) return false; var started = System.Diagnostics.Stopwatch.GetTimestamp();")
+        change(p,"snapshot = IsolatedOpeningUrl(line);", "if(!OffSafeProbe.Bypass){ snapshot = IsolatedOpeningUrl(line); OffSafeProbe.GuardMs+=System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds; }")
     print('SAFE499 PIN',tag,pin,'probe-only-diff:',git(folder,'diff','--name-only','--','src') or 'none',flush=True)
     output=subprocess.run(['dotnet','build',checks.as_posix(),'-c','Release','-v:q','--nologo'],cwd=folder,
        text=True,encoding='utf-8',errors='replace',stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
@@ -110,6 +127,6 @@ with TemporaryDirectory(prefix='safeoff_') as tmp:
     diff=[k for k in set(basefacts)|set(facts) if facts.get(k)!=basefacts.get(k)]
     print('SAFE499 MATRIX',len(facts),'deltas',diff,flush=True)
     if diff:raise RuntimeError('semantic mismatch')
-    for tag,num in [('base',1),('candidate',1),('candidate',2),('base',2)]:
-        run(temp,builds[tag],tag,'sample'+str(num))
+    for tag,test in [('base','early'),('candidate','early'),('candidate','matched'),('base','matched'),('candidate','paired')]:
+        run(temp,builds[tag],tag,test)
     print('SAFE499 COMPLETE')

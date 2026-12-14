@@ -419,6 +419,98 @@ internal static partial class Program
         Log499("wrapped=PASS lookBehindLimit fallbackOrResolve");
     }
 
+
+    private sealed record Match(double Wall,double Full,double Extra,long Bytes);
+    private static void FallbackPair(AppController c,string name,string source,int where,bool hit)
+    {
+        bool enter=where<0;
+        using var n=new Note499(c,source,MarkdownRenderModes.Off);
+        if(enter)n.Edit(source.Length);
+        else {OffSafeProbe.Preview();n.Layout();}
+        var b=n.Box;
+        var a=new List<Match>();
+        var z=new List<Match>();
+        for(int k=-12;k<100;k++)
+        {
+            for(int pass=0;pass<2;pass++)
+            {
+                bool active=((k+pass)&1)==0;
+                OffSafeProbe.Bypass=!active;
+                if(enter)
+                {
+                    b.CaretOffset=source.Length;
+                    b.Select(source.Length,0);
+                }
+                else b.Document.Replace(b.Document.TextLength-1,1,pass==0?"q":"z");
+                n.Layout();
+                Require(!Semantic(n).HasCurrentSnapshot,"must query again");
+                var p=enter?default:Over(n,where);
+                OffSafeProbe.Reset();
+                var before=GC.GetAllocatedBytesForCurrentThread();
+                long t=Stopwatch.GetTimestamp();
+                bool result=enter?RoutedEnter(n):RoutedLink(n,p,true).Length>0;
+                n.Layout();
+                double ms=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
+                long bytes=GC.GetAllocatedBytesForCurrentThread()-before;
+                Require(result==hit && OffSafeProbe.Full==1 && OffSafeProbe.Local==0,"exact full fallback "+name);
+                if(k>=0)(active?z:a).Add(new Match(ms,OffSafeProbe.FullMs,OffSafeProbe.GuardMs,bytes));
+                if(enter)
+                {
+                    Require(b.Document.GetText(b.CaretOffset-2,2)=="- ","prefix");
+                    Require(b.Undo(),"undo");
+                    n.Layout();
+                    Require(b.Document.TextLength==source.Length,"same length");
+                }
+            }
+        }
+        OffSafeProbe.Bypass=false;
+        void Report(string label,List<Match> rows)
+        {
+            double Q(Func<Match,double> f, double q=.5)=>rows.Select(f).Order().ElementAt((int)Math.Ceiling(rows.Count*q)-1);
+            Log499($"pair={name}.{label} n={rows.Count} p50={Q(x=>x.Wall):F4} p95={Q(x=>x.Wall,.95):F4} p99={Q(x=>x.Wall,.99):F4} getPlusParse={Q(x=>x.Full):F4} guard={Q(x=>x.Extra):F4} bytes={rows.Average(x=>x.Bytes):F1}");
+            Log499("paired="+name+"."+label+" "+string.Join(",",rows.Select(x=>$"{x.Wall:F4}:{x.Full:F4}:{x.Extra:F4}:{x.Bytes}")));
+        }
+        Report("bypass",a);
+        Report("candidate",z);
+    }
+
+    private static void RunFallbackCases(AppController c,string trial)
+    {
+        var fenced="~~~\ncode\n~~~\n\n"+Intro(Rich)+"- item one\n- item two";
+        if(trial=="paired")
+        {
+            FallbackPair(c,"closedFence",fenced,-1,true);
+            FallbackPair(c,"sameLink","ordinary words "+Url+"\n\n"+Intro()+"tail",22,true);
+            FallbackPair(c,"inline","\x60"+Url+"\x60\n\n"+Intro()+"tail",10,false);
+            return;
+        }
+        if(trial=="matched")
+        {
+            // Equal workload on the two products; compilation/GC state may still differ.
+            var plain=Url+"\n\n"+Intro()+"tail";
+            var one=string.Concat(Enumerable.Repeat("- entry\n",12000))+"- item two";
+            for(int k=0;k<80;k++)
+            {
+                var data=(k%4) switch {0=>plain,1=>one,_=>fenced};
+                GC.KeepAlive(MarkdownSemanticSnapshot.Parse(data));
+            }
+            Thread.Sleep(125);
+        }
+        Enter499(c,"closedFence",fenced,true);
+        Link499(c,"preview.hover.sameLink","ordinary words "+Url,22,true,true,true);
+        Link499(c,"preview.hover.inline","\x60"+Url+"\x60",10,true,true,false);
+        if(trial=="matched")
+        {
+            Enter499(c,"short",Intro()+"- item one\n- item two",true);
+            Enter499(c,"oneList",string.Concat(Enumerable.Repeat("- entry\n",12000))+"- item two",true);
+            Enter499(c,"mixed",Intro(Rich)+"- item one\n- item two",true);
+            Link499(c,"preview.hover.sameLine","ordinary words "+Url,4,true,true,false);
+            Link499(c,"edit.hover.remote",Url,10,false,true,true);
+            NewLink499(c,false,true);
+            NewLink499(c,false,false);
+        }
+    }
+
     private static int RunOffSafe(string variant,string trial)
     {
         CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
@@ -427,7 +519,8 @@ internal static partial class Program
         using var c=new AppController();
         Log499($"os={Environment.OSVersion} dotnet={Environment.Version} plain={Intro().Length} rich={Intro(Rich).Length}");
         if(trial=="diagnose"){Diagnose(c);return 0;}
-        if(trial=="control")
+        if(trial is "early" or "matched" or "paired") RunFallbackCases(c,trial);
+        else if(trial=="control")
         {
             Diagnose(c);
             var facts=Facts499(c);
