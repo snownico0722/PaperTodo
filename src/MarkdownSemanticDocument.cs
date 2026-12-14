@@ -1,3 +1,5 @@
+using System.Buffers;
+using System.Diagnostics;
 using ICSharpCode.AvalonEdit.Document;
 
 namespace PaperTodo;
@@ -24,7 +26,7 @@ internal readonly record struct MarkdownSourceChange(
 /// fall back to a full parse only for the few global reference-definition cases it declines.
 /// There is no worker, semaphore, pending queue, stale generation or concurrent publication path.
 /// </summary>
-internal sealed class MarkdownSemanticDocument : IDisposable
+internal sealed partial class MarkdownSemanticDocument : IDisposable
 {
     internal const int FullParseThresholdChars = 8_000;
 
@@ -46,6 +48,7 @@ internal sealed class MarkdownSemanticDocument : IDisposable
     internal void SetTracking(bool enabled)
     {
         if (_disposed || _tracking == enabled) return;
+        ProbeClear();
         _tracking = enabled;
         if (enabled)
         {
@@ -76,7 +79,7 @@ internal sealed class MarkdownSemanticDocument : IDisposable
     {
         if (!_disposed)
         {
-            snapshot = _snapshot ??= MarkdownSemanticSnapshot.Parse(_document.Text);
+            snapshot = _tracking ? (_snapshot ??= MarkdownSemanticSnapshot.Parse(_document.Text)) : ProbeLoad();
             return true;
         }
 
@@ -101,6 +104,7 @@ internal sealed class MarkdownSemanticDocument : IDisposable
 
         if (!_tracking)
         {
+            ProbeOnEdit();
             _snapshot = null;
             return;
         }
@@ -157,6 +161,7 @@ internal sealed class MarkdownSemanticDocument : IDisposable
             return;
         }
 
+        ProbeClear();
         _disposed = true;
         _document.Changed -= RememberChange;
         _singleChange = null;
@@ -164,5 +169,132 @@ internal sealed class MarkdownSemanticDocument : IDisposable
         _snapshotSource = string.Empty;
         _snapshot = MarkdownSemanticSnapshot.Empty;
         SnapshotChanged = null;
+    }
+}
+
+// EXPERIMENT ONLY. A is the PR path with counters; B deliberately stress-tests arbitrary
+// dirty snapshots; C tries a restricted single-line projection, never a global snapshot.
+internal static class Off499Probe
+{
+    internal static char Mode = 'A';
+    internal static int Full, Local, Cached, Project, Window, Reject, Fallback, ProjectCached;
+    internal static double Materialize, Parse, Ast, Splice, Scan;
+    internal static void Reset()
+    {
+        Full = Local = Cached = Project = Window = Reject = Fallback = ProjectCached = 0;
+        Materialize = Parse = Ast = Splice = Scan = 0;
+    }
+    internal static long Start() => Stopwatch.GetTimestamp();
+    internal static double Elapsed(long t) => Stopwatch.GetElapsedTime(t).TotalMilliseconds;
+    internal static string Read(TextDocument doc)
+    {
+        var t = Start();
+        var text = doc.Text;
+        Materialize += Elapsed(t);
+        return text;
+    }
+}
+
+internal sealed partial class MarkdownSemanticDocument
+{
+    private string? _probeText;
+    private MarkdownSemanticSnapshot? _probeOld;
+    private int _probeChanges;
+    private int _probeLine = -1;
+    private bool _probeList;
+    private MarkdownSemanticSnapshot? _projection;
+    internal int RetainedChars => _probeText?.Length ?? 0;
+    internal MarkdownSemanticSnapshot? ProbeResult => _snapshot;
+    internal MarkdownSemanticSnapshot? Projection => _projection;
+    private void ProbeClear()
+    {
+        _probeLine = -1;
+        _projection = null;
+        _probeOld = null;
+        _probeText = null;
+        _probeChanges = 0;
+    }
+
+    private void ProbeOnEdit()
+    {
+        _projection = null;
+        _probeLine = -1;
+        if (Off499Probe.Mode != 'B' || _probeText == null ||
+            ++_probeChanges > 32 || Math.Abs(_document.TextLength - _probeText.Length) > 512)
+        {
+            ProbeClear();
+            return;
+        }
+        _probeOld ??= _snapshot;
+    }
+
+    private MarkdownSemanticSnapshot ProbeLoad()
+    {
+        if (_snapshot != null)
+        {
+            Off499Probe.Cached++;
+            return _snapshot;
+        }
+        var source = Off499Probe.Read(_document);
+        var t = Off499Probe.Start();
+        if (Off499Probe.Mode == 'B' && _probeOld != null && _probeText != null &&
+            source.Length >= FullParseThresholdChars &&
+            MarkdownSemanticSnapshot.TryParseIncrementalLocal(_probeText, _probeOld, source,
+                out var next, out var window))
+        {
+            _snapshot = next;
+            Off499Probe.Window += window.NewEnd - window.NewStart;
+            Off499Probe.Local++;
+        }
+        else
+        {
+            if (_probeOld != null) Off499Probe.Fallback++;
+            _snapshot = MarkdownSemanticSnapshot.Parse(source);
+            Off499Probe.Full++;
+        }
+        Off499Probe.Parse += Off499Probe.Elapsed(t);
+        ProbeClear();
+        if (Off499Probe.Mode == 'B' && source.Length is >= FullParseThresholdChars and <= 100000)
+            _probeText = source;
+        return _snapshot;
+    }
+
+    // Deliberately small, reject complex Markdown anywhere. Use Markdig + the regular
+    // list plan / URL rules, not a second parser. Never use this snapshot on another line.
+    private static readonly SearchValues<char> Risk = SearchValues.Create(
+        "\x60~<>\\[]*_#|=!\t\u0000");
+    internal bool TryProjection(DocumentLine line, bool list, out MarkdownSemanticSnapshot projection)
+    {
+        projection = null!;
+        if (_disposed || _tracking || _snapshot != null || Off499Probe.Mode != 'C' ||
+            _document.TextLength < FullParseThresholdChars || line.Length is < 3 or > 512)
+            return false;
+        if (_probeList == list && _probeLine == line.Offset && _projection != null)
+        {
+            Off499Probe.ProjectCached++;
+            projection = _projection;
+            return true;
+        }
+
+        var text = Off499Probe.Read(_document);
+        var t = Off499Probe.Start();
+        var span = text.AsSpan(line.Offset, line.Length);
+        bool possible = list
+            ? line.EndOffset == text.Length && span.StartsWith("- ") && char.IsLetterOrDigit(span[2])
+            : !char.IsWhiteSpace(span[0]) && (line.PreviousLine?.Length ?? 0) == 0 &&
+              (line.NextLine?.Length ?? 0) == 0;
+        possible = possible && !text.AsSpan().ContainsAny(Risk);
+        Off499Probe.Scan += Off499Probe.Elapsed(t);
+        if (!possible) return false;
+
+        t = Off499Probe.Start();
+        var one = MarkdownSemanticSnapshot.Parse(span.ToString());
+        Off499Probe.Parse += Off499Probe.Elapsed(t);
+        _projection = projection = one;
+        _probeLine = line.Offset;
+        _probeList = list;
+        Off499Probe.Project++;
+        Off499Probe.Window += span.Length;
+        return true;
     }
 }

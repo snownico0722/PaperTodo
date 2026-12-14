@@ -15,6 +15,7 @@ internal static partial class Program
             return clipboardResult;
 
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        if (args is ["--off-latency"]) return RunOffLatency();
         if (args is ["--benchmark"])
         {
             RunMarkdownBenchmark();

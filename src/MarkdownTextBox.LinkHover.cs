@@ -44,9 +44,26 @@ public sealed partial class MarkdownTextBox
                 !MayContainHttpLink(Document.GetLineByOffset(offset)))
                 return false;
 
-            if (!TryGetCurrentSemanticSnapshot(out var snapshot) ||
-                !TryResolveLinkAtVisualOffset(snapshot, offset, out var link) ||
-                (off && !IsLiteralBareHttpLink(link)))
+            MarkdownSemanticLink link;
+            if (off && Off499Probe.Mode == 'C' && !_semanticDocument.HasCurrentSnapshot)
+            {
+                var line = Document.GetLineByOffset(offset);
+                if (OutsideToken(line, offset))
+                {
+                    Off499Probe.Reject++;
+                    return false;
+                }
+                if (_semanticDocument.TryProjection(line, false, out var one))
+                {
+                    if (!TryResolveLinkAtVisualOffset(one, offset - line.Offset, out var local)) return false;
+                    link = MarkdownSemanticSnapshot.ShiftLink(local, line.Offset);
+                }
+                else if (!TryGetCurrentSemanticSnapshot(out var full) ||
+                         !TryResolveLinkAtVisualOffset(full, offset, out link)) return false;
+            }
+            else if (!TryGetCurrentSemanticSnapshot(out var snapshot) ||
+                     !TryResolveLinkAtVisualOffset(snapshot, offset, out link)) return false;
+            if (off && !IsLiteralBareHttpLink(link))
             {
                 return false;
             }
@@ -64,6 +81,20 @@ public sealed partial class MarkdownTextBox
         {
             return false;
         }
+    }
+
+    // Bare links stop at whitespace. Include offset-1 as well as offset; never
+    // conclude "absent" if more than 128 characters would have to be scanned.
+    private bool OutsideToken(DocumentLine line, int offset)
+    {
+        var i = offset;
+        var floor = Math.Max(line.Offset, offset - 128);
+        for (; i >= floor; --i)
+        {
+            if (i < offset && char.IsWhiteSpace(Document.GetCharAt(i))) return true;
+            if (HasHttpSchemeAt(Document, i, line.EndOffset)) return false;
+        }
+        return floor == line.Offset;
     }
 
     private static readonly char[] HttpInitials = ['h', 'H'];

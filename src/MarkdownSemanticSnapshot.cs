@@ -307,7 +307,9 @@ internal sealed partial class MarkdownSemanticSnapshot
         var lineStarts = BuildLineStarts(source);
         var spans = new List<MarkdownSemanticSpan>();
         var links = new List<MarkdownSemanticLink>();
+        var t499 = Off499Probe.Start();
         var document = Markdown.Parse(source, Pipeline);
+        Off499Probe.Ast += Off499Probe.Elapsed(t499);
         var hasReferenceDefinitions =
             document.GetLinkReferenceDefinitions(false).Links.Count != 0;
 

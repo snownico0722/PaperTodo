@@ -108,6 +108,9 @@ public sealed partial class MarkdownTextBox
             if (content.IsEmpty || content[0] is not ('-' or '+' or '*' or '>' or >= '0' and <= '9'))
                 return false;
         }
+        if (Off499Probe.Mode == 'C' && MarkdownRenderMode == MarkdownRenderModes.Off &&
+            _semanticDocument != null && _semanticDocument.TryProjection(line, true, out var one))
+            return MarkdownListEditing.TryBuildContinuationPlan(text, 0, one, out plan);
         return TryGetCurrentSemanticSnapshot(out var snapshot) &&
             MarkdownListEditing.TryBuildContinuationPlan(
                 text,

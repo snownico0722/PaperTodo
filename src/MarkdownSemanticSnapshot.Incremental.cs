@@ -115,6 +115,7 @@ internal sealed partial class MarkdownSemanticSnapshot
             return true;
         }
 
+        var t499 = Off499Probe.Start();
         var spans = SpliceSpans(
             oldSnapshot._spans,
             local._spans,
@@ -145,6 +146,7 @@ internal sealed partial class MarkdownSemanticSnapshot
             BuildSpanLineIndex(newSource, lineStarts, spans),
             BuildLinkLineIndex(newSource, lineStarts, links),
             oldSnapshot._hasReferenceDefinitions);
+        Off499Probe.Splice += Off499Probe.Elapsed(t499);
         window = new MarkdownSemanticIncrementalWindow(oldStart, oldEnd, newStart, newEnd);
         return true;
     }
