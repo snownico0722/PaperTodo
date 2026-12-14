@@ -9,7 +9,7 @@ checks=Path('tests/PaperTodo.MarkdownEditingChecks')
 vendor=Path('vendor/wpf-notifyicon')
 exe='PaperTodo.MarkdownEditingChecks.exe'
 base='0a6d7f656870781ea39953ca52704edf72edf396'
-candidate='a560dc9fc63bd5a7ec2e03320a0f73a2c728ade5'
+candidate='170b2e2f0d7cf225dbcb59a771d56a002e935e61'
 def git(folder,*args):
     return subprocess.check_output(['git','-C',str(folder),*args],encoding='utf-8').strip()
 
@@ -100,6 +100,11 @@ def run(temp,build,tag,job):
 with TemporaryDirectory(prefix='safeoff_') as tmp:
     temp=Path(tmp)
     builds={tag:stage(temp,tag,sha) for tag,sha in [('base',base),('candidate',candidate)]}
+    if '--diagnose' in sys.argv:
+        for key,build in builds.items():
+            try:run(temp,build,key,'diagnose')
+            except Exception as exc:print('SAFE499 DIAGNOSE',key,exc)
+        sys.exit(1)
     basefacts=run(temp,builds['base'],'base','control')
     facts=run(temp,builds['candidate'],'candidate','control')
     diff=[k for k in set(basefacts)|set(facts) if facts.get(k)!=basefacts.get(k)]

@@ -44,38 +44,52 @@ internal static partial class Program
         var box = editor.Box;
         box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
 
+        var window = new Window
+        {
+            Content = box, Width = 800, Height = 600, ShowActivated = false, ShowInTaskbar = false
+        };
+
         string Hit(int offset)
         {
             Pump();
-            FirstLineWidth(box);
+            window.UpdateLayout();
             var view = box.TextArea.TextView;
+            view.EnsureVisualLines();
             var segment = new TextSegment { StartOffset = offset, Length = 2 };
             var rect = BackgroundGeometryBuilder.GetRectsForSegment(view, segment, true).First();
             var p = new Point(rect.X + rect.Width / 2, rect.Y + rect.Height / 2);
+            Require(box.TryGetCharacterIndexFromPoint(view.TranslatePoint(p, box), out var index) &&
+                index >= offset && index <= offset + 2, $"target {offset} mapped to {index}");
             var hover = box.TryGetOpenableLinkFromTextViewPointFast(p, out var fromHover);
             var click = box.TryGetOpenableLinkFromTextViewPoint(p, out var fromClick);
             Require(hover == click && fromHover == fromClick, "hover and click agree");
             return hover ? fromHover : "";
         }
 
-        Require(Hit(10).EndsWith("/test") && !editor.HasSnapshot, "isolated first URL");
-        box.Document.Replace(url.Length - 1, 1, "x");
-        Require(Hit(10).EndsWith("/tesx"), "no previous URL after editing");
-        box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);
-        box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
-        Require(Hit(10).EndsWith("/tesx"), "mode switch");
-        box.Text = "ordinary word " + url + "\n\n" + body;
-        Require(Hit(3) == "" && !editor.HasSnapshot, "another word is not a URL");
-        Require(Hit(24).EndsWith("/test"), "actual link on the same line");
+        try
+        {
+            window.Show();
+            Require(Hit(10).EndsWith("/test") && !editor.HasSnapshot, "isolated first URL");
+            box.Document.Replace(url.Length - 1, 1, "x");
+            Require(Hit(10).EndsWith("/tesx"), "no previous URL after editing");
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+            Require(Hit(10).EndsWith("/tesx"), "mode switch");
+            box.Text = "ordinary word " + url + "\n\n" + body;
+            Require(Hit(3) == "" && !editor.HasSnapshot, "another word is not a URL");
+            var sameLine = Hit(24);
+            Require(sameLine.EndsWith("/test"), $"actual link on the same line: {sameLine}, full={editor.HasSnapshot}");
 
-        var prefix = "`link " + url + "\n" + string.Concat(Enumerable.Repeat("same paragraph\n", 400));
-        box.Text = prefix + "x\n\n" + body;
-        Require(Hit(15).EndsWith("/test"), "unpaired backtick");
-        box.Document.Replace(prefix.Length, 1, "`");
-        Equal("", Hit(15), "a remote closing backtick hides the link");
-        Require(box.Undo(), "undo remote change");
-        box.CaretOffset = 0;
-        box.ScrollToLine(1);
-        Require(Hit(15).EndsWith("/test"), "link restored after undo");
+            var prefix = "`link " + url + "\n" + string.Concat(Enumerable.Repeat("same paragraph\n", 400));
+            box.Text = prefix + "x\n\n" + body;
+            Require(Hit(15).EndsWith("/test"), "unpaired backtick");
+            box.Document.Replace(prefix.Length, 1, "`");
+            Equal("", Hit(15), "a remote closing backtick hides the link");
+            Require(box.Undo(), "undo remote change");
+            box.CaretOffset = 0;
+            box.ScrollToLine(1);
+            Require(Hit(15).EndsWith("/test"), "link restored after undo");
+        }
+        finally { window.Close(); }
     }
 }

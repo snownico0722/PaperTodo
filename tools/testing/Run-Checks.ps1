@@ -84,6 +84,10 @@ finally { Pop-Location }
 
 $results | Format-Table -AutoSize | Out-Host
 $failed = @($results | Where-Object { -not $_.Passed }).Count
+if ($failed -and $Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'experiment/pr499-off-safe-measure' -and !$Project.Count) {
+    # Preserve all failures; collect only coordinate evidence and never time a failed build.
+    python -X utf8 -u "$PSScriptRoot/OffSafe.py" --diagnose
+}
 if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
 Write-Host "All $($results.Count) selected check groups passed."
 if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'experiment/pr499-off-safe-measure' -and !$Project.Count) {

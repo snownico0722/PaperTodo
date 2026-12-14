@@ -307,6 +307,61 @@ internal static partial class Program
         return facts;
     }
 
+    private static void ComparePoint(MarkdownTextBox box, Action layout, string surface)
+    {
+        var view=box.TextArea.TextView;
+        var semantic=(MarkdownSemanticDocument)Member499(box,"_semanticDocument");
+        Point At(int offset)
+        {
+            layout();
+            var segment=new TextSegment { StartOffset=offset, Length=2 };
+            var r=BackgroundGeometryBuilder.GetRectsForSegment(view,segment,true).First();
+            return new Point(r.X+r.Width/2,r.Y+r.Height/2);
+        }
+        bool Hit(int offset)
+        {
+            var p=At(offset);
+            box.TryGetOpenableLinkFromTextViewPointFast(p,out _);
+            return box.TryGetOpenableLinkFromTextViewPoint(p,out _);
+        }
+        Hit(10);
+        box.Document.Replace(Url.Length-1,1,"x"); Hit(10);
+        box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);
+        box.SetMarkdownRenderMode(MarkdownRenderModes.Off); Hit(10);
+        box.Text="ordinary word "+Url+"\n\n"+string.Concat(Enumerable.Repeat("paragraph\n\n",900));
+        bool word=Hit(3);
+        var point=At(24);
+        var rect=BackgroundGeometryBuilder.GetRectsForSegment(view,
+            new TextSegment { StartOffset=24,Length=2 },true).First();
+        bool mapped=box.TryGetCharacterIndexFromPoint(view.TranslatePoint(point,box),out int actual);
+        var line=box.Document.GetLineByOffset(Math.Clamp(actual,0,box.Document.TextLength));
+        bool had=semantic.HasCurrentSnapshot;
+        OffSafeProbe.Reset();
+        bool first=box.TryGetOpenableLinkFromTextViewPointFast(point,out var fromHover);
+        bool next=box.TryGetOpenableLinkFromTextViewPoint(point,out var fromClick);
+        int queries=OffSafeProbe.Full,rejections=OffSafeProbe.Rejected;
+        Require(semantic.TryGetCurrent(out var full),"prime full");
+        bool forced=box.TryGetOpenableLinkFromTextViewPoint(point,out var fromFull);
+        var expected=MarkdownSemanticSnapshot.Parse(box.Text).Links.First();
+        Log499($"point={surface} source=ordinary_word_+url target=24 rect={rect} p={point} mapped={mapped} offset={actual} line={line.LineNumber}:{line.Offset}+{line.Length} expected={expected.Start}+{expected.Length} word={word} had={had} first={first}:{fromHover} next={next}:{fromClick} forced={forced}:{fromFull} snapshot={full.Links.Count} full={queries} rejects={rejections}");
+        if(surface!="detached")Require(!word&&first&&next&&forced&&fromClick==fromFull,"visible link consistency: "+surface);
+    }
+
+    private static void Diagnose(AppController c)
+    {
+        string source=Url+"\n\n"+string.Concat(Enumerable.Repeat("paragraph\n\n",900));
+        using(var detached=new Editor(source))
+        {
+            var box=detached.Box; box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+            ComparePoint(box,()=>{Pump();FirstLineWidth(box);},"detached");
+        }
+        using(var n=new Note499(c,source,MarkdownRenderModes.Off))
+        {
+            n.Edit(0);
+            ComparePoint(n.Box,n.Layout,"paper");
+        }
+    }
+
     private static void GateChecks(AppController c)
     {
         using(var n=new Note499(c,Url+"\n\n"+Intro(Rich),MarkdownRenderModes.Off))
@@ -371,8 +426,10 @@ internal static partial class Program
         if(!File.Exists(Path.Combine(AppContext.BaseDirectory,".owned499")))throw new Exception("fresh fixture only");
         using var c=new AppController();
         Log499($"os={Environment.OSVersion} dotnet={Environment.Version} plain={Intro().Length} rich={Intro(Rich).Length}");
+        if(trial=="diagnose"){Diagnose(c);return 0;}
         if(trial=="control")
         {
+            Diagnose(c);
             var facts=Facts499(c);
             Log499("facts="+facts.Count);
             File.WriteAllText("control.json",System.Text.Json.JsonSerializer.Serialize(facts));
