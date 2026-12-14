@@ -34,7 +34,14 @@ internal static partial class Program
         internal readonly LineCounter Counter = new();
         internal readonly double Open;
         internal readonly long Bytes;
-        internal int Hits => (int?)typeof(MarkdownTextBox).GetProperty("SafeLocalHits",Instance499)?.GetValue(Box) ?? 0;
+        internal int Hits
+        {
+            get
+            {
+                var presentation=Member499(Member499(Window,"_markdownBodySession"),"_semanticPresentation");
+                return (int?)presentation.GetType().GetProperty("SafeLocalHits",Instance499)?.GetValue(presentation)??0;
+            }
+        }
         internal Note499(AppController c, string source, string mode, bool animation=false)
         {
             Controller=c;
@@ -163,8 +170,10 @@ internal static partial class Program
         if(!File.Exists(Path.Combine(AppContext.BaseDirectory,".owned499")))throw new Exception("fresh fixture only");
         using var c=new AppController();
         Log499("windows="+Environment.OSVersion+" dotnet="+Environment.Version+" fixture="+job);
-        Check499(c);
+        if(job=="check") {Check499(c);Controls499(c);Remote499();}
+        else if(job=="off") Off499(c);
+        else Hot499(c,job);
         Log499($"summary checks={checks499} unstable={unstable499} stale={mismatches499}");
-        return unstable499==0?0:2;
+        return unstable499==0 && (mismatches499==0 || variant is "base" or "phase" or "images")?0:2;
     }
 }
