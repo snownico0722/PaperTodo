@@ -49,6 +49,16 @@ internal static partial class Program
             Require(Hit(10), "a mixed-case literal URL opens after editing the same line");
             Require(!Hit(url.Length + 13), "inline code remains inert");
         });
+        Check("Image presence hints retain the semantic image rules", () =>
+        {
+            foreach (var (text, expected) in new[]
+            {
+                ("", false), ("ordinary note", false), ("api: a false positive", false),
+                ("~~~\n![image](i:123)\n~~~", false), ("![image](i:123)", true),
+                ("  ![image](i: 123)\n", true)
+            })
+                Equal(expected, MarkdownTextBox.HasInternalImageReference(text), "internal image: " + text);
+        });
         Check("Repeated fence rows stay synchronized after deletion and undo", CheckRepeatedFences);
         Check("Full edit refreshes the other end of a multiline span", () => CheckFullEditRedraw(false));
         Check("Full undo clears a reveal beyond the edit window", () => CheckFullEditRedraw(true));

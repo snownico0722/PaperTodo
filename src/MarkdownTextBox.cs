@@ -1394,8 +1394,14 @@ public sealed partial class MarkdownTextBox : TextEditor
         }
     }
 
-    private static bool HasInternalImageReference(string? text)
+    internal static bool HasInternalImageReference(string? text)
     {
+        // Every internal reference has this literal prefix. A hit is not proof:
+        // retain the original parser and its code-fence exclusions.
+        if (string.IsNullOrEmpty(text) ||
+            !text.Contains(MarkdownImageReferences.UriPrefix, StringComparison.Ordinal))
+            return false;
+
         foreach (var _ in MarkdownImageReferences.Enumerate(text))
         {
             return true;
