@@ -25,6 +25,8 @@ internal static partial class Program
         Check("Line spacing changes wrapped note lines in both modes", CheckNoteLineSpacing);
         Check("All note spacing levels render the installed regular and bold files", CheckCustomFontSpacing);
         Check("Off defers semantics and repeated mode switches preserve editing state", CheckRenderModes);
+        Check("Off list Enter agrees with full Markdig at the document tail", CheckOffListTail);
+        Check("Off link hit testing respects token, mode and remote code boundaries", CheckOffLinkDemand);
         Check("Off still resolves literal links, excluding code", () =>
         {
             const string plain = "ordinary HTTP text";
