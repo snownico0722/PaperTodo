@@ -40,9 +40,12 @@ public sealed partial class MarkdownTextBox
 
             var offset = Math.Clamp(characterIndex, 0, Document.TextLength);
             var off = MarkdownRenderMode == MarkdownRenderModes.Off;
-            if (off && !_semanticDocument.HasCurrentSnapshot &&
-                !MayContainHttpLink(Document.GetLineByOffset(offset)))
-                return false;
+            if (off && !_semanticDocument.HasCurrentSnapshot)
+            {
+                var line = Document.GetLineByOffset(offset);
+                if (!MayContainHttpLink(line) || !MayHitBareHttpToken(line, offset))
+                    return false;
+            }
 
             if (!TryGetCurrentSemanticSnapshot(out var snapshot) ||
                 !TryResolveLinkAtVisualOffset(snapshot, offset, out var link) ||
@@ -85,6 +88,20 @@ public sealed partial class MarkdownTextBox
 
         _lastLineWithoutHttpScheme = line;
         return false;
+    }
+
+    // CollectBareHttpLinks stops at whitespace. Include offset and offset - 1,
+    // just like TryResolveLinkAtVisualOffset. A long token is unknown, not a miss.
+    private bool MayHitBareHttpToken(DocumentLine line, int offset)
+    {
+        const int lookBehind = 128;
+        var first = Math.Max(line.Offset, offset - lookBehind);
+        for (var i = offset; i >= first; i--)
+        {
+            if (i < offset && char.IsWhiteSpace(Document.GetCharAt(i))) return false;
+            if (HasHttpSchemeAt(Document, i, line.EndOffset)) return true;
+        }
+        return first > line.Offset;
     }
 
     private static bool HasHttpSchemeAt(TextDocument document, int start, int end)
