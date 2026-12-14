@@ -21,6 +21,7 @@ public sealed partial class MarkdownTextBox
         }
 
         _lastLineWithoutHttpScheme = null;
+        _offOpeningUrl = null;
         _semanticDocument = semanticDocument;
         if (_semanticDocument != null)
         {
@@ -31,6 +32,7 @@ public sealed partial class MarkdownTextBox
 
     private void UpdateSemanticMode()
     {
+        _offOpeningUrl = null;
         if (_semanticDocument == null) return;
         var enabled = MarkdownRenderMode != MarkdownRenderModes.Off;
         _semanticDocument.SetTracking(enabled);
@@ -104,6 +106,7 @@ public sealed partial class MarkdownTextBox
     private void OnSemanticDocumentChanged(object? sender, DocumentChangeEventArgs e)
     {
         _lastLineWithoutHttpScheme = null;
+        _offOpeningUrl = null;
         if (_hadInternalImageReferences || e.InsertedText.TextLength <= 0)
         {
             return;

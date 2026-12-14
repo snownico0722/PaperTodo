@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Windows;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Rendering;
@@ -40,14 +41,17 @@ public sealed partial class MarkdownTextBox
 
             var offset = Math.Clamp(characterIndex, 0, Document.TextLength);
             var off = MarkdownRenderMode == MarkdownRenderModes.Off;
+            MarkdownSemanticSnapshot? snapshot = null;
             if (off && !_semanticDocument.HasCurrentSnapshot)
             {
                 var line = Document.GetLineByOffset(offset);
                 if (!MayContainHttpLink(line) || !MayHitBareHttpToken(line, offset))
                     return false;
+
+                snapshot = IsolatedOpeningUrl(line);
             }
 
-            if (!TryGetCurrentSemanticSnapshot(out var snapshot) ||
+            if ((snapshot == null && !TryGetCurrentSemanticSnapshot(out snapshot)) ||
                 !TryResolveLinkAtVisualOffset(snapshot, offset, out var link) ||
                 (off && !IsLiteralBareHttpLink(link)))
             {
@@ -67,6 +71,33 @@ public sealed partial class MarkdownTextBox
         {
             return false;
         }
+    }
+
+    private static readonly SearchValues<char> SimpleUrlCharacters =
+        SearchValues.Create("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:/.-");
+    private MarkdownSemanticSnapshot? _offOpeningUrl;
+
+    // At BOF there is no preceding container or offset translation. A completely
+    // blank next row ends the paragraph, and these characters cannot open code,
+    // HTML, escapes, a link label or a reference. Demand one exact Markdig-derived
+    // bare link; retain only this small first-row result until text or mode changes.
+    private MarkdownSemanticSnapshot? IsolatedOpeningUrl(DocumentLine line)
+    {
+        if (line.Offset != 0 || line.Length is < 8 or > 512 ||
+            line.NextLine is not { Length: 0 } ||
+            Document.TextLength < MarkdownSemanticDocument.FullParseThresholdChars)
+            return null;
+        if (_offOpeningUrl != null) return _offOpeningUrl;
+        if (!HasHttpSchemeAt(Document, 0, line.EndOffset)) return null;
+
+        var source = Document.GetText(line);
+        if (source.AsSpan().ContainsAnyExcept(SimpleUrlCharacters)) return null;
+        var single = MarkdownSemanticSnapshot.Parse(source);
+        if (single.Links.Count != 1) return null;
+        var link = single.Links[0];
+        if (!link.IsAuto || link.Start != 0 || link.Length != source.Length)
+            return null;
+        return _offOpeningUrl = single;
     }
 
     private static readonly char[] HttpInitials = ['h', 'H'];
