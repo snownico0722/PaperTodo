@@ -17,15 +17,16 @@ internal static partial class Program
         {
             foreach (var mode in new[] { MarkdownRenderModes.Off, MarkdownRenderModes.Basic, MarkdownRenderModes.Full })
             {
-                Run(mode, 8000, 12); // warm up
+                Run(mode, 8000, 12, report: false); // warm up
                 foreach (var size in new[] { 1000, 8000, 50000, 100000, 300000, 1000000 })
-                    Run(mode, size, 100);
+                    Run(mode, size, 100, report: true);
             }
         }
         finally { window.Close(); }
 
-        void Run(string mode, int size, int samples)
+        void Run(string mode, int size, int samples, bool report)
         {
+            Require(samples > 0 && samples % 2 == 0, "benchmark needs insertion/deletion pairs");
             var text = string.Concat(Enumerable.Repeat(paragraph, size / paragraph.Length + 1))[..size];
             var start = Stopwatch.GetTimestamp();
             var box = new MarkdownTextBox { Text = text, WordWrap = true };
@@ -83,9 +84,10 @@ internal static partial class Program
             Layout();
             var toggle = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
             Array.Sort(times);
-            if (samples == 100)
+            double Quantile(double p) => times[(int)Math.Ceiling(samples * p) - 1];
+            if (report)
                 Console.WriteLine(FormattableString.Invariant(
-                    $"MDPERF {mode} {size} open={open:F3} p50={times[49]:F3} p95={times[94]:F3} p99={times[98]:F3} bytes={bytes / samples} publications={edits} visible={visible} lines={lines} caret={caret:F3} toggle={toggle:F3}"));
+                    $"MDPERF {mode} {size} open={open:F3} p50={Quantile(0.50):F3} p95={Quantile(0.95):F3} p99={Quantile(0.99):F3} bytes={bytes / samples} publications={edits} visible={visible} lines={lines} caret={caret:F3} toggle={toggle:F3}"));
             view.LineTransformers.Remove(counter);
             window.Content = null;
             box.SetSemanticDocument(null);

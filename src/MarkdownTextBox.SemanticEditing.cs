@@ -268,6 +268,8 @@ public sealed partial class MarkdownTextBox
         return true;
     }
 
+    internal event Action<bool>? NoteBackspaceInput;
+
     internal bool TryHandleSemanticBackspace()
     {
         if (_isPreviewMode ||
@@ -294,7 +296,15 @@ public sealed partial class MarkdownTextBox
             return false;
         }
 
-        EditingCommands.Backspace.Execute(null, TextArea);
+        NoteBackspaceInput?.Invoke(true);
+        try
+        {
+            EditingCommands.Backspace.Execute(null, TextArea);
+        }
+        finally
+        {
+            NoteBackspaceInput?.Invoke(false);
+        }
         return true;
     }
 

@@ -4,6 +4,35 @@ using PaperTodo;
 
 internal static partial class Program
 {
+    private static void CheckPlainTyping()
+    {
+        var source = "ordinary text\n\n**bold**\n\n" + string.Concat(Enumerable.Repeat("paragraph\n\n", 900));
+        WithVisibleNote(source, MarkdownRenderModes.Full, (box, verify) =>
+        {
+            box.CaretOffset = 5;
+            Pump();
+            box.TextArea.PerformTextInput("测");
+            Equal(source.Insert(5, "测"), box.Text, "plain insertion");
+            verify("insert");
+            Require(box.TryHandleSemanticBackspace(), "Backspace");
+            Equal(source, box.Text, "Backspace round trip");
+            verify("Backspace");
+
+            // PositionChanged may arrive after TextChanged. The remote strong span
+            // must reflect the final caret even when the edit looked purely local.
+            box.TextArea.PerformTextInput("a");
+            box.CaretOffset = box.Document.GetLineByNumber(3).Offset + 3;
+            verify("caret moved before redraw");
+            box.CaretOffset = 5;
+            Pump();
+            box.TextArea.PerformTextInput("a");
+            box.TextArea.PerformTextInput("b");
+            verify("two edits in one frame");
+            box.TextArea.PerformTextInput("文字");
+            verify("multiple characters");
+        });
+    }
+
     private static void CheckRepeatedFences()
     {
         // Deleting a repeated prefix can move the canonical diff to EOF. Element styles

@@ -22,7 +22,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Settings & Appearance
 
-- **Editing long notes.** With Markdown rendering off, ordinary typing skips Markdown parsing. Basic mode now reformats fewer lines during local edits.
+- **Editing long notes.** With Markdown rendering off, ordinary typing skips Markdown parsing. Basic mode reformats fewer lines during local edits. Full mode can also limit reformatting when typing or backspacing on a plain line. Opening notes without internal images avoids an extra scan for image references when no image prefix is present.
 
 - **Defaults for new users.** The top bar shows New Note and New Todo by default, and notes use Full Markdown rendering. Todo reminders are on by default. Inline bell buttons are hidden by default, and you can set reminders from a todo's context menu. Upgrades from 3.x switch the old Enhanced mode to Full.
 
