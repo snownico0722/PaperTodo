@@ -45,7 +45,7 @@ public sealed partial class MarkdownTextBox
                 return false;
 
             MarkdownSemanticLink link;
-            if (off && Off499Probe.Mode == 'C' && !_semanticDocument.HasCurrentSnapshot)
+            if (off && (Off499Probe.Mode is 'C' or 'D') && !_semanticDocument.HasCurrentSnapshot)
             {
                 var line = Document.GetLineByOffset(offset);
                 if (OutsideToken(line, offset))

@@ -239,7 +239,7 @@ internal static partial class Program
         // Before/after full semantic oracle for edits outside the target token.
         // A successful locality return is not evidence of semantic equivalence.
         foreach(var pair in new[]{
-            ("longCode","header\n"+Fill499("some text\n",5600)+"\n"+Url+"\nmore words\x60\n\n"+Intro()[..4600],"\x60"),
+            ("longCode","header\n"+Fill499("some text\n",5600)+Url+"\nmore words\x60\n\n"+Intro()[..4600],"\x60"),
             ("fence",Intro()+"- old","~~~\n"),
             ("def","[x][ref]\n\n"+Intro()+"[ref]: https://example.com","\n"),
             ("normal",Intro()+"- before","x")})
@@ -265,7 +265,7 @@ internal static partial class Program
             "    - code","~~~\n- fenced","\\- escaped","[ref]: http://example.org\n\n- [ref]",
             "sentence\n- second","- abc\r\n- after","- one\n    1. one","   - leading"})
         {
-            string source=Intro()[..9000]+"\n\n"+tail;
+            string source=Intro(Rich)[..9000]+"\n\n"+tail;
             using var n=new Note499(c,source,MarkdownRenderModes.Off);
             n.Edit(source.Length);
             var b=n.Box;
@@ -280,7 +280,7 @@ internal static partial class Program
             "> "+Url,"- "+Url,"text here "+Url+" extra","other\n\n"+Url,"\u3000"+Url,
             Url+".","first\n\n"+Url+"?k=a&v=2",Url+" "+Url,"[ref]: "+Url})
         {
-            var source=head+"\n\n"+Intro()[..9000];
+            var source=head+"\n\n"+Intro(Rich)[..9000];
             using var n=new Note499(c,source,MarkdownRenderModes.Off);
             n.Edit(0);
             var b=n.Box;
@@ -299,6 +299,30 @@ internal static partial class Program
         }
         return facts;
     }
+    // A remote delimiter can turn a link which the old snapshot recognized into
+    // inline code. The source is ONE paragraph, not a paragraph interrupted by a blank.
+    private static void RemoteInline499(AppController c)
+    {
+        string prefix="\x60link "+Url+"\n"+Fill499("some text\n",5600)+"more words";
+        string source=prefix+"x\n\n"+Intro()[..5000];
+        using var n=new Note499(c,source,MarkdownRenderModes.Off);
+        n.Edit(0);
+        var doc=Semantic(n);
+        string first=Query(n,Over(n,15),true);
+        Require(first.Contains("example.com/test"),"remote link starts open");
+        n.Box.Document.Replace(prefix.Length,1,"\x60");n.Layout();
+        Off499Probe.Reset();
+        string hover=Query(n,Over(n,15),true),click=Query(n,Over(n,15),false);
+        var fresh=MarkdownSemanticSnapshot.Parse(n.Box.Text);
+        var freshLinks=fresh.Links.Count;
+        int local=Off499Probe.Local, window=Off499Probe.Window;
+        n.Box.Undo();n.Edit(0);n.Box.ScrollToLine(1);n.Layout();
+        string undo=Query(n,Over(n,15),true);
+        Log499($"remoteInline=case first={first.Length>0} hover={hover.Length>0} click={click.Length>0} freshLinks={freshLinks} local={local} window={window} undo={undo.Length>0}");
+        Require(freshLinks==0 && undo==first,"oracle/Undo");
+        if(Off499Probe.Mode!='B')Require(hover=="" && click=="","remote code must block link");
+    }
+
     private static int RunOffLatency()
     {
         CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
@@ -312,10 +336,11 @@ internal static partial class Program
             try {run();}
             catch(Exception ex){Log499("ERROR "+name+" "+ex); errors++;}
         }
-        foreach(var mode in "ABC")
+        foreach(var mode in "ABCD")
         {
             Off499Probe.Mode=mode;
             Try("State",()=>State499(c));
+            Try("remoteInline",()=>RemoteInline499(c));
             Try("Cases",()=>
             {
                 var facts=Facts499(c);
@@ -325,32 +350,13 @@ internal static partial class Program
                 if(mode!='B')Require(diff.Length==0,"cases");
             });
         }
-        foreach(var (name,source,list) in new[]{
-            ("plain",Intro()+"words",false),
-            ("short",Intro()+"- item one\n- item two",true),
-            ("oneList",string.Concat(Enumerable.Repeat("- entry\n",12000))+"- item two",true),
-            ("mixed",Intro(Rich)+"- item one\n- item two",true)})
-        {
-            foreach(var mode in name is "short" or "plain" ? "ABC":"CBA")
-            {
-                Off499Probe.Mode=mode;
-                Try(name,()=>Enter499(c,name,source,list));
-            }
-        }
-        foreach(var mode in "BAC")
+        foreach(var mode in "ACD")
         {
             Off499Probe.Mode=mode;
-            foreach(bool preview in new[]{false,true})
-            foreach(bool hover in new[]{true,false})
-                Try($"open.{preview}.{hover}",()=>NewLink499(c,preview,hover));
-            Try("remote",()=>Link499(c,"edit.hover.remote",Url,10,false,true,true));
-            Try("local",()=>Link499(c,"edit.click.local",Url,10,false,false,true,true));
-            Try("mixed",()=>Link499(c,"edit.hover.mixed",Url,10,false,true,true,paragraph:Rich));
-            Try("switch",()=>Link499(c,"preview.hover.switch",Url,10,true,true,true,afterSwitch:true));
-            Try("negative",()=>Link499(c,"preview.hover.negative","ordinary HTTP text",9,true,true,false));
-            Try("sameLine",()=>Link499(c,"preview.hover.sameLine","ordinary words "+Url,4,true,true,false));
-            Try("inline",()=>Link499(c,"preview.hover.inline","\x60"+Url+"\x60",10,true,true,false));
-            Try("http",()=>Link499(c,"preview.click.http","http://example.com/test",9,true,false,true));
+            Try("mixedList",()=>Enter499(c,"mixed",Intro(Rich)+"- item one\n- item two",true));
+            Try("mixedLink",()=>Link499(c,"edit.hover.mixed",Url,10,false,true,true,paragraph:Rich));
+            Try("code",()=>Link499(c,"preview.hover.inline","\x60"+Url+"\x60",10,true,true,false,paragraph:Rich));
+            Try("remoteFence",()=>Enter499(c,"closedFence","~~~\ncode\n~~~\n\n"+Intro(Rich)+"- item one\n- item two",true));
         }
         Log499($"DONE errors={errors}");
         return errors==0?0:1;

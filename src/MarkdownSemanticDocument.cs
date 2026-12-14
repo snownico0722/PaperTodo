@@ -263,10 +263,28 @@ internal sealed partial class MarkdownSemanticDocument
     // list plan / URL rules, not a second parser. Never use this snapshot on another line.
     private static readonly SearchValues<char> Risk = SearchValues.Create(
         "\x60~<>\\[]*_#|=!\t\u0000");
+    // D: ordinary markup elsewhere is not automatically a blocker. Keep strict
+    // checks on this line, exclude cross-line code/html/quote hazards globally.
+    // Require a directly preceding blank boundary for the short flat list.
+    private static readonly SearchValues<char> GlobalRisk = SearchValues.Create(
+        "\x60~<>\\!\t\u0000");
+    private static bool PlainTail(DocumentLine line, string text)
+    {
+        int left=96;
+        for(var row=line;row != null;row=row.PreviousLine)
+        {
+            if(row.Length==0) return true;
+            if(--left<0 || row.Length is <3 or >512) return false;
+            var value=text.AsSpan(row.Offset,row.Length);
+            if(!value.StartsWith("- ") || !char.IsLetterOrDigit(value[2]) || value.ContainsAny(Risk))
+                return false;
+        }
+        return true;
+    }
     internal bool TryProjection(DocumentLine line, bool list, out MarkdownSemanticSnapshot projection)
     {
         projection = null!;
-        if (_disposed || _tracking || _snapshot != null || Off499Probe.Mode != 'C' ||
+        if (_disposed || _tracking || _snapshot != null || Off499Probe.Mode is not ('C' or 'D') ||
             _document.TextLength < FullParseThresholdChars || line.Length is < 3 or > 512)
             return false;
         if (_probeList == list && _probeLine == line.Offset && _projection != null)
@@ -283,7 +301,12 @@ internal sealed partial class MarkdownSemanticDocument
             ? line.EndOffset == text.Length && span.StartsWith("- ") && char.IsLetterOrDigit(span[2])
             : !char.IsWhiteSpace(span[0]) && (line.PreviousLine?.Length ?? 0) == 0 &&
               (line.NextLine?.Length ?? 0) == 0;
-        possible = possible && !text.AsSpan().ContainsAny(Risk);
+        if(possible && text.AsSpan().ContainsAny(Risk))
+        {
+            possible=Off499Probe.Mode=='D' && !span.ContainsAny(Risk) &&
+                (list ? !text.AsSpan().ContainsAny(GlobalRisk) && PlainTail(line,text)
+                      : line.Offset==0);
+        }
         Off499Probe.Scan += Off499Probe.Elapsed(t);
         if (!possible) return false;
 
