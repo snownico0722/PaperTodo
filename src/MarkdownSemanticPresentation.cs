@@ -470,7 +470,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
 
         // In Full editing, even an unchanged span can change its reveal state on another
         // line. AvalonEdit publishes the final caret after TextChanged, so redraw the view.
-        if (!FullRevealEnabled && change is { Window: var window } edit &&
+        if (!FullRevealEnabled && change is { CoversActualEdit: true, Window: var window } edit &&
             !_redrawQueued && !_localRedrawQueued &&
             !_revealGestureFrozen && !_transientFindReveal.Active &&
             window.NewEnd > window.NewStart)

@@ -68,7 +68,7 @@ internal sealed partial class MarkdownSemanticPresentation
         var input = _intent;
         _intent = null;
         if (_redrawQueued || input is not { } edit || !CanUseLocalView ||
-            change is not { SingleLineOffset: int at } update || at != edit.ChangeOffset ||
+            change is not { CoversActualEdit: true, SingleLineOffset: int at } update || at != edit.ChangeOffset ||
             !PlainLine(update.OldSnapshot, edit.Line) || !PlainLine(update.NewSnapshot, edit.Line) ||
             !update.NewSnapshot.OtherLinesUnchanged(update.OldSnapshot, update.Window, edit.Line))
             return false;

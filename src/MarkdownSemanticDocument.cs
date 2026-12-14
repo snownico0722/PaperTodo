@@ -10,7 +10,12 @@ internal readonly record struct MarkdownSourceChange(
     MarkdownSemanticSnapshot OldSnapshot,
     MarkdownSemanticSnapshot NewSnapshot,
     MarkdownSemanticIncrementalWindow Window,
-    int? SingleLineOffset);
+    int? SingleLineOffset)
+{
+    // A canonical diff can move to an identical occurrence at the other end of a
+    // repeated block. Its splice window then cannot describe which rows AvalonEdit reused.
+    internal bool CoversActualEdit { get; init; }
+}
 
 /// <summary>
 /// Same-thread semantic cache. Rendered modes start with a full Markdig snapshot.
@@ -127,7 +132,13 @@ internal sealed class MarkdownSemanticDocument : IDisposable
             {
                 singleLineOffset = single.Offset;
             }
-            change = new MarkdownSourceChange(previous, incremental, window, singleLineOffset);
+            change = new MarkdownSourceChange(previous, incremental, window, singleLineOffset)
+            {
+                CoversActualEdit = edit is { } raw &&
+                    window.OldStart <= raw.Offset && raw.Offset + raw.RemovalLength <= window.OldEnd &&
+                    window.NewStart <= raw.Offset &&
+                    raw.Offset + raw.RemovalLength + (source.Length - _snapshotSource.Length) <= window.NewEnd
+            };
         }
         else
         {
