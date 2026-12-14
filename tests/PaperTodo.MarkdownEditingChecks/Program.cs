@@ -49,6 +49,7 @@ internal static partial class Program
             Require(Hit(10), "a mixed-case literal URL opens after editing the same line");
             Require(!Hit(url.Length + 13), "inline code remains inert");
         });
+        Check("Repeated fence rows stay synchronized after deletion and undo", CheckRepeatedFences);
         Check("Full edit refreshes the other end of a multiline span", () => CheckFullEditRedraw(false));
         Check("Full undo clears a reveal beyond the edit window", () => CheckFullEditRedraw(true));
         Check("Large edits retain correct layout across queued changes", () =>
