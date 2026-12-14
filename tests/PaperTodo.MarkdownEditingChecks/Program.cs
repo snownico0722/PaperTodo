@@ -15,6 +15,7 @@ internal static partial class Program
             return clipboardResult;
 
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        if (args is ["--safe499", var variant, var job]) return RunSafe499(variant, job);
         if (args is ["--benchmark"])
         {
             RunMarkdownBenchmark();
