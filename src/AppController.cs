@@ -235,7 +235,7 @@ public sealed partial class AppController : IDisposable
         bool createDefaultPaper = true,
         StartupCommandKind initialVisibilityCommand = StartupCommandKind.None)
     {
-        CreateTrayIcon();
+        RefreshTrayIcon();
         NotifyWorkspaceStartup();
         // Complete a successful backup/temp/history recovery or new workspace using
         // the ordinary guarded writer. This never runs after a failed/busy load.
@@ -1205,6 +1205,9 @@ public sealed partial class AppController : IDisposable
                 break;
             case StartupCommandKind.NewNote:
                 CreatePaper(PaperTypes.Note, show: true);
+                break;
+            case StartupCommandKind.OpenMenu:
+                OpenTrayMenuAtCursor();
                 break;
             case StartupCommandKind.Exit:
                 Exit();

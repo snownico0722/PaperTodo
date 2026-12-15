@@ -520,7 +520,7 @@ Debug 包可显式启用内存诊断：`EdgeDiagnosticObservation` 观察既有�
 
 全局 watcher 可以触发 visibility、z-order、monitor placement 等变化，但进入具体 Paper/Edge surface 后，仍应回到对应 subsystem authority，而不是在 watcher 中复制 geometry 或 presentation state。
 
-托盘当前基于仓库固定的 `vendor/wpf-notifyicon` 和 WPF `IconSource`；选择该路线的历史原因见 D-017。
+托盘当前基于仓库固定的 `vendor/wpf-notifyicon` 和 WPF `IconSource`，由 `AppController.RefreshTrayIcon` 按生效设置创建和释放图标。Hardcodet 处理系统托盘触发的菜单，快捷键复用同一个 WPF 菜单及现有的 Popup HWND 焦点交接。选择 Hardcodet 路线的历史原因见 D-017。
 
 外部窗口绑定仍由同一 `ExperimentalWindowAttachmentSession` 持有会话状态。目标最小化、隐藏或被系统 cloak 时固定隐藏真实纸片，目标恢复后沿同一会话恢复；不再保留替身胶囊或可选的跟随显隐／最小化行为设置。目标关闭时清除失效 HWND/PID 身份，保留程序路径、目标标题及贴靠关系，并恢复可操作的纸片；已有 `ExternalWindowTracker` 的窗口显示/前台事件负责发现重新运行的目标，不新增轮询或核心数据字段。关联图标的双击与右键取消共用解绑入口；打开程序优先恢复既有窗口，未找到时按记录的程序路径启动。已关联待办的纸片从同一图标打开所属纸片，批量取消关联沿各待办纸片已有撤销边界完成。
 

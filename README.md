@@ -90,7 +90,7 @@
 ### 6. Advanced Labs Features (Preview)
 - **Local MCP Interface**: Start PaperTodo with `--mcp` to expose a standard MCP service, allowing authorized external AI assistants such as Claude or Cursor to securely read, write, and manage todos and notes.
 - **Third-Party Window Tethering**: Drag to attach a paper to any third-party app window so it follows that window smoothly as it moves, minimizes, and restores.
-- **Scheduled Reminders**: Todo items support custom countdown reminders with tray notifications and alert sounds when due.
+- **Scheduled Reminders**: Set a custom countdown and optional sound. PaperTodo shows a tray notification at the due time or an in-app alert when the tray icon is hidden.
 - **Idle Behavior & Desktop Integration**: Papers can auto-collapse into capsules on focus loss and compact their title bar while idle; global shortcuts can send papers behind other windows and enable mouse click-through for deeper desktop integration.
 
 ### 7. Customization & Data Ownership
@@ -121,7 +121,7 @@ PaperTodo is a portable single-file application and requires no installation. Do
 
 > **Tip**: Keep the executable in a dedicated writable directory such as `D:\Apps\PaperTodo\`. Avoid read-only locations or temporary extraction folders. Place `PaperTodo.ico` in the application directory to use it as a custom tray icon.
 
-On first launch, papers appear on the desktop and the PaperTodo tray icon remains available. If papers are covered or moved off-screen, **double-click the tray icon** to show and retrieve all papers.
+On first launch, papers appear on the desktop and the PaperTodo tray icon remains available. If papers are covered or moved off-screen, **double-click the tray icon** to show and retrieve all papers. With the tray icon hidden, open Settings from a docked capsule's context menu or use the "Open main menu" global shortcut.
 
 ---
 
@@ -257,7 +257,7 @@ Thanks to the [linux.do](https://linux.do/) community for the support.
 ### 6. 实验室深度能力（Preview）
 - **本地 MCP 接口**：支持通过 `--mcp` 模式启动标准 MCP 服务，允许外部 AI 助手（如 Claude、Cursor 等）按授权安全读写与管理待办和笔录。
 - **第三方窗口绑定**：可拖拽绑定至任意第三方软件窗口，随目标窗口一同平滑移动、最小化与还原。
-- **定时提醒**：待办支持设置自定义倒计时提醒（到期托盘通知与提示音）。
+- **定时提醒**：待办支持自定义倒计时与提示音。到期时发送托盘通知，隐藏托盘图标时显示应用内提示。
 - **静置与桌面融入**：支持失焦自动收起为胶囊、静置收拢标题栏；支持快捷键一键置底并开启鼠标穿透，彻底融入桌面壁纸。
 
 ### 7. 个性化与数据安全
@@ -288,7 +288,7 @@ PaperTodo 为绿色单文件程序，无需安装。请在 [Releases 页面](htt
 
 > **提示**：建议将程序存放在有写入权限的专用目录（如 `D:\Apps\PaperTodo\`），请勿存放在只读目录或临时解压目录中。程序目录下放置 `PaperTodo.ico` 可作为自定义托盘图标。
 
-首次运行后，纸片会出现在桌面上，托盘区会常驻 PaperTodo 图标。若纸片被遮挡或移出屏幕，**双击托盘图标**即可显示并拉回所有纸片。
+首次运行后，纸片会出现在桌面上，托盘区会常驻 PaperTodo 图标。若纸片被遮挡或移出屏幕，**双击托盘图标**即可显示并拉回所有纸片。隐藏托盘图标后，可从贴靠胶囊的右键菜单进入设置，也可用「打开主菜单」全局快捷键。
 
 ---
 

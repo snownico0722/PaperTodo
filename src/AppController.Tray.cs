@@ -19,33 +19,42 @@ namespace PaperTodo;
 
 public sealed partial class AppController
 {
+    private void RefreshTrayIcon()
+    {
+        if (IsExiting)
+        {
+            return;
+        }
+
+        if (State.HideTrayIcon)
+        {
+            if (_trayIcon != null) DisposeTrayIcon();
+        }
+        else if (_trayIcon == null)
+        {
+            CreateTrayIcon();
+        }
+    }
+
     private void CreateTrayIcon()
     {
         // The local Hardcodet fork owns taskbar popup activation, focus and DPI conversion.
-        // PaperTodo's Opened activation remains only for menus launched from NOACTIVATE
-        // capsule surfaces.
-        _trayMenu = CreateTrayMenu();
+        _trayMenu ??= CreateTrayMenu();
 
         var trayIcon = new TaskbarIcon();
         trayIcon.Visibility = Visibility.Hidden;
         trayIcon.ToolTipText = "PaperTodo";
         trayIcon.IconSource = LoadTrayIconSource();
         trayIcon.ContextMenu = _trayMenu;
-        trayIcon.PreviewTrayContextMenuOpen += (_, _) =>
+        trayIcon.PreviewTrayContextMenuOpen += (_, e) =>
         {
             if (IsExiting)
             {
+                e.Handled = true;
                 return;
             }
 
-            // Clear an application-owned active/focus HWND that survived after
-            // foreground moved to the taskbar or another process. Without this,
-            // the first tray menu can immediately return focus to the old paper.
-            DeepCapsuleContextMenuSession.ClearStaleApplicationActivationIfNeeded();
-
-            // Capture taskbar/desktop/external foreground before the popup HWND takes focus.
-            RefreshTopmostForForegroundWindow(forceGlobalScan: true);
-            RebuildTrayMenu();
+            PrepareTrayMenu();
         };
         trayIcon.TrayMouseDoubleClick += (_, _) =>
         {
@@ -1517,6 +1526,30 @@ public sealed partial class AppController
         var brush = new SolidColorBrush(color);
         brush.Freeze();
         return brush;
+    }
+
+    private void PrepareTrayMenu()
+    {
+        DeepCapsuleContextMenuSession.ClearStaleApplicationActivationIfNeeded();
+        // Capture the external foreground before the popup HWND takes focus.
+        RefreshTopmostForForegroundWindow(forceGlobalScan: true);
+        RebuildTrayMenu();
+    }
+
+    private void OpenTrayMenuAtCursor()
+    {
+        if (IsExiting || _trayMenu?.IsOpen == true)
+        {
+            return;
+        }
+
+        var menu = _trayMenu ??= CreateTrayMenu();
+        PrepareTrayMenu();
+        menu.Placement = PlacementMode.MousePoint;
+        menu.HorizontalOffset = 0;
+        menu.VerticalOffset = 0;
+        menu.IsOpen = true;
+        DeepCapsuleContextMenuSession.QueuePopupActivation(menu, hasCapsuleOwner: false);
     }
 
 }

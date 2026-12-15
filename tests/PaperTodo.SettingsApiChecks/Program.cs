@@ -348,6 +348,10 @@ internal static partial class Program
         Throws<PaperSettingsException>(() => service.Set("appearance.theme", Json("unknown")), "invalid_setting_value");
         Throws<PaperSettingsException>(() => service.Set("note.external_extension", Json("../../tmp")), "invalid_setting_value");
         Throws<PaperSettingsException>(() => service.Set("window.hide_from_taskbar", Json(false)), "setting_dependency");
+        service.Set("window.hide_tray_icon", Json(true));
+        Check(c.State.HideTrayIcon, "The tray-hide setting is a plain preference and toggles on without prerequisites.");
+        service.Set("window.hide_tray_icon", Json(false));
+        Check(!c.State.HideTrayIcon, "Disabling the tray-hide setting clears the stored preference.");
         var savesBeforeTodoLink = saves;
         service.Set("todo.paper_links", Json(false));
         Check(!c.State.EnableTodoPaperLinks && saves == savesBeforeTodoLink + 1,

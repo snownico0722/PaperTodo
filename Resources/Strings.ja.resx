@@ -637,6 +637,13 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>タスクバーからアイコンを隠す</value>
   </data>
+  <data name="SettingsHideTrayIcon" xml:space="preserve">
+    <value>システムトレイのアイコンを隠す</value>
+  </data>
+  <data name="TipHideTrayIcon" xml:space="preserve">
+    <value>PaperTodo はバックグラウンドで動作を続け、ToDo の期限になるとアプリ内に通知を表示します。
+設定は紙片やドッキングしたカプセルの右クリックメニューから開けます。「メインメニューを開く」ショートカットも設定できます。</value>
+  </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>展開中の紙片をタスクバーに出しません。
 トレイ、デスクトップ上の紙片、カプセルからは引き続き開けます。
@@ -1194,6 +1201,9 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>終了</value>
+  </data>
+  <data name="ShortcutOpenMenu" xml:space="preserve">
+    <value>メインメニューを開く</value>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>ローカル MCP インターフェース</value></data>
   <data name="LabsMcpEnable" xml:space="preserve"><value>MCP 接続を有効化</value></data>

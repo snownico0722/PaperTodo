@@ -19,7 +19,7 @@ public sealed partial class AppController
         TodoLinks, TodoRows, LinkedCapsules, TopBar, SystemVisibility, CaptureExclusion, Fullscreen,
         CapsuleMode, Arrange, CapsuleClose, Titles, Preview, HoverIntent, EdgeTopmost,
         Opacity, Focus, Passive, Reminders, Magnet, Tether, TetherOptions,
-        Scripts, VisibilitySnapshot, Shortcuts, Mcp
+        Scripts, VisibilitySnapshot, Shortcuts, Mcp, TrayIcon
     }
 
     private PaperSettingDefinition DefineSetting<T>(string id, Func<T> get, Action<T> set,
@@ -334,6 +334,7 @@ public sealed partial class AppController
                 break;
             case SettingEffects.VisibilitySnapshot: ClearVisibilityShortcutRestoreSnapshot(); break;
             case SettingEffects.Mcp: RefreshMcpRuntime(); break;
+            case SettingEffects.TrayIcon: RefreshTrayIcon(); break;
         }
     }
 

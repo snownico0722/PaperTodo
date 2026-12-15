@@ -660,6 +660,13 @@
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>从任务栏隐藏图标</value>
   </data>
+  <data name="SettingsHideTrayIcon" xml:space="preserve">
+    <value>隐藏系统托盘图标</value>
+  </data>
+  <data name="TipHideTrayIcon" xml:space="preserve">
+    <value>PaperTodo 继续在后台运行，待办到期时显示应用内提示。
+可从纸片或贴靠胶囊的右键菜单进入设置，也可绑定「打开主菜单」快捷键。</value>
+  </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>展开的纸片不出现在任务栏。
 仍可用托盘、桌面纸片与胶囊访问。
@@ -1222,6 +1229,9 @@
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>退出</value>
+  </data>
+  <data name="ShortcutOpenMenu" xml:space="preserve">
+    <value>打开主菜单</value>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>MCP 本地接口</value></data>
   <data name="LabsMcpEnable" xml:space="preserve"><value>启用 MCP 连接</value></data>

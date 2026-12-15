@@ -624,6 +624,13 @@ Manually pinned papers stay on top.</value>
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>Hide icons from taskbar</value>
   </data>
+  <data name="SettingsHideTrayIcon" xml:space="preserve">
+    <value>Hide system tray icon</value>
+  </data>
+  <data name="TipHideTrayIcon" xml:space="preserve">
+    <value>PaperTodo keeps running in the background and shows in-app alerts when todos are due.
+Open Settings from a paper or docked capsule context menu, or bind the “Open main menu” shortcut.</value>
+  </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>Expanded papers do not appear on the taskbar.
 Still reachable via tray, desktop papers, and capsules.
@@ -1194,6 +1201,9 @@ When off, open at the docked edge or remembered position.</value>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>Exit</value>
+  </data>
+  <data name="ShortcutOpenMenu" xml:space="preserve">
+    <value>Open main menu</value>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>Local MCP interface</value></data>
   <data name="LabsMcpEnable" xml:space="preserve"><value>Enable MCP connection</value></data>
