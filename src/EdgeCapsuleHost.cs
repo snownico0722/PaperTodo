@@ -1060,10 +1060,7 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
             {
                 return;
             }
-            if (!_disposed)
-            {
-                content.ReleaseMouseCapture();
-            }
+            ReleaseContentPointer();
             e.Handled = true;
         }
 

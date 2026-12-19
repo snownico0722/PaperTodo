@@ -731,14 +731,11 @@ public sealed partial class PaperWindow
 
                     content.HorizontalAlignment = HorizontalAlignment.Stretch;
                     content.VerticalAlignment = VerticalAlignment.Stretch;
-                    if (!IsWindowAlive)
-                    {
-                        return;
-                    }
                     var previewContentSize = request.Size.ContentSize;
-                    var host = EnsureDeepCapsuleSlotHost();
                     var replaceStartedAt = EdgeCapsulePerformanceDiagnostics.Timestamp();
-                    if (!host.ReplacePreviewContent(
+                    if (!IsWindowAlive ||
+                        _edgeCapsuleHost is not { } host ||
+                        !host.ReplacePreviewContent(
                             request.Content,
                             content,
                             previewContentSize.Width,
