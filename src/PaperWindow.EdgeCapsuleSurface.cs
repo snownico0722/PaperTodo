@@ -153,7 +153,7 @@ public sealed partial class PaperWindow
 
     private void ActivateFromDeepCapsuleSlot()
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return;
         }
@@ -166,7 +166,7 @@ public sealed partial class PaperWindow
         if (_paper.IsCollapsed)
         {
             ShowMainWindowForDeepCapsuleActivation();
-            if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+            if (!IsWindowAlive)
             {
                 return;
             }
@@ -202,12 +202,12 @@ public sealed partial class PaperWindow
 
     private void ShowMainWindowForDeepCapsuleActivation(ProgrammaticPaperExpansionOrigin? programmaticOrigin = null)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return;
         }
         EnsureShellBuilt();
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return;
         }

@@ -18,7 +18,7 @@ public sealed partial class PaperWindow
 
     private void OnEdgeCapsulePointerPressed(DeviceScreenPoint screenPosition)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return;
         }
@@ -35,7 +35,7 @@ public sealed partial class PaperWindow
         DeviceScreenPoint currentScreenPosition,
         bool leftButtonPressed)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return false;
         }
@@ -99,7 +99,7 @@ public sealed partial class PaperWindow
 
     private bool OnEdgeCapsulePointerReleased(DeviceScreenPoint releasePosition)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return false;
         }

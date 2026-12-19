@@ -59,6 +59,7 @@ public sealed partial class PaperWindow
     private TitleBarDragSession? _titleBarDragSession;
     private int _titleEditIntentGeneration;
 
+    internal bool IsWindowAlive => _windowLifecycle == PaperWindowLifecycleState.Alive;
     public bool IsClosed => _windowLifecycle == PaperWindowLifecycleState.Closed;
     private bool IsPaperFormTransitioning => _presentationState is
         PaperPresentationState.Collapsing or

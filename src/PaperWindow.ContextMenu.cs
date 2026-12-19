@@ -197,7 +197,7 @@ public sealed partial class PaperWindow
 
     private void OnDeepCapsuleContextMenuOpenChanged(bool open)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return;
         }

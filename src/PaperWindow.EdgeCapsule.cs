@@ -125,7 +125,7 @@ public sealed partial class PaperWindow
 
     private void RecoverDeferredEdgeCapsuleNativeBatchApply()
     {
-        if (_windowLifecycle != PaperWindowLifecycleState.Alive || IsClosed)
+        if (!IsWindowAlive)
         {
             return;
         }
@@ -536,7 +536,7 @@ public sealed partial class PaperWindow
     private bool ApplyEdgeCapsulePresentationFrame(
         EdgeCapsulePresentationFrame frame)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return true;
         }
@@ -604,7 +604,7 @@ public sealed partial class PaperWindow
 
     private void InvalidateEdgeCapsule(EdgeCapsuleDirty dirty)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return;
         }
@@ -620,7 +620,7 @@ public sealed partial class PaperWindow
 
     private EdgeCapsuleDirty ReconcileEdgeCapsuleCore(EdgeCapsuleDirty dirty, double? retractionTopDip)
     {
-        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        if (!IsWindowAlive)
         {
             return EdgeCapsuleDirty.None;
         }

@@ -476,7 +476,8 @@ public sealed partial class AppController
             // A protocol 1.8 preview can own controls from the body session that is about to be
             // replaced. End the controller session and restore queue placement before that tree is
             // disposed, otherwise the edge host can retain a dead native/Web mini view.
-            CloseEdgeCapsulePreview(animate: false, arrange: true);
+            // During workspace teardown the entire old queue is going away.
+            CloseEdgeCapsulePreview(animate: false, arrange: !_workspaceClosingSurfaces);
         }
 
         // Also repair a locally staged request if the controller session was already removed (for

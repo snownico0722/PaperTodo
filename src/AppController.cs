@@ -3182,7 +3182,7 @@ public sealed partial class AppController : IDisposable
                         deferInitialPresentation: flushInitialPresentations);
                 }
             }
-            else
+            else if (window.IsWindowAlive)
             {
                 if (!paper.IsVisible && window.IsDeepCapsuleLeavingQueue)
                 {
@@ -3358,7 +3358,9 @@ public sealed partial class AppController : IDisposable
 
     private bool ShouldPaperOccupyDeepCapsuleSlot(PaperData paper, PaperWindow window)
     {
-        if (!paper.IsVisible ||
+        // Body disposal can re-enter layout before the Closed handler removes this window.
+        if (!window.IsWindowAlive ||
+            !paper.IsVisible ||
             !CanPaperDisplayAsCapsule(paper) ||
             window.SuppressesExpandedDeepCapsuleSlot)
         {
