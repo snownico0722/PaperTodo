@@ -153,6 +153,10 @@ public sealed partial class PaperWindow
 
     private void ActivateFromDeepCapsuleSlot()
     {
+        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        {
+            return;
+        }
         CloseDeepCapsuleSlotContextMenu();
         if (TryRunScriptCapsule())
         {
@@ -162,6 +166,10 @@ public sealed partial class PaperWindow
         if (_paper.IsCollapsed)
         {
             ShowMainWindowForDeepCapsuleActivation();
+            if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+            {
+                return;
+            }
             SetCollapsedState(false, alignExpandedToDockedEdge: true, activateOnExpand: true);
         }
         else if (!TryHandleExpandedDeepCapsuleRepeatClick())
@@ -194,7 +202,15 @@ public sealed partial class PaperWindow
 
     private void ShowMainWindowForDeepCapsuleActivation(ProgrammaticPaperExpansionOrigin? programmaticOrigin = null)
     {
+        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        {
+            return;
+        }
         EnsureShellBuilt();
+        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        {
+            return;
+        }
         if (IsVisible)
         {
             BeginAnimation(Window.OpacityProperty, null);

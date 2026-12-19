@@ -18,6 +18,10 @@ public sealed partial class PaperWindow
 
     private void OnEdgeCapsulePointerPressed(DeviceScreenPoint screenPosition)
     {
+        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        {
+            return;
+        }
         EdgeCapsulePerformanceDiagnostics.Trace(
             $"drag.input phase=pointer-down " +
             $"paper={EdgeCapsulePerformanceDiagnostics.ShortId(_paper.Id)} " +
@@ -31,6 +35,10 @@ public sealed partial class PaperWindow
         DeviceScreenPoint currentScreenPosition,
         bool leftButtonPressed)
     {
+        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        {
+            return false;
+        }
         if ((IsDeepCapsuleReordering || IsDeepCapsuleSlotPendingClick) && !leftButtonPressed)
         {
             if (IsDeepCapsuleReordering)
@@ -91,6 +99,10 @@ public sealed partial class PaperWindow
 
     private bool OnEdgeCapsulePointerReleased(DeviceScreenPoint releasePosition)
     {
+        if (IsClosed || _windowLifecycle != PaperWindowLifecycleState.Alive)
+        {
+            return false;
+        }
         if (IsDeepCapsuleReordering)
         {
             RefreshNativeQueueReleasePosition(releasePosition);
