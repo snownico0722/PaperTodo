@@ -15,10 +15,74 @@ internal static partial class Program
             return clipboardResult;
 
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        if (args is ["--benchmark"])
+        {
+            RunMarkdownBenchmark();
+            return 0;
+        }
         var failures = 0;
         ClipboardImageChecks.Run(Check);
         Check("Line spacing changes wrapped note lines in both modes", CheckNoteLineSpacing);
         Check("All note spacing levels render the installed regular and bold files", CheckCustomFontSpacing);
+        Check("Off defers semantics and repeated mode switches preserve editing state", CheckRenderModes);
+        Check("Off list Enter agrees with full Markdig at the document tail", CheckOffListTail);
+        Check("Off link hit testing respects token, mode and remote code boundaries", CheckOffLinkDemand);
+        Check("Off still resolves literal links, excluding code", () =>
+        {
+            const string plain = "ordinary HTTP text";
+            const string url = "hTtPs://example.com/test";
+            using var editor = new Editor(plain + "\n\n`" + url + "`");
+            var box = editor.Box;
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+            Pump();
+            FirstLineWidth(box);
+            bool Hit(int offset)
+            {
+                var segment = new TextSegment { StartOffset = offset, Length = 2 };
+                var rect = ICSharpCode.AvalonEdit.Rendering.BackgroundGeometryBuilder
+                    .GetRectsForSegment(box.TextArea.TextView, segment, true).First();
+                return box.TryGetOpenableLinkFromTextViewPoint(
+                    new Point(rect.X + rect.Width / 2, rect.Y + rect.Height / 2), out _);
+            }
+            Require(!Hit(10) && !editor.HasSnapshot, "ordinary HTTP text does not request semantics");
+            box.Document.Replace(0, plain.Length, url);
+            Pump();
+            FirstLineWidth(box);
+            Require(Hit(10), "a mixed-case literal URL opens after editing the same line");
+            Require(!Hit(url.Length + 13), "inline code remains inert");
+        });
+        Check("Image presence hints retain the semantic image rules", () =>
+        {
+            foreach (var (text, expected) in new[]
+            {
+                ("", false), ("ordinary note", false), ("api: a false positive", false),
+                ("~~~\n![image](i:123)\n~~~", false), ("![image](i:123)", true),
+                ("  ![image](i: 123)\n", true)
+            })
+                Equal(expected, MarkdownTextBox.HasInternalImageReference(text), "internal image: " + text);
+        });
+        Check("Full plain typing, Backspace and late caret movement keep visible rows current", CheckPlainTyping);
+        Check("Repeated fence rows stay synchronized after deletion and undo", CheckRepeatedFences);
+        Check("Full edit refreshes the other end of a multiline span", () => CheckFullEditRedraw(false));
+        Check("Full undo clears a reveal beyond the edit window", () => CheckFullEditRedraw(true));
+        Check("Large edits retain correct layout across queued changes", () =>
+        {
+            var source = "**title**\n\n" + string.Concat(Enumerable.Repeat("plain paragraph\n\n", 700));
+            using var editor = new Editor(source);
+            var box = editor.Box;
+            box.SetPreviewMode(true);
+            Pump();
+            var width = FirstLineWidth(box);
+            box.Document.Insert(3, "longer");
+            Pump();
+            Require(FirstLineWidth(box) > width, "local edit changes width");
+            box.Document.Remove(3, 6);
+            box.Document.Insert(0, "prefix ");
+            box.Document.Remove(0, 7);
+            Pump();
+            Near(width, FirstLineWidth(box), "coalesced edits restore width");
+            Equal(source, box.Text, "source round trip");
+        });
         Check("Full mode preserves quote source and undo history", () =>
         {
             foreach (var source in new[] { "- > a\n  > b", "1. > a\n   > b", "> a\nb", "> a\n> > b\nlazy" })
@@ -301,6 +365,98 @@ internal static partial class Program
         }
     }
 
+    private static void CheckFullEditRedraw(bool undo)
+    {
+        var prefix = undo ? "0123456789" + new string('a', 540) + "\n\n**foo**\n\n" : "X**foo\nbar**\n\n";
+        var source = prefix + string.Concat(Enumerable.Repeat("plain paragraph\n\n", 700));
+        using var editor = new Editor(source);
+        var box = editor.Box;
+        var view = box.TextArea.TextView;
+        var window = new Window { Content = box, Width = 800, Height = 600, ShowActivated = false, ShowInTaskbar = false };
+        double Width()
+        {
+            Pump();
+            window.UpdateLayout();
+            view.EnsureVisualLines();
+            var line = view.VisualLines.Single(v => v.FirstDocumentLine.LineNumber == (undo ? 3 : 2));
+            return line.TextLines.Sum(t => t.WidthIncludingTrailingWhitespace);
+        }
+
+        try
+        {
+            window.Show();
+            box.CaretOffset = 0;
+            var before = Width();
+            if (undo)
+            {
+                box.Document.Remove(0, 10);
+                box.CaretOffset = box.Document.GetLineByNumber(3).Offset + 2;
+                before = Width();
+                Require(box.Undo(), "undo deletion");
+            }
+            else
+            {
+                box.Document.Remove(0, 1);
+            }
+
+            var actual = Width();
+            view.Redraw(DispatcherPriority.Render);
+            var expected = Width();
+            Require(Math.Abs(before - expected) > 0.01, "the unedited row must change");
+            Near(expected, actual, "unedited row matches a fresh layout");
+            Equal(undo ? source : source[1..], box.Text, "layout preserves source");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void CheckRenderModes()
+    {
+        var box = new MarkdownTextBox { Text = "- item" };
+        box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+        var view = box.TextArea.TextView;
+        (int, int, int) Components() =>
+            (view.LineTransformers.Count, view.BackgroundRenderers.Count, view.ElementGenerators.Count);
+        var plain = Components();
+        using var doc = new MarkdownSemanticDocument(box.Document, trackChanges: false);
+        var changes = 0;
+        doc.SnapshotChanged += _ => changes++;
+        box.SetSemanticDocument(doc);
+        using var presentation = new MarkdownSemanticPresentation(box, doc);
+        Equal(plain, Components(), "Off has no additional visual components");
+        box.CaretOffset = box.Document.TextLength;
+        Require(box.TryHandleSemanticEnter(), "list Enter in Off");
+        Equal("- item" + Environment.NewLine + "- ", box.Text, "Off keeps list continuation");
+        box.Undo();
+        Equal("- item", box.Text, "Off list undo");
+        box.Document.Insert(0, "# ");
+        Equal(0, changes, "Off edits do not publish");
+        box.Select(2, 3);
+        var caret = box.CaretOffset;
+        for (var i = 0; i < 4; i++)
+        {
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);
+            Require(doc.TryGetCurrent(out var current) && current.GetLine(0).HeadingLevel == 1,
+                "resume with current heading");
+            var basic = Components();
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Full);
+            Require(Components().Item3 > basic.Item3, "Full adds inline layout");
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Basic);
+            Equal(basic, Components(), "Full generators released");
+            box.SetMarkdownRenderMode(MarkdownRenderModes.Off);
+            Equal(plain, Components(), "Off releases style and image generators");
+        }
+        Pump();
+        Equal(caret, box.CaretOffset, "caret after switching");
+        Equal("- i", box.SelectedText, "selection after switching");
+        box.SetMarkdownRenderMode(MarkdownRenderModes.Full);
+        box.Undo();
+        Equal("- item", box.Text, "undo survives switching");
+        Equal(1, changes, "single synchronous publication on resume");
+        box.Redo();
+        Equal("# - item", box.Text, "redo survives switching");
+        Equal(2, changes, "single publication after redo");
+    }
+
     private static void CheckNoteLineSpacing()
     {
         var source = string.Concat(Enumerable.Repeat("纸片中的中文与 English 会自动换行。", 10));
@@ -495,6 +651,7 @@ internal static partial class Program
         private readonly MarkdownSemanticDocument _document;
         private readonly MarkdownSemanticPresentation _presentation;
         public MarkdownSemanticPresentation Presentation => _presentation;
+        public bool HasSnapshot => _document.HasCurrentSnapshot;
 
         public Editor(string source, bool fullBeforeSemantics = false)
         {

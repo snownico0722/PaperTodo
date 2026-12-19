@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -100,12 +101,61 @@ public sealed partial class MarkdownTextBox
         out MarkdownListContinuationPlan plan)
     {
         plan = default;
+        // Avoid parsing on plain Enter in Off. Only reject lines that cannot
+        // contain a Markdown list marker; the shared semantic parser owns the rest.
+        if (MarkdownRenderMode == MarkdownRenderModes.Off)
+        {
+            var content = text.AsSpan().TrimStart();
+            if (content.IsEmpty || content[0] is not ('-' or '+' or '*' or '>' or >= '0' and <= '9'))
+                return false;
+
+            // No other paragraph can supply the list prefix in a proven flat tail.
+            // Only Markdig can *accept* a continuation. Never publish this as a document snapshot.
+            if (_semanticDocument is { HasCurrentSnapshot: false } &&
+                CaretOffset == Document.TextLength && line.EndOffset == CaretOffset &&
+                Document.TextLength is >= MarkdownSemanticDocument.FullParseThresholdChars and <= 100_000 &&
+                PlainDashItem(text) && IsIsolatedDashTail(Document.Text) &&
+                MarkdownListEditing.TryBuildContinuationPlan(text, 0, MarkdownSemanticSnapshot.Parse(text), out plan))
+                return true;
+        }
         return TryGetCurrentSemanticSnapshot(out var snapshot) &&
             MarkdownListEditing.TryBuildContinuationPlan(
                 text,
                 line.Offset,
                 snapshot,
                 out plan);
+    }
+
+    private static readonly SearchValues<char> OffListContextMarks =
+        SearchValues.Create("`~<>\\\t\0");
+
+    private static bool PlainDashItem(ReadOnlySpan<char> line)
+    {
+        if (line.Length is < 3 or > 512 || !line.StartsWith("- ") || !char.IsLetterOrDigit(line[2]))
+            return false;
+        foreach (char c in line[3..])
+            if (c != ' ' && !char.IsLetterOrDigit(c)) return false;
+        return true;
+    }
+
+    // Bound the scan even for standalone editors. Reject possible fences, HTML,
+    // quotes and escapes anywhere; a blank line alone cannot close those constructs.
+    // Check the entire tail back to a truly blank row or BOF, not a fixed-size window.
+    private static bool IsIsolatedDashTail(ReadOnlySpan<char> source)
+    {
+        if (source.ContainsAny(OffListContextMarks)) return false;
+        while (!source.IsEmpty)
+        {
+            int separator = source.LastIndexOfAny('\r', '\n');
+            var row = source[(separator + 1)..];
+            if (row.IsEmpty) return true;
+            if (!PlainDashItem(row)) return false;
+            if (separator < 0) return true;
+            if (separator > 0 && source[separator] == '\n' && source[separator - 1] == '\r')
+                separator--;
+            source = source[..separator];
+        }
+        return true;
     }
 
     /// <summary>
@@ -260,6 +310,8 @@ public sealed partial class MarkdownTextBox
         return true;
     }
 
+    internal event Action<bool>? NoteBackspaceInput;
+
     internal bool TryHandleSemanticBackspace()
     {
         if (_isPreviewMode ||
@@ -286,7 +338,15 @@ public sealed partial class MarkdownTextBox
             return false;
         }
 
-        EditingCommands.Backspace.Execute(null, TextArea);
+        NoteBackspaceInput?.Invoke(true);
+        try
+        {
+            EditingCommands.Backspace.Execute(null, TextArea);
+        }
+        finally
+        {
+            NoteBackspaceInput?.Invoke(false);
+        }
         return true;
     }
 

@@ -69,7 +69,8 @@ internal sealed class MarkdownPaperBodySession : IPaperBodySession
             _noteBox = value;
             if (value != null)
             {
-                _semanticDocument = new MarkdownSemanticDocument(value.Document);
+                _semanticDocument = new MarkdownSemanticDocument(
+                    value.Document, value.MarkdownRenderMode != MarkdownRenderModes.Off);
                 value.SetSemanticDocument(_semanticDocument);
                 _semanticPresentation = new MarkdownSemanticPresentation(
                     value,

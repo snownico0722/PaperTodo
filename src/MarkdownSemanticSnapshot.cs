@@ -220,6 +220,33 @@ internal sealed partial class MarkdownSemanticSnapshot
     public ReadOnlySpan<MarkdownSemanticLink> LinksForLine(int zeroBasedLine) =>
         _linksByLine.ForLine(zeroBasedLine);
 
+    // The caller has one edit without line breaks. Compare the untouched lines
+    // in the parse window, including containers crossing the edited line.
+    internal bool OtherLinesUnchanged(MarkdownSemanticSnapshot old,
+        MarkdownSemanticIncrementalWindow window, int editedLine)
+    {
+        var first = Array.BinarySearch(_lineStarts, window.NewStart);
+        if (first < 0 || editedLine < first || _lineStarts[editedLine] >= window.NewEnd) return false;
+        for (var i = first; i < LineCount && _lineStarts[i] < window.NewEnd; i++)
+        {
+            if (i == editedLine) continue;
+            var delta = _lineStarts[i] - old._lineStarts[i];
+            if (_lines[i] != old._lines[i]) return false;
+            var spans = SpansForLine(i);
+            var previousSpans = old.SpansForLine(i);
+            if (spans.Length != previousSpans.Length) return false;
+            for (var j = 0; j < spans.Length; j++)
+                if (spans[j] != ShiftSpan(previousSpans[j], delta)) return false;
+
+            var links = LinksForLine(i);
+            var previousLinks = old.LinksForLine(i);
+            if (links.Length != previousLinks.Length) return false;
+            for (var j = 0; j < links.Length; j++)
+                if (links[j] != ShiftLink(previousLinks[j], delta)) return false;
+        }
+        return true;
+    }
+
     public bool TryGetLinkAtOffset(int offset, out MarkdownSemanticLink link)
     {
         var low = 0;
@@ -386,14 +413,12 @@ internal sealed partial class MarkdownSemanticSnapshot
         int[] lineStarts,
         IReadOnlyList<MarkdownSemanticSpan> spans)
     {
-        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         if (lineStarts.Length == 0 || spans.Count == 0)
         {
-            return new MarkdownLineIndex<MarkdownSemanticSpan>(
-                Array.Empty<MarkdownSemanticSpan>(),
-                ranges);
+            return MarkdownLineIndex<MarkdownSemanticSpan>.Empty;
         }
 
+        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         var positions = ArrayPool<int>.Shared.Rent(lineStarts.Length);
         var lineBounds = ArrayPool<int>.Shared.Rent(spans.Count * 2);
         try
@@ -462,14 +487,12 @@ internal sealed partial class MarkdownSemanticSnapshot
         int[] lineStarts,
         IReadOnlyList<MarkdownSemanticLink> links)
     {
-        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         if (lineStarts.Length == 0 || links.Count == 0)
         {
-            return new MarkdownLineIndex<MarkdownSemanticLink>(
-                Array.Empty<MarkdownSemanticLink>(),
-                ranges);
+            return MarkdownLineIndex<MarkdownSemanticLink>.Empty;
         }
 
+        var ranges = new MarkdownLineIndexRange[lineStarts.Length];
         var positions = ArrayPool<int>.Shared.Rent(lineStarts.Length);
         var lineBounds = ArrayPool<int>.Shared.Rent(links.Count * 2);
         try

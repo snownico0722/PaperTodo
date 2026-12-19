@@ -36,20 +36,62 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
         _listRenderer = new SemanticListRenderer(this);
         _horizontalRuleRenderer = new SemanticHorizontalRuleRenderer(this);
 
-        var textView = editor.TextArea.TextView;
-        textView.LineTransformers.Insert(0, _colorizer);
-        textView.BackgroundRenderers.Insert(0, _backgroundRenderer);
-        textView.BackgroundRenderers.Add(_listRenderer);
-        textView.BackgroundRenderers.Add(_horizontalRuleRenderer);
-        _semanticDocument.SnapshotChanged += OnSnapshotChanged;
-        AttachCaretTracking();
-        _editor.CaretRevealGestureStarted += OnCaretRevealGestureStarted;
-        _editor.CaretRevealGestureEnded += OnCaretRevealGestureEnded;
-        SyncCaretReveal();
-        SyncRevealFade();
-        AttachMarkerSlots();
-        AttachCollapseGenerator();
+        _editor.MarkdownRenderModeChanged += UpdateRenderMode;
+        UpdateRenderMode();
         RedrawAll();
+    }
+
+    private bool _stylesAttached;
+
+    private void UpdateRenderMode()
+    {
+        if (_redrawQueued) _redrawAllQueued = true;
+        var full = !_disposed && IsFullMode;
+        if (!full && _collapseGenerator != null)
+        {
+            DetachCaretTracking();
+            _editor.CaretRevealGestureStarted -= OnCaretRevealGestureStarted;
+            _editor.CaretRevealGestureEnded -= OnCaretRevealGestureEnded;
+            DetachMarkerSlots();
+            DetachCollapseGenerator();
+            AbortRevealFade();
+            _lastLineReveal = false;
+            _lastRevealCaretLine = -1;
+            _revealGestureFrozen = false;
+            _collapseTable = null;
+            _queuedLocalRedrawRanges.Clear();
+        }
+
+        var styles = !_disposed && ApplyMarkdownStyle;
+        var view = _editor.TextArea.TextView;
+        if (styles && !_stylesAttached)
+        {
+            view.LineTransformers.Insert(0, _colorizer);
+            view.BackgroundRenderers.Insert(0, _backgroundRenderer);
+            view.BackgroundRenderers.Add(_listRenderer);
+            view.BackgroundRenderers.Add(_horizontalRuleRenderer);
+            _semanticDocument.SnapshotChanged += OnSnapshotChanged;
+        }
+        else if (!styles && _stylesAttached)
+        {
+            _semanticDocument.SnapshotChanged -= OnSnapshotChanged;
+            view.LineTransformers.Remove(_colorizer);
+            view.BackgroundRenderers.Remove(_backgroundRenderer);
+            view.BackgroundRenderers.Remove(_listRenderer);
+            view.BackgroundRenderers.Remove(_horizontalRuleRenderer);
+        }
+        _stylesAttached = styles;
+
+        if (full && _collapseGenerator == null)
+        {
+            AttachCaretTracking();
+            _editor.CaretRevealGestureStarted += OnCaretRevealGestureStarted;
+            _editor.CaretRevealGestureEnded += OnCaretRevealGestureEnded;
+            SyncCaretReveal();
+            SyncRevealFade();
+            AttachMarkerSlots();
+            AttachCollapseGenerator();
+        }
     }
 
     private bool ApplyMarkdownStyle =>
@@ -299,12 +341,19 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
 
     private void AttachCaretTracking()
     {
+        _editor.TextArea.TextEntering += BeginTyping;
+        _editor.TextArea.TextEntered += EndTyping;
+        _editor.NoteBackspaceInput += NoteBackspace;
         _editor.TextArea.Caret.PositionChanged += OnCaretPositionChanged;
         _editor.GotKeyboardFocus += OnEditorGotFocus;
     }
 
     private void DetachCaretTracking()
     {
+        _plainInput = null;
+        _editor.TextArea.TextEntering -= BeginTyping;
+        _editor.TextArea.TextEntered -= EndTyping;
+        _editor.NoteBackspaceInput -= NoteBackspace;
         _editor.TextArea.Caret.PositionChanged -= OnCaretPositionChanged;
         _editor.GotKeyboardFocus -= OnEditorGotFocus;
     }
@@ -324,6 +373,8 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
         }
 
         SyncCaretReveal();
+        if (_pendingPlainEdit is { } edit && CaretReveal != new MarkdownCaretReveal(edit.FinalCaret, edit.Line))
+            _redrawAllQueued = true;
         SyncRevealFade();
         AlignCollapseTableToReveal(scheduleRedraw: true);
     }
@@ -415,7 +466,34 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
             _collapseTable = null;
         }
 
-        ScheduleRedraw();
+        if (TryQueuePlainInput(change)) return;
+
+        // In Full editing, even an unchanged span can change its reveal state on another
+        // line. AvalonEdit publishes the final caret after TextChanged, so redraw the view.
+        if (!FullRevealEnabled && change is { CoversActualEdit: true, Window: var window } edit &&
+            !_redrawQueued && !_localRedrawQueued &&
+            !_revealGestureFrozen && !_transientFindReveal.Active &&
+            window.NewEnd > window.NewStart)
+        {
+            // The parser's context can cover the entire viewport. For a plain edit
+            // leave unaffected visual lines alone only after comparing their semantics.
+            if (edit.SingleLineOffset is int offset)
+            {
+                var line = _editor.Document.GetLineByOffset(offset);
+                if (line.Length > 0 &&
+                    edit.NewSnapshot.OtherLinesUnchanged(edit.OldSnapshot, window, line.LineNumber - 1))
+                {
+                    ScheduleRedraw(line.Offset, line.Length);
+                    return;
+                }
+            }
+            ScheduleRedraw(window.NewStart, window.NewEnd - window.NewStart);
+        }
+        else
+        {
+            _queuedLocalRedrawRanges.Clear();
+            ScheduleRedraw();
+        }
     }
 
     private void ScheduleRedraw(int start = 0, int length = -1)
@@ -425,7 +503,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
             return;
         }
 
-        // 快照变化请求全量刷新，覆盖此前排队的旧文本偏移；同一帧的光标移动合并到一个行区间。
+        // A full request supersedes any queued window (including after a mode switch).
         _redrawAllQueued |= length < 0;
         if (!_redrawAllQueued)
         {
@@ -443,13 +521,14 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
             (Action)(() =>
             {
                 _redrawQueued = false;
-                var redrawAll = _redrawAllQueued;
+                // Consume the pending edit even if a later change already requested the whole view.
+                var redrawAll = MustExpandPlainRedraw() || _redrawAllQueued;
                 var redrawStart = _redrawStart;
                 var redrawEnd = _redrawEnd;
                 _redrawAllQueued = false;
                 _redrawStart = int.MaxValue;
                 _redrawEnd = 0;
-                if (!_disposed)
+                if (!_disposed && ApplyMarkdownStyle)
                 {
                     if (redrawAll)
                     {
@@ -480,17 +559,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
         }
 
         _disposed = true;
-        _semanticDocument.SnapshotChanged -= OnSnapshotChanged;
-        DetachCaretTracking();
-        _editor.CaretRevealGestureStarted -= OnCaretRevealGestureStarted;
-        _editor.CaretRevealGestureEnded -= OnCaretRevealGestureEnded;
-        DetachMarkerSlots();
-        DetachCollapseGenerator();
-        AbortRevealFade();
-        var textView = _editor.TextArea.TextView;
-        textView.LineTransformers.Remove(_colorizer);
-        textView.BackgroundRenderers.Remove(_backgroundRenderer);
-        textView.BackgroundRenderers.Remove(_listRenderer);
-        textView.BackgroundRenderers.Remove(_horizontalRuleRenderer);
+        _editor.MarkdownRenderModeChanged -= UpdateRenderMode;
+        UpdateRenderMode();
     }
 }
