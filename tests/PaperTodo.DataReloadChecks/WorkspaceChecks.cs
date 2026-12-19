@@ -958,7 +958,7 @@ internal static partial class Program
         return result;
     }
 
-    private static int RunWorkspaceFixture()
+    private static int RunWorkspaceFixture(Func<Task> checks)
     {
         if (!File.Exists(Path.Combine(AppContext.BaseDirectory, LiveMarker)))
             throw new InvalidOperationException("Refusing workspace checks outside isolated fixture.");
@@ -966,7 +966,7 @@ internal static partial class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.Dispatcher.InvokeAsync(async () =>
         {
-            try { await WorkspaceLiveChecks(); result = 0; }
+            try { await checks(); result = 0; }
             catch (Exception ex) { result = 1; Console.Error.WriteLine(ex); }
             finally { app.Shutdown(); }
         });
@@ -1067,6 +1067,60 @@ internal static partial class Program
         ((ItemsControl?)menu.Items.OfType<MenuItem>().SingleOrDefault(item =>
                 AutomationProperties.GetAutomationId(item) == "PaperWorkspace") ?? menu)
             .Items.OfType<MenuItem>().Single(item => AutomationProperties.GetAutomationId(item) == id);
+
+    private static async Task WorkspaceCapsuleChecks()
+    {
+        var state = NewState();
+        state.Workspaces = new() { Enabled = true, Slots = [1, 2] };
+        state.UseCapsuleMode = state.UseDeepCapsuleMode = state.ExperimentalEdgeCapsuleHoverPreview = true;
+        state.UseCapsuleCollapseAll = false;
+        state.Papers.RemoveAll(p => p.Id != "note-a");
+        state.Papers.Single().IsCollapsed = true;
+        // The same paper ID in both workspaces must still have two distinct window lifetimes.
+        foreach (var slot in new[] { 1, 2 })
+        {
+            var store = new StateStore(AppContext.BaseDirectory, DurableAtomicFileWriter.Shared, slot);
+            store.SaveJsonSync(store.SerializeState(state), 1);
+        }
+
+        using var controller = new AppController();
+        await controller.StartAsync(createDefaultPaper: false);
+        var windows = Field<Dictionary<string, PaperWindow>>(controller, "_windows");
+        var source = windows["note-a"];
+        await Until(() => source.IsDeepCapsuleSlotVisible, "source capsule never appeared");
+        await Field<Task>(controller, "_coreHistoryBackupTask");
+        Require(source.TryGetEdgeCapsuleInteractiveGeometry(out var geometry), "missing source hit bounds");
+        var hit = new DeviceScreenPoint(geometry.Bounds.Left + geometry.Bounds.Width / 2,
+            geometry.Bounds.Top + geometry.Bounds.Height / 2);
+        var host = Field<EdgeCapsuleHost>(source, "_edgeCapsuleHost");
+        var input = Field<EdgeCapsuleHostCallbacks>(host, "_callbacks");
+
+        // Enter the actual hover preview, then switch without depending on the desktop cursor
+        // staying over it between Dispatcher turns. WorkspacePaperMenuChecks covers the menu route.
+        typeof(AppController).GetMethod("OpenOrTransferEdgeCapsulePreview", Private)!
+            .Invoke(controller, [source, hit]);
+        Require(source.IsEdgeCapsulePreviewOpen && controller.IsEdgeCapsulePreviewOwner(source),
+            "workspace switch did not start with a live preview");
+        Require(await controller.SwitchWorkspaceAsync(2), "switch with preview open failed");
+        var target = windows["note-a"];
+        await Until(() => target.IsDeepCapsuleSlotVisible, "destination capsule never appeared");
+        input.PointerPressed(hit);
+        Require(!input.PointerReleased(hit), "the old capsule accepted a late click");
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Require(source.IsClosed && !source.IsDeepCapsulePlaced && !host.IsVisible &&
+                Field<EdgeCapsuleHost?>(source, "_edgeCapsuleHost") == null &&
+                !source.HasEdgeCapsulePreviewContent, "closed paper retained or recreated its capsule");
+        Require(!ReferenceEquals(target, source) && !target.IsClosed && target.IsDeepCapsuleSlotVisible,
+            "stale input affected the same-ID destination capsule");
+
+        // Also exercise reentrant arrangement after the host is gone but before dictionary removal.
+        target.Closing += (_, _) => controller.ArrangeDeepCapsules();
+        Require(await controller.SwitchWorkspaceAsync(1), "return from capsule workspace failed");
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Require(target.IsClosed && !target.IsDeepCapsulePlaced && !target.IsDeepCapsuleSlotVisible,
+            "reentrant arrangement restored a closing paper's slot");
+        Console.WriteLine("PASS workspace capsules: open preview, late click, same-ID switch and reentrant layout");
+    }
 
     private static async Task WorkspacePaperMenuChecks(AppController controller)
     {

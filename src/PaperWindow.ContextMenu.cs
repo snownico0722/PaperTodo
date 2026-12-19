@@ -197,6 +197,10 @@ public sealed partial class PaperWindow
 
     private void OnDeepCapsuleContextMenuOpenChanged(bool open)
     {
+        if (!IsWindowAlive)
+        {
+            return;
+        }
         if (_edgeCapsule.ContextMenuOpen != open)
         {
             SetEdgeCapsuleContextMenuOpen(open);

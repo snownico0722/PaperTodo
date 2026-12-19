@@ -459,6 +459,10 @@ public sealed partial class PaperWindow
         EdgeCapsulePreviewRequest request,
         bool animate)
     {
+        if (!IsWindowAlive)
+        {
+            return false;
+        }
         if (!PrepareEdgeCapsuleHostCapacity(request.Size))
         {
             EdgeCapsulePerformanceDiagnostics.Trace(
@@ -497,6 +501,10 @@ public sealed partial class PaperWindow
                 }
                 return false;
             }
+        }
+        if (!IsWindowAlive)
+        {
+            return false;
         }
         CancelDeferredEdgeCapsulePreviewContentRenderWait();
         var contentGeneration = ++_edgeCapsulePreviewContentGeneration;
@@ -723,6 +731,10 @@ public sealed partial class PaperWindow
 
                     content.HorizontalAlignment = HorizontalAlignment.Stretch;
                     content.VerticalAlignment = VerticalAlignment.Stretch;
+                    if (!IsWindowAlive)
+                    {
+                        return;
+                    }
                     var previewContentSize = request.Size.ContentSize;
                     var host = EnsureDeepCapsuleSlotHost();
                     var replaceStartedAt = EdgeCapsulePerformanceDiagnostics.Timestamp();

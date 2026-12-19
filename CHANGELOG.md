@@ -35,6 +35,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Workspaces & Recovery
 
+- Fixed a crash when clicking a leftover edge capsule after switching workspaces from the hover preview menu. Capsules from the previous workspace now disappear when you switch.
 - A recovered workspace can store its first image without a restart when it has no existing image references. Notes with images can also be moved into that workspace.
 - Reloading or merging workspace data now refreshes image protection so new images do not reuse IDs that existing notes or recovery records still reference.
 - Pasting note content into another workspace brings along its images. Unavailable images are kept as text and the rest of the paste continues. Cutting more image data than the clipboard limit leaves the selection in place.

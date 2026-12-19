@@ -1027,6 +1027,10 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
 
         void BeginContentPointer(MouseButtonEventArgs e)
         {
+            if (_disposed)
+            {
+                return;
+            }
             if (IsPreviewInteractiveSource(
                     e.OriginalSource as DependencyObject))
             {
@@ -1035,6 +1039,10 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
             }
 
             callbacks.PointerPressed(PointerScreenPosition(e));
+            if (_disposed)
+            {
+                return;
+            }
             if (!content.CaptureMouse())
             {
                 callbacks.CaptureLost(new EdgeCapsuleCaptureLoss(
@@ -1046,12 +1054,16 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
 
         void CompleteContentPointer(MouseButtonEventArgs e)
         {
-            if (!content.IsMouseCaptured ||
+            if (_disposed ||
+                !content.IsMouseCaptured ||
                 !callbacks.PointerReleased(PointerScreenPosition(e)))
             {
                 return;
             }
-            content.ReleaseMouseCapture();
+            if (!_disposed)
+            {
+                content.ReleaseMouseCapture();
+            }
             e.Handled = true;
         }
 
@@ -1074,14 +1086,22 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
                 close.Background = Brushes.Transparent;
             }
         };
-        shell.MouseEnter += (_, _) => callbacks.PointerInvalidated(null);
-        shell.MouseLeave += (_, _) => callbacks.PointerInvalidated(null);
+        shell.MouseEnter += (_, _) =>
+        {
+            if (!_disposed) callbacks.PointerInvalidated(null);
+        };
+        shell.MouseLeave += (_, _) =>
+        {
+            if (!_disposed) callbacks.PointerInvalidated(null);
+        };
         content.PreviewMouseLeftButtonDown += (_, e) => BeginContentPointer(e);
         content.PreviewMouseRightButtonDown += (_, _) =>
-            ArmPreviewInteractiveCaptureLease();
+        {
+            if (!_disposed) ArmPreviewInteractiveCaptureLease();
+        };
         content.PreviewMouseMove += (_, e) =>
         {
-            if (!content.IsMouseCaptured)
+            if (_disposed || !content.IsMouseCaptured)
             {
                 return;
             }
@@ -1092,12 +1112,17 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
         content.PreviewMouseLeftButtonUp += (_, e) => CompleteContentPointer(e);
         content.LostMouseCapture += (_, _) =>
         {
+            if (_disposed)
+            {
+                _contentCaptureLossReason = EdgeCapsuleCaptureLossReason.Unplanned;
+                return;
+            }
             var reason = _contentCaptureLossReason;
             _contentCaptureLossReason = EdgeCapsuleCaptureLossReason.Unplanned;
             var action = callbacks.CaptureLost(new EdgeCapsuleCaptureLoss(
                 Mouse.LeftButton == MouseButtonState.Pressed,
                 reason));
-            if (action == EdgeCapsuleCaptureAction.Recapture)
+            if (!_disposed && action == EdgeCapsuleCaptureAction.Recapture)
             {
                 if (!content.IsVisible ||
                     !content.IsEnabled ||
@@ -1146,6 +1171,10 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
         };
         close.MouseLeftButtonUp += (_, e) =>
         {
+            if (_disposed)
+            {
+                return;
+            }
             if (_appliedFrame.CloseSegmentActsAsContent)
             {
                 CompleteContentPointer(e);
