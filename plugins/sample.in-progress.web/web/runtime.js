@@ -2,6 +2,7 @@
 const published = new Map();
 let selected = new Set();
 let bodyId, labels, refreshTimer;
+let pendingBatch;
 let pending = Promise.resolve();
 
 function keyOf(paperId, todoId) {
@@ -39,16 +40,16 @@ async function syncActions(open) {
   }
 }
 
-async function refresh(command) {
+async function refresh(batch) {
   const todos = await papertodo.workspace.request('todos.list', { includeBlank: false });
   const open = new Map();
   for (const todo of todos) {
-    if (!todo.done && todo.text.trim()) open.set(keyOf(todo.paperId, todo.id), todo);
+    // The host already excludes placeholders. Links and reminders can have no text.
+    if (!todo.done) open.set(keyOf(todo.paperId, todo.id), todo);
   }
 
   const next = new Set([...selected].filter(key => open.has(key)));
-  if (command) {
-    const { type, key } = command;
+  for (const { type, key } of batch) {
     if (type === 'start' && open.has(key)) next.add(key);
     if (type === 'remove') next.delete(key);
     if (type === 'done' && next.has(key)) {
@@ -61,14 +62,18 @@ async function refresh(command) {
     }
   }
 
-  if (next.size !== selected.size || [...next].some(key => !selected.has(key))) {
-    await papertodo.state.save({ keys: [...next] });
+  const previous = [...selected];
+  const keys = [...next];
+  if (keys.length !== previous.length || keys.some((key, i) => previous[i] !== key)) {
+    await papertodo.state.save({ keys });
     selected = next;
   }
   if (bodyId) {
-    const rows = [...selected].map(key => {
-      const { paperTitle, text } = open.get(key);
-      return { key, paperTitle, text };
+    const rows = keys.map(key => {
+      const todo = open.get(key);
+      const file = todo.linkedPath?.split(/[\\/]/).filter(Boolean).pop();
+      const text = todo.text?.trim() || file || labels.untitled;
+      return { key, paperTitle: todo.paperTitle, text };
     });
     await papertodo.papers.postBody(bodyId, { rows });
   }
@@ -76,7 +81,18 @@ async function refresh(command) {
 }
 
 function enqueue(command) {
-  pending = pending.then(() => refresh(command)).catch(async error => {
+  // Share one snapshot for queued selections. Keep source writes in their own
+  // transaction so a rejected completion cannot discard other selections.
+  if (pendingBatch && command?.type !== 'done') {
+    if (command) pendingBatch.push(command);
+    return;
+  }
+  const batch = command ? [command] : [];
+  pendingBatch = command?.type === 'done' ? undefined : batch;
+  pending = pending.then(() => {
+    if (pendingBatch === batch) pendingBatch = undefined;
+    return refresh(batch);
+  }).catch(async error => {
     console.error(error);
     if (bodyId) await papertodo.papers.postBody(bodyId, { error: true }).catch(console.error);
   });
@@ -90,8 +106,10 @@ papertodo.onEvent(message => {
     papertodo.onHostEvent([
       'todo.created', 'todo.changed', 'todo.deleted', 'paper.changed', 'paper.deleted'
     ], () => {
-      clearTimeout(refreshTimer);
-      refreshTimer = setTimeout(() => enqueue(), 80);
+      refreshTimer ??= setTimeout(() => {
+        refreshTimer = undefined;
+        enqueue();
+      }, 80);
     });
     enqueue();
   } else if (message.type === 'todoActionInvoked') {
