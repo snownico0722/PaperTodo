@@ -44,6 +44,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Plugins & Body Types
 
+- **In Progress.** This optional Web plugin gathers tasks from different papers in one list. Checking off a task completes it on its original paper.
 - **Focus timer.** Hold **−** or **+** beside the countdown to keep decreasing or increasing the duration. Changing the step or display options preserves the adjusted duration. The ⓘ at the top right explains session counts and linked to-dos. Completed focus sessions now mark linked to-dos as done by default. Saved opt-outs still apply. Buttons have rounded corners. Narrow papers keep a stable layout, and the Mini view keeps text and controls clear of the frame.
 - **Paper bottom bar (Plugin API 2.5).** Enable a plugin in Settings → Plugins; it can add items to every matching note or to-do, alongside other plugins. Compact status and action items share the bottom edge with the note zoom indicator.
 

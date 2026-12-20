@@ -49,7 +49,9 @@ try {
     }
 
     Write-Host '
-    === Check Web settings action behavior ==='
+    === Check Web sample behavior ==='
+    node --test ./tests/PaperTodo.ProtocolPolicyChecks/InProgressSampleChecks.cjs
+    if ($LASTEXITCODE -ne 0) { throw "In Progress sample behavior check failed: $LASTEXITCODE" }
     node ./tests/PaperTodo.ProtocolPolicyChecks/BottomBarSampleChecks.cjs
     if ($LASTEXITCODE -ne 0) { throw "Bottom bar sample behavior check failed: $LASTEXITCODE" }
     node ./tests/PaperTodo.ProtocolPolicyChecks/SettingActionSampleChecks.cjs

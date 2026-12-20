@@ -555,7 +555,9 @@ Re-enabling a plugin already recognized by PaperTodo resumes it according to its
 
 #### Sample Plugins and Codex CLI Bridge
 
-Runnable examples in `plugins/` include a native clock, Pomodoro timer, review archive, Web clock, **Webhook event forwarding**, and **Codex CLI Bridge**. Copy only the plugins you need.
+Runnable examples in `plugins/` include a native clock, Pomodoro timer, review archive, Web clock, In Progress, **Webhook event forwarding**, and **Codex CLI Bridge**. Copy only the plugins you need.
+
+**In Progress.** Install and enable `sample.in-progress.web`. Right-click a new blank note and choose **Body type → In Progress**. Click **Start** beside tasks on different papers to see them in the order added, each with its source. **Remove** or × takes a task off the list. Checking it off completes the original task. Completed and deleted tasks leave the list automatically.
 
 **Focus timer.** Before starting or while paused, use **−** and **+** beside the countdown to adjust the duration. Hold either button to repeat the adjustment and release it to stop. The remaining time resets to the new duration. Hover over **ⓘ** beside the total at the top right for details on today’s count, the daily goal, all-time totals and linked to-dos. Finishing a focus session marks the linked to-do as done by default. Breaks and skipped sessions leave it unchanged. You can turn off automatic completion in the plugin settings.
 

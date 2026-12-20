@@ -1,0 +1,19 @@
+{
+  "kind": "web",
+  "id": "sample.in-progress.web",
+  "name": "正在推进",
+  "description": "把不同纸片上的待办放在一起推进，勾选时同步完成原待办。",
+  "locales": {
+    "en": { "name": "In Progress", "description": "Gather tasks from different papers and check them off at the source." },
+    "ja": { "name": "進行中", "description": "複数の付箋からタスクを集め、元のタスクを完了にできます。" },
+    "ko": { "name": "진행 중", "description": "여러 메모의 할 일을 모아 원래 항목까지 완료 처리합니다." }
+  },
+  "version": "1.0.0",
+  "apiVersion": "2.2",
+  "stateVersion": 1,
+  "entry": "web/index.html",
+  "runtime": "web/runtime.html",
+  "maxPaperInstances": 1,
+  "capabilities": ["runtime", "textZoom"],
+  "permissions": ["papers.read", "todos.read", "todos.update"]
+}

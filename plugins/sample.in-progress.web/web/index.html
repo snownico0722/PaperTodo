@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  :root { font: 16px system-ui; }
+  body { margin: 0 10px; color: var(--text); user-select: none; }
+  ul { margin: 0; padding: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 10px 4px; }
+  li + li { border-top: 1px solid var(--border); }
+  div { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  small { display: block; margin-top: 3px; font-size: .78rem; color: var(--weak); }
+  button { color: var(--weak); background: transparent; border: none; cursor: pointer; font: inherit; }
+  .done { flex: none; width: 1.15rem; height: 1.15rem; border: 2px solid var(--weak);
+          border-radius: .32rem; padding: 0; line-height: 1; }
+  .done:is(:hover, :focus-visible)::before { content: '✓'; }
+  .remove { font-size: 1.25rem; padding: 1px 6px; border-radius: 5px; }
+  button:is(:hover, :focus-visible) { color: var(--accent); border-color: currentColor; }
+  .remove:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  p, #retry { text-align: center; color: var(--weak); font-size: .9rem; margin: 2rem auto; }
+  #retry { width: 100%; text-decoration: underline; }
+</style>
+<button id="retry" hidden></button>
+<p hidden></p>
+<ul></ul>
+<script src="strings.js"></script>
+<script src="body.js"></script>
