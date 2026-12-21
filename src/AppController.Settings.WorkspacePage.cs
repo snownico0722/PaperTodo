@@ -616,7 +616,9 @@ public sealed partial class AppController
 
     private UIElement WithWorkspaceSettingsInheritance(UIElement content)
     {
-        if (!FollowsMainWorkspaceSettings || _settingsPage == SettingsPage.Workspaces) return content;
+        if (!FollowsMainWorkspaceSettings ||
+            _settingsPage is SettingsPage.Workspaces or SettingsPage.Papers)
+            return content;
         var root = new StackPanel();
         root.Children.Add(new TextBlock
         {

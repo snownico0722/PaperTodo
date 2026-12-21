@@ -55,6 +55,15 @@ internal sealed partial class SkinBorder : PaperChromeBorder
         get => (bool)GetValue(UseLightweightMaterialProperty);
         set => SetValue(UseLightweightMaterialProperty, value);
     }
+    public static readonly DependencyProperty UseTransparentPaperSurfaceProperty = DependencyProperty.Register(
+        nameof(UseTransparentPaperSurface), typeof(bool), typeof(SkinBorder),
+        new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender,
+            (d, _) => ((SkinBorder)d).OnSurfaceRoleChanged()));
+    public bool UseTransparentPaperSurface
+    {
+        get => (bool)GetValue(UseTransparentPaperSurfaceProperty);
+        set => SetValue(UseTransparentPaperSurfaceProperty, value);
+    }
     internal bool IsOutline { get; init; }
     private static readonly System.Collections.Generic.List<WeakReference<SkinBorder>> LoadedSurfaces = new();
     internal static void RefreshLoadedSurfaces()
@@ -142,7 +151,7 @@ internal sealed partial class SkinBorder : PaperChromeBorder
 
     private bool _applyingSkin;
     private (string Skin, bool Dark, bool HighContrast, MaterialPalette Palette, Brush Paper, Brush Active,
-        double Strength, bool Lightweight, bool BaseOuterBorder, bool EdgeActive)? _appearance;
+        double Strength, bool Lightweight, bool BaseOuterBorder, bool EdgeActive, bool TransparentPaper)? _appearance;
     internal int GeometryBuildCount { get; private set; }
     internal int BrushBuildCount { get; private set; }
 
@@ -161,7 +170,8 @@ internal sealed partial class SkinBorder : PaperChromeBorder
         try { SetCurrentValue(SkinProperty, Theme.Skin); }
         finally { _applyingSkin = false; }
         var appearance = (Skin, _dark, _highContrast, Theme.MaterialColors, Theme.PaperBrush,
-            Theme.ActiveBrush, MaterialStrength, UseLightweightMaterial, DrawBaseOuterBorder, IsEdgeActiveMaterial);
+            Theme.ActiveBrush, MaterialStrength, UseLightweightMaterial, DrawBaseOuterBorder, IsEdgeActiveMaterial,
+            UseTransparentPaperSurface);
         if (_appearance != appearance)
         {
             _appearance = appearance;
@@ -215,6 +225,22 @@ internal sealed partial class SkinBorder : PaperChromeBorder
                 dc.DrawGeometry(BorderBrush, null, _focusStroke);
             }
             else dc.DrawGeometry(BorderBrush, null, _baseFocusStroke);
+            return;
+        }
+        // 展开纸片启用自定义背景透明时，绕过不透明皮肤底纹和材质叠色，
+        // 直接按宿主计算好的透明背景画刷与描边绘制，保证文字与控件始终清晰。
+        if (!IsAuxiliary && UseTransparentPaperSurface)
+        {
+            if (ActualWidth <= 0 || ActualHeight <= 0) return;
+            DrawNineSliceShadow(dc);
+            DrawMaterialShadow(dc);
+            EnsureGeometry();
+            dc.DrawGeometry(Background, null, _shape);
+            if (DrawBaseOuterBorder && BorderBrush is not null &&
+                BorderBrush is not SolidColorBrush { Color.A: 0 })
+            {
+                dc.DrawGeometry(BorderBrush, null, _borderRing);
+            }
             return;
         }
         var systemMaterial = PaperSkins.IsSystemMaterial(Skin);

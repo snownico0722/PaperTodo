@@ -82,6 +82,7 @@ internal static partial class Program
             SpacingAdvancedModeVisibility();
             SpacingKeyboardBehavior();
             WorkspaceDataSettingsBehavior();
+            PaperTransparencyAndManagementBehavior();
             PostCommitFailureDoesNotReplay();
             Pump(PipeAndUnlinkBehavior());
             Pump(ImageImportCommandBehavior());

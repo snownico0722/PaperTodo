@@ -655,6 +655,7 @@ public sealed partial class StateStore
         state.MicaBackdropType = MicaBackdropTypes.Normalize(state.MicaBackdropType);
         state.MaterialTransparency = MaterialTransparencyLevels.Normalize(state.MaterialTransparency);
         state.PaperBackgroundLayout = PaperBackgroundLayouts.Normalize(state.PaperBackgroundLayout);
+        state.PaperBackgroundOpacity = PaperBackgroundOpacityLevels.Normalize(state.PaperBackgroundOpacity);
 
         state.MarkdownRenderMode = MarkdownRenderModes.Normalize(state.MarkdownRenderMode);
 
@@ -788,6 +789,8 @@ public sealed partial class StateStore
                 paper.TextZoom = 1.0;
             }
             paper.TextZoom = Math.Clamp(Math.Round(paper.TextZoom, 1), 0.5, 1.5);
+            paper.BackgroundOpacityOverride = PaperBackgroundOpacityLevels.NormalizeOptional(
+                paper.BackgroundOpacityOverride);
 
             paper.Width = NormalizePaperDimension(
                 paper.Width,

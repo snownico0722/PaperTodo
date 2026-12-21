@@ -489,4 +489,100 @@ internal static partial class Program
             DrainSettingsUi();
         }
     }
+
+    private static void PaperTransparencyAndManagementBehavior()
+    {
+        Check(PaperBackgroundOpacityLevels.Normalize(-0.2) == 0.0 &&
+              PaperBackgroundOpacityLevels.Normalize(1.5) == 1.0 &&
+              PaperBackgroundOpacityLevels.Normalize(0.73) == 0.75 &&
+              PaperBackgroundOpacityLevels.Normalize(double.NaN) == PaperBackgroundOpacityLevels.Default &&
+              PaperBackgroundOpacityLevels.NormalizeOptional(null) == null &&
+              PaperBackgroundOpacityLevels.NormalizeOptional(0.0) == 0.0,
+            "paper background opacity normalizes range, step, NaN and nullable overrides");
+
+        var state = new AppState
+        {
+            PaperBackgroundTransparent = true,
+            PaperBackgroundOpacity = 0.6
+        };
+        var followPaper = new PaperData { Title = "Follow" };
+        var opaquePaper = new PaperData { Title = "Opaque", BackgroundTransparentOverride = false };
+        var customPaper = new PaperData
+        {
+            Title = "Custom",
+            BackgroundTransparentOverride = true,
+            BackgroundOpacityOverride = 0.0
+        };
+        Check(PaperBackgroundOpacityLevels.ResolveEffective(state, followPaper) == (true, 0.6) &&
+              PaperBackgroundOpacityLevels.ResolveEffective(state, opaquePaper) == (false, 1.0) &&
+              PaperBackgroundOpacityLevels.ResolveEffective(state, customPaper) == (true, 0.0),
+            "per-paper background transparency overrides take precedence over global defaults");
+
+        var c = Controller();
+        foreach (var name in new[] { "_liveTrayMenus", "_settingsPageScrollOffsets", "_settingsRegionRefreshers", "_pluginStatusRefreshers" })
+        {
+            var field = typeof(AppController).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!;
+            field.SetValue(c, Activator.CreateInstance(field.FieldType));
+        }
+        Field(c, "_saveTimer", new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) });
+        Field(c, "_forceSaveTimer", new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) });
+        c.State.UseDeepCapsuleMode = false;
+        var service = SettingsFor(c, () => true, action => action());
+        service.Set("appearance.paper_background_transparent", Json(true));
+        service.Set("appearance.paper_background_opacity", Json(0.0));
+        Check(c.State.PaperBackgroundTransparent && c.State.PaperBackgroundOpacity == 0.0,
+            "public settings API persists global paper background transparency including 0% full transparency");
+        Throws<PaperSettingsException>(() => service.Set("appearance.paper_background_opacity", Json(1.2)),
+            "invalid_setting_value");
+
+        var first = new PaperData { Id = "p1", Type = PaperTypes.Todo, Title = "Alpha" };
+        var second = new PaperData { Id = "p2", Type = PaperTypes.Note, Title = "Beta" };
+        var third = new PaperData { Id = "p3", Type = PaperTypes.Todo, Title = "Gamma" };
+        c.State.Papers.AddRange([first, second, third]);
+
+        Check(c.RenamePaperFromManagement(second, "Beta Renamed") && second.Title == "Beta Renamed",
+            "paper management renames a paper through the shared title update boundary");
+        Check(!c.RenamePaperFromManagement(second, "Beta Renamed"),
+            "unchanged paper title is a no-op");
+        Check(c.RenamePaperFromManagement(third, "   ") && third.Title == "",
+            "clearing a custom title restores default auto-numbered title");
+        Check(c.MovePaperByDelta("p3", -1) &&
+              c.State.Papers.Select(p => p.Id).SequenceEqual(["p1", "p3", "p2"]),
+            "moving a paper up updates State.Papers order");
+        Check(c.ReorderPaper("p2", 0) &&
+              c.State.Papers.Select(p => p.Id).SequenceEqual(["p2", "p1", "p3"]),
+            "reordering a paper to index 0 moves it to the front");
+        Check(!c.MovePaperByDelta("p2", -1) && !c.MovePaperByDelta("p3", 1) && !c.ReorderPaper("missing", 0),
+            "out-of-range and unknown paper reorders are safe no-ops");
+
+        c.SetPaperBackgroundTransparency(first, transparentOverride: true, opacityOverride: 0.25);
+        Check(first.BackgroundTransparentOverride == true && first.BackgroundOpacityOverride == 0.25,
+            "single paper transparency override stores normalized values");
+        c.ResetPaperBackgroundTransparencyToGlobal(first);
+        Check(first.BackgroundTransparentOverride == null && first.BackgroundOpacityOverride == null,
+            "resetting single paper transparency clears overrides back to global");
+
+        var pageEnum = typeof(AppController).GetNestedType("SettingsPage", BindingFlags.NonPublic)!;
+        Field(c, "_settingsPage", Enum.Parse(pageEnum, "Papers"));
+        var window = new Window { Width = 760, Height = 620 };
+        Field(c, "_settingsWindow", window);
+        try
+        {
+            var papersPage = (UIElement)Invoke(c, "BuildPaperManagementSettingsPage")!;
+            var wrapped = (UIElement)Invoke(c, "WithWorkspaceSettingsInheritance", papersPage)!;
+            window.Content = wrapped;
+            window.Show();
+            window.UpdateLayout();
+            Check(ReferenceEquals(wrapped, papersPage) && wrapped.IsEnabled,
+                "paper management page renders and remains editable even when inheriting workspace settings");
+            Check(SettingsControls<TextBlock>(window).Any(tb => tb.Text == "Beta Renamed"),
+                "paper management page displays current paper titles");
+        }
+        finally
+        {
+            Field(c, "_settingsWindow", null!);
+            window.Close();
+            DrainSettingsUi();
+        }
+    }
 }

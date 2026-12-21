@@ -58,12 +58,38 @@ public sealed partial class PaperWindow
     private Brush CreatePaperBackgroundBrush(FrameworkElement host)
     {
         var state = _controller.State;
-        return (Brush?)PaperBackground.CreateBrush(
+        var brush = PaperBackground.CreateBrush(
             state.PaperBackgroundBlendWithTheme,
             state.PaperBackgroundLayout,
             state.PaperBackgroundStretch,
             host.ActualWidth,
-            host.ActualHeight) ?? Brushes.Transparent;
+            host.ActualHeight);
+        if (brush == null)
+        {
+            return Brushes.Transparent;
+        }
+
+        if (!IsExpandedPaperBackgroundTransparent)
+        {
+            return brush;
+        }
+
+        var backgroundOpacity = EffectiveExpandedPaperBackgroundOpacity();
+        if (backgroundOpacity <= 0.001)
+        {
+            return Brushes.Transparent;
+        }
+
+        if (backgroundOpacity >= 0.999)
+        {
+            return brush;
+        }
+
+        // PaperBackground.CreateBrush 返回已冻结的缓存画刷，按透明纸片比例派生前必须先克隆。
+        var scaledBrush = brush.Clone();
+        scaledBrush.Opacity = Math.Clamp(brush.Opacity * backgroundOpacity, 0.0, 1.0);
+        scaledBrush.Freeze();
+        return scaledBrush;
     }
 
     private void OnPaperBackgroundHostSizeChanged(object sender, SizeChangedEventArgs e)

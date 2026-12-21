@@ -694,8 +694,8 @@ public sealed partial class PaperWindow : Window
         if (_controller.UsesNativeMicaWindows)
         {
             _nativeMica = new NativeMicaBackdrop(this, () => _paperChrome,
-                () => !_paper.IsCollapsed && !IsPaperFormTransitioning,
-                brush => Resources["PaperSurfaceBrushKey"] = brush);
+                () => !_paper.IsCollapsed && !IsPaperFormTransitioning && !IsBackgroundTransparencyRequested(),
+                ApplyNativeMicaSurfaceBrush);
             RefreshNativeMica();
         }
         if (!deferShellConstruction)
@@ -1172,7 +1172,12 @@ public sealed partial class PaperWindow : Window
         }
 
         var isCapsule = _paper.IsCollapsed && _controller.State.UseCapsuleMode;
-        if (_paperChrome is SkinBorder skin) skin.IsCapsule = isCapsule;
+        if (_paperChrome is SkinBorder skin)
+        {
+            skin.IsCapsule = isCapsule;
+            skin.UseTransparentPaperSurface = IsExpandedPaperBackgroundTransparent;
+        }
+        SyncPaperBackgroundTransparencyResources();
         var snappedExpanded = _isSnappedPresentation && !_paper.IsCollapsed;
         if (_controller.UsesNativeMicaWindows && _topBarHost != null)
         {
@@ -1215,6 +1220,32 @@ public sealed partial class PaperWindow : Window
             _paperChrome.Effect = null;
             _paperChrome.SetMaterialShadowMargin(0);
             _paperChrome.ClearNineSliceShadow();
+            return;
+        }
+
+        if (!isCapsule && IsExpandedPaperBackgroundTransparent)
+        {
+            var backgroundOpacity = EffectiveExpandedPaperBackgroundOpacity();
+            _paperChrome.SetMaterialShadowMargin(0);
+            if (backgroundOpacity <= 0.001)
+            {
+                _paperChrome.Effect = null;
+                _paperChrome.ClearNineSliceShadow();
+                return;
+            }
+
+            var scaledShadowOpacity = 0.22 * backgroundOpacity;
+            if (!UsesNativePaperChrome && Theme.Skin == PaperSkins.Paper)
+            {
+                _paperChrome.Effect = null;
+                _paperChrome.SetNineSliceShadow(blurRadius: 14, depth: 2, opacity: scaledShadowOpacity, capsuleShape: false);
+                return;
+            }
+
+            _paperChrome.ClearNineSliceShadow();
+            _paperChrome.Effect = UsesNativePaperChrome
+                ? null
+                : CreatePaperChromeShadow(blurRadius: 14, opacity: scaledShadowOpacity, shadowDepth: 2);
             return;
         }
 
@@ -1606,10 +1637,9 @@ public sealed partial class PaperWindow : Window
         Resources["SkinButtonRadiusKey"] = new CornerRadius(Theme.IsPixelSkin ? 0 : RadiusControl);
         Resources["SkinButtonPressedOffsetKey"] = new TranslateTransform(0, Theme.IsPixelSkin ? 1 : 0);
         Resources["PaperBrushKey"] = PaperBrush;
-        Resources["PaperSurfaceBrushKey"] = IsNativeMicaEffective
-            ? NativeMicaBackdrop.GetActiveSurfaceBrush(PaperSkins.NativeBackdrop(Theme.Skin), Theme.IsDark)
-            : PaperBrush;
+        Resources["PaperSurfaceBrushKey"] = ResolvePaperSurfaceBrush();
         Resources["PaperBorderBrushKey"] = PaperBorderBrush;
+        Resources["PaperChromeBorderBrushKey"] = ResolvePaperChromeBorderBrush();
         Resources["TextBrushKey"] = TextBrush;
         Resources["WeakTextBrushKey"] = WeakTextBrush;
         Resources["HoverBrushKey"] = HoverBrush;
@@ -1617,10 +1647,10 @@ public sealed partial class PaperWindow : Window
         Resources["DropIndicatorBrushKey"] = DropIndicatorBrush;
         Resources["AppendDropBrushKey"] = AppendDropBrush;
         Resources["MenuHoverBrushKey"] = MenuHoverBrush;
-        Resources["SkinTopBarMarginKey"] = HasMaterialHeader ? new Thickness() : new Thickness(0, 0, 0, 1.5);
-        Resources["SkinTopBarBorderKey"] = HasMaterialHeader ? new Thickness() : new Thickness(0, 0, 0, 1);
-        Resources["TitleBarBrushKey"] = TitleBarBrush;
-        Resources["TitleBarDividerBrushKey"] = TitleBarDividerBrush;
+        Resources["SkinTopBarMarginKey"] = HasMaterialHeader && !IsExpandedPaperBackgroundTransparent ? new Thickness() : new Thickness(0, 0, 0, 1.5);
+        Resources["SkinTopBarBorderKey"] = HasMaterialHeader && !IsExpandedPaperBackgroundTransparent ? new Thickness() : new Thickness(0, 0, 0, 1);
+        Resources["TitleBarBrushKey"] = ResolveEffectiveTitleBarBrush();
+        Resources["TitleBarDividerBrushKey"] = ResolveEffectiveTitleBarDividerBrush();
 
         Resources["CheckBoxBorderBrushKey"] = CheckBoxBorderBrush;
         Resources["CheckBoxActiveBrushKey"] = Theme.ActiveBrush;
@@ -1667,8 +1697,8 @@ public sealed partial class PaperWindow : Window
             _paperChrome != null &&
             oldPaperColor.HasValue &&
             oldBorderColor.HasValue &&
-            TryGetSolidColor(Resources["PaperBrushKey"] as Brush, out var newPaperColor) &&
-            TryGetSolidColor(Resources["PaperBorderBrushKey"] as Brush, out var newBorderColor);
+            TryGetSolidColor(Resources["PaperSurfaceBrushKey"] as Brush, out var newPaperColor) &&
+            TryGetSolidColor(Resources["PaperChromeBorderBrushKey"] as Brush, out var newBorderColor);
 
         // 主题动画只能使用临时本地画刷；完成后必须恢复动态资源绑定。
         if (_controller.State.EnableAnimations && _paperChrome != null)
@@ -1909,7 +1939,7 @@ public sealed partial class PaperWindow : Window
         }
 
         _paperChrome.SetResourceReference(Border.BackgroundProperty, "PaperSurfaceBrushKey");
-        _paperChrome.SetResourceReference(Border.BorderBrushProperty, "PaperBorderBrushKey");
+        _paperChrome.SetResourceReference(Border.BorderBrushProperty, "PaperChromeBorderBrushKey");
     }
 
     private void BuildShell()
@@ -1930,7 +1960,7 @@ public sealed partial class PaperWindow : Window
             Effect = CreatePaperChromeShadow()
         };
         _paperChrome.SetResourceReference(Border.BackgroundProperty, "PaperSurfaceBrushKey");
-        _paperChrome.SetResourceReference(Border.BorderBrushProperty, "PaperBorderBrushKey");
+        _paperChrome.SetResourceReference(Border.BorderBrushProperty, "PaperChromeBorderBrushKey");
 
         // Chrome-level drag gesture: when users click the chrome background itself (top margin
         // area in snapped state, or transparent margin in floating state), initiate title bar

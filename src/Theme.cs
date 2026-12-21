@@ -227,6 +227,48 @@ public static class Theme
         return Solid(WithAlpha(solid.Color, a));
     }
 
+    /// <summary>
+    /// 按指定不透明度生成纸面背景画刷；在 0% 全透明时保留最小非零 Alpha（默认 1/255），
+    /// 避免分层/透明重定向窗口在空白区域发生鼠标点击穿透。
+    /// </summary>
+    public static Brush PaperSurfaceBrushWithAlpha(double opacity, byte minimumAlpha = 1)
+    {
+        var normalized = Math.Clamp(opacity, 0.0, 1.0);
+        if (normalized >= 0.999)
+        {
+            return PaperBrush;
+        }
+
+        var computed = (int)Math.Round(255.0 * normalized);
+        var alpha = (byte)Math.Clamp(Math.Max(minimumAlpha, computed), 0, 255);
+        return Solid(WithAlpha(Current.Paper, alpha));
+    }
+
+    /// <summary>
+    /// 按比例缩放现有纯色画刷的 Alpha 通道；用于透明纸片上的边框、顶栏底纹和分割线。
+    /// </summary>
+    public static Brush ScaleBrushAlpha(Brush source, double scale)
+    {
+        if (source is not SolidColorBrush solid)
+        {
+            return source;
+        }
+
+        var normalized = Math.Clamp(scale, 0.0, 1.0);
+        if (normalized >= 0.999)
+        {
+            return source;
+        }
+
+        if (normalized <= 0.001 || solid.Color.A == 0)
+        {
+            return Brushes.Transparent;
+        }
+
+        var alpha = (byte)Math.Clamp((int)Math.Round(solid.Color.A * normalized), 0, 255);
+        return alpha == 0 ? Brushes.Transparent : Solid(WithAlpha(solid.Color, alpha));
+    }
+
     // 勾选框三态：hover 描边朝正文色靠（浅色变深、深色变亮，方向自适应）；
     // active hover 在强调色上压暗；未选 hover 底用极淡叠加。
     public static Brush CheckBoxHoverBorderBrush => Solid(Mix(Current.CheckBox, Current.Text, 0.35));

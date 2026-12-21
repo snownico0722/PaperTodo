@@ -95,6 +95,7 @@ public sealed partial class PaperWindow
         }
 
         AttachPluginPaperMenuActions(menu);
+        menu.Items.Add(BuildBackgroundTransparencyMenuItem());
 
         if (CanDisplayAsCapsule())
         {
@@ -122,6 +123,78 @@ public sealed partial class PaperWindow
             Strings.Get("MenuDelete"),
             (_, _) => DeletePaperFromPaperMenu(),
             isDanger: true));
+    }
+
+    private MenuItem BuildBackgroundTransparencyMenuItem()
+    {
+        var submenu = new MenuItem
+        {
+            Header = Strings.Get("MenuBackgroundTransparency"),
+            Padding = new Thickness(8, 4, 10, 4)
+        };
+
+        var isFollowGlobal = !_paper.BackgroundTransparentOverride.HasValue &&
+            !_paper.BackgroundOpacityOverride.HasValue;
+        var (effectiveEnabled, effectiveOpacity) = ResolvePaperBackgroundTransparency();
+
+        MenuItem CheckableItem(string header, bool isChecked, Action onClick)
+        {
+            var item = new MenuItem
+            {
+                Header = header,
+                IsCheckable = true,
+                IsChecked = isChecked,
+                Padding = new Thickness(8, 4, 10, 4)
+            };
+            item.Click += (_, _) => onClick();
+            return item;
+        }
+
+        submenu.Items.Add(CheckableItem(
+            Strings.Get("MenuBackgroundTransparencyFollowGlobal"),
+            isFollowGlobal,
+            () => _controller.ResetPaperBackgroundTransparencyToGlobal(_paper)));
+
+        submenu.Items.Add(CheckableItem(
+            Strings.Get("MenuBackgroundTransparencyOn"),
+            _paper.BackgroundTransparentOverride == true,
+            () => _controller.SetPaperBackgroundTransparency(
+                _paper,
+                transparentOverride: true,
+                opacityOverride: _paper.BackgroundOpacityOverride)));
+
+        submenu.Items.Add(CheckableItem(
+            Strings.Get("MenuBackgroundTransparencyOff"),
+            _paper.BackgroundTransparentOverride == false,
+            () => _controller.SetPaperBackgroundTransparency(
+                _paper,
+                transparentOverride: false,
+                opacityOverride: _paper.BackgroundOpacityOverride)));
+
+        submenu.Items.Add(MenuSeparator());
+
+        var presets = new[] { 0.0, 0.2, 0.4, 0.6, 0.75, 0.9 };
+        foreach (var preset in presets)
+        {
+            var label = preset <= 0.001
+                ? Strings.Get("MenuBackgroundOpacityFullTransparent")
+                : PaperBackgroundOpacityLevels.FormatPercent(preset);
+            var matched = effectiveEnabled && Math.Abs(effectiveOpacity - preset) < 0.001;
+            var presetValue = preset;
+            submenu.Items.Add(CheckableItem(
+                label,
+                matched,
+                () => _controller.SetPaperBackgroundTransparency(
+                    _paper,
+                    transparentOverride: true,
+                    opacityOverride: presetValue)));
+        }
+
+        submenu.Items.Add(MenuSeparator());
+        submenu.Items.Add(MenuItem(
+            Strings.Get("MenuOpenPaperManagement"),
+            (_, _) => _controller.OpenPaperManagementPage()));
+        return submenu;
     }
 
     private void AttachPluginPaperMenuActions(ContextMenu menu) =>

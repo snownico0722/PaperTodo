@@ -218,6 +218,71 @@ public static class OverallFontScales
     }
 }
 
+public static class PaperBackgroundOpacityLevels
+{
+    public const double Minimum = 0.0;
+    public const double Maximum = 1.0;
+    public const double Step = 0.05;
+    public const double Default = 0.75;
+
+    /// <summary>
+    /// 归一化背景不透明度（0.0 = 完全透明，1.0 = 完全不透明），按 5% 步进取整。
+    /// </summary>
+    public static double Normalize(double opacity, double fallback = Default)
+    {
+        if (double.IsNaN(opacity) || double.IsInfinity(opacity))
+        {
+            opacity = fallback;
+        }
+
+        var clamped = Math.Clamp(opacity, Minimum, Maximum);
+        return Math.Round(
+            Math.Round(clamped / Step, MidpointRounding.AwayFromZero) * Step,
+            2,
+            MidpointRounding.AwayFromZero);
+    }
+
+    /// <summary>
+    /// 归一化可选的单纸片背景不透明度覆写值；null 表示跟随全局设置。
+    /// </summary>
+    public static double? NormalizeOptional(double? opacity)
+    {
+        if (!opacity.HasValue || double.IsNaN(opacity.Value) || double.IsInfinity(opacity.Value))
+        {
+            return null;
+        }
+
+        return Normalize(opacity.Value);
+    }
+
+    /// <summary>
+    /// 解析指定纸片最终生效的背景透明开关与背景不透明度。
+    /// </summary>
+    public static (bool Enabled, double Opacity) ResolveEffective(AppState? state, PaperData? paper)
+    {
+        var globalEnabled = state?.PaperBackgroundTransparent ?? false;
+        var globalOpacity = Normalize(state?.PaperBackgroundOpacity ?? Default);
+        var enabled = paper?.BackgroundTransparentOverride ?? globalEnabled;
+        if (!enabled)
+        {
+            return (false, Maximum);
+        }
+
+        var opacity = paper?.BackgroundOpacityOverride is double overrideOpacity
+            ? Normalize(overrideOpacity)
+            : globalOpacity;
+        return (true, opacity);
+    }
+
+    /// <summary>
+    /// 将背景不透明度格式化为百分比文本（如 75%）。
+    /// </summary>
+    public static string FormatPercent(double opacity)
+    {
+        return $"{Math.Round(Normalize(opacity) * 100):0}%";
+    }
+}
+
 public static class ExperimentalOpacityLevels
 {
     public const double Minimum = 0.3;
@@ -445,6 +510,8 @@ public sealed class AppState
     public bool PaperBackgroundBlendWithTheme { get; set; } = true;
     public bool PaperBackgroundStretch { get; set; }
     public string PaperBackgroundLayout { get; set; } = PaperBackgroundLayouts.Center;
+    public bool PaperBackgroundTransparent { get; set; }
+    public double PaperBackgroundOpacity { get; set; } = PaperBackgroundOpacityLevels.Default;
     [System.Diagnostics.CodeAnalysis.AllowNull]
     public string MarkdownRenderMode { get; set; } = MarkdownRenderModes.Full;
     public string ImageReferenceTextMode { get; set; } = ImageReferenceTextModes.Always;
@@ -607,6 +674,13 @@ public sealed class PaperData
     public bool AlwaysOnTop { get; set; }
     public bool IsCollapsed { get; set; } = false;
     public double TextZoom { get; set; } = 1.0;
+
+    // 单纸片背景透明覆写：null 表示跟随全局设置。
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? BackgroundTransparentOverride { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? BackgroundOpacityOverride { get; set; }
 
     // Note body provider.
     public string BodyProviderId { get; set; } = PaperBodyProviderIds.Markdown;

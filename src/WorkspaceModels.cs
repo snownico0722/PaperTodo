@@ -117,6 +117,7 @@ internal static class WorkspaceFieldScopes
             nameof(AppState.MicaBackdropType), nameof(AppState.MicaAlwaysActive),
             nameof(AppState.PaperBackgroundBlendWithTheme), nameof(AppState.PaperBackgroundStretch),
             nameof(AppState.PaperBackgroundLayout),
+            nameof(AppState.PaperBackgroundTransparent), nameof(AppState.PaperBackgroundOpacity),
             nameof(AppState.MarkdownRenderMode), nameof(AppState.ImageReferenceTextMode), nameof(AppState.MarkdownEditAnimationEnabled),
             nameof(AppState.TodoVisualSize), nameof(AppState.ShowTodoBottomBar), nameof(AppState.AutoClearCompletedTodos),
             nameof(AppState.AutoMoveCompletedTodosToBottom), nameof(AppState.AutoCompressLargeImages), nameof(AppState.UiFontPreset),

@@ -582,6 +582,8 @@ public sealed partial class AppController
 
             RebuildTrayMenu(menu);
         }
+
+        RefreshPaperManagementPage();
     }
 
     // This row fills the menu width established by the other items; neither the
@@ -892,7 +894,7 @@ public sealed partial class AppController
             visibilityAction,
             isEnabled: paperCount > 0);
 
-        var label = new TextBlock
+        var labelText = new TextBlock
         {
             Text = Strings.Get("TrayPapers"),
             Foreground = TrayWeakTextBrush,
@@ -901,6 +903,15 @@ public sealed partial class AppController
             Margin = new Thickness(3, 0, 6, 0),
             VerticalAlignment = VerticalAlignment.Center
         };
+        var label = TrayToolbarAction(
+            menu,
+            labelText,
+            Strings.Get("MenuOpenPaperManagement"),
+            OpenPaperManagementPage);
+        label.Width = double.NaN;
+        label.HorizontalAlignment = HorizontalAlignment.Left;
+        label.VerticalAlignment = VerticalAlignment.Center;
+        AutomationProperties.SetAutomationId(label, "TrayPaperManagement");
 
         var newTodoButton = TrayToolbarAction(
             menu,

@@ -102,6 +102,21 @@ public sealed partial class AppController
             title: SettingsSidebarLocalized("位置", "Position", "位置", "위치"),
             options: [PaperBackgroundLayouts.Center, PaperBackgroundLayouts.BottomLeft,
                 PaperBackgroundLayouts.BottomCenter, PaperBackgroundLayouts.BottomRight]);
+        yield return DefineSetting<bool>("appearance.paper_background_transparent",
+            () => State.PaperBackgroundTransparent,
+            value => State.PaperBackgroundTransparent = value,
+            SettingEffects.PaperBackgroundTransparency,
+            title: Strings.Get("SettingsPaperBackgroundTransparent"),
+            description: Strings.Get("TipPaperBackgroundTransparent"));
+        yield return DefineSetting<double>("appearance.paper_background_opacity",
+            () => PaperBackgroundOpacityLevels.Normalize(State.PaperBackgroundOpacity),
+            value => State.PaperBackgroundOpacity = PaperBackgroundOpacityLevels.Normalize(value),
+            SettingEffects.PaperBackgroundTransparency,
+            title: Strings.Get("SettingsPaperBackgroundOpacity"),
+            minimum: PaperBackgroundOpacityLevels.Minimum,
+            maximum: PaperBackgroundOpacityLevels.Maximum,
+            step: PaperBackgroundOpacityLevels.Step,
+            description: Strings.Get("TipPaperBackgroundOpacity"));
         yield return DefineSetting<string>("appearance.font_preset",
             () => State.UiFontPreset,
             value => State.UiFontPreset = value,

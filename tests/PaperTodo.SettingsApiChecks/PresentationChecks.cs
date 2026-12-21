@@ -135,6 +135,49 @@ internal static partial class Program
                     c.State.HiddenTopBarShortcuts, c.State.ShowTopBarExternalOpenButton) = saved;
                 window.UpdateTopBarNewPaperButtons();
             }
+
+            var savedTransparency = (c.State.PaperBackgroundTransparent, c.State.PaperBackgroundOpacity);
+            try
+            {
+                c.State.PaperBackgroundTransparent = true;
+                c.State.PaperBackgroundOpacity = 0.0;
+                window.RefreshPaperBackgroundTransparency();
+                var surfaceBrush = window.Resources["PaperSurfaceBrushKey"] as System.Windows.Media.SolidColorBrush;
+                var borderBrush = window.Resources["PaperChromeBorderBrushKey"] as System.Windows.Media.SolidColorBrush;
+                var basePaperBrush = window.Resources["PaperBrushKey"] as System.Windows.Media.SolidColorBrush;
+                Check(window.IsExpandedPaperBackgroundTransparent &&
+                      surfaceBrush is { Color.A: 1 } &&
+                      borderBrush is { Color.A: 0 } &&
+                      basePaperBrush is { Color.A: 255 },
+                    "0% transparent background uses alpha=1 hit-test guard, hides outer border, and keeps menu/checkbox base brush opaque");
+
+                var chrome = ReadField<System.Windows.Controls.Border>(window, "_paperChrome");
+                Check(chrome.GetType().GetProperty("UseTransparentPaperSurface")!.GetValue(chrome) is true,
+                    "SkinBorder enables transparent paper surface mode when expanded paper transparency is active");
+                Check(chrome.ContextMenu != null &&
+                      chrome.ContextMenu.Items.OfType<System.Windows.Controls.MenuItem>().Any(item =>
+                          Equals(item.Header, Strings.Get("MenuBackgroundTransparency")) && item.Items.Count >= 9),
+                    "paper context menu exposes background transparency submenu with presets and paper management link");
+
+                c.SetPaperBackgroundTransparency(owner, transparentOverride: false, opacityOverride: null);
+                surfaceBrush = window.Resources["PaperSurfaceBrushKey"] as System.Windows.Media.SolidColorBrush;
+                Check(!window.IsExpandedPaperBackgroundTransparent && surfaceBrush is { Color.A: 255 },
+                    "per-paper solid override restores opaque paper surface while global transparency stays enabled");
+
+                c.ResetPaperBackgroundTransparencyToGlobal(owner);
+                window.SetCollapsedState(true, animate: false);
+                surfaceBrush = window.Resources["PaperSurfaceBrushKey"] as System.Windows.Media.SolidColorBrush;
+                Check(!window.IsExpandedPaperBackgroundTransparent && surfaceBrush is { Color.A: 255 },
+                    "collapsed capsule keeps an opaque readable surface even when background transparency is enabled");
+                window.SetCollapsedState(false, animate: false);
+            }
+            finally
+            {
+                (c.State.PaperBackgroundTransparent, c.State.PaperBackgroundOpacity) = savedTransparency;
+                c.ResetPaperBackgroundTransparencyToGlobal(owner);
+                if (owner.IsCollapsed) window.SetCollapsedState(false, animate: false);
+                window.RefreshPaperBackgroundTransparency();
+            }
         }
         var current = true;
         PaperBodyPluginHostApi Api(params string[] permissions) =>

@@ -14,7 +14,7 @@ internal sealed partial class SkinBorder
     internal void RefreshBackground()
     {
         var observe = IsLoaded && IsVisible && !IsOutline && !UseLightweightMaterial &&
-            !_highContrast && _animateReflection && Skin == PaperSkins.Aero;
+            !UseTransparentPaperSurface && !_highContrast && _animateReflection && Skin == PaperSkins.Aero;
         if (observe)
         {
             _materialHost ??= new MaterialSurfaceHost(this, OnMaterialHostChanged);

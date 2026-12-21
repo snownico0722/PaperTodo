@@ -262,6 +262,7 @@ public sealed partial class AppController
         }
         RefreshTypography();
         RefreshPaperBackgroundSurfaces();
+        RefreshPaperBackgroundTransparencySurfaces();
         RefreshThemeSurfaces();
         SkinBorder.RefreshLoadedCapsuleOutlines();
         InitializeGlobalHotkeys();

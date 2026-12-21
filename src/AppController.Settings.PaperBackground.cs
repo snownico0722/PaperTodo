@@ -1,10 +1,357 @@
+using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace PaperTodo;
 
 public sealed partial class AppController
 {
+    /// <summary>
+    /// 构建视觉设置页中的「背景透明」全局配置区域。
+    /// </summary>
+    private UIElement BuildPaperBackgroundTransparencySettingsSection()
+    {
+        var section = new StackPanel
+        {
+            Margin = new Thickness(2, 0, 4, 4)
+        };
+
+        var heading = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Margin = new Thickness(0, 2, 0, 4),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        heading.Children.Add(new TextBlock
+        {
+            Text = Strings.Get("SettingsPaperBackgroundTransparencyTitle"),
+            Foreground = TrayWeakTextBrush,
+            FontSize = AppTypography.Scale(12),
+            FontWeight = FontWeights.SemiBold,
+            VerticalAlignment = VerticalAlignment.Center
+        });
+        heading.Children.Add(CreateSettingsHintGlyph(
+            "TipPaperBackgroundTransparent",
+            new Thickness(5, 0, 0, 0)));
+        section.Children.Add(heading);
+
+        section.Children.Add(WrapWithHint(
+            SettingsToggle(
+                Strings.Get("SettingsPaperBackgroundTransparent"),
+                State.PaperBackgroundTransparent,
+                TogglePaperBackgroundTransparent),
+            "TipPaperBackgroundTransparent"));
+
+        var opacityEnabled = State.PaperBackgroundTransparent;
+        var opacityLabel = new DockPanel
+        {
+            Margin = new Thickness(0, 6, 0, 2),
+            IsEnabled = opacityEnabled,
+            Opacity = opacityEnabled ? 1.0 : 0.55
+        };
+        var opacityValueText = new TextBlock
+        {
+            Text = PaperBackgroundOpacityLevels.FormatPercent(State.PaperBackgroundOpacity),
+            Foreground = TrayTextBrush,
+            FontSize = AppTypography.Scale(12),
+            FontWeight = FontWeights.SemiBold,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        DockPanel.SetDock(opacityValueText, Dock.Right);
+        opacityLabel.Children.Add(opacityValueText);
+        opacityLabel.Children.Add(new TextBlock
+        {
+            Text = Strings.Get("SettingsPaperBackgroundOpacity"),
+            Foreground = TrayWeakTextBrush,
+            FontSize = AppTypography.Scale(11.5),
+            FontWeight = FontWeights.Medium,
+            VerticalAlignment = VerticalAlignment.Center
+        });
+        section.Children.Add(opacityLabel);
+
+        var sliderControl = CreateBackgroundOpacitySliderControl(
+            PaperBackgroundOpacityLevels.Normalize(State.PaperBackgroundOpacity),
+            opacityEnabled,
+            previewOpacity =>
+            {
+                opacityValueText.Text = PaperBackgroundOpacityLevels.FormatPercent(previewOpacity);
+                PreviewGlobalPaperBackgroundOpacity(previewOpacity);
+            },
+            commitOpacity =>
+            {
+                opacityValueText.Text = PaperBackgroundOpacityLevels.FormatPercent(commitOpacity);
+                SetPaperBackgroundOpacity(commitOpacity);
+            });
+        section.Children.Add(sliderControl);
+        return section;
+    }
+
+    /// <summary>
+    /// 滑块拖动期间实时刷新跟随全局透明度的纸片背景预览，不触发持久化写盘。
+    /// </summary>
+    private void PreviewGlobalPaperBackgroundOpacity(double opacity)
+    {
+        var normalized = PaperBackgroundOpacityLevels.Normalize(opacity);
+        var previous = State.PaperBackgroundOpacity;
+        State.PaperBackgroundOpacity = normalized;
+        try
+        {
+            foreach (var window in _windows.Values.ToArray())
+            {
+                if (!window.IsClosed)
+                {
+                    window.RefreshPaperBackgroundTransparency();
+                }
+            }
+        }
+        finally
+        {
+            // 恢复未提交前的 State 值，待松手后统一经由 PublicSettings 提交与持久化。
+            State.PaperBackgroundOpacity = previous;
+        }
+    }
+
+    /// <summary>
+    /// 创建带 5% 步进与主题化轨道的背景不透明度滑动条控件（0% ~ 100%）。
+    /// 使用纯 Border 轨道与鼠标捕获实现，拖拽过程实时预览、松手一次性提交保存。
+    /// </summary>
+    private UIElement CreateBackgroundOpacitySliderControl(
+        double initialOpacity,
+        bool isEnabled,
+        Action<double>? onPreview,
+        Action<double> onCommit,
+        bool compact = false)
+    {
+        var currentOpacity = PaperBackgroundOpacityLevels.Normalize(initialOpacity);
+        var container = new Grid
+        {
+            Margin = compact ? new Thickness(0) : new Thickness(0, 2, 0, 4),
+            IsEnabled = isEnabled,
+            Opacity = isEnabled ? 1.0 : 0.55
+        };
+        container.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        container.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        container.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var trackHost = BuildOpacitySliderTrack(
+            () => currentOpacity,
+            preview =>
+            {
+                currentOpacity = preview;
+                onPreview?.Invoke(preview);
+            },
+            commit =>
+            {
+                currentOpacity = commit;
+                onCommit(commit);
+            },
+            compact,
+            out var syncTrackVisual);
+
+        Border BuildStepButton(string glyph, double delta)
+        {
+            var button = new Border
+            {
+                Width = compact ? 22 : 24,
+                Height = compact ? 22 : 24,
+                CornerRadius = new CornerRadius(5),
+                BorderBrush = TrayBorderBrush,
+                BorderThickness = new Thickness(1),
+                Background = Brushes.Transparent,
+                Cursor = Cursors.Hand,
+                Child = new TextBlock
+                {
+                    Text = glyph,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    FontFamily = AppTypography.SymbolFontFamily,
+                    FontSize = AppTypography.Scale(compact ? 12 : 13),
+                    Foreground = TrayTextBrush
+                }
+            };
+            button.MouseEnter += (_, _) => button.Background = TrayHoverBrush;
+            button.MouseLeave += (_, _) => button.Background = Brushes.Transparent;
+            button.MouseLeftButtonDown += (_, e) =>
+            {
+                var nextOpacity = PaperBackgroundOpacityLevels.Normalize(currentOpacity + delta);
+                currentOpacity = nextOpacity;
+                syncTrackVisual();
+                onCommit(nextOpacity);
+                e.Handled = true;
+            };
+            return button;
+        }
+
+        var minusButton = BuildStepButton("−", -PaperBackgroundOpacityLevels.Step);
+        var plusButton = BuildStepButton("＋", PaperBackgroundOpacityLevels.Step);
+        Grid.SetColumn(minusButton, 0);
+        Grid.SetColumn(trackHost, 1);
+        Grid.SetColumn(plusButton, 2);
+        container.Children.Add(minusButton);
+        container.Children.Add(trackHost);
+        container.Children.Add(plusButton);
+        return container;
+    }
+
+    /// <summary>
+    /// 构建可点击与拖拽的纯 WPF 水平轨道，返回同步渲染回调。
+    /// </summary>
+    private UIElement BuildOpacitySliderTrack(
+        Func<double> getOpacity,
+        Action<double> onPreview,
+        Action<double> onCommit,
+        bool compact,
+        out Action syncVisual)
+    {
+        var thumbSize = compact ? 12.0 : 14.0;
+        var halfThumb = thumbSize / 2.0;
+
+        var trackHost = new Grid
+        {
+            Height = compact ? 22 : 24,
+            Margin = new Thickness(7, 0, 7, 0),
+            Background = Brushes.Transparent,
+            Cursor = Cursors.Hand,
+            Focusable = true,
+            FocusVisualStyle = null
+        };
+
+        var trackBack = new Border
+        {
+            Height = 4,
+            CornerRadius = new CornerRadius(2),
+            Background = TrayBorderBrush,
+            Opacity = 0.55,
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(halfThumb, 0, halfThumb, 0),
+            IsHitTestVisible = false
+        };
+        var trackFill = new Border
+        {
+            Height = 4,
+            CornerRadius = new CornerRadius(2),
+            Background = Theme.ActiveBrush,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(halfThumb, 0, 0, 0),
+            IsHitTestVisible = false
+        };
+        var thumb = new Border
+        {
+            Width = thumbSize,
+            Height = thumbSize,
+            CornerRadius = new CornerRadius(halfThumb),
+            Background = Theme.ActiveBrush,
+            BorderBrush = TrayPaperBrush,
+            BorderThickness = new Thickness(2),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Center,
+            IsHitTestVisible = false
+        };
+
+        trackHost.Children.Add(trackBack);
+        trackHost.Children.Add(trackFill);
+        trackHost.Children.Add(thumb);
+
+        void SyncVisual()
+        {
+            var ratio = Math.Clamp(getOpacity(), 0.0, 1.0);
+            var usableWidth = Math.Max(0, trackHost.ActualWidth - thumbSize);
+            var offset = usableWidth * ratio;
+            trackFill.Width = offset;
+            thumb.Margin = new Thickness(offset, 0, 0, 0);
+        }
+
+        AttachOpacitySliderTrackInput(
+            trackHost, thumb, thumbSize, getOpacity, onPreview, onCommit, SyncVisual);
+
+        syncVisual = SyncVisual;
+        return trackHost;
+    }
+
+    /// <summary>
+    /// 为水平不透明度轨道绑定鼠标拖拽、点击定位与键盘微调事件。
+    /// </summary>
+    private static void AttachOpacitySliderTrackInput(
+        Grid trackHost,
+        Border thumb,
+        double thumbSize,
+        Func<double> getOpacity,
+        Action<double> onPreview,
+        Action<double> onCommit,
+        Action syncVisual)
+    {
+        var halfThumb = thumbSize / 2.0;
+        var dragging = false;
+        var lastPreviewed = getOpacity();
+
+        double ComputeOpacityAt(Point point)
+        {
+            var usableWidth = Math.Max(1.0, trackHost.ActualWidth - thumbSize);
+            var ratio = Math.Clamp((point.X - halfThumb) / usableWidth, 0.0, 1.0);
+            return PaperBackgroundOpacityLevels.Normalize(ratio);
+        }
+
+        void FinishDrag(bool commit)
+        {
+            if (!dragging) return;
+            dragging = false;
+            if (trackHost.IsMouseCaptured) trackHost.ReleaseMouseCapture();
+            thumb.BorderThickness = trackHost.IsMouseOver ? new Thickness(1) : new Thickness(2);
+            if (commit) onCommit(lastPreviewed);
+        }
+
+        trackHost.SizeChanged += (_, _) => syncVisual();
+        trackHost.Loaded += (_, _) => syncVisual();
+        trackHost.MouseEnter += (_, _) => thumb.BorderThickness = new Thickness(1);
+        trackHost.MouseLeave += (_, _) =>
+        {
+            if (!dragging) thumb.BorderThickness = new Thickness(2);
+        };
+        trackHost.MouseLeftButtonDown += (_, e) =>
+        {
+            trackHost.Focus();
+            dragging = true;
+            trackHost.CaptureMouse();
+            lastPreviewed = ComputeOpacityAt(e.GetPosition(trackHost));
+            onPreview(lastPreviewed);
+            syncVisual();
+            e.Handled = true;
+        };
+        trackHost.MouseMove += (_, e) =>
+        {
+            if (!dragging) return;
+            var next = ComputeOpacityAt(e.GetPosition(trackHost));
+            if (Math.Abs(next - lastPreviewed) >= 0.001)
+            {
+                lastPreviewed = next;
+                onPreview(next);
+                syncVisual();
+            }
+            e.Handled = true;
+        };
+        trackHost.MouseLeftButtonUp += (_, e) =>
+        {
+            if (!dragging) return;
+            lastPreviewed = ComputeOpacityAt(e.GetPosition(trackHost));
+            syncVisual();
+            FinishDrag(commit: true);
+            e.Handled = true;
+        };
+        trackHost.LostMouseCapture += (_, _) => FinishDrag(commit: true);
+        trackHost.KeyDown += (_, e) =>
+        {
+            var delta = e.Key is Key.Left or Key.Down ? -PaperBackgroundOpacityLevels.Step
+                : e.Key is Key.Right or Key.Up ? PaperBackgroundOpacityLevels.Step : 0;
+            if (delta == 0) return;
+            onCommit(PaperBackgroundOpacityLevels.Normalize(getOpacity() + delta));
+            syncVisual();
+            e.Handled = true;
+        };
+    }
+
     private UIElement BuildPaperBackgroundSettingsSection()
     {
         var section = new StackPanel

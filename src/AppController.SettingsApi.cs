@@ -14,7 +14,7 @@ public sealed partial class AppController
 
     private enum SettingEffects
     {
-        None, Advanced, Telemetry, Animations, Theme, Skin, MaterialTransparency, SurfaceOutline, CapsuleOutline, NativeMaterial, PaperBackground, Typography, Markdown,
+        None, Advanced, Telemetry, Animations, Theme, Skin, MaterialTransparency, SurfaceOutline, CapsuleOutline, NativeMaterial, PaperBackground, PaperBackgroundTransparency, Typography, Markdown,
         ImageReferences, MarkdownAnimations, NoteLineSpacing, TodoItemSpacing, ExternalExtension, Compress, TodoOrder,
         TodoLinks, TodoRows, LinkedCapsules, TopBar, SystemVisibility, CaptureExclusion, Fullscreen,
         CapsuleMode, Arrange, CapsuleClose, Titles, Preview, HoverIntent, EdgeTopmost,
@@ -255,6 +255,7 @@ public sealed partial class AppController
             case SettingEffects.CapsuleOutline: SkinBorder.RefreshLoadedCapsuleOutlines(); break;
             case SettingEffects.NativeMaterial: RefreshMicaSettings(); break;
             case SettingEffects.PaperBackground: RefreshPaperBackgroundSurfaces(); break;
+            case SettingEffects.PaperBackgroundTransparency: RefreshPaperBackgroundTransparencySurfaces(); break;
             case SettingEffects.Typography:
                 ConfigureSettingsTypography();
                 RefreshTypography(); break;

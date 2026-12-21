@@ -22,9 +22,10 @@ public sealed partial class AppController
             return;
         }
 
-        // Rebuilding or navigating away from the workspace page discards its inline
+        // Rebuilding or navigating away from the workspace/papers page discards its inline
         // rename draft, without silently saving it.
         CancelWorkspaceRenameOnPointer(null);
+        CancelPaperManagerRenameOnPointer(null);
 
         // Focus loss after detaching the old tree is deferred. Commit the active editor
         // before its replacement reads State, so a theme/display refresh keeps the draft.
@@ -105,6 +106,8 @@ public sealed partial class AppController
             "general.tooltips" => "visual.options",
             "appearance.background_blend" or "appearance.background_stretch" or
                 "appearance.background_layout" => "visual.background",
+            "appearance.paper_background_transparent" or
+                "appearance.paper_background_opacity" => "visual.background_transparency",
             "window.fullscreen_mode" or "window.hide_papers_in_capture" or
                 "window.hide_capsules_in_capture" => "general.options",
             "title.max_length" or "capsule.title_measure_limit" or "capsule.hide_close_button" or
@@ -370,6 +373,7 @@ public sealed partial class AppController
     private IEnumerable<SettingsPage> SettingsPages()
     {
         yield return SettingsPage.General;
+        yield return SettingsPage.Papers;
         yield return SettingsPage.NotesAndTodos;
         yield return SettingsPage.Visual;
         yield return SettingsPage.Shortcuts;
@@ -517,6 +521,7 @@ public sealed partial class AppController
     private UIElement BuildSettingsPage() => _settingsPage switch
     {
         SettingsPage.General => BuildSettingsSidebarGeneralPage(),
+        SettingsPage.Papers => BuildPaperManagementSettingsPage(),
         SettingsPage.Workspaces => BuildWorkspaceSettingsPage(),
         SettingsPage.NotesAndTodos => BuildSettingsSidebarNotesAndTodosPage(),
         SettingsPage.Visual => BuildSettingsLiveRegion("visual.options", BuildVisualSettingsPage),
@@ -530,6 +535,7 @@ public sealed partial class AppController
     {
         SettingsPage.General => SettingsSidebarLocalized(
             "常规", "General", "一般", "일반"),
+        SettingsPage.Papers => Strings.Get("SettingsPaperManagement"),
         SettingsPage.Workspaces => Strings.Get("WorkspaceDataSettingsTitle"),
         SettingsPage.NotesAndTodos => Strings.Get("SettingsNotesAndTodos"),
         SettingsPage.Visual => Strings.Get("SettingsVisual"),

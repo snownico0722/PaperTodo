@@ -20,6 +20,7 @@ public sealed partial class AppController
     private enum SettingsPage
     {
         General,
+        Papers,
         Workspaces,
         NotesAndTodos,
         Visual,
@@ -573,6 +574,7 @@ public sealed partial class AppController
         window.PreviewMouseDown += (_, e) =>
         {
             CancelWorkspaceRenameOnPointer(e.OriginalSource as DependencyObject);
+            CancelPaperManagerRenameOnPointer(e.OriginalSource as DependencyObject);
             if (_settingsExternalMarkdownTextBox is not { IsKeyboardFocusWithin: true } textBox ||
                 IsWithinElement(e.OriginalSource as DependencyObject, textBox))
             {
@@ -587,12 +589,14 @@ public sealed partial class AppController
         window.Deactivated += (_, _) =>
         {
             CancelWorkspaceRenameOnPointer(null);
+            CancelPaperManagerRenameOnPointer(null);
             CommitSettingsExternalMarkdownEditor();
         };
         window.Activated += (_, _) => RefreshSettingsStartupStateFromWindows();
         window.Closed += (_, _) =>
         {
             CancelWorkspaceRenameOnPointer(null);
+            CancelPaperManagerRenameOnPointer(null);
             _workspaceSelectionDraft = 0;
             CommitSettingsExternalMarkdownEditor();
             StopSettingsStartupStateRefresh();
@@ -1646,6 +1650,8 @@ public sealed partial class AppController
             ToggleCapsuleTextBold);
 
         rightColumn.Children.Add(SettingsSoftDivider());
+        rightColumn.Children.Add(BuildSettingsLiveRegion("visual.background_transparency", BuildPaperBackgroundTransparencySettingsSection));
+        rightColumn.Children.Add(SettingsSoftDivider());
         rightColumn.Children.Add(BuildSettingsLiveRegion("visual.background", BuildPaperBackgroundSettingsSection));
 
         var separator = new Border
@@ -1698,6 +1704,8 @@ public sealed partial class AppController
         State.PaperBackgroundBlendWithTheme = defaults.PaperBackgroundBlendWithTheme;
         State.PaperBackgroundStretch = defaults.PaperBackgroundStretch;
         State.PaperBackgroundLayout = defaults.PaperBackgroundLayout;
+        State.PaperBackgroundTransparent = defaults.PaperBackgroundTransparent;
+        State.PaperBackgroundOpacity = defaults.PaperBackgroundOpacity;
         // Theme lives on the visual page with color scheme / fonts.
         State.Theme = defaults.Theme;
         State.ColorScheme = defaults.ColorScheme;
@@ -1731,6 +1739,7 @@ public sealed partial class AppController
 
         SaveNow();
         RefreshPaperBackgroundSurfaces();
+        RefreshPaperBackgroundTransparencySurfaces();
         // Typography was configured above; the theme refresh rebuilds settings once.
         RefreshTypography();
         RefreshThemeSurfaces();
