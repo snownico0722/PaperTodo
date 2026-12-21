@@ -1113,6 +1113,13 @@ public sealed partial class PaperWindow
 
     private void OpenCapsuleForEditing()
     {
+        if (_paper.Type == PaperTypes.Note &&
+            string.Equals(_paper.Title?.Trim(), OrderGroups.LedgerPaperTitle, StringComparison.OrdinalIgnoreCase))
+        {
+            _controller.ShowOrderLedgerWindow();
+            return;
+        }
+
         if (_paper.IsCollapsed)
         {
             if (HasDeepCapsuleSlotPlacement)

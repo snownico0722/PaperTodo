@@ -1313,6 +1313,17 @@ public sealed partial class PaperWindow
     {
         try
         {
+            if (Directory.Exists(path))
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "explorer.exe",
+                    Arguments = $"\"{path}\"",
+                    UseShellExecute = true
+                });
+                return;
+            }
+
             Process.Start(new ProcessStartInfo
             {
                 FileName = path,

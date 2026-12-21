@@ -542,6 +542,21 @@ public sealed partial class AppController
         }
 
         menu.Items.Add(TraySeparator());
+        menu.Items.Add(TrayItem(
+            menu,
+            "📊 打开月度账本表格",
+            ShowOrderLedgerWindow));
+        var syncItem = TrayItem(
+            menu,
+            "🔄 同步订单目录",
+            TriggerManualOrderSync);
+        syncItem.ToolTip = OrderSyncStatusSummary;
+        menu.Items.Add(syncItem);
+        menu.Items.Add(TrayItem(
+            menu,
+            "🤖 AI 整理群聊与账本",
+            TriggerManualAiDigest));
+        menu.Items.Add(TraySeparator());
         if (HasExperimentalPassiveSurfaces)
         {
             menu.Items.Add(TrayItem(

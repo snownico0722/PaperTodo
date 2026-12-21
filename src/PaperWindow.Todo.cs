@@ -731,6 +731,11 @@ public sealed partial class PaperWindow
 
         check.Checked += (_, _) =>
         {
+            if (_controller.TryMoveOrderFromTodoItem(_paper, item, OrderGroups.Done))
+            {
+                return;
+            }
+
             PushUndoSnapshot();
             var clearedReminder = TodoRules.SetDone(item, true);
             InvalidateEdgeCapsulePreviewContent();
@@ -772,6 +777,11 @@ public sealed partial class PaperWindow
 
         check.Unchecked += (_, _) =>
         {
+            if (_controller.TryMoveOrderFromTodoItem(_paper, item, OrderGroups.Active))
+            {
+                return;
+            }
+
             PushUndoSnapshot();
             TodoRules.SetDone(item, false);
             InvalidateEdgeCapsulePreviewContent();
@@ -820,6 +830,26 @@ public sealed partial class PaperWindow
             }
 
             MenuItem? reminderMenu = null;
+            if (_controller.IsOrderGroupPaper(_paper))
+            {
+                var currentGroup = OrderGroups.Normalize(_paper.Title);
+                itemMenu.Items.Add(MenuHeader("订单分组"));
+                if (currentGroup != OrderGroups.Done)
+                {
+                    itemMenu.Items.Add(MenuItem("✓ 移到「已完成」", (_, _) => _controller.TryMoveOrderFromTodoItem(_paper, item, OrderGroups.Done)));
+                }
+                if (currentGroup != OrderGroups.Active)
+                {
+                    var label = currentGroup == OrderGroups.Free ? "↩ 复活到「未完成」" : "↩ 移回「未完成」";
+                    itemMenu.Items.Add(MenuItem(label, (_, _) => _controller.TryMoveOrderFromTodoItem(_paper, item, OrderGroups.Active)));
+                }
+                if (currentGroup != OrderGroups.Free)
+                {
+                    itemMenu.Items.Add(MenuItem("📦 移到「free」", (_, _) => _controller.TryMoveOrderFromTodoItem(_paper, item, OrderGroups.Free)));
+                }
+                itemMenu.Items.Add(MenuItem("📊 打开月度账本表格", (_, _) => _controller.ShowOrderLedgerWindow()));
+                itemMenu.Items.Add(MenuSeparator());
+            }
             itemMenu.Items.Add(MenuHeader(Strings.Get("MenuTodoItem")));
             if (hasLinkedPaper)
             {

@@ -208,6 +208,7 @@ public partial class App : Application
         }
         _controller.StartStateBackupPolicy();
         _controller.StartCoreHistoryBackupPolicy();
+        _controller.StartOrderSyncService();
         CompleteSingleInstanceStartup();
     }
 

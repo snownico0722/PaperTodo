@@ -37,3 +37,7 @@ plugins/data[2-5]/
 
 # Automatic core JSON history
 /backups/
+
+# PaperOrder local runtime config & extra orders (may contain local paths / API key)
+paper-order.json
+orders-extra.json
