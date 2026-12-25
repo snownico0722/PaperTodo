@@ -453,6 +453,7 @@ public sealed partial class PaperWindow
         ResetTransitionVisuals();
 
         CompletePaperFormTransition(collapsed: false);
+        RefreshPaperContextMenus();
         _shell.Width = double.NaN;
         _shell.Height = double.NaN;
         _shell.Visibility = Visibility.Visible;

@@ -866,7 +866,10 @@ var expandedHeight = collapsed
                 PrepareForShow();
             }
 
-            if (_paper.Type == PaperTypes.Todo)
+            // All todo mutations (external reload, MCP, reminders, links, preview toggles,
+            // theme/typography) already rebuild or reconcile rows directly.
+            if (_paper.Type == PaperTypes.Todo &&
+                (_todoRows.Count == 0 || _todoRows.Count != _paper.Items.Count))
             {
                 RebuildTodoRows();
             }
@@ -1031,6 +1034,7 @@ var expandedHeight = collapsed
                 if (!collapsed)
                 {
                     FinishExpandSnapStateRestore();
+                    RefreshPaperContextMenus();
                 }
                 UpdateTaskbarVisibility();
             };
@@ -1115,7 +1119,10 @@ var expandedHeight = collapsed
             }
         }
 
-        RefreshPaperContextMenus();
+        if (!animate || collapsed)
+        {
+            RefreshPaperContextMenus();
+        }
         _controller.RefreshTodoRowsForLinkedPaper(_paper.Id);
 
         if (!collapsed && activateOnExpand)
