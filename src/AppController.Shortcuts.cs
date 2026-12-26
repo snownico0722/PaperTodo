@@ -1005,7 +1005,7 @@ public sealed partial class AppController
                 desiredBindings,
                 enabledCommandIds,
                 State.DistinguishNumpadShortcutDigits,
-                out var failedCommandId,
+                out _,
                 out var registrationFailure))
         {
             RollbackShortcutDraftAfterFailure(
@@ -1111,7 +1111,6 @@ public sealed partial class AppController
             return;
         }
 
-        if (definition.IsEdgeCapsule) CancelEdgeShortcut();
         State.GlobalHotkeys = desiredBindings;
         State.GlobalHotkeyEnabled = desiredEnabled;
         _shortcutDraft = new Dictionary<string, string>(desiredBindings, StringComparer.Ordinal);

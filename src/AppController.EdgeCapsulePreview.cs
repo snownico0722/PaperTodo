@@ -440,6 +440,7 @@ public sealed partial class AppController
 
     internal bool CloseEdgeCapsulePreviewForDrag(PaperWindow draggedWindow)
     {
+        StopEdgePress();
         var session = _edgeCapsulePreviewSession;
         if (session == null)
         {

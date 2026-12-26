@@ -94,19 +94,19 @@ public sealed partial class PaperWindow
     // activation, without waiting for the fade or stealing focus back from another app.
     internal void FocusNewNoteFromShortcut()
     {
-        if (_noteBox is not { } box || IsClosed || !IsVisible || !IsActive ||
-            _advancedInteractionLocked || IsExperimentalPassive)
+        if (_noteBox is not { } box || IsClosed || !IsVisible || _advancedInteractionLocked || IsExperimentalPassive)
             return;
 
-        box.Focus();
-        if (!box.IsKeyboardFocusWithin)
-            Dispatcher.InvokeAsync(() =>
-            {
-                if (IsActive && IsVisible && !IsClosed && ReferenceEquals(box, _noteBox) &&
-                    !_advancedInteractionLocked && !IsExperimentalPassive && !box.IsPreviewMode &&
-                    !IsKeyboardFocusWithin)
-                    box.Focus();
-            }, System.Windows.Threading.DispatcherPriority.Input);
+        if (IsActive && box.Focus()) return;
+        var presenter = _notePresenterGeneration;
+        var generation = _noteDeferredWorkGeneration;
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (IsCurrentNoteDeferredWork(presenter, generation, box) && IsActive && IsVisible &&
+                !_advancedInteractionLocked && !IsExperimentalPassive && !box.IsPreviewMode &&
+                !box.IsKeyboardFocusWithin && (Keyboard.FocusedElement == this || !IsKeyboardFocusWithin))
+                box.Focus();
+        }, System.Windows.Threading.DispatcherPriority.Input);
     }
 
     private void ExitNoteEditor()

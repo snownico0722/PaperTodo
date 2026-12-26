@@ -8,12 +8,17 @@ public sealed partial class AppController
     private DispatcherTimer? _edgeShortcutTimer;
     private PaperWindow? _shortcutPreview;
     private EdgeShortcutPress? _edgePress;
-    private sealed record EdgeShortcutPress(PaperWindow Window, ShortcutGesture Gesture, long Started, bool PreviewOnly);
+    private sealed record EdgeShortcutPress(PaperWindow Window, ShortcutGesture Gesture, long Started, bool PreviewOnly)
+    {
+        public bool PreviewShown { get; set; }
+    }
 
     internal bool IsShortcutPreview(PaperWindow window) => ReferenceEquals(_shortcutPreview, window);
 
     private void HandleEdgeShortcut(GlobalShortcutDefinition command, ShortcutGesture gesture, long pressedAt)
     {
+        // A second tap may arrive before the next timer tick observes the first release.
+        if (_edgePress != null) CheckEdgeShortcut(null, EventArgs.Empty);
         var window = ResolveEdgeShortcut(command.PreferredCapsuleSide, command.EdgeOrdinal);
         if (window == null) return;
 
@@ -57,16 +62,17 @@ public sealed partial class AppController
         var held = Environment.TickCount64 - press.Started >= EdgeShortcutHoldMilliseconds;
         if (GlobalHotkeyBroker.IsChordDown(press.Gesture))
         {
-            if (held && !press.PreviewOnly && !IsShortcutPreview(window))
-                ShowShortcutPreview(window);
+            if (held && !press.PreviewOnly && !press.PreviewShown)
+                press.PreviewShown = IsShortcutPreview(window) || ShowShortcutPreview(window);
             return;
         }
 
         StopEdgePress();
         if (press.PreviewOnly && !held) return;
+        // Releasing just before the first preview tick must not lose a short tap.
+        var launch = !press.PreviewOnly && !press.PreviewShown;
         CancelEdgeShortcut();
-        if (!press.PreviewOnly && !held)
-            window.ActivateFromEdgeShortcut();
+        if (launch) window.ActivateFromEdgeShortcut();
     }
 
     private bool ShowShortcutPreview(PaperWindow window)
