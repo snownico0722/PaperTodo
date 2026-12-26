@@ -90,9 +90,8 @@ public sealed partial class PaperWindow
 
         _paperContextMenuRefreshPending = false;
 
-        // Every surface uses the same menu builder, but WPF requires a separate
-        // ContextMenu instance for each owner. Rebuild all live instances together so
-        // state-dependent entries never lag behind the paper's current form.
+        // Each owner keeps its own menu. Form changes alone need no replacement:
+        // BuildPaperContextMenu repopulates the entries on Opened.
         _paperChrome.ContextMenu = BuildPaperContextMenu();
 
         if (_capsuleLeftArea != null)
@@ -553,8 +552,7 @@ public sealed partial class PaperWindow
                 CapsuleIconFontSizeForCurrentPaper();
             _capsuleCloseArea.ToolTip =
                 _controller.PaperTitleText(_paper);
-            _capsuleCloseArea.ContextMenu =
-                BuildPaperContextMenu();
+            _capsuleCloseArea.ContextMenu ??= BuildPaperContextMenu();
             return;
         }
 
@@ -1031,7 +1029,6 @@ var expandedHeight = collapsed
                 if (!collapsed)
                 {
                     FinishExpandSnapStateRestore();
-                    RefreshPaperContextMenus();
                 }
                 UpdateTaskbarVisibility();
             };
@@ -1116,10 +1113,6 @@ var expandedHeight = collapsed
             }
         }
 
-        if (!animate || collapsed)
-        {
-            RefreshPaperContextMenus();
-        }
         _controller.RefreshLinkedPaperButtons(_paper.Id);
 
         if (!collapsed && activateOnExpand)

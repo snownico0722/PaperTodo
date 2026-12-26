@@ -153,6 +153,15 @@ internal static class TodoVisibilityChecks
         linkedEditor.Undo();
         Require(linkedEditor.Text == linkedText, "visibility refresh broke the linked editor's native undo");
 
+        plainWindow.Activate();
+        plainWindow.SetCollapsedState(true, animate: false, saveGeometry: false);
+        await RequireFormMenu(plainWindow, collapsed: true);
+        controller.State.EnableAnimations = true;
+        plainWindow.SetCollapsedState(false, animate: true, saveGeometry: false);
+        controller.State.EnableAnimations = false;
+        plainWindow.SettleAnimationsForDisabledSetting();
+        await RequireFormMenu(plainWindow, collapsed: false);
+
         controller.State.RunLinkedScriptCapsulesOnClick = false;
         linkedWindow.RefreshLinkedPaperRowsForVisibility();
         await Idle();
@@ -203,6 +212,27 @@ internal static class TodoVisibilityChecks
         foreach (var id in LinkedIds) RequireLinkActivity(linkedWindow, id, active: false);
 
         Console.WriteLine("PASS todo visibility: Todo contents, focus, selection and undo; linked-button updates; active buttons and clicks; script/path links and normalized invalid links; disabled links and bottom bar; hidden/deferred bodies");
+    }
+
+    private static async Task RequireFormMenu(PaperWindow window, bool collapsed)
+    {
+        var owner = (FrameworkElement)Field(window, collapsed ? "_capsuleLeftArea" : "_paperChrome");
+        var menu = owner.ContextMenu ?? throw new InvalidOperationException("missing paper menu");
+        menu.PlacementTarget = owner;
+        menu.IsOpen = true;
+        try
+        {
+            await Idle();
+            var headers = menu.Items.OfType<MenuItem>().Select(item => item.Header).ToArray();
+            Require(menu.IsOpen && headers.Contains(Strings.Get("MenuRestoreWindow")) == collapsed &&
+                    headers.Contains(Strings.Get("MenuCollapseToCapsule")) == !collapsed,
+                "the opened menu offered a command for the previous form");
+        }
+        finally
+        {
+            menu.IsOpen = false;
+        }
+        await Idle();
     }
 
     private static PaperData Paper(string id, string type) => new()

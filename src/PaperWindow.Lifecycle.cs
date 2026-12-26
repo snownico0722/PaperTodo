@@ -416,10 +416,6 @@ public sealed partial class PaperWindow
             }
         });
         CompletePaperFormTransition(_paper.IsCollapsed);
-        if (_windowLifecycle == PaperWindowLifecycleState.Alive && IsVisible)
-        {
-            RefreshPaperContextMenus();
-        }
         UpdateTaskbarVisibility();
     }
 }
