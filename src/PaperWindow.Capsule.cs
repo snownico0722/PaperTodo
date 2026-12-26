@@ -866,12 +866,9 @@ var expandedHeight = collapsed
                 PrepareForShow();
             }
 
-            // All todo mutations (external reload, MCP, reminders, links, preview toggles,
-            // theme/typography) already rebuild or reconcile rows directly.
-            if (_paper.Type == PaperTypes.Todo &&
-                (_todoRows.Count == 0 || _todoRows.Count != _paper.Items.Count))
+            if (_paper.Type == PaperTypes.Todo)
             {
-                RebuildTodoRows();
+                PrepareTodoRowsForExpand();
             }
         }
 

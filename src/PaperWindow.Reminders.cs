@@ -63,28 +63,6 @@ public sealed partial class PaperWindow
         }
     }
 
-    private void AcknowledgeTriggeredTodoReminder(
-        PaperItem item,
-        Border? row = null)
-    {
-        if (!item.ReminderTriggered)
-        {
-            return;
-        }
-
-        item.ReminderTriggered = false;
-        item.ReminderAt = null;
-        if (_todoReminderCountdowns.TryGetValue(item.Id, out var countdown))
-        {
-            countdown.Visibility = Visibility.Collapsed;
-        }
-        _controller.NotifyTodoReminderChanged(saveImmediately: false);
-        if (row != null)
-        {
-            UpdateTodoRowBackground(row);
-        }
-    }
-
     internal void OpenTodoReminderItem(string itemId)
     {
         if (_paper.Type != PaperTypes.Todo ||

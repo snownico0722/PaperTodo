@@ -278,6 +278,34 @@ internal static class TodoHistoryChecks
             RequireHistoryIsolation(window, paper);
         }
 
+        // Editing a delivered reminder clears the entire clickable countdown. An
+        // optional bell must be usable again without recreating the text editor.
+        foreach (var showBell in new[] { false, true })
+        {
+            controller.State.ExperimentalTodoReminderShowButton = showBell;
+            await Reset(1, item =>
+            {
+                item.ReminderAt = DateTimeOffset.Now.AddMinutes(-1);
+                item.ReminderTriggered = true;
+            });
+            var reminderEditor = Editors(window)["row-0"];
+            reminderEditor.Select(0, 0);
+            reminderEditor.SelectedText = "edited ";
+            await Idle();
+            Require(paper.Items[0].ReminderAt == null && !paper.Items[0].ReminderTriggered,
+                "editing a delivered reminder kept it scheduled");
+            var controls = ((Grid)Rows(window)["row-0"].Child).Children.OfType<Grid>()
+                .Single(grid => Grid.GetColumn(grid) == 3);
+            var visible = controls.Children.OfType<Border>().Where(button => button.IsVisible).ToList();
+            Require(showBell
+                    ? visible.Count == 1 && Equals(visible[0].ToolTip, Strings.Get("TodoReminderSet"))
+                    : visible.Count == 0 && controls.ActualWidth == 0,
+                "clearing the countdown left an empty hit target or hid the reminder bell");
+            Require(Editors(window)["row-0"].IsKeyboardFocused && Editors(window)["row-0"].CanUndo,
+                "acknowledging a reminder interrupted text editing");
+        }
+        controller.State.ExperimentalTodoReminderShowButton = false;
+
         // A rejected write must restore the same bound rows, including removed rows.
         await Reset(4, item =>
         {
@@ -436,7 +464,22 @@ internal static class TodoHistoryChecks
             "restored row retained its obsolete deletion animation");
         RequireNoAppendArea(window);
         RequireHistoryIsolation(window, paper);
-        Console.WriteLine("PASS Todo history: native Ctrl+Z/Y, row order and presentation, multiline folding and focus, unrelated editor undo/redo and selection, all row fields, external ordering, insertion/deletion and animation interruption");
+
+        // Expand in the same dispatcher turn as the preview click, before the
+        // deletion animation can replace the one old row with the one placeholder.
+        await Reset(1);
+        controller.State.UseCapsuleMode = true;
+        controller.State.AutoClearCompletedTodos = true;
+        controller.State.EnableAnimations = true;
+        window.SetCollapsedState(true, animate: false, saveGeometry: false);
+        Invoke(window, "SetTodoDoneFromEdgeCapsulePreview", "row-0", true);
+        window.SetCollapsedState(false, animate: false, saveGeometry: false);
+        Require(!paper.IsCollapsed && paper.Items.Count == 1 && paper.Items[0].Id != "row-0" &&
+                TodoRules.IsPlaceholder(paper.Items[0]), "preview completion did not replace the last item");
+        RequirePresentation(window, paper, "expand during last-row deletion");
+        Editors(window)[paper.Items[0].Id].Text = "new edit";
+        Require(paper.Items[0].Text == "new edit", "the placeholder still edits the deleted item");
+        Console.WriteLine("PASS Todo history: native Ctrl+Z/Y, row order and presentation, multiline folding and focus, unrelated editor undo/redo and selection, all row fields, external ordering, reminders, preview deletion and animation interruption");
 
         async Task Reset(int count, Action<PaperItem>? prepare = null)
         {
