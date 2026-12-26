@@ -253,6 +253,7 @@ public sealed partial class PaperWindow
             System.Windows.Threading.DispatcherPriority.Background);
 
         menu.Resources.Add(typeof(MenuItem), SharedCompactMenuItemStyle);
+        menu.Resources.Add(System.Windows.Controls.MenuItem.SeparatorStyleKey, SharedMenuSeparatorStyle);
         RegisterThemedContextMenu(menu);
     }
 
@@ -335,11 +336,7 @@ public sealed partial class PaperWindow
 
     private static Separator MenuSeparator()
     {
-        return new Separator
-        {
-            Margin = new Thickness(8, 3, 8, 3),
-            Opacity = 0.38
-        };
+        return new Separator();
     }
 
     private static MenuItem MenuHeader(string header)

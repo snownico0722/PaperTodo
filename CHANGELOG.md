@@ -32,6 +32,7 @@ This log is written for general and power users alike. It focuses on user-facing
 - **Hide from capture.** Under General → Advanced, independently exclude papers and capsules from supported Windows screenshots, recordings and screen sharing. Both options are off by default.
 - **Fullscreen avoidance.** Available in normal mode under **General → Windows**. Manually pinned papers stay on top. Unpinning a paper restores the configured fullscreen behavior.
 - Deleting an empty note or todo from its paper menu now asks for confirmation.
+- Fixed excessive left indentation of horizontal separators in paper context menus.
 
 #### Workspaces & Recovery
 

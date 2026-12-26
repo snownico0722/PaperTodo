@@ -328,10 +328,14 @@ public sealed partial class PaperWindow : Window
     [ThreadStatic]
     private static Style? _sharedCompactMenuItemStyle;
     [ThreadStatic]
+    private static Style? _sharedMenuSeparatorStyle;
+    [ThreadStatic]
     private static double _sharedCompactMenuItemStyleScale;
 
     private static ControlTemplate SharedContextMenuTemplate =>
         _sharedContextMenuTemplate ??= BuildContextMenuTemplate();
+    private static Style SharedMenuSeparatorStyle =>
+        _sharedMenuSeparatorStyle ??= BuildMenuSeparatorStyle();
     private static Style SharedCompactMenuItemStyle
     {
         get
@@ -367,6 +371,25 @@ public sealed partial class PaperWindow : Window
         {
             VisualTree = border
         };
+    }
+
+    private static Style BuildMenuSeparatorStyle()
+    {
+        var border = new FrameworkElementFactory(typeof(Border));
+        border.SetValue(Border.HeightProperty, 1.0);
+        border.SetValue(Border.BackgroundProperty, new DynamicResourceExtension("PaperBorderBrushKey"));
+        border.SetValue(UIElement.SnapsToDevicePixelsProperty, true);
+
+        var template = new ControlTemplate(typeof(Separator))
+        {
+            VisualTree = border
+        };
+
+        var style = new Style(typeof(Separator));
+        style.Setters.Add(new Setter(FrameworkElement.MarginProperty, new Thickness(8, 3, 8, 3)));
+        style.Setters.Add(new Setter(UIElement.OpacityProperty, 0.45));
+        style.Setters.Add(new Setter(Control.TemplateProperty, template));
+        return style;
     }
 
     private static Style BuildCompactMenuItemStyle()
