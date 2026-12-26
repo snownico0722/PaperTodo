@@ -723,6 +723,9 @@ public sealed partial class PaperWindow : Window
         StateChanged += (_, _) =>
         {
             RefreshSnappedPresentation(forceApply: true);
+            // Minimize and restore change HasExpandedPaperSurface without a ShowPaper/HidePaper call.
+            if (IsWindowAlive && _paper.IsVisible && !_paper.IsCollapsed)
+                _controller.RefreshLinkedPaperButtons(_paper.Id);
             if (_paper.Type == PaperTypes.Note)
             {
                 NotifyCurrentPaperBodyVisibility(

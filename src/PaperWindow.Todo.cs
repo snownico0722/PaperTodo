@@ -56,17 +56,16 @@ public sealed partial class PaperWindow
         // Handlers capture the live item, so an equal ID alone is insufficient.
         if (!TodoRowsMatchItems())
         {
-            RebuildTodoRows();
-            return;
+            // A preview deletion can still be fading out. Retain the other editors.
+            ReconcileTodoRows();
         }
-
-        // A target may have been minimized while this paper was folded.
-        RefreshLinkedPaperRowsForVisibility();
-        if (_pendingFocusItemId is { } target)
+        else if (_pendingFocusItemId is { } target)
         {
             _pendingFocusItemId = null;
             FocusTodoItem(target);
         }
+
+        RefreshLinkedPaperRowsForVisibility();
     }
 
     private bool TodoRowsMatchItems()
@@ -186,9 +185,7 @@ public sealed partial class PaperWindow
 
         var rebuildIds = rebuildItemIds?.ToHashSet(StringComparer.Ordinal) ?? [];
         var orderedItems = OrderedItems().ToList();
-        var itemIds = orderedItems
-            .Select(item => item.Id)
-            .ToHashSet(StringComparer.Ordinal);
+        var itemsById = orderedItems.ToDictionary(item => item.Id, StringComparer.Ordinal);
         var existingIds = _todoRows
             .Select(row => row.Tag as string)
             .Where(id => !string.IsNullOrWhiteSpace(id))
@@ -198,7 +195,8 @@ public sealed partial class PaperWindow
         foreach (var row in _todoRows.ToList())
         {
             if (row.Tag is not string itemId ||
-                !itemIds.Contains(itemId) ||
+                !itemsById.TryGetValue(itemId, out var current) ||
+                !ReferenceEquals(row.DataContext, current) ||
                 rebuildIds.Contains(itemId))
             {
                 RemoveTodoRowRegistration(row);
@@ -1948,7 +1946,7 @@ public sealed partial class PaperWindow
 
         if (!Equals(_activeDropRow, row))
         {
-            row.Background = row.IsMouseOver ? HoverBrush : Brushes.Transparent;
+            UpdateTodoRowBackground(row);
         }
     }
 
