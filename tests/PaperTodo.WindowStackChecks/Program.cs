@@ -191,26 +191,35 @@ internal static class Program
 
             if (operation == "taskbar-minimize")
             {
+                var enteredMinimized = false;
+                closing.StateChanged += (_, _) => enteredMinimized |= closing.WindowState == WindowState.Minimized;
                 SystemCommands.MinimizeWindow(closing);
                 await Settle();
                 Require(closing.HasExpandedPaperSurface && GetForegroundWindow() == z0,
                     "Minimize changed the foreground paper with capsule mode off.");
 
                 controller.State.UseCapsuleMode = true;
+                controller.State.EnableAnimations = true;
                 SystemCommands.MinimizeWindow(peer);
                 SystemCommands.MinimizeWindow(closing);
-                await Settle();
-                Require(peer.HasExpandedPaperSurface, "Minimize collapsed a background paper.");
                 if (visibility == "normal")
                 {
-                    Require(paper.IsCollapsed && closing.IsVisible && !closing.ShowInTaskbar &&
-                        closing.WindowState == WindowState.Normal, "Expected a floating capsule without native minimize.");
+                    // Taskbar membership changes at the end of each form animation.
+                    await Until(() => paper.IsCollapsed && !closing.ShowInTaskbar,
+                        "The foreground paper did not leave the taskbar after collapse.");
+                    Require(closing.IsVisible && closing.WindowState == WindowState.Normal,
+                        "Expected a visible floating capsule.");
                     closing.SetCollapsedState(false);
-                    Require(closing.HasExpandedPaperSurface && closing.ShowInTaskbar,
+                    await Until(() => closing.HasExpandedPaperSurface && closing.ShowInTaskbar,
                         "Expanding the capsule did not restore the taskbar button.");
                 }
                 else
+                {
+                    await Settle();
                     Require(closing.HasExpandedPaperSurface, "Minimize collapsed a paper hidden from the taskbar.");
+                }
+                Require(!enteredMinimized, "The paper briefly entered native minimize.");
+                Require(peer.HasExpandedPaperSurface, "Minimize collapsed a background paper.");
                 return;
             }
 
