@@ -1,21 +1,124 @@
+using System.Windows.Threading;
+
 namespace PaperTodo;
 
 public sealed partial class AppController
 {
-    private void ActivateEdgeCapsuleShortcut(string preferredSide, int ordinal)
+    private const int EdgeShortcutHoldMilliseconds = 200;
+    private DispatcherTimer? _edgeShortcutTimer;
+    private PaperWindow? _shortcutPreview;
+    private EdgeShortcutPress? _edgePress;
+    private sealed record EdgeShortcutPress(PaperWindow Window, ShortcutGesture Gesture, long Started, bool PreviewOnly);
+
+    internal bool IsShortcutPreview(PaperWindow window) => ReferenceEquals(_shortcutPreview, window);
+
+    private void HandleEdgeShortcut(GlobalShortcutDefinition command, ShortcutGesture gesture, long pressedAt)
+    {
+        var window = ResolveEdgeShortcut(command.PreferredCapsuleSide, command.EdgeOrdinal);
+        if (window == null) return;
+
+        StopEdgePress();
+        if (command.IsPreview && IsShortcutPreview(window))
+        {
+            CancelEdgeShortcut();
+            return;
+        }
+        if (!command.IsPreview && !State.HoldEdgeShortcutToPreview)
+        {
+            CancelEdgeShortcut();
+            window.ActivateFromEdgeShortcut();
+            return;
+        }
+
+        // The dedicated shortcut shows the card immediately. Only a dual-purpose
+        // launch key waits for release before opening the full paper.
+        _edgePress = new EdgeShortcutPress(window, gesture, pressedAt, command.IsPreview);
+        if (command.IsPreview && !ShowShortcutPreview(window)) return;
+        if (_edgeShortcutTimer == null)
+        {
+            _edgeShortcutTimer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(16) };
+            _edgeShortcutTimer.Tick += CheckEdgeShortcut;
+        }
+        CheckEdgeShortcut(null, EventArgs.Empty);
+        if (_edgePress != null) _edgeShortcutTimer.Start();
+    }
+
+    private void CheckEdgeShortcut(object? sender, EventArgs args)
+    {
+        if (_edgePress is not { } press) return;
+        var window = press.Window;
+        if (IsExiting || window.IsClosed || !window.EdgeCapsulePreviewPaper.IsVisible ||
+            !State.UseCapsuleMode || !State.UseDeepCapsuleMode || HasDeepCapsuleReorderDragInProgress())
+        {
+            CancelEdgeShortcut();
+            return;
+        }
+
+        var held = Environment.TickCount64 - press.Started >= EdgeShortcutHoldMilliseconds;
+        if (GlobalHotkeyBroker.IsChordDown(press.Gesture))
+        {
+            if (held && !press.PreviewOnly && !IsShortcutPreview(window))
+                ShowShortcutPreview(window);
+            return;
+        }
+
+        StopEdgePress();
+        if (press.PreviewOnly && !held) return;
+        CancelEdgeShortcut();
+        if (!press.PreviewOnly && !held)
+            window.ActivateFromEdgeShortcut();
+    }
+
+    private bool ShowShortcutPreview(PaperWindow window)
+    {
+        var previous = _shortcutPreview;
+        _shortcutPreview = window;
+        ResetEdgeCapsulePreviewCorridorExitIntent();
+        ClearEdgeCapsulePreviewHostBoundaryLeaveConfirmation();
+        OpenOrTransferEdgeCapsulePreview(window, null);
+        if (IsEdgeCapsulePreviewOwner(window) && window.IsEdgeCapsulePreviewOpen) return true;
+
+        _shortcutPreview = previous != null && IsEdgeCapsulePreviewOwner(previous) ? previous : null;
+        CancelEdgeShortcut();
+        return false;
+    }
+
+    private void StopEdgePress()
+    {
+        _edgeShortcutTimer?.Stop();
+        _edgePress = null;
+    }
+
+    private void ReleaseShortcutPreview()
+    {
+        if (_shortcutPreview == null) return;
+        _shortcutPreview = null;
+        StopEdgePress();
+    }
+
+    internal void CancelEdgeShortcut()
+    {
+        StopEdgePress();
+        if (_shortcutPreview is { } target && IsEdgeCapsulePreviewOwner(target))
+            CloseEdgeCapsulePreview(animate: !IsExiting, arrange: !IsExiting && !_workspaceClosingSurfaces);
+        else
+            _shortcutPreview = null;
+    }
+
+    private PaperWindow? ResolveEdgeShortcut(string preferredSide, int ordinal)
     {
         if (HasDeepCapsuleReorderDragInProgress() ||
-            ordinal is < 1 or > 9 ||
+            ordinal is < 1 or > 10 ||
             !State.UseCapsuleMode ||
             !State.UseDeepCapsuleMode)
         {
-            return;
+            return null;
         }
 
         var papers = DeepCapsulePapersInOrder();
         if (papers.Count == 0)
         {
-            return;
+            return null;
         }
 
         var normalizedPreferredSide = DeepCapsuleSides.Normalize(preferredSide);
@@ -54,13 +157,10 @@ public sealed partial class AppController
                     continue;
                 }
 
-                if (_windows.TryGetValue(target.Id, out var window))
-                {
-                    window.ActivateFromEdgeShortcut();
-                }
-                return;
+                return _windows.GetValueOrDefault(target.Id);
             }
         }
+        return null;
     }
 
     /// <summary>
@@ -176,7 +276,7 @@ internal static class EdgeCapsuleShortcutResolver
         IReadOnlyList<EdgeCapsuleShortcutQueue> queues,
         int ordinal)
     {
-        if (ordinal is < 1 or > 9)
+        if (ordinal is < 1 or > 10)
         {
             return null;
         }

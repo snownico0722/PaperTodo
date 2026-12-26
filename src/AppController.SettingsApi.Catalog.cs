@@ -554,6 +554,14 @@ public sealed partial class AppController
             value => State.HideScriptRunWindow = value,
             SettingEffects.None,
             title: Strings.Get("SettingsHideScriptRunWindow"));
+        yield return DefineSetting<bool>("shortcuts.focus_new_note",
+            () => State.FocusNewNoteFromShortcut,
+            value => State.FocusNewNoteFromShortcut = value,
+            title: Strings.Get("ShortcutFocusNewNote"));
+        yield return DefineSetting<bool>("shortcuts.hold_to_preview",
+            () => State.HoldEdgeShortcutToPreview,
+            value => State.HoldEdgeShortcutToPreview = value,
+            title: Strings.Get("ShortcutHoldToPreview"));
         yield return DefineSetting<bool>("shortcuts.preserve_linked_hidden",
             () => State.PreserveLinkedPaperHiddenStateInVisibilityShortcuts,
             value => State.PreserveLinkedPaperHiddenStateInVisibilityShortcuts = value,

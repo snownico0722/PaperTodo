@@ -28,7 +28,7 @@ public sealed partial class AppController
         PaperWindow inputWindow,
         DeviceScreenPoint? pointer)
     {
-        if (IsExiting)
+        if (IsExiting || _shortcutPreview != null)
         {
             return;
         }
@@ -133,6 +133,7 @@ public sealed partial class AppController
         PaperWindow inputWindow,
         DeviceScreenPoint? pointer)
     {
+        if (_shortcutPreview != null) return;
         ClearEdgeCapsulePreviewHostBoundaryLeaveConfirmation();
         NotifyEdgeCapsulePreviewPhysicalPointer(inputWindow, pointer);
 

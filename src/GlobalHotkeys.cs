@@ -9,7 +9,16 @@ internal enum GlobalShortcutGroup
     General,
     Labs,
     EdgeLeft,
-    EdgeRight
+    EdgeRight,
+    PreviewLeft,
+    PreviewRight
+}
+
+internal enum EdgeDigitSource
+{
+    Both,
+    Main,
+    Numpad
 }
 
 internal enum ExperimentalShortcutKind
@@ -35,8 +44,10 @@ internal sealed record GlobalShortcutDefinition(
     ExperimentalShortcutKind ExperimentalKind = ExperimentalShortcutKind.None)
 {
     public bool IsEdgeCapsule =>
-        EdgeOrdinal is >= 1 and <= 9 &&
+        EdgeOrdinal is >= 1 and <= 10 &&
         PreferredCapsuleSide is DeepCapsuleSides.Left or DeepCapsuleSides.Right;
+
+    public bool IsPreview => Group is GlobalShortcutGroup.PreviewLeft or GlobalShortcutGroup.PreviewRight;
 
     public bool IsExecutable =>
         StartupCommandKind != StartupCommandKind.None ||
@@ -58,6 +69,10 @@ internal static class GlobalShortcutCatalog
     public const string AllPapersTransparent = "labs.transparentAllPapers";
     public const string AllCapsulesTransparent = "labs.transparentAllCapsules";
     public const string CurrentPaperTransparent = "labs.transparentCurrentPaper";
+
+    public static readonly GlobalShortcutGroup[] EdgeGroups =
+        [GlobalShortcutGroup.EdgeLeft, GlobalShortcutGroup.EdgeRight,
+         GlobalShortcutGroup.PreviewLeft, GlobalShortcutGroup.PreviewRight];
 
     public static IReadOnlyList<GlobalShortcutDefinition> Definitions { get; } = BuildDefinitions();
 
@@ -85,28 +100,16 @@ internal static class GlobalShortcutCatalog
                 : "";
         }
 
-        foreach (var group in new[] { GlobalShortcutGroup.EdgeLeft, GlobalShortcutGroup.EdgeRight })
+        foreach (var group in EdgeGroups)
         {
-            var groupDefinitions = Definitions.Where(item => item.Group == group).ToArray();
-            ShortcutGesture.TryParse(groupDefinitions[0].DefaultGesture, out var defaultGesture);
-            var modifiers = defaultGesture.Modifiers;
-            foreach (var definition in groupDefinitions)
-            {
-                if (source.TryGetValue(definition.Id, out var configured) &&
-                    ShortcutGesture.TryParse(configured, out var configuredGesture) &&
-                    ShortcutGesture.HasEdgePrefixModifiers(configuredGesture.Modifiers))
-                {
-                    modifiers = configuredGesture.Modifiers;
-                    break;
-                }
-            }
-
-            foreach (var definition in groupDefinitions)
-            {
-                normalized[definition.Id] = ShortcutGesture.ForEdgeOrdinal(
-                    modifiers,
-                    definition.EdgeOrdinal).ToStorageString();
-            }
+            var first = EdgeSequenceUiDefinition(group);
+            var digits = DigitSource(source, group);
+            var binding = DefinitionsInGroup(group)
+                .Select(d => source.GetValueOrDefault(d.Id))
+                .FirstOrDefault(value => ShortcutGesture.TryParse(value, out var g) &&
+                    ShortcutGesture.HasEdgePrefixModifiers(g.Modifiers));
+            ShortcutGesture.TryParse(binding ?? first.DefaultGesture, out var prefix);
+            SetEdgeSequence(normalized, group, prefix.Modifiers, digits);
         }
 
         return normalized;
@@ -123,7 +126,7 @@ internal static class GlobalShortcutCatalog
                 : definition.DefaultEnabled;
         }
 
-        foreach (var group in new[] { GlobalShortcutGroup.EdgeLeft, GlobalShortcutGroup.EdgeRight })
+        foreach (var group in EdgeGroups)
         {
             var groupDefinitions = DefinitionsInGroup(group);
             var groupEnabled = false;
@@ -160,42 +163,52 @@ internal static class GlobalShortcutCatalog
 
     public static GlobalShortcutDefinition EdgeSequenceUiDefinition(GlobalShortcutGroup group)
     {
-        if (group is not (GlobalShortcutGroup.EdgeLeft or GlobalShortcutGroup.EdgeRight))
-        {
-            throw new ArgumentOutOfRangeException(nameof(group));
-        }
-
-        return DefinitionsInGroup(group)[0];
+        return Definitions.First(d => d.Group == group && d.EdgeOrdinal == 1);
     }
 
-    public static GlobalShortcutGroup OppositeEdgeGroup(GlobalShortcutGroup group)
+    // Keep the source next to its sequence so that drafts, workspace copies and rollback
+    // include it even for a not-yet-bound preview. Only executable IDs reach RegisterHotKey.
+    private static string SourceKey(GlobalShortcutGroup group) => group switch
     {
-        return group switch
-        {
-            GlobalShortcutGroup.EdgeLeft => GlobalShortcutGroup.EdgeRight,
-            GlobalShortcutGroup.EdgeRight => GlobalShortcutGroup.EdgeLeft,
-            _ => throw new ArgumentOutOfRangeException(nameof(group))
-        };
-    }
+        GlobalShortcutGroup.EdgeLeft => "edge.left.digits",
+        GlobalShortcutGroup.EdgeRight => "edge.right.digits",
+        GlobalShortcutGroup.PreviewLeft => "preview.left.digits",
+        GlobalShortcutGroup.PreviewRight => "preview.right.digits",
+        _ => throw new ArgumentOutOfRangeException(nameof(group))
+    };
 
-    public static bool TryGetEdgePrefixModifiers(
-        IReadOnlyDictionary<string, string> bindings,
-        GlobalShortcutGroup group,
-        out ModifierKeys modifiers)
+    public static EdgeDigitSource DigitSource(IReadOnlyDictionary<string, string> bindings, GlobalShortcutGroup group)
     {
-        modifiers = ModifierKeys.None;
-        foreach (var definition in DefinitionsInGroup(group))
+        if (bindings.TryGetValue(SourceKey(group), out var value) &&
+            Enum.TryParse<EdgeDigitSource>(value, out var source) && Enum.IsDefined(source))
         {
-            if (bindings.TryGetValue(definition.Id, out var configured) &&
-                ShortcutGesture.TryParse(configured, out var gesture) &&
-                ShortcutGesture.HasEdgePrefixModifiers(gesture.Modifiers))
-            {
-                modifiers = gesture.Modifiers;
-                return true;
-            }
+            return source;
         }
 
-        return false;
+        // Older builds registered only the number row. Do not claim new numpad keys on upgrade.
+        return bindings.ContainsKey(EdgeSequenceUiDefinition(group).Id)
+            ? EdgeDigitSource.Main : EdgeDigitSource.Both;
+    }
+
+    public static void SetEdgeSequence(Dictionary<string, string> bindings, GlobalShortcutGroup group,
+        ModifierKeys modifiers, EdgeDigitSource source)
+    {
+        bindings[SourceKey(group)] = source.ToString();
+        foreach (var member in DefinitionsInGroup(group))
+        {
+            bindings[member.Id] = ShortcutGesture.HasEdgePrefixModifiers(modifiers)
+                ? ShortcutGesture.ForEdgeOrdinal(modifiers, member.EdgeOrdinal, source).ToStorageString()
+                : "";
+        }
+    }
+
+    public static IEnumerable<ShortcutGesture> RegistrationGesturesFor(
+        IReadOnlyDictionary<string, string> bindings, string id, ShortcutGesture gesture, bool distinguishNumpadDigits)
+    {
+        var alias = Find(id) is { IsEdgeCapsule: true } definition
+            ? DigitSource(bindings, definition.Group) == EdgeDigitSource.Both
+            : !distinguishNumpadDigits;
+        return gesture.RegistrationGestures(alias && gesture.IsDigitKey);
     }
 
     public static IReadOnlyCollection<string> ExecutableIds { get; } =
@@ -251,27 +264,20 @@ internal static class GlobalShortcutCatalog
                 ExperimentalKind: ExperimentalShortcutKind.CurrentPaperTransparent)
         };
 
-        for (var ordinal = 1; ordinal <= 9; ordinal++)
+        void AddSequence(GlobalShortcutGroup group, string prefix, string label, string side, string? modifiers = null)
         {
-            definitions.Add(new GlobalShortcutDefinition(
-                $"edge.left.{ordinal}",
-                "ShortcutEdgeLeftSequence",
-                $"Ctrl+Shift+{ordinal}",
-                GlobalShortcutGroup.EdgeLeft,
-                PreferredCapsuleSide: DeepCapsuleSides.Left,
-                EdgeOrdinal: ordinal));
+            for (var ordinal = 1; ordinal <= 10; ordinal++)
+            {
+                definitions.Add(new GlobalShortcutDefinition(
+                    $"{prefix}.{ordinal}", label, modifiers == null ? "" : $"{modifiers}+{ordinal % 10}",
+                    group, PreferredCapsuleSide: side, EdgeOrdinal: ordinal));
+            }
         }
 
-        for (var ordinal = 1; ordinal <= 9; ordinal++)
-        {
-            definitions.Add(new GlobalShortcutDefinition(
-                $"edge.right.{ordinal}",
-                "ShortcutEdgeRightSequence",
-                $"Ctrl+Alt+{ordinal}",
-                GlobalShortcutGroup.EdgeRight,
-                PreferredCapsuleSide: DeepCapsuleSides.Right,
-                EdgeOrdinal: ordinal));
-        }
+        AddSequence(GlobalShortcutGroup.EdgeLeft, "edge.left", "ShortcutEdgeLeftSequence", DeepCapsuleSides.Left, "Ctrl+Shift");
+        AddSequence(GlobalShortcutGroup.EdgeRight, "edge.right", "ShortcutEdgeRightSequence", DeepCapsuleSides.Right, "Ctrl+Alt");
+        AddSequence(GlobalShortcutGroup.PreviewLeft, "preview.left", "ShortcutPreviewLeft", DeepCapsuleSides.Left);
+        AddSequence(GlobalShortcutGroup.PreviewRight, "preview.right", "ShortcutPreviewRight", DeepCapsuleSides.Right);
 
         return definitions;
     }
@@ -279,14 +285,14 @@ internal static class GlobalShortcutCatalog
 
 internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
 {
-    public static ShortcutGesture ForEdgeOrdinal(ModifierKeys modifiers, int ordinal)
+    public static ShortcutGesture ForEdgeOrdinal(ModifierKeys modifiers, int ordinal, EdgeDigitSource source = EdgeDigitSource.Main)
     {
-        if (ordinal is < 1 or > 9)
+        if (ordinal is < 1 or > 10)
         {
             throw new ArgumentOutOfRangeException(nameof(ordinal));
         }
 
-        return new ShortcutGesture(Key.D0 + ordinal, modifiers);
+        return new ShortcutGesture((source == EdgeDigitSource.Numpad ? Key.NumPad0 : Key.D0) + ordinal % 10, modifiers);
     }
 
     public static bool HasExactlyTwoModifiers(ModifierKeys modifiers)
@@ -321,13 +327,13 @@ internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
 
     public static bool IsEdgeOrdinalKey(Key key, int ordinal)
     {
-        return ordinal is >= 1 and <= 9 &&
-            (key == Key.D0 + ordinal || key == Key.NumPad0 + ordinal);
+        return ordinal is >= 1 and <= 10 &&
+            (key == Key.D0 + ordinal % 10 || key == Key.NumPad0 + ordinal % 10);
     }
 
     public static bool IsAnyEdgeOrdinalKey(Key key)
     {
-        return key is (>= Key.D1 and <= Key.D9) or (>= Key.NumPad1 and <= Key.NumPad9);
+        return key is (>= Key.D0 and <= Key.D9) or (>= Key.NumPad0 and <= Key.NumPad9);
     }
 
     public bool IsDigitKey =>
@@ -376,7 +382,7 @@ internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
     public string ToEdgeSequenceDisplayString()
     {
         var prefix = ToEdgePrefixDisplayString();
-        return string.IsNullOrEmpty(prefix) ? "" : $"{prefix}+1–9";
+        return string.IsNullOrEmpty(prefix) ? "" : $"{prefix}+1–0";
     }
 
     public static bool TryParse(string? text, out ShortcutGesture gesture)
@@ -449,9 +455,14 @@ internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
             return "";
         }
 
+        return string.Join('+', DisplayParts());
+    }
+
+    public List<string> DisplayParts(string? digitRange = null)
+    {
         var parts = ModifierParts();
-        parts.Add(DisplayKeyName(Key));
-        return string.Join('+', parts);
+        parts.Add(digitRange ?? DisplayKeyName(Key));
+        return parts;
     }
 
     private List<string> ModifierParts()
@@ -548,16 +559,16 @@ internal sealed class GlobalHotkeyManager : IDisposable
 
     public GlobalHotkeyManager()
     {
-        GlobalHotkeyBroker.AddOwner(_ownerId, commandId =>
+        GlobalHotkeyBroker.AddOwner(_ownerId, (commandId, gesture) =>
         {
             if (!_disposed)
             {
-                Invoked?.Invoke(commandId);
+                Invoked?.Invoke(commandId, gesture);
             }
         });
     }
 
-    public event Action<string>? Invoked;
+    public event Action<string, ShortcutGesture>? Invoked;
 
     public IReadOnlyDictionary<string, string> ActiveBindings =>
         GlobalHotkeyBroker.ActiveBindings(_ownerId);
@@ -615,7 +626,7 @@ internal sealed class GlobalHotkeyManager : IDisposable
     }
 }
 
-internal static class GlobalHotkeyBroker
+internal static partial class GlobalHotkeyBroker
 {
     private const int WmHotkey = 0x0312;
     private const uint ModAlt = 0x0001;
@@ -627,7 +638,7 @@ internal static class GlobalHotkeyBroker
 
     private sealed class OwnerState
     {
-        public required Action<string> Dispatch { get; init; }
+        public required Action<string, ShortcutGesture> Dispatch { get; init; }
         public Dictionary<string, string> Bindings { get; set; } = new(StringComparer.Ordinal);
         public HashSet<string> ActiveCommandIds { get; set; } = new(StringComparer.Ordinal);
         public HashSet<string> ReservedCommandIds { get; set; } = new(StringComparer.Ordinal);
@@ -662,7 +673,7 @@ internal static class GlobalHotkeyBroker
 
     private static void VerifyAccess() => Source.Dispatcher.VerifyAccess();
 
-    public static void AddOwner(Guid ownerId, Action<string> dispatch)
+    public static void AddOwner(Guid ownerId, Action<string, ShortcutGesture> dispatch)
     {
         VerifyAccess();
         ArgumentNullException.ThrowIfNull(dispatch);
@@ -800,6 +811,16 @@ internal static class GlobalHotkeyBroker
             removedRegistrations.Add((pair.Key, pair.Value));
         }
 
+        var keypad = desiredNative.FirstOrDefault(p => NeedsKeypadNavigation(p.Key, p.Value.CommandId));
+        if (!SetKeypadNavigationEnabled(keypad.Value.CommandId != null))
+        {
+            failedCommandId = keypad.Value.CommandId;
+            failure = GlobalShortcutRegistrationFailure.RegistrationFailed;
+            RollbackNewRegistrations(newlyRegistered);
+            RestoreRemovedRegistrations(removedRegistrations);
+            return false;
+        }
+
         foreach (var pair in desiredNative)
         {
             if (!NativeByGesture.TryGetValue(pair.Key, out var current))
@@ -865,6 +886,8 @@ internal static class GlobalHotkeyBroker
         {
             _ = TryUnregisterGesture(pair.Key);
         }
+        if (!NativeByGesture.Any(p => Owners.ContainsKey(p.Value.OwnerId) && NeedsKeypadNavigation(p.Key, p.Value.CommandId)))
+            SetKeypadNavigationEnabled(false);
     }
 
     private static void RollbackNewRegistrations(IEnumerable<ShortcutGesture> gestures)
@@ -934,8 +957,8 @@ internal static class GlobalHotkeyBroker
                     continue;
                 }
 
-                foreach (var registrationGesture in RegistrationGesturesFor(
-                             commandId,
+                foreach (var registrationGesture in GlobalShortcutCatalog.RegistrationGesturesFor(
+                             bindings, commandId,
                              gesture,
                              distinguishNumpadDigits))
                 {
@@ -972,8 +995,8 @@ internal static class GlobalHotkeyBroker
                     continue;
                 }
 
-                foreach (var registrationGesture in RegistrationGesturesFor(
-                             commandId,
+                foreach (var registrationGesture in GlobalShortcutCatalog.RegistrationGesturesFor(
+                             bindings, commandId,
                              gesture,
                              distinguishNumpadDigits))
                 {
@@ -983,19 +1006,6 @@ internal static class GlobalHotkeyBroker
         }
 
         return true;
-    }
-
-    private static IEnumerable<ShortcutGesture> RegistrationGesturesFor(
-        string commandId,
-        ShortcutGesture gesture,
-        bool distinguishNumpadDigits)
-    {
-        var definition = GlobalShortcutCatalog.Find(commandId);
-        var includeDigitAlias =
-            !distinguishNumpadDigits &&
-            definition?.IsEdgeCapsule != true &&
-            gesture.IsDigitKey;
-        return gesture.RegistrationGestures(includeDigitAlias);
     }
 
     private static bool IsCommittedNativeBinding(
@@ -1011,8 +1021,8 @@ internal static class GlobalHotkeyBroker
             return false;
         }
 
-        return RegistrationGesturesFor(
-                native.CommandId,
+        return GlobalShortcutCatalog.RegistrationGesturesFor(
+                owner.Bindings, native.CommandId,
                 gesture,
                 _distinguishNumpadDigits)
             .Contains(native.Gesture);
@@ -1069,7 +1079,7 @@ internal static class GlobalHotkeyBroker
             if (Owners.TryGetValue(native.OwnerId, out var owner) &&
                 IsCommittedNativeBinding(owner, native))
             {
-                owner.Dispatch(native.CommandId);
+                owner.Dispatch(native.CommandId, native.Gesture);
             }
             handled = true;
         }

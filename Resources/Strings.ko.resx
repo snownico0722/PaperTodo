@@ -1151,45 +1151,86 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>사용 안 함</value>
   </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>키 조합을 클릭해 다시 지정하세요. 활성화한 단축키는 다른 앱에서도 사용할 수 있습니다.</value>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>단축키로 모두 숨긴 후 다시 표시해도 원래 숨겨져 있던 연결된 페이퍼는 숨겨진 상태를 유지합니다.</value>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>왼쪽 캡슐 미리 보기</value>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>오른쪽 캡슐 미리 보기</value>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>포커스를 옮기지 않고 바로 미리 봅니다. 다시 누르거나 길게 눌렀다 놓으면 닫힙니다.</value>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>생성 후 바로 입력</value>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>실행 키를 길게 눌러 미리 보기</value>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>실행 단축키를 짧게 누르면 페이퍼가 열립니다. 길게 누르면 미리 보기가 표시되고 놓으면 닫힙니다.</value>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>숫자 키 구분</value>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>옵션</value>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>구분 안 함</value>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>주 키보드</value>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>숫자 패드</value>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>초기화</value>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>일반</value>
+    <value>전역 단축키</value>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>가장자리 캡슐 빠른 실행</value>
+    <value>가장자리 캡슐</value>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>수정 키 + 숫자 1~9로 가장자리 큐의 N번째 캡슐을 엽니다.
-마스터 캡슐은 번호에 포함되지 않습니다.</value>
+    <value>1~9는 첫 9개 캡슐에, 0은 열 번째 캡슐에 해당합니다. 마스터 캡슐은 제외합니다.</value>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>전환 즉시 같은 쪽 1~9 전체를 등록하거나 해제합니다.</value>
+    <value>이 행의 단축키 전체를 켜거나 끕니다.</value>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>수정 키(Ctrl / Alt / Shift / Win) 2~3개를 함께 눌렀다가 놓으면 기록이 완료됩니다.
-숫자 1~9는 고정이며 좌우 큐는 같은 수정 키를 쓸 수 없습니다.</value>
+    <value>보조 키(Ctrl, Alt, Shift, Win) 2~3개를 동시에 눌렀다 놓으세요. 숫자 키 범위가 겹치지 않으면 같은 조합을 쓸 수 있습니다.</value>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>왼쪽 큐</value>
+    <value>왼쪽 캡슐 열기</value>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>오른쪽 큐</value>
+    <value>오른쪽 캡슐 열기</value>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>이 모니터 왼쪽 큐 1~9를 우선 찾고, 반대쪽·인접 모니터 순으로 검색합니다.
-기본 수정 키: Ctrl+Shift.</value>
+    <value>현재 화면의 왼쪽부터 찾고 반대쪽과 인접 화면을 확인합니다.</value>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>이 모니터 오른쪽 큐 1~9를 우선 찾고, 반대쪽·인접 모니터 순으로 검색합니다.
-기본 수정 키: Ctrl+Alt.</value>
+    <value>현재 화면의 오른쪽부터 찾고 반대쪽과 인접 화면을 확인합니다.</value>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>숫자는 1~9로 고정되며, 수정 키만 바꿀 수 있습니다.</value>
+    <value>숫자 1~0은 고정이며 보조 키만 변경할 수 있습니다.</value>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>큐 바로 가기를 마우스 위치에 열기</value>
+    <value>마우스 위치에서 열기</value>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>켜면 가장자리 큐 바로 가기로 종이를 마우스 위치에 펼칩니다.
@@ -1199,7 +1240,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>명령</value>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>바로 가기</value>
+    <value>키 조합</value>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>상태</value>
@@ -1247,7 +1288,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>메모 만들기</value>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
-    <value>종료</value>
+    <value>앱 종료</value>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>로컬 MCP 인터페이스</value></data>
   <data name="LabsMcpEnable" xml:space="preserve"><value>MCP 연결 사용</value></data>

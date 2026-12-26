@@ -90,6 +90,25 @@ public sealed partial class PaperWindow
     }
 
 
+    // BuildNoteBody can run before Show. Focus only this new, active window after
+    // activation, without waiting for the fade or stealing focus back from another app.
+    internal void FocusNewNoteFromShortcut()
+    {
+        if (_noteBox is not { } box || IsClosed || !IsVisible || !IsActive ||
+            _advancedInteractionLocked || IsExperimentalPassive)
+            return;
+
+        box.Focus();
+        if (!box.IsKeyboardFocusWithin)
+            Dispatcher.InvokeAsync(() =>
+            {
+                if (IsActive && IsVisible && !IsClosed && ReferenceEquals(box, _noteBox) &&
+                    !_advancedInteractionLocked && !IsExperimentalPassive && !box.IsPreviewMode &&
+                    !IsKeyboardFocusWithin)
+                    box.Focus();
+            }, System.Windows.Threading.DispatcherPriority.Input);
+    }
+
     private void ExitNoteEditor()
     {
         if (_paper.Type != PaperTypes.Note || _noteBox == null)

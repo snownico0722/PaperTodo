@@ -295,15 +295,8 @@ public sealed partial class AppController
                 continue;
             }
 
-            var definition = GlobalShortcutCatalog.Find(commandId);
-            var includeDigitAlias =
-                !State.DistinguishNumpadShortcutDigits &&
-                definition?.IsEdgeCapsule != true &&
-                gesture.IsDigitKey;
-            foreach (var registrationGesture in gesture.RegistrationGestures(includeDigitAlias))
-            {
-                result.Add(registrationGesture);
-            }
+            result.UnionWith(GlobalShortcutCatalog.RegistrationGesturesFor(
+                bindings, commandId, gesture, State.DistinguishNumpadShortcutDigits));
         }
         return result;
     }
@@ -577,13 +570,13 @@ public sealed partial class AppController
         }
     }
 
-    private void OnPluginHotkeyInvoked(string commandId)
+    private void OnPluginHotkeyInvoked(string commandId, ShortcutGesture gesture)
     {
         if (IsExiting)
         {
             return;
         }
-        if (TryRecordRegisteredPluginHotkey(commandId))
+        if (TryRecordRegisteredPluginHotkey(gesture))
         {
             return;
         }
@@ -599,7 +592,7 @@ public sealed partial class AppController
         }, DispatcherPriority.Input);
     }
 
-    private bool TryRecordRegisteredPluginHotkey(string commandId)
+    private bool TryRecordRegisteredPluginHotkey(ShortcutGesture gesture)
     {
         if (!SupportsShortcutRecording(_settingsPage) ||
             _shortcutRecordingCommandId is not { Length: > 0 } recordingCommandId)
@@ -607,15 +600,7 @@ public sealed partial class AppController
             return false;
         }
 
-        if (_pluginHotkeys is not { } hotkeys ||
-            !hotkeys.ActiveBindings.TryGetValue(commandId, out var binding) ||
-            string.IsNullOrEmpty(binding))
-        {
-            return true;
-        }
-
-        if (!ShortcutGesture.TryParse(binding, out var gesture) ||
-            !TrySetRecordedShortcutDraft(recordingCommandId, gesture))
+        if (!TrySetRecordedShortcutDraft(recordingCommandId, gesture))
         {
             return true;
         }

@@ -1151,45 +1151,86 @@ Line spacing applies while editing and browsing.</value>
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>Disabled</value>
   </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>Click a key combination to record it again. Enabled shortcuts work in other apps too.</value>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>When showing papers again after hiding all with a shortcut, linked papers that were already hidden stay hidden.</value>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>Preview left capsule</value>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>Preview right capsule</value>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>Preview immediately without taking focus. Tap again to close, or hold and release to dismiss.</value>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>Type right away</value>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>Hold launch key to preview</value>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>Tap a capsule launch shortcut to open the paper. Hold it to preview and release to close.</value>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>Digit source</value>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>Either</value>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>Number row</value>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>Numpad</value>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>Reset</value>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>General</value>
+    <value>Global shortcuts</value>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>Quick-launch edge capsules</value>
+    <value>Edge capsules</value>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>Modifiers + digits 1–9 open the Nth capsule in a side queue.
-Master capsule is not counted.</value>
+    <value>Digits 1–9 select the first nine capsules and 0 selects the tenth. The master capsule is excluded.</value>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>Register or unregister this side’s full 1–9 set immediately.</value>
+    <value>Enable or disable this entire sequence.</value>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>Press and release 2–3 modifiers (Ctrl / Alt / Shift / Win) to finish recording.
-Digits 1–9 are fixed; left and right queues cannot share the same modifiers.</value>
+    <value>Press and release two or three modifiers (Ctrl, Alt, Shift, Win). Separate digit sources can share the same combination.</value>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>Left queue</value>
+    <value>Open left capsule</value>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>Right queue</value>
+    <value>Open right capsule</value>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>Prefer this monitor’s left queue 1–9, then the opposite side and neighbors.
-Default modifiers: Ctrl+Shift.</value>
+    <value>Look on the left of the current display first, then on the opposite side and nearby displays.</value>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>Prefer this monitor’s right queue 1–9, then the opposite side and neighbors.
-Default modifiers: Ctrl+Alt.</value>
+    <value>Look on the right of the current display first, then on the opposite side and nearby displays.</value>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>Digits are fixed to 1–9; only the modifiers can change.</value>
+    <value>Digits 1–0 are fixed. Only modifiers can be changed.</value>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>Open queue shortcuts at mouse</value>
+    <value>Open paper at cursor</value>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>When on, edge-queue shortcuts expand the paper under the mouse pointer.
@@ -1199,7 +1240,7 @@ When off, open at the docked edge or remembered position.</value>
     <value>Command</value>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>Shortcut</value>
+    <value>Key combination</value>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>Status</value>
@@ -1247,7 +1288,7 @@ When off, open at the docked edge or remembered position.</value>
     <value>New note</value>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
-    <value>Exit</value>
+    <value>Exit app</value>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>Local MCP interface</value></data>
   <data name="LabsMcpEnable" xml:space="preserve"><value>Enable MCP connection</value></data>

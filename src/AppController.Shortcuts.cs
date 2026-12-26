@@ -60,6 +60,7 @@ public sealed partial class AppController
 
     private void DisposeGlobalHotkeys()
     {
+        CancelEdgeShortcut();
         if (_globalHotkeys == null)
         {
             return;
@@ -70,7 +71,7 @@ public sealed partial class AppController
         _globalHotkeys = null;
     }
 
-    private void OnGlobalHotkeyInvoked(string commandId)
+    private void OnGlobalHotkeyInvoked(string commandId, ShortcutGesture gesture)
     {
         var definition = GlobalShortcutCatalog.Find(commandId);
         if (definition?.IsExecutable != true || IsExiting)
@@ -78,7 +79,7 @@ public sealed partial class AppController
             return;
         }
 
-        if (TryRecordRegisteredGlobalHotkey(commandId))
+        if (TryRecordRegisteredGlobalHotkey(gesture))
         {
             return;
         }
@@ -87,8 +88,11 @@ public sealed partial class AppController
             return;
         }
 
+        var manager = _globalHotkeys;
+        var pressedAt = Environment.TickCount64;
         _ = Application.Current.Dispatcher.InvokeAsync(() =>
         {
+            if (IsExiting || manager != _globalHotkeys) return;
             if (definition.ExperimentalKind != ExperimentalShortcutKind.None)
             {
                 ExecuteExperimentalShortcut(definition);
@@ -97,9 +101,7 @@ public sealed partial class AppController
 
             if (definition.IsEdgeCapsule)
             {
-                ActivateEdgeCapsuleShortcut(
-                    definition.PreferredCapsuleSide,
-                    definition.EdgeOrdinal);
+                HandleEdgeShortcut(definition, gesture, pressedAt);
                 return;
             }
 
@@ -107,7 +109,7 @@ public sealed partial class AppController
         }, DispatcherPriority.Input);
     }
 
-    private bool TryRecordRegisteredGlobalHotkey(string commandId)
+    private bool TryRecordRegisteredGlobalHotkey(ShortcutGesture gesture)
     {
         if (!SupportsShortcutRecording(_settingsPage) ||
             _shortcutRecordingCommandId is not { Length: > 0 } recordingCommandId)
@@ -115,15 +117,7 @@ public sealed partial class AppController
             return false;
         }
 
-        if (_globalHotkeys is not { } hotkeys ||
-            !hotkeys.ActiveBindings.TryGetValue(commandId, out var binding) ||
-            string.IsNullOrEmpty(binding))
-        {
-            return true;
-        }
-
-        if (!ShortcutGesture.TryParse(binding, out var gesture) ||
-            !TrySetRecordedShortcutDraft(recordingCommandId, gesture))
+        if (!TrySetRecordedShortcutDraft(recordingCommandId, gesture))
         {
             return true;
         }
@@ -162,16 +156,8 @@ public sealed partial class AppController
                 return false;
             }
 
-            if (GlobalShortcutCatalog.TryGetEdgePrefixModifiers(
-                    _shortcutDraft!,
-                    GlobalShortcutCatalog.OppositeEdgeGroup(definition.Group),
-                    out var oppositeModifiers) &&
-                oppositeModifiers == gesture.Modifiers)
-            {
-                return false;
-            }
-
-            SetEdgeShortcutModifiersDraft(definition.Group, gesture.Modifiers);
+            GlobalShortcutCatalog.SetEdgeSequence(_shortcutDraft!, definition.Group, gesture.Modifiers,
+                GlobalShortcutCatalog.DigitSource(_shortcutDraft!, definition.Group));
             SetEdgeShortcutEnabledDraft(definition.Group, enabled: true);
         }
         else
@@ -184,16 +170,6 @@ public sealed partial class AppController
         }
 
         return true;
-    }
-
-    private void SetEdgeShortcutModifiersDraft(GlobalShortcutGroup group, ModifierKeys modifiers)
-    {
-        foreach (var definition in GlobalShortcutCatalog.DefinitionsInGroup(group))
-        {
-            _shortcutDraft![definition.Id] = ShortcutGesture.ForEdgeOrdinal(
-                modifiers,
-                definition.EdgeOrdinal).ToStorageString();
-        }
     }
 
     private void SetEdgeShortcutEnabledDraft(GlobalShortcutGroup group, bool enabled)
@@ -379,53 +355,47 @@ public sealed partial class AppController
         DockPanel.SetDock(actions, Dock.Bottom);
         root.Children.Add(actions);
 
-        var rows = new StackPanel();
-        rows.Children.Add(BuildShortcutHeaderRow());
+        var groups = new StackPanel();
+        var edge = BuildShortcutSection(groups, edge: true);
+        foreach (var group in GlobalShortcutCatalog.EdgeGroups)
+            edge.Children.Add(BuildShortcutRow(GlobalShortcutCatalog.EdgeSequenceUiDefinition(group)));
 
-        rows.Children.Add(BuildShortcutGroupLabel(GlobalShortcutGroup.General));
-        foreach (var definition in GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.General))
+        var options = new WrapPanel { Margin = new Thickness(10, 2, 10, 6) };
+        var cursor = WrapWithHint(SettingsToggle(Strings.Get("SettingsOpenEdgeCapsuleShortcutAtCursor"),
+            State.OpenEdgeCapsuleShortcutAtCursor, ToggleOpenEdgeCapsuleShortcutAtCursor),
+            "TipOpenEdgeCapsuleShortcutAtCursor");
+        options.Children.Add(new Border { Child = cursor, Margin = new Thickness(0, 0, 20, 0) });
+        options.Children.Add(WrapWithHint(SettingsToggle(Strings.Get("ShortcutHoldToPreview"),
+            State.HoldEdgeShortcutToPreview,
+            () => SetSettingFromUi("shortcuts.hold_to_preview", !State.HoldEdgeShortcutToPreview)),
+            "TipShortcutHoldToPreview"));
+        edge.Children.Add(options);
+
+        var general = BuildShortcutSection(groups, edge: false);
+        foreach (var id in new[] { GlobalShortcutCatalog.NewNote, GlobalShortcutCatalog.NewTodo,
+                     GlobalShortcutCatalog.Toggle, GlobalShortcutCatalog.Show, GlobalShortcutCatalog.Hide, GlobalShortcutCatalog.Exit })
         {
-            rows.Children.Add(BuildShortcutRow(definition));
-            if (definition.Id == GlobalShortcutCatalog.Hide &&
-                State.AdvancedSettingsMode)
+            general.Children.Add(BuildShortcutRow(GlobalShortcutCatalog.Find(id)!));
+            if (id == GlobalShortcutCatalog.Hide)
             {
-                rows.Children.Add(SettingsToggle(
-                    Strings.Get("ShortcutPreserveLinkedPaperHiddenState"),
+                var preserve = SettingsToggle(Strings.Get("ShortcutPreserveLinkedPaperHiddenState"),
                     State.PreserveLinkedPaperHiddenStateInVisibilityShortcuts,
-                    TogglePreserveLinkedPaperHiddenStateInVisibilityShortcuts));
+                    TogglePreserveLinkedPaperHiddenStateInVisibilityShortcuts);
+                general.Children.Add(new Border
+                {
+                    Margin = new Thickness(12, 0, 10, 5), HorizontalAlignment = HorizontalAlignment.Left,
+                    Child = WrapWithHint(preserve, "TipShortcutPreserveLinkedPaperHiddenState")
+                });
             }
         }
-        var distinguishNumpadToggle = SettingsToggle(
-            Strings.Get("SettingsDistinguishNumpadShortcutDigits"),
-            State.DistinguishNumpadShortcutDigits,
-            ToggleDistinguishNumpadShortcutDigits);
-        rows.Children.Add(WrapWithHint(
-            distinguishNumpadToggle, "TipSettingsDistinguishNumpadShortcutDigits"));
-
-        var edgeQueueTipLabelWidth = MeasureShortcutTipLabelMinWidth(
-            (Strings.Get("ShortcutEdgeLeftSequence"), AppTypography.Scale(12.5), FontWeights.Normal),
-            (Strings.Get("ShortcutEdgeRightSequence"), AppTypography.Scale(12.5), FontWeights.Normal));
-
-        rows.Children.Add(BuildShortcutInlineHintLabel(
-            Strings.Get("ShortcutGroupEdgeSequences"),
-            "ShortcutGroupEdgeSequencesTip",
-            isGroupHeader: true));
-        foreach (var group in new[] { GlobalShortcutGroup.EdgeLeft, GlobalShortcutGroup.EdgeRight })
+        general.Children.Add(new Border
         {
-            rows.Children.Add(BuildShortcutRow(
-                GlobalShortcutCatalog.EdgeSequenceUiDefinition(group),
-                edgeTipLabelMinWidth: edgeQueueTipLabelWidth));
-        }
-
-        var openAtCursorToggle = SettingsToggle(
-            Strings.Get("SettingsOpenEdgeCapsuleShortcutAtCursor"),
-            State.OpenEdgeCapsuleShortcutAtCursor,
-            ToggleOpenEdgeCapsuleShortcutAtCursor);
-        rows.Children.Add(WrapWithHint(
-            openAtCursorToggle, "TipOpenEdgeCapsuleShortcutAtCursor"));
-
-        root.Children.Add(rows);
-
+            Margin = new Thickness(10, 2, 10, 6), HorizontalAlignment = HorizontalAlignment.Left,
+            Child = WrapWithHint(SettingsToggle(Strings.Get("SettingsDistinguishNumpadShortcutDigits"),
+                State.DistinguishNumpadShortcutDigits, ToggleDistinguishNumpadShortcutDigits),
+                "TipSettingsDistinguishNumpadShortcutDigits")
+        });
+        root.Children.Add(groups);
         return root;
     }
 
@@ -439,6 +409,14 @@ public sealed partial class AppController
             _shortcutEnabledDraft![definition.Id] = definition.DefaultEnabled;
         }
 
+        foreach (var group in GlobalShortcutCatalog.EdgeGroups)
+        {
+            var first = GlobalShortcutCatalog.EdgeSequenceUiDefinition(group);
+            ShortcutGesture.TryParse(first.DefaultGesture, out var prefix);
+            GlobalShortcutCatalog.SetEdgeSequence(_shortcutDraft!, group, prefix.Modifiers, EdgeDigitSource.Both);
+        }
+        var previousFocus = State.FocusNewNoteFromShortcut;
+        var previousHold = State.HoldEdgeShortcutToPreview;
         var previousOpenAtCursor = State.OpenEdgeCapsuleShortcutAtCursor;
         var previousDistinguishNumpad = State.DistinguishNumpadShortcutDigits;
         var previousPreserveLinkedHidden =
@@ -452,6 +430,8 @@ public sealed partial class AppController
         // Plugin digit aliases share the same OS registration space. Release them before changing
         // the digit mode so built-in defaults are applied atomically against the desired mode.
         SuspendPluginShortcutRegistrations();
+        State.FocusNewNoteFromShortcut = true;
+        State.HoldEdgeShortcutToPreview = false;
         State.OpenEdgeCapsuleShortcutAtCursor = true;
         State.DistinguishNumpadShortcutDigits = false;
         State.PreserveLinkedPaperHiddenStateInVisibilityShortcuts = true;
@@ -466,6 +446,8 @@ public sealed partial class AppController
             return;
         }
 
+        State.FocusNewNoteFromShortcut = previousFocus;
+        State.HoldEdgeShortcutToPreview = previousHold;
         State.OpenEdgeCapsuleShortcutAtCursor = previousOpenAtCursor;
         State.DistinguishNumpadShortcutDigits = previousDistinguishNumpad;
         State.PreserveLinkedPaperHiddenStateInVisibilityShortcuts =
@@ -586,288 +568,215 @@ public sealed partial class AppController
         }, DispatcherPriority.Input);
     }
 
-    private UIElement BuildShortcutHeaderRow()
+    private static Grid ShortcutRowGrid()
     {
-        var grid = ShortcutRowGrid();
-        grid.Margin = new Thickness(0, 0, 0, 4);
-        AddShortcutHeader(grid, Strings.Get("ShortcutEnabledHeader"), 0);
-        AddShortcutHeader(grid, Strings.Get("ShortcutCommandHeader"), 1);
-        AddShortcutHeader(grid, Strings.Get("ShortcutKeyHeader"), 2);
-        AddShortcutHeader(grid, Strings.Get("ShortcutStatusHeader"), 3);
+        var grid = new Grid { Margin = new Thickness(10, 0, 8, 0), MinHeight = 36 };
+        foreach (var width in new[] { new GridLength(1, GridUnitType.Star), new GridLength(181),
+                     new GridLength(133), new GridLength(48), new GridLength(56) })
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = width });
         return grid;
     }
 
-    private static UIElement BuildShortcutGroupLabel(GlobalShortcutGroup group)
+    private StackPanel BuildShortcutSection(StackPanel parent, bool edge)
     {
-        var key = group switch
+        var rows = new StackPanel();
+        parent.Children.Add(new Border
         {
-            GlobalShortcutGroup.EdgeLeft or GlobalShortcutGroup.EdgeRight => "ShortcutGroupEdgeSequences",
-            _ => "ShortcutGroupGeneral"
-        };
-        return new TextBlock
-        {
-            Text = Strings.Get(key),
-            Foreground = TrayWeakTextBrush,
-            FontSize = AppTypography.Scale(11.5),
-            FontWeight = FontWeights.SemiBold,
-            Margin = new Thickness(0, 9, 0, 2)
-        };
-    }
-
-    private UIElement BuildShortcutRow(
-        GlobalShortcutDefinition definition,
-        double edgeTipLabelMinWidth = 0)
-    {
-        var grid = ShortcutRowGrid();
-        grid.MinHeight = 34;
-        var isEdgeSequence = definition.IsEdgeCapsule;
-
-        var enabledToggle = new CheckBox
-        {
-            IsChecked = _shortcutEnabledDraft![definition.Id],
-            Foreground = TrayTextBrush,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            Cursor = Cursors.Hand,
-            Focusable = false,
-            ToolTip = Strings.Get(isEdgeSequence ? "ShortcutEdgeEnableTip" : "ShortcutEnableTip"),
-            Style = BuildSettingsCheckBoxStyle()
-        };
-        enabledToggle.Click += (_, _) =>
-        {
-            SetShortcutEnabledImmediately(definition, enabledToggle.IsChecked == true);
-        };
-        Grid.SetColumn(enabledToggle, 0);
-        grid.Children.Add(enabledToggle);
-
-        if (isEdgeSequence)
-        {
-            var labelWithTip = BuildShortcutInlineHintLabel(
-                Strings.Get(definition.LabelKey),
-                definition.Group == GlobalShortcutGroup.EdgeLeft
-                    ? "ShortcutEdgeLeftTip"
-                    : "ShortcutEdgeRightTip",
-                isGroupHeader: false,
-                edgeTipLabelMinWidth);
-            Grid.SetColumn(labelWithTip, 1);
-            grid.Children.Add(labelWithTip);
-        }
-        else
+            BorderBrush = TrayBorderBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(7),
+            Margin = new Thickness(0, edge ? 0 : 12, 0, 0), Child = rows
+        });
+        var header = ShortcutRowGrid();
+        header.MinHeight = 31;
+        var labels = new[] { edge ? "ShortcutGroupEdgeSequences" : "ShortcutGroupGeneral",
+            "ShortcutKeyHeader", edge ? "ShortcutDigitSource" : "ShortcutOptions",
+            "ShortcutEnabledHeader", "ShortcutAction" };
+        for (var i = 0; i < labels.Length; ++i)
         {
             var label = new TextBlock
             {
-                Text = Strings.Get(definition.LabelKey),
-                Foreground = TrayTextBrush,
-                FontSize = AppTypography.Scale(12.5),
-                VerticalAlignment = VerticalAlignment.Center,
-                TextTrimming = TextTrimming.CharacterEllipsis
+                Text = Strings.Get(labels[i]), Foreground = i == 0 ? TrayTextBrush : TrayWeakTextBrush,
+                FontSize = AppTypography.Scale(i == 0 ? 13 : 11.5), FontWeight = FontWeights.SemiBold,
+                VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap,
+                HorizontalAlignment = i == 0 ? HorizontalAlignment.Left : HorizontalAlignment.Center
             };
-            Grid.SetColumn(label, 1);
-            grid.Children.Add(label);
+            if (i == 0)
+            {
+                header.Children.Add(WrapWithHint(label, labels[i] + "Tip"));
+                continue;
+            }
+            Grid.SetColumn(label, i);
+            header.Children.Add(label);
         }
+        rows.Children.Add(new Border { Background = TrayHoverBrush, CornerRadius = new CornerRadius(6, 6, 0, 0), Child = header });
+        return rows;
+    }
 
-        var isRecording = _shortcutRecordingCommandId == definition.Id;
-        var binding = _shortcutDraft![definition.Id];
-
-        if (isEdgeSequence)
-        {
-            var keyCell = new Grid();
-            keyCell.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            keyCell.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-
-            var keyText = isRecording
-                ? Strings.Get("ShortcutRecording")
-                : DisplayEdgePrefixShortcut(binding);
-            var keyButton = SettingsTextButton(keyText);
-            keyButton.MinWidth = 96;
-            keyButton.HorizontalAlignment = HorizontalAlignment.Stretch;
-            keyButton.Focusable = true;
-            keyButton.FontFamily = AppTypography.UiFontFamily;
-            keyButton.ToolTip = Strings.Get("ShortcutEdgeKeyTip");
-            keyButton.Click += (_, _) =>
-            {
-                _shortcutRecordingCommandId = definition.Id;
-                ClearShortcutApplyFailure();
-                RefreshSettingsWindowContent();
-                FocusShortcutRecorder();
-            };
-            Grid.SetColumn(keyButton, 0);
-            keyCell.Children.Add(keyButton);
-
-            var fixedTail = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(5, 0, 0, 0),
-                ToolTip = Strings.Get("ShortcutEdgeDigitsFixedTip")
-            };
-            fixedTail.Children.Add(new TextBlock
-            {
-                Text = "+",
-                Foreground = TrayWeakTextBrush,
-                Opacity = 0.45,
-                FontSize = AppTypography.Scale(11),
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 0, 3, 0),
-                IsHitTestVisible = false
-            });
-            fixedTail.Children.Add(new Border
-            {
-                Background = TrayHoverBrush,
-                BorderBrush = TrayBorderBrush,
-                BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(4),
-                Padding = new Thickness(7, 2, 7, 2),
-                Opacity = 0.92,
-                IsHitTestVisible = false,
-                Child = new TextBlock
-                {
-                    Text = Strings.Get("ShortcutEdgeDigitsFixed"),
-                    Foreground = TrayWeakTextBrush,
-                    FontSize = AppTypography.Scale(11.5),
-                    VerticalAlignment = VerticalAlignment.Center,
-                    HorizontalAlignment = HorizontalAlignment.Center
-                }
-            });
-            Grid.SetColumn(fixedTail, 1);
-            keyCell.Children.Add(fixedTail);
-
-            Grid.SetColumn(keyCell, 2);
-            grid.Children.Add(keyCell);
-        }
-        else
-        {
-            var keyText = isRecording
-                ? Strings.Get("ShortcutRecording")
-                : DisplayShortcut(binding);
-            var keyButton = SettingsTextButton(keyText);
-            keyButton.MinWidth = 132;
-            keyButton.HorizontalAlignment = HorizontalAlignment.Stretch;
-            keyButton.Focusable = true;
-            keyButton.FontFamily = AppTypography.UiFontFamily;
-            keyButton.Click += (_, _) =>
-            {
-                _shortcutRecordingCommandId = definition.Id;
-                ClearShortcutApplyFailure();
-                RefreshSettingsWindowContent();
-                FocusShortcutRecorder();
-            };
-            Grid.SetColumn(keyButton, 2);
-            grid.Children.Add(keyButton);
-        }
-
+    private UIElement BuildShortcutRow(GlobalShortcutDefinition definition)
+    {
+        var grid = ShortcutRowGrid();
+        var edge = definition.IsEdgeCapsule;
+        var id = definition.Id;
+        var binding = _shortcutDraft![id];
+        var enabled = _shortcutEnabledDraft![id];
         var status = ShortcutStatusFor(definition);
-        var statusText = new TextBlock
+        var name = new TextBlock
         {
-            Text = Strings.Get(StatusResourceKey(status)),
-            Foreground = StatusBrush(status),
-            FontSize = AppTypography.Scale(11.5),
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            Margin = new Thickness(8, 0, 4, 0)
+            Text = Strings.Get(definition.LabelKey), Foreground = TrayTextBrush, FontSize = AppTypography.Scale(12.5),
+            VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 4, 2)
         };
-        Grid.SetColumn(statusText, 3);
-        grid.Children.Add(statusText);
+        if (edge)
+            name.ToolTip = Strings.Get(definition.IsPreview ? "ShortcutPreviewTip" :
+                definition.Group == GlobalShortcutGroup.EdgeLeft ? "ShortcutEdgeLeftTip" : "ShortcutEdgeRightTip");
+        grid.Children.Add(name);
 
-        var restore = SettingsIconButton("↺", Strings.Get("ShortcutRestoreDefault"));
+        var recording = _shortcutRecordingCommandId == id;
+        var chord = edge ? DisplayEdgePrefixShortcut(binding) : DisplayShortcut(binding);
+        var keyButton = SettingsTextButton(recording ? Strings.Get("ShortcutRecording") : chord);
+        keyButton.Padding = new Thickness(3, 0, 3, 0);
+        keyButton.BorderThickness = new Thickness(0);
+        keyButton.Focusable = true;
+        keyButton.ToolTip = Strings.Get(edge ? "ShortcutEdgeKeyTip" : StatusResourceKey(status));
+        if (!recording && binding.Length > 0 && ShortcutGesture.TryParse(binding, out var gesture))
+        {
+            var caps = new StackPanel { Orientation = Orientation.Horizontal };
+            foreach (var part in gesture.DisplayParts(edge ? Strings.Get("ShortcutEdgeDigitsFixed") : null))
+            {
+                if (caps.Children.Count != 0)
+                    caps.Children.Add(new TextBlock { Text = "+", Margin = new Thickness(3, 0, 3, 0),
+                        VerticalAlignment = VerticalAlignment.Center, Foreground = TrayWeakTextBrush });
+                caps.Children.Add(new Border
+                {
+                    BorderBrush = TrayBorderBrush, BorderThickness = new Thickness(1, 1, 1, 2),
+                    Background = TrayPaperBrush, CornerRadius = new CornerRadius(4), Padding = new Thickness(5, 1, 5, 1),
+                    Child = new TextBlock { Text = part, Foreground = TrayTextBrush, FontSize = AppTypography.Scale(12) }
+                });
+            }
+            keyButton.Content = new Viewbox { StretchDirection = StretchDirection.DownOnly, Child = caps };
+        }
+        keyButton.Click += (_, _) =>
+        {
+            _shortcutRecordingCommandId = id;
+            ClearShortcutApplyFailure();
+            RefreshShortcutSettingsUi();
+            FocusShortcutRecorder();
+        };
+        Grid.SetColumn(keyButton, 1);
+        grid.Children.Add(keyButton);
+
+        if (edge)
+        {
+            var source = GlobalShortcutCatalog.DigitSource(_shortcutDraft!, definition.Group);
+            var combo = new ComboBox
+            {
+                Margin = new Thickness(6, 2, 6, 2), Height = AppTypography.FitChrome(27),
+                VerticalContentAlignment = VerticalAlignment.Center, IsTextSearchEnabled = false,
+                ItemsSource = new[] { Strings.Get("ShortcutDigitsBoth"), Strings.Get("ShortcutDigitsMain"),
+                    Strings.Get("ShortcutDigitsNumpad") }, SelectedIndex = (int)source
+            };
+            PaperSelectControl.ApplyAppTheme(combo, AppTypography.Scale(12));
+            combo.SelectionChanged += (_, _) =>
+            {
+                if (combo.SelectedIndex < 0 || combo.SelectedIndex == (int)source) return;
+                _shortcutRecordingCommandId = null;
+                ShortcutGesture.TryParse(binding, out var prefix);
+                GlobalShortcutCatalog.SetEdgeSequence(_shortcutDraft!, definition.Group, prefix.Modifiers,
+                    (EdgeDigitSource)combo.SelectedIndex);
+                ApplyShortcutDraft(id);
+            };
+            Grid.SetColumn(combo, 2);
+            grid.Children.Add(combo);
+        }
+        else if (id == GlobalShortcutCatalog.NewNote)
+        {
+            var focus = SettingsToggle(Strings.Get("ShortcutFocusNewNote"), State.FocusNewNoteFromShortcut,
+                () => SetSettingFromUi("shortcuts.focus_new_note", !State.FocusNewNoteFromShortcut));
+            focus.Margin = new Thickness(6, 2, 0, 2);
+            focus.IsEnabled = enabled;
+            Grid.SetColumn(focus, 2);
+            grid.Children.Add(focus);
+        }
+
+        var toggle = new CheckBox
+        {
+            IsChecked = enabled, Cursor = Cursors.Hand, Focusable = false, Template = ShortcutSwitchTemplate(),
+            ToolTip = Strings.Get(edge ? "ShortcutEdgeEnableTip" : "ShortcutEnableTip"),
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+        };
+        System.Windows.Automation.AutomationProperties.SetName(toggle, name.Text);
+        toggle.Click += (_, _) =>
+        {
+            if (!enabled && string.IsNullOrEmpty(binding))
+            {
+                _shortcutRecordingCommandId = id;
+                RefreshShortcutSettingsUi();
+                FocusShortcutRecorder();
+                return;
+            }
+            _shortcutRecordingCommandId = null;
+            SetShortcutEnabledImmediately(definition, toggle.IsChecked == true);
+        };
+        Grid.SetColumn(toggle, 3);
+        grid.Children.Add(toggle);
+
+        var restore = SettingsTextButton(Strings.Get("ShortcutResetRow"));
+        restore.ToolTip = Strings.Get("ShortcutRestoreDefault");
+        restore.Padding = new Thickness(2, 0, 2, 0);
+        restore.Foreground = TrayWeakTextBrush;
+        restore.BorderThickness = new Thickness(0);
         restore.Click += (_, _) =>
         {
             EnsureShortcutDraft();
-            if (isEdgeSequence &&
-                ShortcutGesture.TryParse(definition.DefaultGesture, out var defaultGesture))
+            if (edge)
             {
-                SetEdgeShortcutModifiersDraft(definition.Group, defaultGesture.Modifiers);
+                ShortcutGesture.TryParse(definition.DefaultGesture, out var prefix);
+                GlobalShortcutCatalog.SetEdgeSequence(_shortcutDraft!, definition.Group, prefix.Modifiers, EdgeDigitSource.Both);
                 SetEdgeShortcutEnabledDraft(definition.Group, definition.DefaultEnabled);
             }
             else
             {
-                _shortcutDraft![definition.Id] = definition.DefaultGesture;
-                _shortcutEnabledDraft![definition.Id] = definition.DefaultEnabled;
+                _shortcutDraft![id] = definition.DefaultGesture;
+                _shortcutEnabledDraft![id] = definition.DefaultEnabled;
             }
-
             _shortcutRecordingCommandId = null;
-            ApplyShortcutDraft(definition.Id);
+            ApplyShortcutDraft(id);
         };
         Grid.SetColumn(restore, 4);
         grid.Children.Add(restore);
 
-        return grid;
-    }
-
-    private UIElement BuildShortcutInlineHintLabel(
-        string text,
-        string tipKey,
-        bool isGroupHeader,
-        double labelMinWidth = 0)
-    {
-        var row = new StackPanel
+        if (status is ShortcutUiStatus.Duplicate or ShortcutUiStatus.SystemOccupied or ShortcutUiStatus.RegistrationFailed)
         {
-            Orientation = Orientation.Horizontal,
-            VerticalAlignment = VerticalAlignment.Center,
-            Margin = isGroupHeader ? new Thickness(0, 9, 0, 2) : new Thickness(0)
-        };
-
-        row.Children.Add(new TextBlock
-        {
-            Text = text,
-            Foreground = isGroupHeader ? TrayWeakTextBrush : TrayTextBrush,
-            FontSize = AppTypography.Scale(isGroupHeader ? 11.5 : 12.5),
-            FontWeight = isGroupHeader ? FontWeights.SemiBold : FontWeights.Normal,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            MinWidth = labelMinWidth > 0 ? labelMinWidth : 0
-        });
-        row.Children.Add(CreateSettingsHintGlyph(tipKey, new Thickness(4, 0, 0, 0)));
-        return row;
-    }
-
-    private double MeasureShortcutTipLabelMinWidth(
-        params (string Text, double FontSize, FontWeight Weight)[] labels)
-    {
-        var pixelsPerDip = _settingsWindow != null
-            ? VisualTreeHelper.GetDpi(_settingsWindow).PixelsPerDip
-            : 1.0;
-        var maxWidth = 0.0;
-        foreach (var (text, fontSize, weight) in labels)
-        {
-            var formatted = new FormattedText(
-                text,
-                UiLanguages.EffectiveUiCulture,
-                FlowDirection.LeftToRight,
-                new Typeface(AppTypography.UiFontFamily, FontStyles.Normal, weight, FontStretches.Normal),
-                fontSize,
-                TrayTextBrush,
-                pixelsPerDip);
-            maxWidth = Math.Max(maxWidth, formatted.WidthIncludingTrailingWhitespace);
+            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(34) });
+            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            var error = new TextBlock { Text = Strings.Get(StatusResourceKey(status)), Foreground = StatusBrush(status),
+                FontSize = AppTypography.Scale(11.5), Margin = new Thickness(4, 0, 0, 3) };
+            Grid.SetRow(error, 1);
+            Grid.SetColumn(error, 1);
+            Grid.SetColumnSpan(error, 4);
+            grid.Children.Add(error);
         }
-
-        return Math.Ceiling(maxWidth);
+        return new Border { BorderBrush = TrayBorderBrush, BorderThickness = new Thickness(0, 0, 0, 0.5), Child = grid };
     }
 
-    private static Grid ShortcutRowGrid()
+    private static ControlTemplate ShortcutSwitchTemplate()
     {
-        var grid = new Grid();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(48) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.95, GridUnitType.Star) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(172) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(84) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(30) });
-        return grid;
-    }
-
-    private static void AddShortcutHeader(Grid grid, string text, int column)
-    {
-        var label = new TextBlock
-        {
-            Text = text,
-            Foreground = TrayWeakTextBrush,
-            FontSize = AppTypography.Scale(11),
-            FontWeight = FontWeights.SemiBold,
-            VerticalAlignment = VerticalAlignment.Center,
-            Margin = column == 0 ? new Thickness(0) : new Thickness(8, 0, 0, 0)
-        };
-        Grid.SetColumn(label, column);
-        grid.Children.Add(label);
+        var track = new FrameworkElementFactory(typeof(Border), "track");
+        track.SetValue(FrameworkElement.WidthProperty, 32d);
+        track.SetValue(FrameworkElement.HeightProperty, 18d);
+        track.SetValue(Border.CornerRadiusProperty, new CornerRadius(9));
+        track.SetValue(Border.BackgroundProperty, TrayBorderBrush);
+        track.SetValue(Border.PaddingProperty, new Thickness(3));
+        var knob = new FrameworkElementFactory(typeof(Border), "knob");
+        knob.SetValue(FrameworkElement.WidthProperty, 12d);
+        knob.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+        knob.SetValue(Border.BackgroundProperty, TrayPaperBrush);
+        knob.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Left);
+        track.AppendChild(knob);
+        var template = new ControlTemplate(typeof(CheckBox)) { VisualTree = track };
+        var active = new Trigger { Property = CheckBox.IsCheckedProperty, Value = true };
+        active.Setters.Add(new Setter(Border.BackgroundProperty, Theme.ActiveBrush, "track"));
+        active.Setters.Add(new Setter(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Right, "knob"));
+        template.Triggers.Add(active);
+        return template;
     }
 
     private Button SettingsTextButton(string text)
@@ -934,96 +843,26 @@ public sealed partial class AppController
             return;
         }
 
-        foreach (var group in _shortcutDraft
-                     .Where(pair =>
-                         _shortcutEnabledDraft?.GetValueOrDefault(pair.Key) == true &&
-                         !string.IsNullOrWhiteSpace(pair.Value))
-                     .GroupBy(pair => pair.Value, StringComparer.OrdinalIgnoreCase)
-                     .Where(group => group.Count() > 1))
+        var owners = new Dictionary<ShortcutGesture, string>();
+        foreach (var (id, binding) in _shortcutDraft)
         {
-            foreach (var pair in group)
-            {
-                _shortcutDuplicateIds.Add(pair.Key);
-            }
-        }
-
-        MarkEdgePrefixConflictsAsDuplicates();
-        if (!State.DistinguishNumpadShortcutDigits && _shortcutEnabledDraft != null)
-        {
-            _shortcutDuplicateIds.UnionWith(
-                NumpadEquivalentConflictIds(_shortcutDraft, _shortcutEnabledDraft));
-        }
-    }
-
-    private static HashSet<string> NumpadEquivalentConflictIds(
-        IReadOnlyDictionary<string, string> bindings,
-        IReadOnlyDictionary<string, bool> enabled)
-    {
-        var conflicts = new HashSet<string>(StringComparer.Ordinal);
-        var firstCommandByGesture = new Dictionary<ShortcutGesture, string>();
-        foreach (var pair in bindings)
-        {
-            if (!enabled.GetValueOrDefault(pair.Key) ||
-                GlobalShortcutCatalog.Find(pair.Key)?.IsEdgeCapsule == true ||
-                !ShortcutGesture.TryParse(pair.Value, out var gesture) ||
-                !gesture.IsDigitKey)
-            {
+            if (_shortcutEnabledDraft?.GetValueOrDefault(id) != true ||
+                !ShortcutGesture.TryParse(binding, out var gesture) || gesture.Key == Key.None)
                 continue;
-            }
-
-            var normalized = gesture.NormalizeNumpadDigit();
-            if (firstCommandByGesture.TryGetValue(normalized, out var firstCommandId))
+            foreach (var key in GlobalShortcutCatalog.RegistrationGesturesFor(
+                         _shortcutDraft, id, gesture, State.DistinguishNumpadShortcutDigits))
             {
-                conflicts.Add(firstCommandId);
-                conflicts.Add(pair.Key);
+                if (!owners.TryAdd(key, id))
+                {
+                    _shortcutDuplicateIds.Add(owners[key]);
+                    _shortcutDuplicateIds.Add(id);
+                }
             }
-            else
-            {
-                firstCommandByGesture[normalized] = pair.Key;
-            }
-        }
-        return conflicts;
-    }
-
-    private void MarkEdgePrefixConflictsAsDuplicates()
-    {
-        if (_shortcutDraft == null || _shortcutEnabledDraft == null)
-        {
-            return;
-        }
-
-        if (!GlobalShortcutCatalog.TryGetEdgePrefixModifiers(
-                _shortcutDraft,
-                GlobalShortcutGroup.EdgeLeft,
-                out var leftModifiers) ||
-            !GlobalShortcutCatalog.TryGetEdgePrefixModifiers(
-                _shortcutDraft,
-                GlobalShortcutGroup.EdgeRight,
-                out var rightModifiers) ||
-            leftModifiers != rightModifiers)
-        {
-            return;
-        }
-
-        var leftEnabled = GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeLeft)
-            .Any(item => _shortcutEnabledDraft.GetValueOrDefault(item.Id));
-        var rightEnabled = GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeRight)
-            .Any(item => _shortcutEnabledDraft.GetValueOrDefault(item.Id));
-        if (!leftEnabled || !rightEnabled)
-        {
-            return;
-        }
-
-        foreach (var definition in GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeLeft)
-                     .Concat(GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeRight)))
-        {
-            _shortcutDuplicateIds.Add(definition.Id);
         }
     }
 
     private ShortcutUiStatus ShortcutStatusFor(GlobalShortcutDefinition definition)
     {
-        RefreshShortcutDuplicateIds();
         if (definition.IsEdgeCapsule)
         {
             return EdgeSequenceStatusFor(definition.Group);
@@ -1093,7 +932,8 @@ public sealed partial class AppController
             return ShortcutUiStatus.Unassigned;
         }
 
-        return definitions.All(item => _globalHotkeys?.ActiveBindings.ContainsKey(item.Id) == true)
+        var active = _globalHotkeys?.ActiveBindings;
+        return definitions.All(item => active?.ContainsKey(item.Id) == true)
             ? ShortcutUiStatus.Registered
             : ShortcutUiStatus.RegistrationFailed;
     }
@@ -1169,11 +1009,12 @@ public sealed partial class AppController
                 out var registrationFailure))
         {
             RollbackShortcutDraftAfterFailure(
-                failedCommandId ?? definition.Id,
+                definition.Id,
                 registrationFailure);
             return;
         }
 
+        if (definition.IsEdgeCapsule) CancelEdgeShortcut();
         State.GlobalHotkeys = desiredBindings;
         State.GlobalHotkeyEnabled = desiredEnabled;
         if (definition.IsEdgeCapsule)
@@ -1228,11 +1069,12 @@ public sealed partial class AppController
                 out var registrationFailure))
         {
             RollbackShortcutDraftAfterFailure(
-                failedCommandId ?? changedCommandId,
+                changedCommandId ?? failedCommandId,
                 registrationFailure);
             return;
         }
 
+        CancelEdgeShortcut();
         State.GlobalHotkeys = desired;
         State.GlobalHotkeyEnabled = desiredEnabled;
         _shortcutDraft = new Dictionary<string, string>(desired, StringComparer.Ordinal);
@@ -1269,6 +1111,7 @@ public sealed partial class AppController
             return;
         }
 
+        if (definition.IsEdgeCapsule) CancelEdgeShortcut();
         State.GlobalHotkeys = desiredBindings;
         State.GlobalHotkeyEnabled = desiredEnabled;
         _shortcutDraft = new Dictionary<string, string>(desiredBindings, StringComparer.Ordinal);

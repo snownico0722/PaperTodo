@@ -1179,45 +1179,86 @@
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>未启用</value>
   </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>单击组合键即可重新录制。使用其他程序时，也可以调用已启用的快捷键。</value>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>用快捷键隐藏全部后，再次显示时，原本隐藏的关联纸片仍保持隐藏。</value>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>快速浏览左侧胶囊</value>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>快速浏览右侧胶囊</value>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>按下立即浏览，不抢焦点。短按后再次按下收回，长按后松手即收。</value>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>新建后直接输入</value>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>长按启动键浏览</value>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>短按侧边胶囊的快速启动快捷键可展开纸片。长按时只显示预览，松开即收起。</value>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>数字键来源</value>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>不区分</value>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>主键盘</value>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>小键盘</value>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>归位</value>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>常用</value>
+    <value>全局快捷键</value>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>快速启动侧边胶囊</value>
+    <value>侧边胶囊</value>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>修饰键 + 数字 1–9 打开侧边队列第 N 个胶囊。
-主胶囊不计入序号。</value>
+    <value>数字 1 至 9 对应队列前九个胶囊，0 对应第十个。主胶囊不计入序号。</value>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>切换后立即注册或注销本侧 1–9 整组快捷键。</value>
+    <value>启用或停用本行的整组快捷键。</value>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>同时按下并松开 2～3 个修饰键（Ctrl / Alt / Shift / Win）完成录入。
-数字 1–9 固定；左右队列不能用相同修饰键。</value>
+    <value>同时按下并松开 2～3 个修饰键（Ctrl / Alt / Shift / Win）。数字键来源不重叠时，可以使用相同的组合键。</value>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>左侧队列</value>
+    <value>快速启动左侧胶囊</value>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>右侧队列</value>
+    <value>快速启动右侧胶囊</value>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>优先本显示器左侧队列 1–9，再对侧与邻屏。
-默认修饰键：Ctrl+Shift。</value>
+    <value>优先展开当前显示器左侧对应序号的纸片，再查找对侧与邻屏。</value>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>优先本显示器右侧队列 1–9，再对侧与邻屏。
-默认修饰键：Ctrl+Alt。</value>
+    <value>优先展开当前显示器右侧对应序号的纸片，再查找对侧与邻屏。</value>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>数字固定 1–9，只能改前面的修饰键。</value>
+    <value>数字 1～0 固定，只能更改修饰键。</value>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>快捷键打开到鼠标位置</value>
+    <value>在鼠标位置展开纸片</value>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>开启后，队列快捷键展开纸片时放到当前鼠标位置。
@@ -1227,7 +1268,7 @@
     <value>命令</value>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>快捷键</value>
+    <value>组合键</value>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>状态</value>
@@ -1275,7 +1316,7 @@
     <value>新建笔记</value>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
-    <value>退出</value>
+    <value>退出程序</value>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>MCP 本地接口</value></data>
   <data name="LabsMcpEnable" xml:space="preserve"><value>启用 MCP 连接</value></data>

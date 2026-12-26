@@ -1151,45 +1151,86 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>無効</value>
   </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>キーの組み合わせをクリックすると再設定できます。有効なショートカットは他のアプリでも使えます。</value>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>ショートカットですべて非表示にしてから再表示しても、元々非表示だった関連ペーパーは非表示のままです。</value>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>左のカプセルをプレビュー</value>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>右のカプセルをプレビュー</value>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>フォーカスを移さずにすぐプレビューします。もう一度押すか、長押ししてから離すと閉じます。</value>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>作成後すぐ入力</value>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>起動キー長押しでプレビュー</value>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>起動ショートカットを短く押すと開きます。長押しするとプレビューし、離すと閉じます。</value>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>数字キー</value>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>区別しない</value>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>メインキー</value>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>テンキー</value>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>戻す</value>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>一般</value>
+    <value>グローバルショートカット</value>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>サイドカプセルをすばやく起動</value>
+    <value>端のカプセル</value>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>修飾キー + 数字 1～9 でサイドキューの N 番目のカプセルを開きます。
-マスターカプセルは番号に含みません。</value>
+    <value>1～9 は先頭から 9 個、0 は 10 個目を選びます。マスターカプセルは数えません。</value>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>切り替えると、同じ側の 1～9 をすぐに登録または解除します。</value>
+    <value>この行のショートカットをまとめて切り替えます。</value>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>修飾キー（Ctrl / Alt / Shift / Win）を 2～3 個同時に押して離すと記録完了です。
-数字 1～9 は固定。左右で同じ修飾キーは使えません。</value>
+    <value>修飾キー（Ctrl、Alt、Shift、Win）を 2～3 個同時に押して離します。数字キーの範囲が異なれば同じ組み合わせを使えます。</value>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>左側キュー</value>
+    <value>左のカプセルを開く</value>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>右側キュー</value>
+    <value>右のカプセルを開く</value>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>このモニターの左キュー 1～9 を優先し、対側・隣接モニターの順で探します。
-既定の修飾キー：Ctrl+Shift。</value>
+    <value>現在の画面の左側を優先し、次に反対側と隣の画面を探します。</value>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>このモニターの右キュー 1～9 を優先し、対側・隣接モニターの順で探します。
-既定の修飾キー：Ctrl+Alt。</value>
+    <value>現在の画面の右側を優先し、次に反対側と隣の画面を探します。</value>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>数字は 1～9 固定。変更できるのは修飾キーだけです。</value>
+    <value>数字 1～0 は固定です。修飾キーのみ変更できます。</value>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>キューのショートカットをマウス位置で開く</value>
+    <value>マウスの位置で開く</value>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>オンにすると、サイドキューのショートカットで紙をマウス位置に展開します。
@@ -1199,7 +1240,7 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>コマンド</value>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>ショートカット</value>
+    <value>キーの組み合わせ</value>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>状態</value>

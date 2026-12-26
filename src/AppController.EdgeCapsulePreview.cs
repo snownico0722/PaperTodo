@@ -171,6 +171,7 @@ public sealed partial class AppController
         var session = _edgeCapsulePreviewSession;
         TraceEdgeCapsulePreview(
             $"reset without arrange owner={EdgeCapsulePreviewTraceId(session?.OwnerPaperId)}");
+        ReleaseShortcutPreview();
         _edgeCapsulePreviewSession = null;
         _edgeCapsulePreviewQueuedTransferPaperId = null;
         _edgeCapsulePreviewQueuedCloseOwnerPaperId = null;
@@ -200,7 +201,7 @@ public sealed partial class AppController
         PaperWindow window,
         bool pointerOver)
     {
-        if (IsExiting)
+        if (IsExiting || _shortcutPreview != null)
         {
             return;
         }
@@ -258,6 +259,8 @@ public sealed partial class AppController
         PaperWindow window,
         DeviceScreenPoint? pointer)
     {
+        // A keyboard-owned preview is held by its chord, independent of cursor position.
+        if (_shortcutPreview != null) return;
         var session = _edgeCapsulePreviewSession;
         if (session == null)
         {
@@ -812,9 +815,9 @@ public sealed partial class AppController
 
     private void OpenOrTransferEdgeCapsulePreview(
         PaperWindow window,
-        DeviceScreenPoint pointer)
+        DeviceScreenPoint? pointer)
     {
-        if (IsExiting)
+        if (IsExiting || (pointer.HasValue ? _shortcutPreview != null : !IsShortcutPreview(window)))
         {
             return;
         }
@@ -825,11 +828,11 @@ public sealed partial class AppController
                 $"eligibility={window.EdgeCapsulePreviewEligibilityTrace()}");
             return;
         }
-        if (!window.IsEdgeCapsuleInteractiveAt(pointer))
+        if (pointer is { } point && !window.IsEdgeCapsuleInteractiveAt(point))
         {
             TraceEdgeCapsulePreview(
                 $"open blocked target={EdgeCapsulePreviewTraceId(window.EdgeCapsulePreviewPaperId)} " +
-                $"reason=pointer-outside pointer={pointer.X},{pointer.Y}");
+                $"reason=pointer-outside pointer={point.X},{point.Y}");
             return;
         }
 
@@ -1059,6 +1062,7 @@ public sealed partial class AppController
         TraceEdgeCapsulePreview(
             $"close owner={EdgeCapsulePreviewTraceId(session?.OwnerPaperId)} " +
             $"animate={animate} arrange={arrange}");
+        ReleaseShortcutPreview();
         _edgeCapsulePreviewSession = null;
         _edgeCapsulePreviewQueuedTransferPaperId = null;
         _edgeCapsulePreviewQueuedCloseOwnerPaperId = null;

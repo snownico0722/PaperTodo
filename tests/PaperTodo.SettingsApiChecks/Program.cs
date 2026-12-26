@@ -72,6 +72,7 @@ internal static partial class Program
             CatalogBehavior();
             NativeQueueSettingsBehavior();
             TopBarShortcutBehavior();
+            EdgeShortcutBehavior();
             TodoMoveBehavior();
             AdapterBehavior();
             SharedUiSettingBehavior();
@@ -91,6 +92,45 @@ internal static partial class Program
             return 0;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
+    }
+
+    private static void EdgeShortcutBehavior()
+    {
+        var state = new AppState();
+        Check(state.FocusNewNoteFromShortcut && !state.HoldEdgeShortcutToPreview, "New note and hold defaults");
+        var bindings = GlobalShortcutCatalog.NormalizeBindings(null);
+        Check(bindings["edge.left.10"] == "Ctrl+Shift+0" && bindings["preview.left.1"] == "" &&
+              GlobalShortcutCatalog.DigitSource(bindings, GlobalShortcutGroup.EdgeLeft) == EdgeDigitSource.Both,
+              "Ten positions and opt-in preview");
+        var legacy = GlobalShortcutCatalog.NormalizeBindings(new() { ["edge.left.1"] = "Ctrl+Alt+1" });
+        Check(legacy["edge.left.10"] == "Ctrl+Alt+0" &&
+              GlobalShortcutCatalog.DigitSource(legacy, GlobalShortcutGroup.EdgeLeft) == EdgeDigitSource.Main,
+              "Upgrading must not reserve the numpad");
+        var papers = Enumerable.Range(0, 10).Select(_ => new PaperData()).ToArray();
+        EdgeCapsuleShortcutQueue[] queues = [new("b", 60, papers[4..]), new("a", 20, papers[..4])];
+        Check(EdgeCapsuleShortcutResolver.Resolve(queues, 10) == papers[9] &&
+              EdgeCapsuleShortcutResolver.Resolve(queues, 11) == null, "Tenth capsule across queues");
+
+        int[] scans = [0x52, 0x4F, 0x50, 0x51, 0x4B, 0x4C, 0x4D, 0x47, 0x48, 0x49];
+        for (var i = 0; i < scans.Length; i++)
+            Check(GlobalHotkeyBroker.KeypadDigit(scans[i], false) == i &&
+                  GlobalHotkeyBroker.KeypadDigit(scans[i], true) == -1, "Keep dedicated navigation keys separate");
+
+        // Reserve only: exercise the real broker without taking any OS shortcuts on the test machine.
+        const System.Windows.Input.ModifierKeys shift = System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift;
+        const System.Windows.Input.ModifierKeys alt = System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Alt;
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeLeft, shift, EdgeDigitSource.Numpad);
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeRight, alt, EdgeDigitSource.Numpad);
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Main);
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewRight, shift, EdgeDigitSource.Main);
+        bindings = GlobalShortcutCatalog.NormalizeBindings(bindings);
+        var ids = GlobalShortcutCatalog.Definitions.Where(d => d.IsEdgeCapsule).Select(d => d.Id).ToArray();
+        using var manager = new GlobalHotkeyManager();
+        Check(ids.Length == 40 && bindings["edge.right.10"] == "Ctrl+Alt+NumPad0" &&
+              manager.TryApply(bindings, [], ids, false, out _, out _), "Four disjoint launch and preview sequences");
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Both);
+        Check(!manager.TryApply(bindings, [], ids, true, out _, out var failure) &&
+              failure == GlobalShortcutRegistrationFailure.Conflict, "Either keyboard overlaps a numpad-only binding");
     }
 
     private static void TopBarShortcutBehavior()
