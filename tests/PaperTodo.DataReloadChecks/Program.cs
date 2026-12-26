@@ -18,7 +18,8 @@ internal static partial class Program
         if (args.Contains("--workspace-move-recovery-exit")) return RunWorkspaceMoveRecoveryExitFixture();
         if (args.Contains("--exit-fixture")) return RunDeferredExitFixture();
         if (args.Contains("--passive-dispose")) return RunPassiveDisposeFixture();
-        if (args.Contains("--workspace-fixture")) return RunWorkspaceFixture();
+        if (args.Contains("--workspace-fixture")) return RunWorkspaceFixture(WorkspaceLiveChecks);
+        if (args.Contains("--workspace-capsule")) return RunWorkspaceFixture(WorkspaceCapsuleChecks);
         if (args.Contains("--workspace-recovery-image-fixture")) return RunWorkspaceRecoveryImageFixture();
         if (args.Contains("--workspace-missing-images-fixture")) return RunWorkspaceMissingImagesFixture();
         try
@@ -75,6 +76,7 @@ internal static partial class Program
             RunIsolatedLiveChecks("--exit-fixture");
             RunIsolatedLiveChecks("--passive-dispose");
             RunIsolatedLiveChecks("--workspace-fixture");
+            RunIsolatedLiveChecks("--workspace-capsule");
             RunIsolatedLiveChecks("--workspace-recovery-image-fixture");
             RunIsolatedLiveChecks("--workspace-missing-images-fixture");
             Console.WriteLine($"PASS explicit reload: {checks.Length} storage groups and isolated WPF/API/MCP fixture");

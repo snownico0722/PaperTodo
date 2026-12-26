@@ -52,8 +52,8 @@
       "id": "completeLinkedTodo",
       "type": "boolean",
       "name": "专注结束后完成待办",
-      "description": "完整完成一轮专注时，将当前关联待办标记为完成；跳过不触发。",
-      "default": false,
+      "description": "专注倒计时结束时，自动勾选关联待办。休息或跳过本轮不会勾选。",
+      "default": true,
       "category": "联动"
     },
     {

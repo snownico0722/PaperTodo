@@ -32,9 +32,11 @@ This log is written for general and power users alike. It focuses on user-facing
 - **Hide from capture.** Under General → Advanced, independently exclude papers and capsules from supported Windows screenshots, recordings and screen sharing. Both options are off by default.
 - **Fullscreen avoidance.** Available in normal mode under **General → Windows**. Manually pinned papers stay on top. Unpinning a paper restores the configured fullscreen behavior.
 - Deleting an empty note or todo from its paper menu now asks for confirmation.
+- Fixed excessive left indentation of horizontal separators in paper context menus.
 
 #### Workspaces & Recovery
 
+- Fixed a crash when clicking a leftover edge capsule after switching workspaces from the hover preview menu. Capsules from the previous workspace now disappear when you switch.
 - Verified workspace recovery reports the source and snapshot time. Recovery errors identify whether write-back or readback verification failed.
 - Image import errors identify known database failures and show the workspace, operation, and file path.
 - A recovered workspace can store its first image without a restart when it has no existing image references. Notes with images can also be moved into that workspace.
@@ -45,6 +47,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Plugins & Body Types
 
+- **Focus timer.** Hold **−** or **+** beside the countdown to keep decreasing or increasing the duration. Changing the step or display options preserves the adjusted duration. The ⓘ at the top right explains session counts and linked to-dos. Completed focus sessions now mark linked to-dos as done by default. Saved opt-outs still apply. Buttons have rounded corners. Narrow papers keep a stable layout, and the Mini view keeps text and controls clear of the frame.
 - **Paper bottom bar (Plugin API 2.5).** Enable a plugin in Settings → Plugins; it can add items to every matching note or to-do, alongside other plugins. Compact status and action items share the bottom edge with the note zoom indicator.
 
 - **Plugin API 2.4.** Native and Web plugins can customize the capsule content of any paper in the workspace. Native plugins can also draw their own capsule content. Plugins with `notes.append` can add images to existing Markdown notes. Plugins written for 2.1 through 2.3 remain compatible.
@@ -52,8 +55,11 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Edge Previews & Capsules
 
+- Reduced the pause when expanding a todo paper from a capsule. Folding and reopening a paper or showing and hiding a linked paper preserves text selections and undo history in todo editors.
+- Editing a todo after its reminder fires now clears the space used by the countdown. If inline bells are enabled, you can set another reminder right away.
 - **Optional capsule outline enhancement.** A new **Enable capsule outline enhancement** toggle under **Style & Text** is off by default. Turn it on to add a thin translucent outer rim to active edge capsules. The previous 2 DIP focus stroke is retained; the default now uses that stroke alone, while the opt-in mode restores the additional translucent rim.
 - **Zero-title edge capsules.** Built-in edge capsules with a zero-character title now size to the icon slot and side padding, removing the unused title gap. The full title and spacing return on hover; plugin-drawn capsules keep their declared width.
+- Fixed an issue where the title text and close icon on a regular collapsed capsule kept stale colors after switching theme, color scheme, or skin.
 
 ### v4.0.0-beta2
 

@@ -6,7 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="../../PaperTodo.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../PaperTodo.csproj" />
+    <ProjectReference Include="../../plugin-samples/PaperTodo.Plugin.FocusTimer/PaperTodo.Plugin.FocusTimer.csproj" />
+  </ItemGroup>
   <ItemGroup><None Update="bridge-check.cjs" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Update="reminder-bridge-check.cjs" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

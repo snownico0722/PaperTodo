@@ -28,9 +28,17 @@ public sealed partial class PaperWindow
     internal void RefreshTodoReminderAfterTrigger(
         IEnumerable<string> itemIds)
     {
-        if (_paper.Type == PaperTypes.Todo && _todoDrag == null)
+        if (_paper.Type != PaperTypes.Todo)
+            return;
+
+        // The timer already updated the countdown. Delivery only changes the
+        // highlight, so keep the live editor and any drag in progress.
+        InvalidateEdgeCapsulePreviewContent();
+        var triggered = itemIds.ToHashSet(StringComparer.Ordinal);
+        foreach (var row in _todoRows)
         {
-            ReconcileTodoRows(itemIds);
+            if (row.Tag is string id && triggered.Contains(id) && row != _linkedPaperDropRow)
+                UpdateTodoRowBackground(row);
         }
     }
 
@@ -63,28 +71,6 @@ public sealed partial class PaperWindow
         }
     }
 
-    private void AcknowledgeTriggeredTodoReminder(
-        PaperItem item,
-        Border? row = null)
-    {
-        if (!item.ReminderTriggered)
-        {
-            return;
-        }
-
-        item.ReminderTriggered = false;
-        item.ReminderAt = null;
-        if (_todoReminderCountdowns.TryGetValue(item.Id, out var countdown))
-        {
-            countdown.Visibility = Visibility.Collapsed;
-        }
-        _controller.NotifyTodoReminderChanged(saveImmediately: false);
-        if (row != null)
-        {
-            UpdateTodoRowBackground(row);
-        }
-    }
-
     internal void OpenTodoReminderItem(string itemId)
     {
         if (_paper.Type != PaperTypes.Todo ||
@@ -97,12 +83,17 @@ public sealed partial class PaperWindow
             return;
         }
 
-        _pendingFocusItemId = itemId;
         if (_paper.IsCollapsed)
         {
+            _pendingFocusItemId = itemId;
             OpenCapsuleForEditing();
             return;
         }
+
+        // The reminder already has the user's attention. Refocusing it moves
+        // the caret to the end and discards the current selection.
+        if (_todoEditors.TryGetValue(itemId, out var editor) && editor.IsKeyboardFocused)
+            return;
 
         FocusTodoItem(itemId);
         _controller.BringPaperToFront(_paper);
