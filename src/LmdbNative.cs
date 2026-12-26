@@ -11,6 +11,11 @@ internal static class LmdbNative
     internal const int Success = 0;
     internal const int KeyExists = -30799;
     internal const int NotFound = -30798;
+    internal const int PageNotFound = -30797;
+    internal const int Corrupted = -30796;
+    internal const int VersionMismatch = -30794;
+    internal const int InvalidDatabase = -30793;
+    internal const int Incompatible = -30784;
 
     internal const uint NoSubdirectory = 0x4000;
     internal const uint ReadOnly = 0x20000;
