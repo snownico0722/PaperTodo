@@ -33,6 +33,7 @@ This log is written for general and power users alike. It focuses on user-facing
 - **Fullscreen avoidance.** Available in normal mode under **General → Windows**. Manually pinned papers stay on top. Unpinning a paper restores the configured fullscreen behavior.
 - Deleting an empty note or todo from its paper menu now asks for confirmation.
 - Fixed excessive left indentation of horizontal separators in paper context menus.
+- Selecting across blank lines in a note now shows straight, thin highlights on those lines. Text selections keep their rounded corners.
 
 #### Workspaces & Recovery
 
