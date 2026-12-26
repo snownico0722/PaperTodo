@@ -125,6 +125,31 @@ internal static class TodoVisibilityChecks
                 ReferenceEquals(FocusManager.GetFocusedElement(linkedWindow), linkedEditor) && linkedEditor.CanUndo,
             "visibility-only refresh lost text, focus or native text history");
         RequireSelection(linkedEditor, linkedSelection, "linked visibility refresh");
+
+        // A single target changing form or visibility must update its indicator
+        // without destroying the edit history in the paper that links to it.
+        controller.State.HideLinkedPapersFromCapsules = false;
+        var targetPaper = controller.State.Papers.Single(paper => paper.Id == note.Id);
+        windows[note.Id].SetCollapsedState(true, animate: false, saveGeometry: false);
+        RequireLinkActivity(linkedWindow, "note-link", active: false);
+        windows[note.Id].SetCollapsedState(false, animate: false, saveGeometry: false);
+        RequireLinkActivity(linkedWindow, "note-link", active: true);
+        controller.HidePaper(targetPaper);
+        RequireLinkActivity(linkedWindow, "note-link", active: false);
+        controller.ShowPaper(targetPaper, activate: false);
+        RequireLinkActivity(linkedWindow, "note-link", active: true);
+        controller.State.HideLinkedPapersFromCapsules = true;
+        await Idle();
+        linkedEditor = Editors(linkedWindow)["note-link"];
+        RequireSelection(linkedEditor, linkedSelection, "single paper visibility");
+        Require(linkedEditor.CanUndo, "target visibility change erased native undo");
+
+        linkedWindow.SetCollapsedState(true, animate: false, saveGeometry: false);
+        linkedWindow.SetCollapsedState(false, animate: false, saveGeometry: false);
+        await Idle();
+        linkedEditor = Editors(linkedWindow)["note-link"];
+        RequireSelection(linkedEditor, linkedSelection, "source paper expansion");
+        Require(linkedEditor.CanUndo, "expanding the source erased native undo");
         linkedEditor.Undo();
         Require(linkedEditor.Text == linkedText, "visibility refresh broke the linked editor's native undo");
 

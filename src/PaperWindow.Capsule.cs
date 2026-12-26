@@ -1120,7 +1120,7 @@ var expandedHeight = collapsed
         {
             RefreshPaperContextMenus();
         }
-        _controller.RefreshTodoRowsForLinkedPaper(_paper.Id);
+        _controller.RefreshLinkedPaperButtons(_paper.Id);
 
         if (!collapsed && activateOnExpand)
         {

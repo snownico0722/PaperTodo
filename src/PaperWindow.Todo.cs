@@ -60,6 +60,8 @@ public sealed partial class PaperWindow
             return;
         }
 
+        // A target may have been minimized while this paper was folded.
+        RefreshLinkedPaperRowsForVisibility();
         if (_pendingFocusItemId is { } target)
         {
             _pendingFocusItemId = null;
