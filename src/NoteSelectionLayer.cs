@@ -10,7 +10,17 @@ internal sealed class NoteSelectionLayer : UIElement
 {
     private readonly TextArea _area;
 
-    internal NoteSelectionLayer(TextArea area)
+    internal static void Install(TextArea area)
+    {
+        // AvalonEdit 6.3.1's Replace assigns an occupied WPF visual slot, which throws.
+        // Insert directly below the built-in selection and remove that adjacent layer.
+        var view = area.TextView;
+        var layer = new NoteSelectionLayer(area);
+        view.InsertLayer(layer, KnownLayer.Selection, LayerInsertionPosition.Below);
+        view.Layers.RemoveAt(view.Layers.IndexOf(layer) + 1);
+    }
+
+    private NoteSelectionLayer(TextArea area)
     {
         _area = area;
         IsHitTestVisible = false;
