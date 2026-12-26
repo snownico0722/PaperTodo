@@ -1041,6 +1041,7 @@ public sealed partial class PaperWindow : Window
         {
             handled = true;
             if (ShowInTaskbar && HasExpandedPaperSurface &&
+                !_advancedInteractionLocked && !IsExperimentalPassive &&
                 WindowNative.ForegroundWindow == hwnd && CanDisplayAsCapsule())
             {
                 SetCollapsedState(true);

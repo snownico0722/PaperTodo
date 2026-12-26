@@ -200,6 +200,18 @@ internal static class Program
 
                 controller.State.UseCapsuleMode = true;
                 controller.State.EnableAnimations = true;
+                if (visibility == "normal")
+                {
+                    var setLock = typeof(PaperWindow).GetMethod("SetAdvancedInteractionLocked",
+                        BindingFlags.Instance | BindingFlags.NonPublic)!;
+                    setLock.Invoke(closing, [true]);
+                    SystemCommands.MinimizeWindow(closing);
+                    await Settle();
+                    Require(closing.HasExpandedPaperSurface && GetForegroundWindow() == z0,
+                        "Minimize bypassed the interaction lock.");
+                    setLock.Invoke(closing, [false]);
+                }
+
                 SystemCommands.MinimizeWindow(peer);
                 SystemCommands.MinimizeWindow(closing);
                 if (visibility == "normal")
