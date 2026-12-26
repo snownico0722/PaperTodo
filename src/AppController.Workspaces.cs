@@ -92,25 +92,26 @@ public sealed partial class AppController
     {
         if (IsExiting || _workspaceSwitching || _trayIcon is not { } tray) return;
 
-        var notices = _workspaceCatalog.TakeVerifiedRecoveries().Select(receipt =>
-            Strings.Format("WorkspaceRecoveryCompletedDetails",
-                receipt.WorkspaceNumber,
-                Strings.Get(receipt.SourceKey),
-                receipt.SourceName,
-                receipt.SnapshotTimeUtc?.ToLocalTime().ToString("g", UiLanguages.EffectiveCulture) ??
-                    Strings.Get("WorkspaceRecoverySnapshotTimeUnknown"))).ToArray();
-        if (notices.Length == 0) return;
-
         try
         {
+            if (_workspaceCatalog.TakeVerifiedRecoveries() is not { } receipts) return;
+            foreach (var receipt in receipts)
+                Trace.TraceInformation("Workspace {0} recovered from {1}.", receipt.WorkspaceNumber, receipt.SourceName);
             tray.ShowBalloonTip(Strings.Get("WorkspaceRecoveryCompletedTitle"),
-                string.Join(Environment.NewLine, notices), BalloonIcon.Info);
+                FormatRecoveryNotice(receipts), BalloonIcon.Info);
         }
         catch (Exception ex)
         {
             Trace.TraceWarning("The verified workspace recovery notice could not be shown: {0}", ex);
         }
     }
+
+    // Main and active workspaces can both recover on startup. Keep filenames out of the 255-character balloon.
+    internal static string FormatRecoveryNotice(IEnumerable<WorkspaceRecoveryReceipt> receipts) =>
+        string.Join(Environment.NewLine, receipts.Select(receipt =>
+            Strings.Format("WorkspaceRecoveryCompletedDetails", receipt.WorkspaceNumber, Strings.Get(receipt.SourceKey),
+                receipt.SnapshotTimeUtc?.ToLocalTime().ToString("g", UiLanguages.EffectiveCulture) ??
+                    Strings.Get("WorkspaceRecoverySnapshotTimeUnknown"))));
 
     // Shared by the settings page and the tray. Creating a slot only updates the
     // catalog; its document and presentation are initialized on first switch.

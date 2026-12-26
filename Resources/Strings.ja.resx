@@ -218,7 +218,7 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>Windows が画像データベースへのアクセスを拒否しました。ファイルまたはフォルダーのアクセス許可を確認してください。</value>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
-    <value>画像データベースのファイルは使用中です。使用中のアプリを閉じてから再試行してください。</value>
+    <value>画像データベースは使用中です。使用中のアプリを閉じてから、このワークスペースを開き直すか、PaperTodo を再起動してください。</value>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>画像データベースの形式、構造、またはインデックスに問題があります。現在のファイルを保管してください。</value>
@@ -1713,7 +1713,7 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>ワークスペースの復元が完了しました</value>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
-    <value>ワークスペース {0} を{1}から復元し、検証しました。&#xA;スナップショット {2}&#xA;日時 {3}</value>
+    <value>ワークスペース {0} · {1} · スナップショット日時 {2}</value>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
     <value>固定バックアップ</value>

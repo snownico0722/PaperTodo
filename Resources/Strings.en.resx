@@ -218,7 +218,7 @@ Error: {0}</value>
     <value>Windows denied access to the image database. Check the permissions on the file or its folder.</value>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
-    <value>The image database file is in use. Close the program using it and retry.</value>
+    <value>The image database is in use. Close the program using it, then reopen this workspace or restart PaperTodo.</value>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>The image database format, structure or index is invalid. Keep the current file.</value>
@@ -1713,16 +1713,16 @@ The original note is kept.</value></data>
     <value>Workspace recovery complete</value>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
-    <value>Workspace {0} was restored from {1} and verified.&#xA;Snapshot {2}&#xA;Time {3}</value>
+    <value>Workspace {0} · {1} · Snapshot time {2}</value>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
-    <value>its fixed backup</value>
+    <value>Fixed backup</value>
   </data>
   <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
-    <value>a temporary snapshot</value>
+    <value>Temporary snapshot</value>
   </data>
   <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
-    <value>a historical backup</value>
+    <value>Historical backup</value>
   </data>
   <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
     <value>Unavailable</value>

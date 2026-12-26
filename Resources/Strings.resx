@@ -225,7 +225,7 @@
     <value>Windows 拒绝访问图片库。请检查图片库文件或所在目录的权限。</value>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
-    <value>图片库文件被占用。请关闭占用它的程序后重试。</value>
+    <value>图片库文件被占用。请关闭占用它的程序，然后重新打开此工作区或重启 PaperTodo。</value>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>图片库的格式、结构或索引异常。请保留当前文件。</value>
@@ -1789,7 +1789,7 @@
     <value>工作区恢复完成</value>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
-    <value>工作区 {0} 已从{1}恢复并验证。&#xA;快照 {2}&#xA;时间 {3}</value>
+    <value>工作区 {0} · {1} · 快照时间 {2}</value>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
     <value>固定备份</value>

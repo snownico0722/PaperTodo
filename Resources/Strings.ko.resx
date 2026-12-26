@@ -218,7 +218,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>Windows에서 이미지 데이터베이스에 대한 액세스를 거부했습니다. 파일 또는 폴더의 권한을 확인하세요.</value>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
-    <value>이미지 데이터베이스 파일이 사용 중입니다. 파일을 사용하는 프로그램을 닫은 후 다시 시도하세요.</value>
+    <value>이미지 데이터베이스를 사용 중인 프로그램을 닫은 다음 이 작업 공간을 다시 열거나 PaperTodo를 다시 시작하세요.</value>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>이미지 데이터베이스의 형식, 구조 또는 색인에 문제가 있습니다. 현재 파일을 보관하세요.</value>
@@ -1713,7 +1713,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>작업 공간 복구 완료</value>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
-    <value>작업 공간 {0}을(를) {1}에서 복구하고 확인했습니다.&#xA;스냅숏 {2}&#xA;시간 {3}</value>
+    <value>작업 공간 {0} · {1} · 스냅숏 시간 {2}</value>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
     <value>고정 백업</value>

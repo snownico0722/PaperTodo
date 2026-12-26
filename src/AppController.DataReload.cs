@@ -143,6 +143,7 @@ public sealed partial class AppController
                 pending = pending with { Next = effectiveNext, Result = result };
                 _lastDataReloadResult = result;
                 storageAccepted = true;
+                NotifyVerifiedWorkspaceRecoveries();
             }
             pending = pending with { Next = PrepareAcceptedWorkspaceReload(pending.Next) };
             _paperSurfaceRestoreGeneration++;

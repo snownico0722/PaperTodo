@@ -147,6 +147,9 @@ public sealed partial class AppController
             if (!IsExiting && ex is not OperationCanceledException)
             {
                 Trace.TraceWarning("Workspace paper move failed: {0}", ex);
+                // Keep the filename and native error code visible in long installation paths.
+                if (message.Length > 255)
+                    message = message.Replace(AppContext.BaseDirectory, "", StringComparison.OrdinalIgnoreCase);
                 _trayIcon?.ShowBalloonTip(Strings.Get("WorkspaceMoveFailed"), message, BalloonIcon.Warning);
             }
             if (ex is WorkspaceRecoveryExitException) throw;
