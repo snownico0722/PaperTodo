@@ -8,6 +8,7 @@ public enum StartupCommandKind
     Toggle,
     NewTodo,
     NewNote,
+    OpenMenu,
     Exit,
     EnableMcpForCodex,
     Studio,

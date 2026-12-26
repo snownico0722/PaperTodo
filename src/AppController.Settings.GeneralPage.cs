@@ -160,6 +160,12 @@ public sealed partial class AppController
             editorWidth: 156,
             tipKey: "TipFullscreenTopmostMode",
             topMargin: 8));
+        leftColumn.Children.Add(WrapWithHint(
+            SettingsToggle(
+                Strings.Get("SettingsHideTrayIcon"),
+                State.HideTrayIcon,
+                ToggleHideTrayIcon),
+            "TipHideTrayIcon"));
 
         if (State.AdvancedSettingsMode)
         {
@@ -308,6 +314,7 @@ public sealed partial class AppController
         State.UiLanguage = defaults.UiLanguage;
         State.HidePapersFromTaskbar = defaults.HidePapersFromTaskbar;
         State.HidePapersFromWindowSwitcher = defaults.HidePapersFromWindowSwitcher;
+        State.HideTrayIcon = defaults.HideTrayIcon;
         State.HidePapersInCapture = defaults.HidePapersInCapture;
         State.HideCapsulesInCapture = defaults.HideCapsulesInCapture;
         State.FullscreenTopmostMode = defaults.FullscreenTopmostMode;

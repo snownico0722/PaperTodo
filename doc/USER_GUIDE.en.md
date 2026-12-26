@@ -90,6 +90,14 @@ When you start `PaperTodo.exe`:
 
 PaperTodo has no central management window. Each paper is an independent desktop window, and the tray icon is the global entry point. **Double-click the tray icon** to bring papers back into view if they are covered or off-screen.
 
+### 1.2.1 Hide the Tray Icon
+
+Settings → General → Windows provides a "Hide system tray icon" toggle:
+
+- When enabled, PaperTodo keeps running in the background and shows in-app alerts when todos are due.
+- Open Settings from a paper or docked capsule context menu. You can also bind the "Open main menu" global shortcut to open the main menu at the cursor and access settings, workspaces, paper management, and exit.
+- Turning the toggle off restores the tray icon immediately.
+
 Each workspace supports up to **200 papers**. Collapsing or hiding a paper preserves it and does not free up a slot; delete papers you no longer need.
 
 ### 1.3 Getting Started with Your First Paper
@@ -233,7 +241,7 @@ Todo reminders are on by default. Right-click a todo to set a reminder. To show 
 
 - **Presets**: Choose a minute/hour interval, this evening, or tomorrow morning.
 - **Custom time**: Enter a specific future date and time.
-- **Due notification**: PaperTodo locates and highlights the item and sends a tray notification. Enable reminder sound and choose a system sound in Settings when you want an audible alert (a valid `papertodo.wav` beside `PaperTodo.exe` takes priority over the selected system sound).
+- **Due notification**: PaperTodo locates and highlights the item and sends a tray notification. When the tray icon is hidden, it shows an in-app alert. Enable reminder sound and choose a system sound in Settings when you want an audible alert (a valid `papertodo.wav` beside `PaperTodo.exe` takes priority over the selected system sound).
 
 Reminders require PaperTodo to remain running with that workspace active; inactive workspaces do not run reminders in the background. An installed reminder-handling plugin may present the alert instead of PaperTodo.
 
