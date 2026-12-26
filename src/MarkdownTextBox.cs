@@ -65,6 +65,7 @@ public sealed partial class MarkdownTextBox : TextEditor
         WordWrap = true;
         ShowLineNumbers = false;
         TextArea.LeftMargins.Clear();
+        NoteSelectionLayer.Install(TextArea);
         ApplyTypographyRendering();
 
         Options.ConvertTabsToSpaces = false;
