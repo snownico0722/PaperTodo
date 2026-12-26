@@ -98,15 +98,6 @@ internal static class TodoVisibilityChecks
         foreach (var id in LinkedIds) RequireLinkActivity(linkedWindow, id, active: true);
         Require(LinkText(linkedWindow, "script-link").Text == "⚡", "bulk visibility refresh changed a script link into an ordinary link");
 
-        Click(LinkButton(linkedWindow, "note-link")!);
-        await Idle();
-        Require(!controller.IsLinkedPaperShown(note.Id), "a refreshed active link did not hide its target on click");
-        RequireLinkActivity(linkedWindow, "note-link", active: false);
-        Click(LinkButton(linkedWindow, "note-link")!);
-        await Idle();
-        Require(controller.IsLinkedPaperShown(note.Id), "a refreshed inactive link did not reopen its target on click");
-        RequireLinkActivity(linkedWindow, "note-link", active: true);
-
         var linkedEditor = Editors(linkedWindow)["note-link"];
         linkedWindow.Activate();
         linkedEditor.Focus();
@@ -125,6 +116,35 @@ internal static class TodoVisibilityChecks
                 ReferenceEquals(FocusManager.GetFocusedElement(linkedWindow), linkedEditor) && linkedEditor.CanUndo,
             "visibility-only refresh lost text, focus or native text history");
         RequireSelection(linkedEditor, linkedSelection, "linked visibility refresh");
+
+        Click(LinkButton(linkedWindow, "note-link")!);
+        await Idle();
+        Require(!controller.IsLinkedPaperShown(note.Id), "a refreshed active link did not hide its target on click");
+        RequireLinkActivity(linkedWindow, "note-link", active: false);
+        Click(LinkButton(linkedWindow, "note-link")!);
+        await Idle();
+        Require(controller.IsLinkedPaperShown(note.Id), "a refreshed inactive link did not reopen its target on click");
+        RequireLinkActivity(linkedWindow, "note-link", active: true);
+
+        // The target's indicator and both papers' form changes must leave the edit intact.
+        var target = windows[note.Id];
+        target.WindowState = WindowState.Minimized;
+        await Idle();
+        RequireLinkActivity(linkedWindow, "note-link", active: false);
+        target.WindowState = WindowState.Normal;
+        await Idle();
+        RequireLinkActivity(linkedWindow, "note-link", active: true);
+        controller.State.HideLinkedPapersFromCapsules = false;
+        target.SetCollapsedState(true, animate: false, saveGeometry: false);
+        RequireLinkActivity(linkedWindow, "note-link", active: false);
+        target.SetCollapsedState(false, animate: false, saveGeometry: false);
+        RequireLinkActivity(linkedWindow, "note-link", active: true);
+        controller.State.HideLinkedPapersFromCapsules = true;
+        linkedWindow.SetCollapsedState(true, animate: false, saveGeometry: false);
+        linkedWindow.SetCollapsedState(false, animate: false, saveGeometry: false);
+        await Idle();
+        linkedEditor = Editors(linkedWindow)["note-link"];
+        RequireSelection(linkedEditor, linkedSelection, "linked paper visibility and expansion");
         linkedEditor.Undo();
         Require(linkedEditor.Text == linkedText, "visibility refresh broke the linked editor's native undo");
 

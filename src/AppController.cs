@@ -873,6 +873,11 @@ public sealed partial class AppController : IDisposable
     }
 
     public void NotifyPaperDisplayTitleChanged(string? paperId)
+        => RefreshLinkedPaperButtons(paperId);
+
+    // Visibility and display title changes only affect registered link buttons.
+    // A change to the link itself still goes through row reconciliation.
+    internal void RefreshLinkedPaperButtons(string? paperId)
     {
         if (string.IsNullOrWhiteSpace(paperId))
         {
@@ -977,14 +982,12 @@ public sealed partial class AppController : IDisposable
 
                 if (State.CollapseExpandedDeepCapsuleOnClick && window.TryHandleLinkedPaperRepeatedOpenAsDeepCapsuleToggle())
                 {
-                    RefreshTodoRowsForLinkedPaper(paper.Id);
                     RefreshTrayMenu();
                     MarkDirty();
                     return;
                 }
 
                 BringPaperToFront(paper);
-                RefreshTodoRowsForLinkedPaper(paper.Id);
                 return;
             }
 
@@ -1005,7 +1008,7 @@ public sealed partial class AppController : IDisposable
             }
 
             ForceWindowToFront(window);
-            RefreshTodoRowsForLinkedPaper(paper.Id);
+            RefreshLinkedPaperButtons(paper.Id);
             RefreshTrayMenu();
             MarkDirty();
             return;
@@ -1018,7 +1021,6 @@ public sealed partial class AppController : IDisposable
         {
             ForceWindowToFront(window);
         }
-        RefreshTodoRowsForLinkedPaper(paper.Id);
     }
 
     public void BeginPaperLinkDrag(PaperData sourcePaper)
@@ -1433,7 +1435,7 @@ public sealed partial class AppController : IDisposable
             ScheduleDeferredShellPrewarm(paper, window);
         }
         RefreshTrayMenu();
-        if (!_suppressDirty) RefreshTodoRowsForLinkedPaper(paper.Id);
+        if (!_suppressDirty) RefreshLinkedPaperButtons(paper.Id);
         MarkDirty();
     }
 
@@ -1915,7 +1917,7 @@ public sealed partial class AppController : IDisposable
 
         ArrangeDeepCapsules(animate: State.EnableAnimations);
         RefreshTrayMenu();
-        RefreshTodoRowsForLinkedPaper(paper.Id);
+        RefreshLinkedPaperButtons(paper.Id);
         MarkDirty();
     }
 
