@@ -1036,10 +1036,15 @@ public sealed partial class PaperWindow : Window
             return new IntPtr(HtTransparent);
         }
 
-        // Keep restore/maximize on the default system path; only native minimization is blocked.
+        // Consume the native minimize command even when the paper cannot collapse.
         if (msg == WmSysCommand && (wParam.ToInt64() & SystemCommandMask) == ScMinimize)
         {
             handled = true;
+            if (ShowInTaskbar && HasExpandedPaperSurface &&
+                WindowNative.ForegroundWindow == hwnd && CanDisplayAsCapsule())
+            {
+                SetCollapsedState(true);
+            }
             return IntPtr.Zero;
         }
 

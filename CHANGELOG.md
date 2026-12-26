@@ -56,6 +56,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Edge Previews & Capsules
 
+- With capsule mode on, click the active paper’s taskbar button to collapse it into a capsule. Linked papers excluded from capsules keep their previous behavior.
 - Reduced the pause when expanding a todo paper from a capsule. Folding and reopening a paper or showing and hiding a linked paper preserves text selections and undo history in todo editors.
 - Editing a todo after its reminder fires now clears the space used by the countdown. If inline bells are enabled, you can set another reminder right away.
 - **Optional capsule outline enhancement.** A new **Enable capsule outline enhancement** toggle under **Style & Text** is off by default. Turn it on to add a thin translucent outer rim to active edge capsules. The previous 2 DIP focus stroke is retained; the default now uses that stroke alone, while the opt-in mode restores the additional translucent rim.

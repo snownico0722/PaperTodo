@@ -119,6 +119,8 @@ Every paper has two states:
 
 Click the top-right collapse button, press <kbd>Ctrl</kbd> + <kbd>W</kbd>, or **middle-click the top bar** to collapse the active paper. With capsule mode disabled, these actions hide the paper instead of deleting its content.
 
+With capsule mode on, click a paper’s taskbar button to bring it to the foreground. If the paper is already in front and can collapse, clicking the same button folds it into a capsule. Click the capsule to reopen the paper.
+
 ### 2.2 Top Bar and Paper Menu
 
 The top bar contains fixed window controls and configurable built-in shortcuts:
