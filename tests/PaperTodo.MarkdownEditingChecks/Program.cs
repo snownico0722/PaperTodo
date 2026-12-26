@@ -317,16 +317,17 @@ internal static partial class Program
             window.UpdateLayout();
             Equal(source[1..], box.SelectedText, "selection includes each line break");
             Equal(4, view.VisualLines.Count, "both text lines and both blank lines are visible");
-            var fills = view.Layers.Cast<UIElement>().Select(VisualTreeHelper.GetDrawing)
-                .OfType<DrawingGroup>().SelectMany(group => group.Children).OfType<GeometryDrawing>()
-                .Where(d => d.Brush != null).Select(d => d.Geometry).ToArray();
+            var layer = view.Layers.OfType<NoteSelectionLayer>().Single();
+            var fills = VisualTreeHelper.GetDrawing(layer)?.Children.OfType<GeometryDrawing>()
+                .Where(d => d.Brush != null).Select(d => d.Geometry).ToArray() ?? [];
             foreach (var line in view.VisualLines)
             {
                 var y = line.VisualTop - view.ScrollOffset.Y;
                 if (line.FirstDocumentLine.Length != 0)
                 {
-                    Require(fills.Any(g => g.MayHaveCurves() && g.Bounds.Top < y + line.Height / 2 &&
-                        g.Bounds.Bottom > y + line.Height / 2), "text retains rounded selection");
+                    var inside = new Point(line.TextLines[0].Width * 0.75, y + line.Height / 2);
+                    Require(fills.Any(g => g.MayHaveCurves() && g.FillContains(inside)),
+                        "text retains rounded selection");
                     continue;
                 }
                 foreach (var fraction in new[] { 0.1, 0.5, 0.9 })
@@ -336,6 +337,12 @@ internal static partial class Program
                         !fills.Any(g => g.FillContains(new Point(3, row))), "blank line has a straight thin highlight");
                 }
             }
+
+            box.TextArea.ClearSelection();
+            Pump();
+            window.UpdateLayout();
+            Require(VisualTreeHelper.GetDrawing(layer) is null or { Bounds.IsEmpty: true },
+                "clearing the selection removes both the text and blank line highlights");
         }
         finally { window.Close(); }
     }

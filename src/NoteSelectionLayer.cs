@@ -24,7 +24,6 @@ internal sealed class NoteSelectionLayer : UIElement
     {
         _area = area;
         IsHitTestVisible = false;
-        area.SelectionChanged += InvalidateSelection;
         area.TextView.VisualLinesChanged += InvalidateSelection;
         area.TextView.ScrollOffsetChanged += InvalidateSelection;
     }
