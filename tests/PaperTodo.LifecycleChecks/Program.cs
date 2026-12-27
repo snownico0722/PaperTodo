@@ -591,10 +591,10 @@ internal static class Program
             {
                 // Exercise the real dispatcher, editor and Mini surface without injecting system-wide keystrokes.
                 var dispatch = typeof(AppController).GetMethod("OnGlobalHotkeyInvoked", Private)!;
-                async Task InvokeShortcut(string id, string keys)
+                async Task InvokeShortcut(string id, string keys, int elapsed = 0)
                 {
                     Require(ShortcutGesture.TryParse(keys, out var gesture), "fixture shortcut");
-                    dispatch.Invoke(controller, [id, gesture]);
+                    dispatch.Invoke(controller, [id, gesture, Environment.TickCount64 - elapsed]);
                     await Dispatcher.CurrentDispatcher.InvokeAsync(static () => { }, DispatcherPriority.ApplicationIdle);
                 }
 
@@ -615,6 +615,19 @@ internal static class Program
                 await InvokeShortcut("preview.right.1", "Ctrl+Alt+1");
                 Require(windows.Values.All(w => !w.IsEdgeCapsulePreviewOpen) && editor.IsKeyboardFocusWithin,
                     "second tap must dismiss the preview without taking focus");
+
+                controller.State.HoldEdgeShortcutToPreview = true;
+                // Simulate release after the threshold but before the first preview frame.
+                await InvokeShortcut("edge.right.1", "Ctrl+Alt+1", elapsed: 205);
+                Require(controller.State.Papers.Where(p => p.Id.StartsWith("fixture-")).All(p => p.IsCollapsed) &&
+                        windows.Values.All(w => !w.IsEdgeCapsulePreviewOpen) && editor.IsKeyboardFocusWithin,
+                    "late release incorrectly launched a paper");
+                await InvokeShortcut("preview.right.1", "Ctrl+Alt+1", elapsed: 205);
+                Require(windows.Values.All(w => !w.IsEdgeCapsulePreviewOpen),
+                    "released dedicated hold left a preview open");
+                await InvokeShortcut("edge.right.1", "Ctrl+Alt+1");
+                Require(controller.State.Papers.Count(p => p.Id.StartsWith("fixture-") && !p.IsCollapsed) == 1,
+                    "short tap did not launch exactly one capsule");
                 return;
             }
             if (name == "startup")

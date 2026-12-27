@@ -43,19 +43,12 @@ public sealed partial class AppController
             .Where(id => State.GlobalHotkeyEnabled.GetValueOrDefault(id))
             .ToList();
         ClearShortcutApplyFailure();
-        while (!manager.TryApply(State.GlobalHotkeys, enabledCommandIds, State.DistinguishNumpadShortcutDigits,
+        if (!manager.TryApply(State.GlobalHotkeys, enabledCommandIds, State.DistinguishNumpadShortcutDigits,
                    out var failedId, out var failure))
         {
             _shortcutApplyFailureId = failedId;
             _shortcutApplyFailure = failure;
             _shortcutApplyFailureStatus = FailureStatus(failure);
-
-            // 0 was available to other shortcuts before launch sequences gained a tenth key.
-            // Preserve those bindings at startup without rewriting the saved sequence.
-            if (failure is not (GlobalShortcutRegistrationFailure.Conflict or GlobalShortcutRegistrationFailure.SystemOccupied) ||
-                failedId == null || GlobalShortcutCatalog.Find(failedId) is not { EdgeOrdinal: 10, IsPreview: false } ||
-                !enabledCommandIds.Remove(failedId))
-                return;
         }
     }
 
@@ -72,7 +65,7 @@ public sealed partial class AppController
         _globalHotkeys = null;
     }
 
-    private void OnGlobalHotkeyInvoked(string commandId, ShortcutGesture gesture)
+    private void OnGlobalHotkeyInvoked(string commandId, ShortcutGesture gesture, long pressedAt)
     {
         var definition = GlobalShortcutCatalog.Find(commandId);
         if (definition?.IsExecutable != true || IsExiting)
@@ -90,7 +83,6 @@ public sealed partial class AppController
         }
 
         var manager = _globalHotkeys;
-        var pressedAt = Environment.TickCount64;
         _ = Application.Current.Dispatcher.InvokeAsync(() =>
         {
             if (IsExiting || manager != _globalHotkeys) return;
@@ -130,12 +122,9 @@ public sealed partial class AppController
 
     private void EnsureShortcutDraft()
     {
-        _shortcutDraft ??= new Dictionary<string, string>(
-            GlobalShortcutCatalog.NormalizeBindings(State.GlobalHotkeys),
-            StringComparer.Ordinal);
-        _shortcutEnabledDraft ??= new Dictionary<string, bool>(
-            GlobalShortcutCatalog.NormalizeEnabled(State.GlobalHotkeyEnabled),
-            StringComparer.Ordinal);
+        if (_shortcutDraft != null && _shortcutEnabledDraft != null) return;
+        _shortcutDraft ??= GlobalShortcutCatalog.NormalizeBindings(State.GlobalHotkeys);
+        _shortcutEnabledDraft ??= GlobalShortcutCatalog.NormalizeEnabled(State.GlobalHotkeyEnabled);
         RefreshShortcutConflicts();
     }
 
@@ -183,12 +172,8 @@ public sealed partial class AppController
 
     private void ResetShortcutDraftToSavedState()
     {
-        _shortcutDraft = new Dictionary<string, string>(
-            GlobalShortcutCatalog.NormalizeBindings(State.GlobalHotkeys),
-            StringComparer.Ordinal);
-        _shortcutEnabledDraft = new Dictionary<string, bool>(
-            GlobalShortcutCatalog.NormalizeEnabled(State.GlobalHotkeyEnabled),
-            StringComparer.Ordinal);
+        _shortcutDraft = GlobalShortcutCatalog.NormalizeBindings(State.GlobalHotkeys);
+        _shortcutEnabledDraft = GlobalShortcutCatalog.NormalizeEnabled(State.GlobalHotkeyEnabled);
         RefreshShortcutConflicts();
     }
 
@@ -338,6 +323,7 @@ public sealed partial class AppController
     private UIElement BuildShortcutSettingsPage()
     {
         EnsureShortcutDraft();
+        var active = _globalHotkeys?.ActiveBindings;
 
         var root = new DockPanel
         {
@@ -364,7 +350,7 @@ public sealed partial class AppController
         var groups = new StackPanel();
         var edge = BuildShortcutSection(groups, edge: true);
         foreach (var group in GlobalShortcutCatalog.EdgeGroups)
-            edge.Children.Add(BuildShortcutRow(GlobalShortcutCatalog.EdgeSequenceUiDefinition(group)));
+            edge.Children.Add(BuildShortcutRow(GlobalShortcutCatalog.EdgeSequenceUiDefinition(group), active));
 
         var options = new WrapPanel { Margin = new Thickness(10, 2, 10, 6) };
         var cursor = WrapWithHint(SettingsToggle(Strings.Get("SettingsOpenEdgeCapsuleShortcutAtCursor"),
@@ -381,7 +367,7 @@ public sealed partial class AppController
         foreach (var id in new[] { GlobalShortcutCatalog.NewNote, GlobalShortcutCatalog.NewTodo,
                      GlobalShortcutCatalog.Toggle, GlobalShortcutCatalog.Show, GlobalShortcutCatalog.Hide, GlobalShortcutCatalog.Exit })
         {
-            general.Children.Add(BuildShortcutRow(GlobalShortcutCatalog.Find(id)!));
+            general.Children.Add(BuildShortcutRow(GlobalShortcutCatalog.Find(id)!, active));
             if (id == GlobalShortcutCatalog.Hide)
             {
                 var preserve = SettingsToggle(Strings.Get("ShortcutPreserveLinkedPaperHiddenState"),
@@ -525,7 +511,7 @@ public sealed partial class AppController
         Grid.SetColumn(keyButton, 1);
         shortcutRow.Children.Add(keyButton);
 
-        var status = ShortcutStatusFor(definition);
+        var status = ShortcutStatusFor(definition, _globalHotkeys?.ActiveBindings);
         var statusText = new TextBlock
         {
             Text = Strings.Get(StatusResourceKey(status)),
@@ -620,14 +606,14 @@ public sealed partial class AppController
         return rows;
     }
 
-    private UIElement BuildShortcutRow(GlobalShortcutDefinition definition)
+    private UIElement BuildShortcutRow(GlobalShortcutDefinition definition, IReadOnlyDictionary<string, string>? active)
     {
         var grid = ShortcutRowGrid();
         var edge = definition.IsEdgeCapsule;
         var id = definition.Id;
         var binding = _shortcutDraft![id];
         var enabled = _shortcutEnabledDraft![id];
-        var status = ShortcutStatusFor(definition);
+        var status = ShortcutStatusFor(definition, active);
         var name = new TextBlock
         {
             Text = Strings.Get(definition.LabelKey), Foreground = TrayTextBrush, FontSize = AppTypography.Scale(12.5),
@@ -966,6 +952,7 @@ public sealed partial class AppController
         foreach (var (id, binding) in _shortcutDraft)
         {
             if (_shortcutEnabledDraft?.GetValueOrDefault(id) != true ||
+                GlobalShortcutCatalog.IsOptionalZero(_shortcutDraft, id) ||
                 !ShortcutGesture.TryParse(binding, out var gesture) || gesture.Key == Key.None)
                 continue;
             foreach (var key in GlobalShortcutCatalog.RegistrationGesturesFor(
@@ -980,11 +967,11 @@ public sealed partial class AppController
         }
     }
 
-    private ShortcutUiStatus ShortcutStatusFor(GlobalShortcutDefinition definition)
+    private ShortcutUiStatus ShortcutStatusFor(GlobalShortcutDefinition definition, IReadOnlyDictionary<string, string>? active)
     {
         if (definition.IsEdgeCapsule)
         {
-            return EdgeSequenceStatusFor(definition.Group);
+            return EdgeSequenceStatusFor(definition.Group, active);
         }
 
         var binding = _shortcutDraft![definition.Id];
@@ -1011,12 +998,12 @@ public sealed partial class AppController
         {
             return ShortcutUiStatus.Unassigned;
         }
-        return _globalHotkeys?.ActiveBindings.ContainsKey(definition.Id) == true
+        return active?.ContainsKey(definition.Id) == true
             ? ShortcutUiStatus.Registered
             : ShortcutUiStatus.RegistrationFailed;
     }
 
-    private ShortcutUiStatus EdgeSequenceStatusFor(GlobalShortcutGroup group)
+    private ShortcutUiStatus EdgeSequenceStatusFor(GlobalShortcutGroup group, IReadOnlyDictionary<string, string>? active)
     {
         var definitions = GlobalShortcutCatalog.DefinitionsInGroup(group);
         var representative = definitions[0];
@@ -1051,10 +1038,14 @@ public sealed partial class AppController
             return ShortcutUiStatus.Unassigned;
         }
 
-        var active = _globalHotkeys?.ActiveBindings;
-        return definitions.All(item => active?.ContainsKey(item.Id) == true)
-            ? ShortcutUiStatus.Registered
-            : ShortcutUiStatus.RegistrationFailed;
+        foreach (var item in definitions)
+        {
+            if (active?.ContainsKey(item.Id) == true) continue;
+            return GlobalShortcutCatalog.IsOptionalZero(_shortcutDraft!, item.Id)
+                ? ShortcutUiStatus.SystemOccupied
+                : ShortcutUiStatus.RegistrationFailed;
+        }
+        return ShortcutUiStatus.Registered;
     }
 
     private static string StatusResourceKey(ShortcutUiStatus status)
@@ -1102,6 +1093,7 @@ public sealed partial class AppController
     private void ApplyShortcutDraft(string? changedCommandId = null)
     {
         EnsureShortcutDraft();
+        RefreshShortcutConflicts();
         ClearShortcutApplyFailure();
         if (_shortcutConflicts.Count > 0)
         {

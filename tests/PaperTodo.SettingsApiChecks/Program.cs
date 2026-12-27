@@ -117,7 +117,7 @@ internal static partial class Program
             Check(GlobalHotkeyBroker.KeypadDigit(scans[i], false) == i &&
                   GlobalHotkeyBroker.KeypadDigit(scans[i], true) == -1, "Keep dedicated navigation keys separate");
 
-        // Reserve only: exercise the real broker without taking any OS shortcuts on the test machine.
+        // Use reservations for the full four-sequence matrix.
         const System.Windows.Input.ModifierKeys shift = System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift;
         const System.Windows.Input.ModifierKeys alt = System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Alt;
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeLeft, shift, EdgeDigitSource.Numpad);
@@ -127,17 +127,51 @@ internal static partial class Program
         bindings = GlobalShortcutCatalog.NormalizeBindings(bindings);
         var ids = GlobalShortcutCatalog.Definitions.Where(d => d.IsEdgeCapsule).Select(d => d.Id).ToArray();
         using var manager = new GlobalHotkeyManager();
-        legacy[GlobalShortcutCatalog.NewNote] = "Ctrl+Alt+0";
-        var oldIds = new List<string> { GlobalShortcutCatalog.NewNote };
-        oldIds.AddRange(GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeLeft).Select(d => d.Id));
-        Check(!manager.TryApply(legacy, [], oldIds, false, out var blocked, out _) && blocked == "edge.left.10" &&
-              oldIds.Remove(blocked) && manager.TryApply(legacy, [], oldIds, false, out _, out _),
-              "A pre-existing zero shortcut can coexist with all nine original launch keys.");
         Check(ids.Length == 40 && bindings["edge.right.10"] == "Ctrl+Alt+NumPad0" &&
               manager.TryApply(bindings, [], ids, false, out _, out _), "Four disjoint launch and preview sequences");
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Both);
         Check(!manager.TryApply(bindings, [], ids, true, out _, out var failure) &&
               failure == GlobalShortcutRegistrationFailure.Conflict, "Either keyboard overlaps a numpad-only binding");
+
+        // Exercise hook startup, suspension and re-registration without injecting keystrokes.
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeRight, alt | shift, EdgeDigitSource.Numpad);
+        Check(manager.TryApply(bindings, ["edge.right.10"], true, out _, out _) &&
+              manager.ActiveBindings.ContainsKey("edge.right.10"), "Numpad listener starts with an active sequence.");
+        manager.Suspend();
+        Check(manager.ActiveBindings.Count == 0 &&
+              manager.TryApply(bindings, ["edge.right.10"], true, out _, out _), "Reactivate a suspended keypad shortcut.");
+
+        var c = Controller();
+        Field(c, "_globalHotkeys", manager);
+        var conflicts = new Dictionary<string, string>();
+        Field(c, "_shortcutConflicts", conflicts);
+        legacy[GlobalShortcutCatalog.NewNote] = "Ctrl+Alt+0";
+        c.State.GlobalHotkeys = GlobalShortcutCatalog.NormalizeBindings(legacy);
+        c.State.GlobalHotkeyEnabled = GlobalShortcutCatalog.NormalizeEnabled(new()
+            { ["edge.left.1"] = true, [GlobalShortcutCatalog.NewNote] = true });
+        Invoke(c, "EnsureShortcutDraft");
+        var api = SettingsFor(c, () => true, _ => { });
+        Check(conflicts.Count == 0 && api.Set("shortcuts.startup.newTodo.gesture", Json("Ctrl+Shift+K")).Changed &&
+              manager.ActiveBindings.Count == 10 && manager.ActiveBindings.ContainsKey(GlobalShortcutCatalog.NewNote) &&
+              !manager.ActiveBindings.ContainsKey("edge.left.10"),
+              "Editing an unrelated binding must keep the nine old digits and the existing zero shortcut.");
+
+        var oldIds = GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeLeft).Select(d => d.Id).ToArray();
+        c.State.GlobalHotkeyEnabled[GlobalShortcutCatalog.NewNote] = false;
+        var builtIns = (HashSet<ShortcutGesture>)Invoke(c, "ConfiguredBuiltInRegistrationGestures")!;
+        Check(!builtIns.Contains(ShortcutGesture.ForEdgeOrdinal(alt, 10)) &&
+              manager.TryApply(legacy, oldIds, false, out _, out _) && manager.ActiveBindings.ContainsKey("edge.left.10"),
+              "A free legacy zero works without excluding plugins.");
+        using var plugin = new GlobalHotkeyManager();
+        var pluginBindings = new Dictionary<string, string> { ["plugin"] = "Ctrl+Alt+0" };
+        Check(plugin.TryApply(pluginBindings, ["plugin"], false, out _, out _) &&
+              manager.TryApply(legacy, oldIds, false, out _, out _) && manager.ActiveBindings.Count == 9 &&
+              plugin.ActiveBindings.ContainsKey("plugin"), "A plugin keeps zero across reapplication.");
+        plugin.Suspend();
+        GlobalShortcutCatalog.SetEdgeSequence(legacy, GlobalShortcutGroup.EdgeLeft, alt, EdgeDigitSource.Main);
+        Check(!manager.TryApply(legacy, oldIds, false, out _, out failure) &&
+              failure == GlobalShortcutRegistrationFailure.Conflict && manager.ActiveBindings.Count == 9,
+              "Explicit sequences still conflict with a suspended plugin reservation.");
     }
 
     private static void TopBarShortcutBehavior()

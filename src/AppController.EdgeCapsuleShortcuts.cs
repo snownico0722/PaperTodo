@@ -5,20 +5,20 @@ namespace PaperTodo;
 public sealed partial class AppController
 {
     private const int EdgeShortcutHoldMilliseconds = 200;
-    private DispatcherTimer? _edgeShortcutTimer;
     private PaperWindow? _shortcutPreview;
-    private EdgeShortcutPress? _edgePress;
+    private volatile EdgeShortcutPress? _edgePress;
     private sealed record EdgeShortcutPress(PaperWindow Window, ShortcutGesture Gesture, long Started, bool PreviewOnly)
     {
-        public bool PreviewShown { get; set; }
+        public bool Held => Environment.TickCount64 - Started >= EdgeShortcutHoldMilliseconds;
     }
 
     internal bool IsShortcutPreview(PaperWindow window) => ReferenceEquals(_shortcutPreview, window);
 
     private void HandleEdgeShortcut(GlobalShortcutDefinition command, ShortcutGesture gesture, long pressedAt)
     {
-        // A second tap may arrive before the next timer tick observes the first release.
-        if (_edgePress != null) CheckEdgeShortcut(null, EventArgs.Empty);
+        // A second tap may arrive before the previous release reaches the dispatcher.
+        if (_edgePress is { } previous && !GlobalHotkeyBroker.IsChordDown(previous.Gesture))
+            UpdateEdgeShortcut(previous, down: false, held: previous.Held);
         var window = ResolveEdgeShortcut(command.PreferredCapsuleSide, command.EdgeOrdinal);
         if (window == null) return;
 
@@ -37,20 +37,38 @@ public sealed partial class AppController
 
         // The dedicated shortcut shows the card immediately. Only a dual-purpose
         // launch key waits for release before opening the full paper.
-        _edgePress = new EdgeShortcutPress(window, gesture, pressedAt, command.IsPreview);
-        if (command.IsPreview && !ShowShortcutPreview(window)) return;
-        if (_edgeShortcutTimer == null)
-        {
-            _edgeShortcutTimer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(16) };
-            _edgeShortcutTimer.Tick += CheckEdgeShortcut;
-        }
-        CheckEdgeShortcut(null, EventArgs.Empty);
-        if (_edgePress != null) _edgeShortcutTimer.Start();
+        var press = new EdgeShortcutPress(window, gesture, pressedAt, command.IsPreview);
+        _edgePress = press;
+        _ = TrackEdgeShortcutAsync(press);
+        if (command.IsPreview) ShowShortcutPreview(window);
     }
 
-    private void CheckEdgeShortcut(object? sender, EventArgs args)
+    private async Task TrackEdgeShortcutAsync(EdgeShortcutPress press)
     {
-        if (_edgePress is not { } press) return;
+        var dispatcher = press.Window.Dispatcher;
+        var waitForPreview = !press.PreviewOnly;
+        void Notify(bool down, bool held) =>
+            _ = dispatcher.InvokeAsync(() => UpdateEdgeShortcut(press, down, held), DispatcherPriority.Input);
+
+        using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(16));
+        // Sample before opening a cold preview. Layout must not turn a tap into a hold.
+        while (ReferenceEquals(_edgePress, press))
+        {
+            var down = GlobalHotkeyBroker.IsChordDown(press.Gesture);
+            var held = press.Held;
+            if (!down || (waitForPreview && held))
+            {
+                Notify(down, held);
+                if (!down) return;
+                waitForPreview = false;
+            }
+            await timer.WaitForNextTickAsync().ConfigureAwait(false);
+        }
+    }
+
+    private void UpdateEdgeShortcut(EdgeShortcutPress press, bool down, bool held)
+    {
+        if (!ReferenceEquals(_edgePress, press)) return;
         var window = press.Window;
         if (IsExiting || window.IsClosed || !window.EdgeCapsulePreviewPaper.IsVisible ||
             !State.UseCapsuleMode || !State.UseDeepCapsuleMode || HasDeepCapsuleReorderDragInProgress())
@@ -59,41 +77,34 @@ public sealed partial class AppController
             return;
         }
 
-        var held = Environment.TickCount64 - press.Started >= EdgeShortcutHoldMilliseconds;
-        if (GlobalHotkeyBroker.IsChordDown(press.Gesture))
+        if (down)
         {
-            if (held && !press.PreviewOnly && !press.PreviewShown)
-                press.PreviewShown = IsShortcutPreview(window) || ShowShortcutPreview(window);
+            if (!IsShortcutPreview(window) && GlobalHotkeyBroker.IsChordDown(press.Gesture))
+                ShowShortcutPreview(window);
             return;
         }
 
         StopEdgePress();
         if (press.PreviewOnly && !held) return;
-        // Releasing just before the first preview tick must not lose a short tap.
-        var launch = !press.PreviewOnly && !press.PreviewShown;
         CancelEdgeShortcut();
-        if (launch) window.ActivateFromEdgeShortcut();
+        // A late first preview frame must never turn a hold into a launch (or run a script).
+        if (!press.PreviewOnly && !held) window.ActivateFromEdgeShortcut();
     }
 
-    private bool ShowShortcutPreview(PaperWindow window)
+    private void ShowShortcutPreview(PaperWindow window)
     {
         var previous = _shortcutPreview;
         _shortcutPreview = window;
         ResetEdgeCapsulePreviewCorridorExitIntent();
         ClearEdgeCapsulePreviewHostBoundaryLeaveConfirmation();
         OpenOrTransferEdgeCapsulePreview(window, null);
-        if (IsEdgeCapsulePreviewOwner(window) && window.IsEdgeCapsulePreviewOpen) return true;
+        if (IsEdgeCapsulePreviewOwner(window) && window.IsEdgeCapsulePreviewOpen) return;
 
         _shortcutPreview = previous != null && IsEdgeCapsulePreviewOwner(previous) ? previous : null;
         CancelEdgeShortcut();
-        return false;
     }
 
-    private void StopEdgePress()
-    {
-        _edgeShortcutTimer?.Stop();
-        _edgePress = null;
-    }
+    private void StopEdgePress() => _edgePress = null;
 
     private void ReleaseShortcutPreview()
     {

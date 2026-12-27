@@ -239,6 +239,7 @@ public sealed partial class AppController
             };
         }
 
+        var activeBindings = manager.ActiveBindings;
         foreach (var registration in _pluginShortcutRegistrations.Values)
         {
             if (_pluginShortcutStatuses.ContainsKey(registration.CommandId))
@@ -249,7 +250,7 @@ public sealed partial class AppController
             var binding = desiredBindings.GetValueOrDefault(registration.CommandId) ?? "";
             _pluginShortcutStatuses[registration.CommandId] = string.IsNullOrWhiteSpace(binding)
                 ? ShortcutUiStatus.Unassigned
-                : manager.ActiveBindings.ContainsKey(registration.CommandId)
+                : activeBindings.ContainsKey(registration.CommandId)
                     ? ShortcutUiStatus.Registered
                     : ShortcutUiStatus.Disabled;
         }
@@ -288,6 +289,7 @@ public sealed partial class AppController
         foreach (var commandId in GlobalShortcutCatalog.ExecutableIds)
         {
             if (!enabled.GetValueOrDefault(commandId) ||
+                GlobalShortcutCatalog.IsOptionalZero(bindings, commandId) ||
                 !bindings.TryGetValue(commandId, out var binding) ||
                 !ShortcutGesture.TryParse(binding, out var gesture) ||
                 gesture.Key == Key.None)
@@ -570,7 +572,7 @@ public sealed partial class AppController
         }
     }
 
-    private void OnPluginHotkeyInvoked(string commandId, ShortcutGesture gesture)
+    private void OnPluginHotkeyInvoked(string commandId, ShortcutGesture gesture, long pressedAt)
     {
         if (IsExiting)
         {

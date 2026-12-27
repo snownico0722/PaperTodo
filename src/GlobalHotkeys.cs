@@ -110,6 +110,9 @@ internal static class GlobalShortcutCatalog
                     ShortcutGesture.HasEdgePrefixModifiers(g.Modifiers));
             ShortcutGesture.TryParse(binding ?? first.DefaultGesture, out var prefix);
             SetEdgeSequence(normalized, group, prefix.Modifiers, digits);
+            // Old 1–9 groups have no source setting. Keep that distinction across saves
+            // until the user explicitly edits the sequence or chooses a keyboard.
+            if (IsLegacyLaunch(source, group)) normalized.Remove(SourceKey(group));
         }
 
         return normalized;
@@ -176,6 +179,13 @@ internal static class GlobalShortcutCatalog
         GlobalShortcutGroup.PreviewRight => "preview.right.digits",
         _ => throw new ArgumentOutOfRangeException(nameof(group))
     };
+
+    private static bool IsLegacyLaunch(IReadOnlyDictionary<string, string> bindings, GlobalShortcutGroup group) =>
+        group is GlobalShortcutGroup.EdgeLeft or GlobalShortcutGroup.EdgeRight &&
+        !bindings.ContainsKey(SourceKey(group)) && bindings.ContainsKey(EdgeSequenceUiDefinition(group).Id);
+
+    internal static bool IsOptionalZero(IReadOnlyDictionary<string, string> bindings, string id) =>
+        Find(id) is { EdgeOrdinal: 10 } command && IsLegacyLaunch(bindings, command.Group);
 
     public static EdgeDigitSource DigitSource(IReadOnlyDictionary<string, string> bindings, GlobalShortcutGroup group)
     {
@@ -559,16 +569,16 @@ internal sealed class GlobalHotkeyManager : IDisposable
 
     public GlobalHotkeyManager()
     {
-        GlobalHotkeyBroker.AddOwner(_ownerId, (commandId, gesture) =>
+        GlobalHotkeyBroker.AddOwner(_ownerId, (commandId, gesture, pressedAt) =>
         {
             if (!_disposed)
             {
-                Invoked?.Invoke(commandId, gesture);
+                Invoked?.Invoke(commandId, gesture, pressedAt);
             }
         });
     }
 
-    public event Action<string, ShortcutGesture>? Invoked;
+    public event Action<string, ShortcutGesture, long>? Invoked;
 
     public IReadOnlyDictionary<string, string> ActiveBindings =>
         GlobalHotkeyBroker.ActiveBindings(_ownerId);
@@ -638,7 +648,7 @@ internal static partial class GlobalHotkeyBroker
 
     private sealed class OwnerState
     {
-        public required Action<string, ShortcutGesture> Dispatch { get; init; }
+        public required Action<string, ShortcutGesture, long> Dispatch { get; init; }
         public Dictionary<string, string> Bindings { get; set; } = new(StringComparer.Ordinal);
         public HashSet<string> ActiveCommandIds { get; set; } = new(StringComparer.Ordinal);
         public HashSet<string> ReservedCommandIds { get; set; } = new(StringComparer.Ordinal);
@@ -648,7 +658,11 @@ internal static partial class GlobalHotkeyBroker
         Guid OwnerId,
         string CommandId,
         int NativeId,
-        ShortcutGesture Gesture);
+        ShortcutGesture Gesture)
+    {
+        // Failed unregister during rollback may leave a native id in the maps.
+        public bool Committed { get; set; }
+    }
 
     private static readonly HwndSource Source;
     private static readonly Dictionary<Guid, OwnerState> Owners = new();
@@ -673,7 +687,7 @@ internal static partial class GlobalHotkeyBroker
 
     private static void VerifyAccess() => Source.Dispatcher.VerifyAccess();
 
-    public static void AddOwner(Guid ownerId, Action<string, ShortcutGesture> dispatch)
+    public static void AddOwner(Guid ownerId, Action<string, ShortcutGesture, long> dispatch)
     {
         VerifyAccess();
         ArgumentNullException.ThrowIfNull(dispatch);
@@ -692,16 +706,11 @@ internal static partial class GlobalHotkeyBroker
         }
 
         var active = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var commandId in owner.ActiveCommandIds)
+        foreach (var item in NativeByGesture.Values)
         {
-            if (owner.Bindings.TryGetValue(commandId, out var binding) &&
-                NativeByGesture.Values.Any(item =>
-                    item.OwnerId == ownerId &&
-                    string.Equals(item.CommandId, commandId, StringComparison.Ordinal) &&
-                    IsCommittedNativeBinding(owner, item)))
-            {
-                active[commandId] = binding;
-            }
+            if (item.OwnerId == ownerId && item.Committed &&
+                owner.Bindings.TryGetValue(item.CommandId, out var binding))
+                active[item.CommandId] = binding;
         }
         return active;
     }
@@ -766,6 +775,14 @@ internal static partial class GlobalHotkeyBroker
 
             if (!TryRegisterGesture(pair.Key, out var nativeId, out failure))
             {
+                if (failure == GlobalShortcutRegistrationFailure.SystemOccupied &&
+                    GlobalShortcutCatalog.IsOptionalZero(
+                        pair.Value.OwnerId == ownerId ? candidateBindings : Owners[pair.Value.OwnerId].Bindings,
+                        pair.Value.CommandId))
+                {
+                    failure = GlobalShortcutRegistrationFailure.None;
+                    continue;
+                }
                 failedCommandId = pair.Value.CommandId;
                 RollbackNewRegistrations(newlyRegistered);
                 return false;
@@ -812,7 +829,7 @@ internal static partial class GlobalHotkeyBroker
         }
 
         var keypad = desiredNative.FirstOrDefault(p => NeedsKeypadNavigation(p.Key, p.Value.CommandId));
-        if (!SetKeypadNavigationEnabled(keypad.Value.CommandId != null))
+        if (keypad.Value.CommandId != null && !EnsureKeypadListener())
         {
             failedCommandId = keypad.Value.CommandId;
             failure = GlobalShortcutRegistrationFailure.RegistrationFailed;
@@ -827,17 +844,14 @@ internal static partial class GlobalHotkeyBroker
             {
                 continue;
             }
+            current.Committed = true;
             if (current.OwnerId == pair.Value.OwnerId &&
                 string.Equals(current.CommandId, pair.Value.CommandId, StringComparison.Ordinal))
             {
                 continue;
             }
 
-            var updated = new NativeBinding(
-                pair.Value.OwnerId,
-                pair.Value.CommandId,
-                current.NativeId,
-                pair.Key);
+            var updated = current with { OwnerId = pair.Value.OwnerId, CommandId = pair.Value.CommandId };
             NativeByGesture[pair.Key] = updated;
             NativeById[current.NativeId] = updated;
         }
@@ -847,6 +861,7 @@ internal static partial class GlobalHotkeyBroker
         owner.ActiveCommandIds = candidateActive;
         owner.ReservedCommandIds = candidateReserved;
         _distinguishNumpadDigits = distinguishNumpadDigits;
+        RefreshKeypadRoutes();
         return true;
     }
 
@@ -886,8 +901,7 @@ internal static partial class GlobalHotkeyBroker
         {
             _ = TryUnregisterGesture(pair.Key);
         }
-        if (!NativeByGesture.Any(p => Owners.ContainsKey(p.Value.OwnerId) && NeedsKeypadNavigation(p.Key, p.Value.CommandId)))
-            SetKeypadNavigationEnabled(false);
+        RefreshKeypadRoutes();
     }
 
     private static void RollbackNewRegistrations(IEnumerable<ShortcutGesture> gestures)
@@ -946,6 +960,7 @@ internal static partial class GlobalHotkeyBroker
             var owner = ownerPair.Value;
             var bindings = ownerId == candidateOwnerId ? candidateBindings : owner.Bindings;
             var reserved = ownerId == candidateOwnerId ? candidateReserved : owner.ReservedCommandIds;
+            var active = ownerId == candidateOwnerId ? candidateActive : owner.ActiveCommandIds;
 
             foreach (var commandId in reserved)
             {
@@ -957,11 +972,21 @@ internal static partial class GlobalHotkeyBroker
                     continue;
                 }
 
+                var optional = GlobalShortcutCatalog.IsOptionalZero(bindings, commandId);
+                var enabled = active.Contains(commandId);
                 foreach (var registrationGesture in GlobalShortcutCatalog.RegistrationGesturesFor(
                              bindings, commandId,
                              gesture,
                              distinguishNumpadDigits))
                 {
+                    // An upgraded tenth slot may use a free zero, but must yield to
+                    // explicit bindings, including plugins registered later or suspended.
+                    if (optional)
+                    {
+                        if (enabled && !reservations.ContainsKey(registrationGesture))
+                            desiredNative[registrationGesture] = (ownerId, commandId);
+                        continue;
+                    }
                     if (reservations.TryGetValue(registrationGesture, out var existing))
                     {
                         if (ownerId == candidateOwnerId)
@@ -975,57 +1000,15 @@ internal static partial class GlobalHotkeyBroker
                         return false;
                     }
                     reservations[registrationGesture] = (ownerId, commandId);
-                }
-            }
-        }
-
-        foreach (var ownerPair in Owners)
-        {
-            var ownerId = ownerPair.Key;
-            var owner = ownerPair.Value;
-            var bindings = ownerId == candidateOwnerId ? candidateBindings : owner.Bindings;
-            var active = ownerId == candidateOwnerId ? candidateActive : owner.ActiveCommandIds;
-            foreach (var commandId in active)
-            {
-                if (!bindings.TryGetValue(commandId, out var text) ||
-                    string.IsNullOrWhiteSpace(text) ||
-                    !ShortcutGesture.TryParse(text, out var gesture) ||
-                    gesture.Key == Key.None)
-                {
-                    continue;
-                }
-
-                foreach (var registrationGesture in GlobalShortcutCatalog.RegistrationGesturesFor(
-                             bindings, commandId,
-                             gesture,
-                             distinguishNumpadDigits))
-                {
-                    desiredNative[registrationGesture] = (ownerId, commandId);
+                    if (enabled)
+                        desiredNative[registrationGesture] = (ownerId, commandId);
+                    else
+                        desiredNative.Remove(registrationGesture);
                 }
             }
         }
 
         return true;
-    }
-
-    private static bool IsCommittedNativeBinding(
-        OwnerState owner,
-        NativeBinding native)
-    {
-        if (!owner.ActiveCommandIds.Contains(native.CommandId) ||
-            !owner.Bindings.TryGetValue(native.CommandId, out var text) ||
-            string.IsNullOrWhiteSpace(text) ||
-            !ShortcutGesture.TryParse(text, out var gesture) ||
-            gesture.Key == Key.None)
-        {
-            return false;
-        }
-
-        return GlobalShortcutCatalog.RegistrationGesturesFor(
-                owner.Bindings, native.CommandId,
-                gesture,
-                _distinguishNumpadDigits)
-            .Contains(native.Gesture);
     }
 
     private static bool TryRegisterGesture(
@@ -1076,16 +1059,23 @@ internal static partial class GlobalHotkeyBroker
     {
         if (msg == WmHotkey && NativeById.TryGetValue(wParam.ToInt32(), out var native))
         {
-            if (Owners.TryGetValue(native.OwnerId, out var owner) &&
-                IsCommittedNativeBinding(owner, native))
+            if (native.Committed && Owners.TryGetValue(native.OwnerId, out var owner))
             {
-                owner.Dispatch(native.CommandId, native.Gesture);
+                // Include time spent waiting in the UI message queue. Both Win32 clocks
+                // wrap at 32 bits, so subtract them before moving to the managed clock.
+                var queued = unchecked(GetTickCount() - GetMessageTime());
+                owner.Dispatch(native.CommandId, native.Gesture, Environment.TickCount64 - queued);
             }
             handled = true;
         }
 
         return IntPtr.Zero;
     }
+
+    [DllImport("kernel32.dll")]
+    private static extern uint GetTickCount();
+    [DllImport("user32.dll")]
+    private static extern uint GetMessageTime();
 
     private static uint NativeModifiers(ModifierKeys modifiers)
     {
