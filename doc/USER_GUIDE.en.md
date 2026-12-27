@@ -528,7 +528,7 @@ The same image applies to notes and todos. After replacing the file, toggle blen
 
 ### 8.3 Shortcut Settings
 
-Click a key combination to record it and check for conflicts. Enable **Type right away** to type immediately after creating a note with its global shortcut. **Reset** restores one row. **Restore defaults** at the bottom right resets the page. **Distinguish numpad digits** does not affect the edge capsule rows. Configure plugin shortcuts on the **Plugins** page.
+Click a shortcut to record it, or pick the keys with your mouse and confirm. Conflicts leave the previous binding in place. Enable **Type right away** to type immediately after creating a note with its global shortcut. **Reset** restores one row. **Restore defaults** at the bottom right resets the page. **Distinguish numpad digits** does not affect the edge capsule rows. Configure plugin shortcuts on the **Plugins** page.
 
 ### 8.4 Installing and Configuring Plugins
 

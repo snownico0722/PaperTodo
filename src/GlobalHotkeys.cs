@@ -507,7 +507,7 @@ internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
             : key.ToString();
     }
 
-    private static string DisplayKeyName(Key key)
+    public static string DisplayKeyName(Key key)
     {
         if (key is >= Key.D0 and <= Key.D9)
         {

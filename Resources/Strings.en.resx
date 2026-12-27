@@ -1151,6 +1151,21 @@ Line spacing applies while editing and browsing.</value>
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>Disabled</value>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>Press a shortcut or choose two or three modifiers. Digits 1–9 and 0 are included.</value>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>Press a shortcut or choose modifiers and a key.</value>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>This shortcut conflicts with “{0}”.</value>
+  </data>
   <data name="ShortcutGroupGeneralTip" xml:space="preserve">
     <value>Click a key combination to record it again. Enabled shortcuts work in other apps too.</value>
   </data>

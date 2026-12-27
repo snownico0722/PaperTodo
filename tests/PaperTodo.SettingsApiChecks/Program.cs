@@ -73,6 +73,7 @@ internal static partial class Program
             NativeQueueSettingsBehavior();
             TopBarShortcutBehavior();
             EdgeShortcutBehavior();
+            ShortcutEditorBehavior();
             TodoMoveBehavior();
             AdapterBehavior();
             SharedUiSettingBehavior();

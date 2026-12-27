@@ -1179,6 +1179,21 @@
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>未启用</value>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>按下组合键，或选择 2 至 3 个修饰键。数字 1 至 0 自动补齐。</value>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>按下组合键，或选择修饰键和主键。</value>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>主键</value>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>组合键与「{0}」冲突。</value>
+  </data>
   <data name="ShortcutGroupGeneralTip" xml:space="preserve">
     <value>单击组合键即可重新录制。使用其他程序时，也可以调用已启用的快捷键。</value>
   </data>

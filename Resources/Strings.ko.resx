@@ -1151,6 +1151,21 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>사용 안 함</value>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>단축키를 누르거나 보조 키 2~3개를 선택하세요. 1~9와 0은 자동으로 추가됩니다.</value>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>단축키를 누르거나 보조 키와 기본 키를 선택하세요.</value>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>기본 키</value>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>지우기</value>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>‘{0}’ 단축키와 충돌합니다.</value>
+  </data>
   <data name="ShortcutGroupGeneralTip" xml:space="preserve">
     <value>키 조합을 클릭해 다시 지정하세요. 활성화한 단축키는 다른 앱에서도 사용할 수 있습니다.</value>
   </data>

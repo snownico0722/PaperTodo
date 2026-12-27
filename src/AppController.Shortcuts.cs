@@ -23,7 +23,8 @@ public sealed partial class AppController
     private Dictionary<string, string>? _shortcutDraft;
     private Dictionary<string, bool>? _shortcutEnabledDraft;
     private string? _shortcutRecordingCommandId;
-    private readonly HashSet<string> _shortcutDuplicateIds = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> _shortcutConflicts = new(StringComparer.Ordinal);
+    private string? _shortcutConflictLabel;
     private string? _shortcutApplyFailureId;
     private GlobalShortcutRegistrationFailure _shortcutApplyFailure;
     private ShortcutUiStatus? _shortcutApplyFailureStatus;
@@ -53,9 +54,7 @@ public sealed partial class AppController
             return;
         }
 
-        _shortcutApplyFailureId = null;
-        _shortcutApplyFailure = GlobalShortcutRegistrationFailure.None;
-        _shortcutApplyFailureStatus = null;
+        ClearShortcutApplyFailure();
     }
 
     private void DisposeGlobalHotkeys()
@@ -135,7 +134,7 @@ public sealed partial class AppController
         _shortcutEnabledDraft ??= new Dictionary<string, bool>(
             GlobalShortcutCatalog.NormalizeEnabled(State.GlobalHotkeyEnabled),
             StringComparer.Ordinal);
-        RefreshShortcutDuplicateIds();
+        RefreshShortcutConflicts();
     }
 
     private bool TrySetRecordedShortcutDraft(string commandId, ShortcutGesture gesture)
@@ -188,12 +187,13 @@ public sealed partial class AppController
         _shortcutEnabledDraft = new Dictionary<string, bool>(
             GlobalShortcutCatalog.NormalizeEnabled(State.GlobalHotkeyEnabled),
             StringComparer.Ordinal);
-        RefreshShortcutDuplicateIds();
+        RefreshShortcutConflicts();
     }
 
     private void ClearShortcutApplyFailure()
     {
         _shortcutApplyFailureId = null;
+        _shortcutConflictLabel = null;
         _shortcutApplyFailure = GlobalShortcutRegistrationFailure.None;
         _shortcutApplyFailureStatus = null;
     }
@@ -222,6 +222,9 @@ public sealed partial class AppController
         GlobalShortcutRegistrationFailure registrationFailure,
         ShortcutUiStatus? status = null)
     {
+        // Keep the other row's name while rolling back to the last registered bindings.
+        _shortcutConflictLabel = failedCommandId != null && _shortcutConflicts.TryGetValue(failedCommandId, out var other)
+            ? GlobalShortcutCatalog.Find(other)?.LabelKey : null;
         ResetShortcutDraftToSavedState();
         _shortcutApplyFailureId = failedCommandId;
         _shortcutApplyFailure = registrationFailure;
@@ -234,7 +237,7 @@ public sealed partial class AppController
         _shortcutDraft = null;
         _shortcutEnabledDraft = null;
         _shortcutRecordingCommandId = null;
-        _shortcutDuplicateIds.Clear();
+        _shortcutConflicts.Clear();
         ClearShortcutApplyFailure();
     }
 
@@ -257,6 +260,7 @@ public sealed partial class AppController
             return;
         }
 
+        if (e.OriginalSource is ComboBox { IsDropDownOpen: true }) return;
         var commandId = _shortcutRecordingCommandId;
         var key = ResolveShortcutEventKey(e);
         e.Handled = true;
@@ -570,7 +574,7 @@ public sealed partial class AppController
 
     private static Grid ShortcutRowGrid()
     {
-        var grid = new Grid { Margin = new Thickness(10, 0, 8, 0), MinHeight = 36 };
+        var grid = new Grid { Margin = new Thickness(10, 0, 8, 0), MinHeight = 34 };
         foreach (var width in new[] { new GridLength(1, GridUnitType.Star), new GridLength(181),
                      new GridLength(133), new GridLength(48), new GridLength(56) })
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = width });
@@ -601,7 +605,10 @@ public sealed partial class AppController
             };
             if (i == 0)
             {
-                header.Children.Add(WrapWithHint(label, labels[i] + "Tip"));
+                header.Children.Add(new Border
+                {
+                    Child = WrapWithHint(label, labels[i] + "Tip"), HorizontalAlignment = HorizontalAlignment.Left
+                });
                 continue;
             }
             Grid.SetColumn(label, i);
@@ -627,7 +634,26 @@ public sealed partial class AppController
         if (edge)
             name.ToolTip = Strings.Get(definition.IsPreview ? "ShortcutPreviewTip" :
                 definition.Group == GlobalShortcutGroup.EdgeLeft ? "ShortcutEdgeLeftTip" : "ShortcutEdgeRightTip");
-        grid.Children.Add(name);
+        var label = new DockPanel();
+        var icon = definition.Id switch
+        {
+            GlobalShortcutCatalog.NewNote => "M9 2 H2 V14 H14 V7 M6 10 L7 7 13 1 15 3 9 9 Z",
+            GlobalShortcutCatalog.NewTodo => "M1 3 L3 5 6 1 M8 3 H15 M1 11 L3 13 6 9 M8 11 H15",
+            GlobalShortcutCatalog.Toggle => "M1 2 H15 V14 H1 Z M6 2 V14 M9 6 L11 8 9 10",
+            GlobalShortcutCatalog.Show => "M1 1 H7 V7 H1 Z M9 1 H15 V7 H9 Z M1 9 H7 V15 H1 Z M9 9 H15 V15 H9 Z",
+            GlobalShortcutCatalog.Hide => "M1 1 L15 15 M2 5 Q0 8 1 9 Q6 16 11 13 M5 3 Q11 0 15 8 L13 11",
+            GlobalShortcutCatalog.Exit => "M8 1 V8 M4 3 A6 6 0 1 0 12 3",
+            _ when definition.IsPreview => "M1 8 Q8 -3 15 8 Q8 19 1 8 Z M6 8 A2 2 0 1 0 10 8 A2 2 0 1 0 6 8",
+            _ => "M8 2 H2 V14 H14 V8 M7 9 L15 1 M10 1 H15 V6"
+        };
+        label.Children.Add(new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse(icon), Stroke = edge ? Theme.ActiveBrush : TrayWeakTextBrush,
+            StrokeThickness = 1.25, StrokeLineJoin = PenLineJoin.Round, Stretch = Stretch.Uniform,
+            Width = 14, Height = 14, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center
+        });
+        label.Children.Add(name);
+        grid.Children.Add(label);
 
         var recording = _shortcutRecordingCommandId == id;
         var chord = edge ? DisplayEdgePrefixShortcut(binding) : DisplayShortcut(binding);
@@ -655,10 +681,10 @@ public sealed partial class AppController
         }
         keyButton.Click += (_, _) =>
         {
-            _shortcutRecordingCommandId = id;
+            _shortcutRecordingCommandId = recording ? null : id;
             ClearShortcutApplyFailure();
             RefreshShortcutSettingsUi();
-            FocusShortcutRecorder();
+            if (!recording) FocusShortcutRecorder();
         };
         Grid.SetColumn(keyButton, 1);
         grid.Children.Add(keyButton);
@@ -707,6 +733,7 @@ public sealed partial class AppController
         {
             if (!enabled && string.IsNullOrEmpty(binding))
             {
+                ClearShortcutApplyFailure();
                 _shortcutRecordingCommandId = id;
                 RefreshShortcutSettingsUi();
                 FocusShortcutRecorder();
@@ -720,6 +747,8 @@ public sealed partial class AppController
 
         var restore = SettingsTextButton(Strings.Get("ShortcutResetRow"));
         restore.ToolTip = Strings.Get("ShortcutRestoreDefault");
+        restore.IsEnabled = binding != definition.DefaultGesture || enabled != definition.DefaultEnabled ||
+            edge && GlobalShortcutCatalog.DigitSource(_shortcutDraft!, definition.Group) != EdgeDigitSource.Both;
         restore.Padding = new Thickness(2, 0, 2, 0);
         restore.Foreground = TrayWeakTextBrush;
         restore.BorderThickness = new Thickness(0);
@@ -743,18 +772,106 @@ public sealed partial class AppController
         Grid.SetColumn(restore, 4);
         grid.Children.Add(restore);
 
-        if (status is ShortcutUiStatus.Duplicate or ShortcutUiStatus.SystemOccupied or ShortcutUiStatus.RegistrationFailed)
+        System.Windows.Automation.AutomationProperties.SetName(keyButton, name.Text + " " + chord);
+        var row = new StackPanel();
+        row.Children.Add(grid);
+        if (recording)
+            row.Children.Add(BuildShortcutRecorder(definition, binding));
+        else if (status is ShortcutUiStatus.Duplicate or ShortcutUiStatus.SystemOccupied or ShortcutUiStatus.RegistrationFailed)
         {
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(34) });
-            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            var error = new TextBlock { Text = Strings.Get(StatusResourceKey(status)), Foreground = StatusBrush(status),
-                FontSize = AppTypography.Scale(11.5), Margin = new Thickness(4, 0, 0, 3) };
-            Grid.SetRow(error, 1);
-            Grid.SetColumn(error, 1);
-            Grid.SetColumnSpan(error, 4);
-            grid.Children.Add(error);
+            var error = status == ShortcutUiStatus.Duplicate && _shortcutConflictLabel != null
+                ? Strings.Format("ShortcutConflictWith", Strings.Get(_shortcutConflictLabel))
+                : Strings.Get(StatusResourceKey(status));
+            row.Children.Add(new TextBlock { Text = error, Foreground = StatusBrush(status), TextWrapping = TextWrapping.Wrap,
+                FontSize = AppTypography.Scale(11.5), Margin = new Thickness(12, 0, 10, 4) });
         }
-        return new Border { BorderBrush = TrayBorderBrush, BorderThickness = new Thickness(0, 0, 0, 0.5), Child = grid };
+        return new Border { BorderBrush = TrayBorderBrush, BorderThickness = new Thickness(0, 0, 0, 0.5), Child = row };
+    }
+
+    // Physical recording and the mouse picker share the same validation and registration path.
+    private UIElement BuildShortcutRecorder(GlobalShortcutDefinition definition, string binding)
+    {
+        ShortcutGesture.TryParse(binding, out var gesture);
+        var modifiers = gesture.Modifiers;
+        var edge = definition.IsEdgeCapsule;
+        var key = edge ? Key.D1 : gesture.Key;
+        var editor = new StackPanel { Margin = new Thickness(11, 0, 8, 6) };
+        editor.Children.Add(new TextBlock
+        {
+            Text = Strings.Get(edge ? "ShortcutPickEdge" : "ShortcutPickKey"), Foreground = TrayWeakTextBrush,
+            FontSize = AppTypography.Scale(11.5), TextWrapping = TextWrapping.Wrap
+        });
+        var controls = new WrapPanel();
+        editor.Children.Add(controls);
+        var done = SettingsTextButton(Strings.Get("CommonOk"));
+        void Validate() => done.IsEnabled = edge ? ShortcutGesture.HasEdgePrefixModifiers(modifiers)
+            : modifiers != ModifierKeys.None && key != Key.None;
+        foreach (var (label, flag) in new[] { ("Ctrl", ModifierKeys.Control), ("Alt", ModifierKeys.Alt),
+                     ("Shift", ModifierKeys.Shift), ("Win", ModifierKeys.Windows) })
+        {
+            var button = SettingsTextButton(label);
+            button.Padding = new Thickness(7, 0, 7, 0);
+            void Paint()
+            {
+                var selected = (modifiers & flag) != 0;
+                button.Background = selected ? Theme.ActiveBrush : Brushes.Transparent;
+                button.Foreground = selected ? TrayPaperBrush : TrayTextBrush;
+            }
+            button.Click += (_, _) => { modifiers ^= flag; Paint(); Validate(); };
+            Paint();
+            controls.Children.Add(button);
+        }
+        if (edge)
+            controls.Children.Add(new TextBlock { Text = "+ " + Strings.Get("ShortcutEdgeDigitsFixed"),
+                VerticalAlignment = VerticalAlignment.Center, Foreground = TrayTextBrush });
+        else
+        {
+            var keys = Enum.GetValues<Key>().Where(k => k is Key.None or (>= Key.A and <= Key.Z)
+                or (>= Key.D0 and <= Key.D9) or (>= Key.NumPad0 and <= Key.NumPad9) or (>= Key.F1 and <= Key.F12)
+                or Key.Space or Key.Enter or Key.Home or Key.End or Key.PageUp or Key.PageDown or Key.Insert
+                or Key.Left or Key.Right or Key.Up or Key.Down || k == key).Distinct().ToArray();
+            var picker = new ComboBox
+            {
+                Width = 104, Height = 27, IsTextSearchEnabled = false,
+                ItemsSource = keys.Select(k => k == Key.None ? Strings.Get("ShortcutMainKey") :
+                    ShortcutGesture.DisplayKeyName(k)).ToArray(),
+                SelectedIndex = Array.IndexOf(keys, key)
+            };
+            PaperSelectControl.ApplyAppTheme(picker, AppTypography.Scale(12));
+            picker.SelectionChanged += (_, _) =>
+            {
+                if (picker.SelectedIndex < 0) return;
+                key = keys[picker.SelectedIndex];
+                Validate();
+            };
+            controls.Children.Add(picker);
+            if (binding.Length != 0)
+            {
+                var clear = SettingsTextButton(Strings.Get("ShortcutClear"));
+                clear.Click += (_, _) =>
+                {
+                    _shortcutDraft![definition.Id] = "";
+                    _shortcutRecordingCommandId = null;
+                    SetShortcutEnabledImmediately(definition, false);
+                };
+                controls.Children.Add(clear);
+            }
+        }
+
+        var cancel = SettingsTextButton(Strings.Get("CommonCancel"));
+        cancel.Click += (_, _) => { _shortcutRecordingCommandId = null; RefreshShortcutSettingsUi(); };
+        controls.Children.Add(cancel);
+        done.Click += (_, _) =>
+        {
+            if (!TrySetRecordedShortcutDraft(definition.Id, new ShortcutGesture(key, modifiers))) return;
+            _shortcutRecordingCommandId = null;
+            ApplyShortcutDraft(definition.Id);
+        };
+        controls.Children.Add(done);
+        Validate();
+        foreach (FrameworkElement item in controls.Children)
+            item.Margin = new Thickness(0, 4, 5, 0);
+        return editor;
     }
 
     private static ControlTemplate ShortcutSwitchTemplate()
@@ -835,9 +952,9 @@ public sealed partial class AppController
             : Strings.Get("ShortcutUnassigned");
     }
 
-    private void RefreshShortcutDuplicateIds()
+    private void RefreshShortcutConflicts()
     {
-        _shortcutDuplicateIds.Clear();
+        _shortcutConflicts.Clear();
         if (_shortcutDraft == null)
         {
             return;
@@ -854,8 +971,8 @@ public sealed partial class AppController
             {
                 if (!owners.TryAdd(key, id))
                 {
-                    _shortcutDuplicateIds.Add(owners[key]);
-                    _shortcutDuplicateIds.Add(id);
+                    _shortcutConflicts[owners[key]] = id;
+                    _shortcutConflicts[id] = owners[key];
                 }
             }
         }
@@ -880,7 +997,7 @@ public sealed partial class AppController
                 ? ShortcutUiStatus.SystemOccupied
                 : ShortcutUiStatus.RegistrationFailed;
         }
-        if (enabled && _shortcutDuplicateIds.Contains(definition.Id))
+        if (enabled && _shortcutConflicts.ContainsKey(definition.Id))
         {
             return ShortcutUiStatus.Duplicate;
         }
@@ -915,7 +1032,7 @@ public sealed partial class AppController
                 : ShortcutUiStatus.RegistrationFailed;
         }
 
-        if (enabled && definitions.Any(item => _shortcutDuplicateIds.Contains(item.Id)))
+        if (enabled && definitions.Any(item => _shortcutConflicts.ContainsKey(item.Id)))
         {
             return ShortcutUiStatus.Duplicate;
         }
@@ -965,71 +1082,11 @@ public sealed partial class AppController
     private void SetShortcutEnabledImmediately(GlobalShortcutDefinition definition, bool enabled)
     {
         EnsureShortcutDraft();
-        ClearShortcutApplyFailure();
-        var desiredBindings = new Dictionary<string, string>(State.GlobalHotkeys, StringComparer.Ordinal);
-        if (enabled)
-        {
-            if (definition.IsEdgeCapsule)
-            {
-                foreach (var groupDefinition in GlobalShortcutCatalog.DefinitionsInGroup(definition.Group))
-                {
-                    desiredBindings[groupDefinition.Id] = _shortcutDraft![groupDefinition.Id];
-                }
-            }
-            else
-            {
-                desiredBindings[definition.Id] = _shortcutDraft![definition.Id];
-            }
-
-            desiredBindings = GlobalShortcutCatalog.NormalizeBindings(desiredBindings);
-        }
-
-        var desiredEnabled = GlobalShortcutCatalog.NormalizeEnabled(State.GlobalHotkeyEnabled);
         if (definition.IsEdgeCapsule)
-        {
-            foreach (var groupDefinition in GlobalShortcutCatalog.DefinitionsInGroup(definition.Group))
-            {
-                desiredEnabled[groupDefinition.Id] = enabled;
-            }
-        }
-        else
-        {
-            desiredEnabled[definition.Id] = enabled;
-        }
-
-        var enabledCommandIds = GlobalShortcutCatalog.ExecutableIds
-            .Where(id => desiredEnabled.GetValueOrDefault(id))
-            .ToArray();
-        var manager = EnsureGlobalHotkeyManager();
-        if (!manager.TryApply(
-                desiredBindings,
-                enabledCommandIds,
-                State.DistinguishNumpadShortcutDigits,
-                out _,
-                out var registrationFailure))
-        {
-            RollbackShortcutDraftAfterFailure(
-                definition.Id,
-                registrationFailure);
-            return;
-        }
-
-        if (definition.IsEdgeCapsule) CancelEdgeShortcut();
-        State.GlobalHotkeys = desiredBindings;
-        State.GlobalHotkeyEnabled = desiredEnabled;
-        if (definition.IsEdgeCapsule)
-        {
             SetEdgeShortcutEnabledDraft(definition.Group, enabled);
-        }
         else
-        {
             _shortcutEnabledDraft![definition.Id] = enabled;
-        }
-
-        HandleExperimentalShortcutFeatureChanged(definition, enabled);
-        ClearShortcutApplyFailure();
-        SaveNow();
-        RefreshShortcutSettingsUi();
+        ApplyShortcutDraft(definition.Id);
     }
 
     private GlobalHotkeyManager EnsureGlobalHotkeyManager()
@@ -1044,13 +1101,11 @@ public sealed partial class AppController
     {
         EnsureShortcutDraft();
         ClearShortcutApplyFailure();
-        RefreshShortcutDuplicateIds();
-        if (_shortcutDuplicateIds.Count > 0)
+        if (_shortcutConflicts.Count > 0)
         {
-            RollbackShortcutDraftAfterFailure(
-                changedCommandId ?? _shortcutDuplicateIds.FirstOrDefault(),
-                GlobalShortcutRegistrationFailure.Conflict,
-                ShortcutUiStatus.Duplicate);
+            var conflictId = changedCommandId != null && _shortcutConflicts.ContainsKey(changedCommandId)
+                ? changedCommandId : _shortcutConflicts.Keys.First();
+            RollbackShortcutDraftAfterFailure(conflictId, GlobalShortcutRegistrationFailure.Conflict);
             return;
         }
 
@@ -1074,11 +1129,15 @@ public sealed partial class AppController
             return;
         }
 
-        CancelEdgeShortcut();
+        var changed = changedCommandId == null ? null : GlobalShortcutCatalog.Find(changedCommandId);
+        var oldEnabled = State.GlobalHotkeyEnabled;
+        if (changed == null || changed.IsEdgeCapsule) CancelEdgeShortcut();
         State.GlobalHotkeys = desired;
         State.GlobalHotkeyEnabled = desiredEnabled;
         _shortcutDraft = new Dictionary<string, string>(desired, StringComparer.Ordinal);
         _shortcutEnabledDraft = new Dictionary<string, bool>(desiredEnabled, StringComparer.Ordinal);
+        if (changed?.Group == GlobalShortcutGroup.Labs && oldEnabled.GetValueOrDefault(changed.Id) != desiredEnabled[changed.Id])
+            HandleExperimentalShortcutFeatureChanged(changed, desiredEnabled[changed.Id]);
         ClearShortcutApplyFailure();
         SaveNow();
         RefreshShortcutSettingsUi();

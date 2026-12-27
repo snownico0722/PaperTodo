@@ -1151,6 +1151,21 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>無効</value>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>ショートカットを押すか修飾キーを 2～3 個選びます。1～9 と 0 は自動で追加されます。</value>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>ショートカットを押すか修飾キーと主キーを選びます。</value>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>主キー</value>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>「{0}」と競合しています。</value>
+  </data>
   <data name="ShortcutGroupGeneralTip" xml:space="preserve">
     <value>キーの組み合わせをクリックすると再設定できます。有効なショートカットは他のアプリでも使えます。</value>
   </data>

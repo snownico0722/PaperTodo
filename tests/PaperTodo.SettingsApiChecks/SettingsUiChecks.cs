@@ -98,6 +98,44 @@ internal static partial class Program
         Dispatcher.PushFrame(frame);
     }
 
+    private static void ShortcutEditorBehavior()
+    {
+        var c = Controller();
+        Field(c, "_shortcutConflicts", new Dictionary<string, string>());
+        c.State.GlobalHotkeys = GlobalShortcutCatalog.NormalizeBindings(null);
+        c.State.GlobalHotkeyEnabled = GlobalShortcutCatalog.NormalizeEnabled(new() { ["edge.left.1"] = true });
+        UIElement Render()
+        {
+            var page = (UIElement)Invoke(c, "BuildShortcutSettingsPage")!;
+            page.Measure(new Size(620, double.PositiveInfinity));
+            page.Arrange(new Rect(0, 0, 620, page.DesiredSize.Height));
+            page.UpdateLayout();
+            return page;
+        }
+        var page = Render();
+        Check(SettingsControls<ComboBox>(page).Count(x => x.Items.Count == 3) == 4 &&
+              SettingsControls<Button>(page).Count(x => Equals(x.Content, Strings.Get("ShortcutResetRow"))) == 10,
+              "Each sequence gets a source selector and each shortcut can be reset individually.");
+        Check(SettingsControls<CheckBox>(page).Any(x => Equals(x.Content, Strings.Get("ShortcutPreserveLinkedPaperHiddenState"))) &&
+              SettingsControls<CheckBox>(page).Any(x => Equals(x.Content, Strings.Get("ShortcutFocusNewNote")) && x.IsChecked == true),
+              "Visibility and quick note options are present without advanced mode.");
+
+        // A conflicting mouse selection must not register keys or overwrite the saved preview.
+        Field(c, "_shortcutRecordingCommandId", "preview.right.1");
+        page = Render();
+        Button Find(string label) => SettingsControls<Button>(page).Single(x => Equals(x.Content, label));
+        var apply = Find(Strings.Get("CommonOk"));
+        Find("Ctrl").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(!apply.IsEnabled, "One modifier is insufficient.");
+        Find("Shift").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(apply.IsEnabled, "Two modifiers make a complete sequence.");
+        apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        page = Render();
+        Check(!c.State.GlobalHotkeyEnabled["preview.right.1"] && c.State.GlobalHotkeys["preview.right.1"] == "" &&
+              SettingsControls<TextBlock>(page).Any(t => t.Text == Strings.Format("ShortcutConflictWith",
+                  Strings.Get("ShortcutEdgeLeftSequence"))), "Conflicting row named, original shortcuts intact.");
+    }
+
     private static void SettingsEditorBehavior()
     {
         var c = Controller();
