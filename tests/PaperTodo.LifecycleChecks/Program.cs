@@ -601,8 +601,10 @@ internal static class Program
                 await InvokeShortcut(GlobalShortcutCatalog.NewNote, "Ctrl+Alt+N");
                 var note = controller.State.Papers.Single(p => !p.Id.StartsWith("fixture-"));
                 var window = windows[note.Id];
-                var editor = (UIElement)Field(window, "_noteBox");
-                Require(editor.IsKeyboardFocusWithin, "shortcut did not focus the new note editor");
+                var editor = (MarkdownTextBox)Field(window, "_noteBox");
+                Require(editor.IsKeyboardFocusWithin && !editor.IsPreviewMode,
+                    $"new note focus: active={window.IsActive}, visible={window.IsVisible}, showActivated={window.ShowActivated}, " +
+                    $"preview={editor.IsPreviewMode}, focused={Keyboard.FocusedElement?.GetType().Name}");
                 TextCompositionManager.StartComposition(new TextComposition(InputManager.Current, Keyboard.FocusedElement, "a"));
                 window.CommitPendingNoteContentForSave();
                 Require(note.Content == "a", "first character was lost without a mouse click");

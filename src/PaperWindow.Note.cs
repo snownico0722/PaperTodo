@@ -90,22 +90,22 @@ public sealed partial class PaperWindow
     }
 
 
-    // BuildNoteBody can run before Show. Focus only this new, active window after
-    // activation, without waiting for the fade or stealing focus back from another app.
     internal void FocusNewNoteFromShortcut()
     {
-        if (_noteBox is not { } box || IsClosed || !IsVisible || _advancedInteractionLocked || IsExperimentalPassive)
-            return;
-
-        if (IsActive && box.Focus()) return;
+        if (_noteBox is not { } box || !ShowActivated) return;
         var presenter = _notePresenterGeneration;
-        var generation = _noteDeferredWorkGeneration;
+
+        // Loaded reapplies the taskbar styles and can clear focus, putting the editor
+        // back in read-only preview. Enter edit mode after that work, before typing.
         Dispatcher.InvokeAsync(() =>
         {
-            if (IsCurrentNoteDeferredWork(presenter, generation, box) && IsActive && IsVisible &&
-                !_advancedInteractionLocked && !IsExperimentalPassive && !box.IsPreviewMode &&
-                !box.IsKeyboardFocusWithin && (Keyboard.FocusedElement == this || !IsKeyboardFocusWithin))
-                box.Focus();
+            if (!IsCurrentNotePresenter(presenter, box) || !IsVisible || _paper.IsCollapsed ||
+                _advancedInteractionLocked || IsExperimentalPassive || box.IsKeyboardFocusWithin ||
+                _controller.FullscreenAvoidanceWindowFor(this) != IntPtr.Zero)
+                return;
+
+            if (TryActivateAfterCapsuleInteraction() && IsCurrentNotePresenter(presenter, box))
+                _markdownBodySession?.FocusEditor?.Invoke();
         }, System.Windows.Threading.DispatcherPriority.Input);
     }
 
@@ -296,6 +296,11 @@ public sealed partial class PaperWindow
         }
 
         _showNotePreview = ShowPreview;
+        RequireMarkdownBodySession().FocusEditor = () =>
+        {
+            ShowEditor(focus: false);
+            box.TextArea.Focus();
+        };
 
         void ShowEditor(bool focus = true)
         {
