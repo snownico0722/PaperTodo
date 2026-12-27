@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Threading;
 using PaperTodo;
 
@@ -11,7 +12,7 @@ internal static class Program
 {
     private const BindingFlags Private = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
     private const string FixtureMarker = ".papertodo-lifecycle-fixture";
-    private static readonly string[] Cases = ["native-free-queue-review", "native-free-queues", "startup", "missing-monitor", "master-queue-transfer", "master-queue-cancel", "master-queue-drag-preparation", "master-queue-drop-handoff", "master-queue-membership", "master-queue-mutations", "master-queue-hide", "master-queue-hidden-retains-collapse", "master-queue-disconnect", "master-queue-merge", "master-queue-merge-collapsed", "master-queue-lightweight-handoff", "controller-hide-create-reentry", "controller-hide-show-reentry", "controller-zorder-create-reentry", "controller-close-delete-reentry", "todo-visibility", "real-exit", "early-expand", "edge-expand-foreground", "expanded-paper-display-recovery", "cancel-prewarm", "real-exit-scripts", "early-exit", "todo-context-menu", "todo-history", "paper-bottom-bar", "paper-bindings", "plugin-capsule-preview"];
+    private static readonly string[] Cases = ["native-free-queue-review", "native-free-queues", "startup", "missing-monitor", "master-queue-transfer", "master-queue-cancel", "master-queue-drag-preparation", "master-queue-drop-handoff", "master-queue-membership", "master-queue-mutations", "master-queue-hide", "master-queue-hidden-retains-collapse", "master-queue-disconnect", "master-queue-merge", "master-queue-merge-collapsed", "master-queue-lightweight-handoff", "controller-hide-create-reentry", "controller-hide-show-reentry", "controller-zorder-create-reentry", "controller-close-delete-reentry", "todo-visibility", "real-exit", "early-expand", "edge-expand-foreground", "expanded-paper-display-recovery", "cancel-prewarm", "real-exit-scripts", "early-exit", "todo-context-menu", "todo-history", "paper-bottom-bar", "paper-bindings", "plugin-capsule-preview", "shortcut-input"];
 
     [STAThread]
     private static int Main(string[] args)
@@ -163,7 +164,7 @@ internal static class Program
         {
             TelemetryEnabled = false, EnableAnimations = true,
             UseCapsuleMode = true, UseDeepCapsuleMode = true,
-            ExperimentalEdgeCapsuleHoverPreview = true,
+            ExperimentalEdgeCapsuleHoverPreview = name != "shortcut-input",
             UsePersistentPowerShellProcess = false, McpEnabled = false
         };
         var area = SystemParameters.WorkArea;
@@ -585,6 +586,34 @@ internal static class Program
                 Require(first.HasExpandedPaperSurface &&
                     controller.State.Papers.Single(paper => paper.Id == "fixture-0").Content == "edited during startup",
                     "startup completion withdrew the requested paper or lost its edit");
+            }
+            if (name == "shortcut-input")
+            {
+                // Exercise the real dispatcher, editor and Mini surface without injecting system-wide keystrokes.
+                var dispatch = typeof(AppController).GetMethod("OnGlobalHotkeyInvoked", Private)!;
+                async Task InvokeShortcut(string id, string keys)
+                {
+                    Require(ShortcutGesture.TryParse(keys, out var gesture), "fixture shortcut");
+                    dispatch.Invoke(controller, [id, gesture]);
+                    await Dispatcher.CurrentDispatcher.InvokeAsync(static () => { }, DispatcherPriority.ApplicationIdle);
+                }
+
+                await InvokeShortcut(GlobalShortcutCatalog.NewNote, "Ctrl+Alt+N");
+                var note = controller.State.Papers.Single(p => !p.Id.StartsWith("fixture-"));
+                var window = windows[note.Id];
+                var editor = (UIElement)Field(window, "_noteBox");
+                Require(editor.IsKeyboardFocusWithin, "shortcut did not focus the new note editor");
+                TextCompositionManager.StartComposition(new TextComposition(InputManager.Current, Keyboard.FocusedElement, "a"));
+                window.CommitPendingNoteContentForSave();
+                Require(note.Content == "a", "first character was lost without a mouse click");
+
+                await InvokeShortcut("preview.right.1", "Ctrl+Alt+1");
+                Require(windows.Values.Count(w => w.IsEdgeCapsulePreviewOpen) == 1 && editor.IsKeyboardFocusWithin,
+                    "shortcut must preview without hover or taking editor focus");
+                await InvokeShortcut("preview.right.1", "Ctrl+Alt+1");
+                Require(windows.Values.All(w => !w.IsEdgeCapsulePreviewOpen) && editor.IsKeyboardFocusWithin,
+                    "second tap must dismiss the preview without taking focus");
+                return;
             }
             if (name == "startup")
                 Require(windows.Count == count && windows.Values.All(window => window.HasVisibleSurface),
