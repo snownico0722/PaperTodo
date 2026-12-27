@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Threading;
 using ModelContextProtocol;
 using PaperTodo;
@@ -74,6 +75,7 @@ internal static partial class Program
             TopBarShortcutBehavior();
             EdgeShortcutBehavior();
             ShortcutEditorBehavior();
+            ShortcutDropdownBehavior();
             TodoMoveBehavior();
             AdapterBehavior();
             SharedUiSettingBehavior();
@@ -117,9 +119,31 @@ internal static partial class Program
             Check(GlobalHotkeyBroker.KeypadDigit(scans[i], false) == i &&
                   GlobalHotkeyBroker.KeypadDigit(scans[i], true) == -1, "Keep dedicated navigation keys separate");
 
+        // Replay hook events without installing a hook or sending input to the desktop.
+        var keypad = new GlobalHotkeyBroker.KeypadListener(IntPtr.Zero);
+        keypad.TrackKey(0xA0, 0x22A, false, true); // Windows temporarily releases left Shift.
+        keypad.TrackKey(0x23, scans[1], false, false);
+        keypad.HeldDigits = 1 << 1; // Only NumPad1 was consumed.
+        keypad.TrackKey(0x0C, scans[5], false, false);
+        keypad.TrackKey(0x0C, scans[5], false, true);
+        keypad.TrackKey(0x23, scans[1], true, true); // Dedicated End cannot release NumPad1.
+        Check(keypad.HeldState(Key.NumPad1) == (true, true) &&
+              keypad.HeldState(Key.D1) == (false, false) &&
+              keypad.HeldState(Key.NumPad5) == (false, false),
+              "Only the held navigation shortcut inherits simulated Shift.");
+        keypad.TrackKey(0x23, scans[1], false, true); // No synthetic Shift-down follows.
+        keypad.TrackKey(0x2D, scans[0], false, false);
+        keypad.HeldDigits = 1;
+        Check(keypad.HeldState(Key.NumPad0) == (true, false),
+              "The last digit release clears Shift before the next keypad shortcut.");
+        keypad.TrackKey(0xA1, 0x236, false, true);
+        keypad.TrackKey(0xA1, 0x36, false, true);
+        Check(keypad.HeldState(Key.NumPad0) == (true, false),
+              "Releasing physical Shift before the digit ends the correction immediately.");
+
         // Use reservations for the full four-sequence matrix.
-        const System.Windows.Input.ModifierKeys shift = System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift;
-        const System.Windows.Input.ModifierKeys alt = System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Alt;
+        const ModifierKeys shift = ModifierKeys.Control | ModifierKeys.Shift;
+        const ModifierKeys alt = ModifierKeys.Control | ModifierKeys.Alt;
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeLeft, shift, EdgeDigitSource.Numpad);
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeRight, alt, EdgeDigitSource.Numpad);
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Main);

@@ -134,6 +134,70 @@ internal static partial class Program
         Check(!c.State.GlobalHotkeyEnabled["preview.right.1"] && c.State.GlobalHotkeys["preview.right.1"] == "" &&
               SettingsControls<TextBlock>(page).Any(t => t.Text == Strings.Format("ShortcutConflictWith",
                   Strings.Get("ShortcutEdgeLeftSequence"))), "Conflicting row named, original shortcuts intact.");
+
+        // The edited sequence owns the error even if its first digit is free and the other row is off-page.
+        var left = GlobalShortcutCatalog.EdgeSequenceUiDefinition(GlobalShortcutGroup.EdgeLeft);
+        foreach (var (other, digit) in new[] { (GlobalShortcutCatalog.NewNote, 2), (GlobalShortcutCatalog.LockAllPapers, 0) })
+        {
+            c.State.GlobalHotkeys = GlobalShortcutCatalog.NormalizeBindings(null);
+            c.State.GlobalHotkeys[other] = $"Ctrl+Shift+{digit}";
+            c.State.GlobalHotkeyEnabled = GlobalShortcutCatalog.NormalizeEnabled(new() { [other] = true });
+            Invoke(c, "ResetShortcutDraftToSavedState");
+            Invoke(c, "SetShortcutEnabledImmediately", left, true);
+            var row = (UIElement)Invoke(c, "BuildShortcutRow", left, new Dictionary<string, string>())!;
+            var error = Strings.Format("ShortcutConflictWith", Strings.Get(GlobalShortcutCatalog.Find(other)!.LabelKey));
+            Check(!c.State.GlobalHotkeyEnabled[left.Id] && c.State.GlobalHotkeyEnabled[other] &&
+                  SettingsControls<TextBlock>(row).Any(t => t.Text == error),
+                  $"Digit {digit} conflict must roll back and identify {other} on the capsule row.");
+        }
+    }
+
+    private static void ShortcutDropdownBehavior()
+    {
+        var c = Controller();
+        var page = typeof(AppController).GetNestedType("SettingsPage", BindingFlags.NonPublic)!;
+        Field(c, "_settingsPage", Enum.Parse(page, "Shortcuts"));
+        Field(c, "_shortcutRecordingCommandId", GlobalShortcutCatalog.NewNote);
+        var editor = (UIElement)Invoke(c, "BuildShortcutRecorder", GlobalShortcutCatalog.Find(GlobalShortcutCatalog.NewNote)!, "")!;
+        var window = new Window { Content = editor, Width = 620, Height = 200 };
+        window.PreviewKeyDown += (sender, e) => Invoke(c, "OnSettingsWindowPreviewKeyDown", sender, e);
+        try
+        {
+            window.Show();
+            window.Activate();
+            DrainSettingsUi();
+            var picker = SettingsControls<ComboBox>(editor).Single();
+            foreach (var close in new[] { Key.Escape, Key.Enter })
+            {
+                picker.Focus();
+                picker.IsDropDownOpen = true;
+                DrainSettingsUi();
+                var item = (ComboBoxItem)picker.ItemContainerGenerator.ContainerFromIndex(0);
+                item.Focus();
+                Check(Keyboard.FocusedElement is ComboBoxItem, "An open dropdown item has keyboard focus.");
+                Press(Key.Down);
+                Press(Key.Up);
+                Press(close);
+                Check(!picker.IsDropDownOpen && ReadField<string>(c, "_shortcutRecordingCommandId") == GlobalShortcutCatalog.NewNote,
+                    $"{close} closes only the picker, leaving the recorder active.");
+            }
+            picker.Focus();
+            Press(Key.Escape);
+            Check(ReadField<string?>(c, "_shortcutRecordingCommandId") == null, "Escape outside the dropdown cancels recording.");
+        }
+        finally { window.Close(); }
+
+        void Press(Key key)
+        {
+            var target = (UIElement)Keyboard.FocusedElement;
+            var args = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(target),
+                Environment.TickCount, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+            target.RaiseEvent(args);
+            if (target is ComboBoxItem) Check(!args.Handled, $"{key} must reach the open dropdown.");
+            if (args.Handled) return;
+            args.RoutedEvent = Keyboard.KeyDownEvent;
+            target.RaiseEvent(args);
+        }
     }
 
     private static void SettingsEditorBehavior()

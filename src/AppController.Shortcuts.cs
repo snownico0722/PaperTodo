@@ -247,7 +247,10 @@ public sealed partial class AppController
             return;
         }
 
-        if (e.OriginalSource is ComboBox { IsDropDownOpen: true }) return;
+        if (e.OriginalSource is ComboBox { IsDropDownOpen: true } ||
+            e.OriginalSource is ComboBoxItem item &&
+            ItemsControl.ItemsControlFromItemContainer(item) is ComboBox { IsDropDownOpen: true })
+            return;
         var commandId = _shortcutRecordingCommandId;
         var key = ResolveShortcutEventKey(e);
         e.Handled = true;
@@ -1096,11 +1099,16 @@ public sealed partial class AppController
         EnsureShortcutDraft();
         RefreshShortcutConflicts();
         ClearShortcutApplyFailure();
+        var changed = changedCommandId == null ? null : GlobalShortcutCatalog.Find(changedCommandId);
         if (_shortcutConflicts.Count > 0)
         {
-            var conflictId = changedCommandId != null && _shortcutConflicts.ContainsKey(changedCommandId)
-                ? changedCommandId : _shortcutConflicts.Keys.First();
-            RollbackShortcutDraftAfterFailure(conflictId, GlobalShortcutRegistrationFailure.Conflict);
+            // A row edits all ten digits. Use the actual conflicting member to name the other command.
+            var conflictId = changed?.IsEdgeCapsule == true
+                ? GlobalShortcutCatalog.DefinitionsInGroup(changed.Group)
+                    .FirstOrDefault(item => _shortcutConflicts.ContainsKey(item.Id))?.Id
+                : changedCommandId != null && _shortcutConflicts.ContainsKey(changedCommandId) ? changedCommandId : null;
+            RollbackShortcutDraftAfterFailure(conflictId ?? _shortcutConflicts.Keys.First(),
+                GlobalShortcutRegistrationFailure.Conflict);
             return;
         }
 
@@ -1124,7 +1132,6 @@ public sealed partial class AppController
             return;
         }
 
-        var changed = changedCommandId == null ? null : GlobalShortcutCatalog.Find(changedCommandId);
         var oldEnabled = State.GlobalHotkeyEnabled;
         if (changed == null || changed.IsEdgeCapsule) CancelEdgeShortcut();
         State.GlobalHotkeys = desired;

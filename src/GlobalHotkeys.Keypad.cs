@@ -61,19 +61,23 @@ internal static partial class GlobalHotkeyBroker
 
     internal static bool IsChordDown(ShortcutGesture gesture)
     {
-        var listener = _keypad;
-        if ((CurrentModifiers(listener?.SimulatedShiftUp == true) & gesture.Modifiers) != gesture.Modifiers) return false;
-        if (listener != null && gesture.Key is >= Key.NumPad0 and <= Key.NumPad9 &&
-            (listener.HeldDigits & (1 << (gesture.Key - Key.NumPad0))) != 0) return true;
-        return WindowNative.IsVirtualKeyDown(KeyInterop.VirtualKeyFromKey(gesture.Key));
+        var (held, simulatedShiftUp) = _keypad?.HeldState(gesture.Key) ?? default;
+        if ((CurrentModifiers(simulatedShiftUp) & gesture.Modifiers) != gesture.Modifiers) return false;
+        return held || WindowNative.IsVirtualKeyDown(KeyInterop.VirtualKeyFromKey(gesture.Key));
     }
 
-    private sealed class KeypadListener(IntPtr hwnd)
+    internal sealed class KeypadListener(IntPtr hwnd)
     {
         public volatile Dictionary<ShortcutGesture, int> Routes = new();
         public volatile int HeldDigits;
-        public volatile bool SimulatedShiftUp;
+        private volatile bool _simulatedShiftUp;
+        private int _downDigits;
         private Dispatcher? _dispatcher;
+
+        // Only a navigation key consumed by this hook needs the temporary Shift correction.
+        public (bool Held, bool SimulatedShiftUp) HeldState(Key key) =>
+            key is >= Key.NumPad0 and <= Key.NumPad9 && (HeldDigits & (1 << (key - Key.NumPad0))) != 0
+                ? (true, _simulatedShiftUp) : default;
 
         public bool Start()
         {
@@ -102,18 +106,31 @@ internal static partial class GlobalHotkeyBroker
 
         public void Stop() => _dispatcher?.BeginInvokeShutdown(DispatcherPriority.Send);
 
+        // Track physical digits even when another app receives the navigation event.
+        internal int TrackKey(int vk, int scan, bool extended, bool released)
+        {
+            if (vk is 0xA0 or 0xA1)
+                _simulatedShiftUp = released && (scan & 0x200) != 0;
+
+            var digit = KeypadDigit(scan, extended);
+            if (digit < 0) return digit;
+            if (released)
+            {
+                _downDigits &= ~(1 << digit);
+                if (_downDigits == 0) _simulatedShiftUp = false;
+            }
+            else
+                _downDigits |= 1 << digit;
+            return digit;
+        }
+
         private IntPtr OnKeypadNavigation(int code, IntPtr message, IntPtr data)
         {
             if (code == 0)
             {
                 int vk = Marshal.ReadInt32(data), scan = Marshal.ReadInt32(data, 4), flags = Marshal.ReadInt32(data, 8);
                 var released = (flags & 0x80) != 0;
-                if (vk is 0xA0 or 0xA1)
-                {
-                    // Windows temporarily releases Shift around the navigation event.
-                    SimulatedShiftUp = released && (scan & 0x200) != 0;
-                }
-                var digit = KeypadDigit(scan, (flags & 1) != 0);
+                var digit = TrackKey(vk, scan, (flags & 1) != 0, released);
                 if (digit >= 0)
                 {
                     var mask = 1 << digit;
@@ -124,7 +141,7 @@ internal static partial class GlobalHotkeyBroker
                     }
                     if (!released && vk is 0x0C or (>= 0x21 and <= 0x28) or 0x2D)
                     {
-                        var gesture = new ShortcutGesture(Key.NumPad0 + digit, CurrentModifiers(SimulatedShiftUp));
+                        var gesture = new ShortcutGesture(Key.NumPad0 + digit, CurrentModifiers(_simulatedShiftUp));
                         if (Routes.TryGetValue(gesture, out var id))
                         {
                             HeldDigits |= mask;
