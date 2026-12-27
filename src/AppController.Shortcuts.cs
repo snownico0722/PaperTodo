@@ -41,20 +41,22 @@ public sealed partial class AppController
 
         var enabledCommandIds = GlobalShortcutCatalog.ExecutableIds
             .Where(id => State.GlobalHotkeyEnabled.GetValueOrDefault(id))
-            .ToArray();
+            .ToList();
         ClearShortcutApplyFailure();
-        if (!manager.TryApply(
-                State.GlobalHotkeys,
-                enabledCommandIds,
-                State.DistinguishNumpadShortcutDigits,
-                out _shortcutApplyFailureId,
-                out _shortcutApplyFailure))
+        while (!manager.TryApply(State.GlobalHotkeys, enabledCommandIds, State.DistinguishNumpadShortcutDigits,
+                   out var failedId, out var failure))
         {
-            _shortcutApplyFailureStatus = FailureStatus(_shortcutApplyFailure);
-            return;
-        }
+            _shortcutApplyFailureId = failedId;
+            _shortcutApplyFailure = failure;
+            _shortcutApplyFailureStatus = FailureStatus(failure);
 
-        ClearShortcutApplyFailure();
+            // 0 was available to other shortcuts before launch sequences gained a tenth key.
+            // Preserve those bindings at startup without rewriting the saved sequence.
+            if (failure is not (GlobalShortcutRegistrationFailure.Conflict or GlobalShortcutRegistrationFailure.SystemOccupied) ||
+                failedId == null || GlobalShortcutCatalog.Find(failedId) is not { EdgeOrdinal: 10, IsPreview: false } ||
+                !enabledCommandIds.Remove(failedId))
+                return;
+        }
     }
 
     private void DisposeGlobalHotkeys()

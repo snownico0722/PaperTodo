@@ -127,6 +127,12 @@ internal static partial class Program
         bindings = GlobalShortcutCatalog.NormalizeBindings(bindings);
         var ids = GlobalShortcutCatalog.Definitions.Where(d => d.IsEdgeCapsule).Select(d => d.Id).ToArray();
         using var manager = new GlobalHotkeyManager();
+        legacy[GlobalShortcutCatalog.NewNote] = "Ctrl+Alt+0";
+        var oldIds = new List<string> { GlobalShortcutCatalog.NewNote };
+        oldIds.AddRange(GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeLeft).Select(d => d.Id));
+        Check(!manager.TryApply(legacy, [], oldIds, false, out var blocked, out _) && blocked == "edge.left.10" &&
+              oldIds.Remove(blocked) && manager.TryApply(legacy, [], oldIds, false, out _, out _),
+              "A pre-existing zero shortcut can coexist with all nine original launch keys.");
         Check(ids.Length == 40 && bindings["edge.right.10"] == "Ctrl+Alt+NumPad0" &&
               manager.TryApply(bindings, [], ids, false, out _, out _), "Four disjoint launch and preview sequences");
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Both);
