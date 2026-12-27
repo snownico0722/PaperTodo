@@ -550,12 +550,13 @@ internal static partial class Program
             "secondary backup used main filename");
 
         var missingImagePath = Path.Combine(scope.DirectoryPath, "note-assets-missing.lmdb");
-        using var missingImages = new NoteImageStore(missingImagePath);
+        using var missingImages = new NoteImageStore(missingImagePath, 2);
         missingImages.Load();
         missingImages.ProtectPersistedImageReferences(second, secondaryIds);
         Require(missingImages.IsWriteDisabled && !File.Exists(missingImagePath) &&
                 !missingImages.TryGetEncodedImageBytes("202", out _, out _),
             "missing image database must stay untouched and reject unsafe image writes");
+        var missingFailure = CheckImageStoreFailure(missingImages, 2, "ImageStoreMissing", "ImageStoreOperationProtect");
 
         // An unrelated missing picture is NOT a reason to disable a healthy LMDB.
         using var partialImages = new NoteImageStore(Path.Combine(scope.DirectoryPath, "note-assets-partial.lmdb"));
@@ -567,6 +568,14 @@ internal static partial class Program
         Require(!partialImages.IsWriteDisabled &&
                 partialImages.ImportBitmapSource("note-a", WorkspaceBitmap(0, 255)).Id == "003",
             "a dangling image ID was reused or blocked all healthy image imports");
+
+        var missingSource = Throws<InvalidOperationException>(() =>
+            missingImages.CopyImageReferencesTo(partialImages, "note-a", second.Papers[0].Content));
+        var missingTarget = Throws<InvalidOperationException>(() =>
+            partialImages.CopyImageReferencesTo(missingImages, "note-b", MarkdownImageReferences.CreateReference("001")));
+        Require(missingSource.Message == missingFailure.Message && missingTarget.Message == missingFailure.Message &&
+                !File.Exists(missingImagePath),
+            "a cross-workspace copy did not identify the missing database on the failing side");
 
         // A genuinely new, empty workspace must still be allowed to create its first LMDB.
         var freshImagePath = Path.Combine(scope.DirectoryPath, "note-assets-fresh.lmdb");
@@ -642,6 +651,30 @@ internal static partial class Program
         damagedImages.ProtectPersistedImageReferences(recovered, freshIds, recoveryPending: true);
         Require(damagedImages.IsWriteDisabled && !damagedImages.NeedsRecoveryProtectionRefresh,
             "rechecking image references must not clear a database load failure");
+        CheckImageStoreFailure(damagedImages, 1, "ImageStoreInvalidDatabase", "ImageStoreOperationOpen");
+
+        using (var lockedImages = new NoteImageStore(freshImagePath, 3))
+        {
+            using (var imageLock = new FileStream(freshImagePath, FileMode.Open, FileAccess.Read, FileShare.None))
+                lockedImages.Load();
+            // Releasing the lock alone cannot rebuild the index. Reopening the workspace does.
+            CheckImageStoreFailure(lockedImages, 3, "ImageStoreBusy", "ImageStoreOperationOpen");
+            lockedImages.Load();
+            lockedImages.ProtectPersistedImageReferences(fresh, freshIds);
+            Require(!lockedImages.IsWriteDisabled &&
+                    lockedImages.TryGetEncodedImageBytes(retained.Id, out _, out _) &&
+                    lockedImages.ImportBitmapSource("note-a", WorkspaceBitmap(255, 0)).Id != retained.Id,
+                "reopening after a file lock failed to preserve the index and allow new images");
+        }
+
+        File.SetAttributes(freshImagePath, FileAttributes.ReadOnly);
+        try
+        {
+            using var readOnlyImages = new NoteImageStore(freshImagePath, 3);
+            readOnlyImages.Load();
+            CheckImageStoreFailure(readOnlyImages, 3, "ImageStoreAccessDenied", "ImageStoreOperationOpen");
+        }
+        finally { File.SetAttributes(freshImagePath, FileAttributes.Normal); }
 
         using var lockedOrphan = new FileStream(orphanPath, FileMode.Open, FileAccess.Read, FileShare.None);
         Require(!recoveringStore.TryReadProtectedImageIds(recovered, out _),
@@ -651,6 +684,21 @@ internal static partial class Program
         uncertain.ProtectPersistedImageReferences(recovered, null);
         Require(uncertain.IsWriteDisabled && !File.Exists(pendingImagePath),
             "an incomplete scan must not permit recreating a missing image library");
+    }
+
+    private static InvalidOperationException CheckImageStoreFailure(
+        NoteImageStore store, int workspace, string reasonKey, string operationKey)
+    {
+        var failure = Throws<InvalidOperationException>(() =>
+            store.ImportBitmapSource("note-a", WorkspaceBitmap(255, 0)));
+        var details = Strings.Format("ImageStoreFailureDetails", Strings.Get(reasonKey),
+            workspace, Strings.Get(operationKey), store.FilePath);
+        Require(store.IsWriteDisabled && failure.Message.StartsWith(details, StringComparison.Ordinal),
+            "image store failure lost its reason, operation, workspace or path: " + failure.Message);
+        if (failure.InnerException is LmdbException native)
+            Require(failure.Message.EndsWith(Strings.Format("ImageStoreNativeErrorCode", native.ErrorCode),
+                StringComparison.Ordinal), "image store failure lost its LMDB error code");
+        return failure;
     }
 
     private static void WorkspacePluginStores()
@@ -958,7 +1006,7 @@ internal static partial class Program
         return result;
     }
 
-    private static int RunWorkspaceFixture()
+    private static int RunWorkspaceFixture(Func<Task> checks)
     {
         if (!File.Exists(Path.Combine(AppContext.BaseDirectory, LiveMarker)))
             throw new InvalidOperationException("Refusing workspace checks outside isolated fixture.");
@@ -966,7 +1014,7 @@ internal static partial class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.Dispatcher.InvokeAsync(async () =>
         {
-            try { await WorkspaceLiveChecks(); result = 0; }
+            try { await checks(); result = 0; }
             catch (Exception ex) { result = 1; Console.Error.WriteLine(ex); }
             finally { app.Shutdown(); }
         });
@@ -1067,6 +1115,60 @@ internal static partial class Program
         ((ItemsControl?)menu.Items.OfType<MenuItem>().SingleOrDefault(item =>
                 AutomationProperties.GetAutomationId(item) == "PaperWorkspace") ?? menu)
             .Items.OfType<MenuItem>().Single(item => AutomationProperties.GetAutomationId(item) == id);
+
+    private static async Task WorkspaceCapsuleChecks()
+    {
+        var state = NewState();
+        state.Workspaces = new() { Enabled = true, Slots = [1, 2] };
+        state.UseCapsuleMode = state.UseDeepCapsuleMode = state.ExperimentalEdgeCapsuleHoverPreview = true;
+        state.UseCapsuleCollapseAll = false;
+        state.Papers.RemoveAll(p => p.Id != "note-a");
+        state.Papers.Single().IsCollapsed = true;
+        // The same paper ID in both workspaces must still have two distinct window lifetimes.
+        foreach (var slot in new[] { 1, 2 })
+        {
+            var store = new StateStore(AppContext.BaseDirectory, DurableAtomicFileWriter.Shared, slot);
+            store.SaveJsonSync(store.SerializeState(state), 1);
+        }
+
+        using var controller = new AppController();
+        await controller.StartAsync(createDefaultPaper: false);
+        var windows = Field<Dictionary<string, PaperWindow>>(controller, "_windows");
+        var source = windows["note-a"];
+        await Until(() => source.IsDeepCapsuleSlotVisible, "source capsule never appeared");
+        await Field<Task>(controller, "_coreHistoryBackupTask");
+        Require(source.TryGetEdgeCapsuleInteractiveGeometry(out var geometry), "missing source hit bounds");
+        var hit = new DeviceScreenPoint(geometry.Bounds.Left + geometry.Bounds.Width / 2,
+            geometry.Bounds.Top + geometry.Bounds.Height / 2);
+        var host = Field<EdgeCapsuleHost>(source, "_edgeCapsuleHost");
+        var input = Field<EdgeCapsuleHostCallbacks>(host, "_callbacks");
+
+        // Enter the actual hover preview, then switch without depending on the desktop cursor
+        // staying over it between Dispatcher turns. WorkspacePaperMenuChecks covers the menu route.
+        typeof(AppController).GetMethod("OpenOrTransferEdgeCapsulePreview", Private)!
+            .Invoke(controller, [source, hit]);
+        Require(source.IsEdgeCapsulePreviewOpen && controller.IsEdgeCapsulePreviewOwner(source),
+            "workspace switch did not start with a live preview");
+        Require(await controller.SwitchWorkspaceAsync(2), "switch with preview open failed");
+        var target = windows["note-a"];
+        await Until(() => target.IsDeepCapsuleSlotVisible, "destination capsule never appeared");
+        input.PointerPressed(hit);
+        Require(!input.PointerReleased(hit), "the old capsule accepted a late click");
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Require(source.IsClosed && !source.IsDeepCapsulePlaced && !host.IsVisible &&
+                Field<EdgeCapsuleHost?>(source, "_edgeCapsuleHost") == null &&
+                !source.HasEdgeCapsulePreviewContent, "closed paper retained or recreated its capsule");
+        Require(!ReferenceEquals(target, source) && !target.IsClosed && target.IsDeepCapsuleSlotVisible,
+            "stale input affected the same-ID destination capsule");
+
+        // Also exercise reentrant arrangement after the host is gone but before dictionary removal.
+        target.Closing += (_, _) => controller.ArrangeDeepCapsules();
+        Require(await controller.SwitchWorkspaceAsync(1), "return from capsule workspace failed");
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Require(target.IsClosed && !target.IsDeepCapsulePlaced && !target.IsDeepCapsuleSlotVisible,
+            "reentrant arrangement restored a closing paper's slot");
+        Console.WriteLine("PASS workspace capsules: open preview, late click, same-ID switch and reentrant layout");
+    }
 
     private static async Task WorkspacePaperMenuChecks(AppController controller)
     {

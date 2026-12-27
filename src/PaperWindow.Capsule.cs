@@ -90,9 +90,8 @@ public sealed partial class PaperWindow
 
         _paperContextMenuRefreshPending = false;
 
-        // Every surface uses the same menu builder, but WPF requires a separate
-        // ContextMenu instance for each owner. Rebuild all live instances together so
-        // state-dependent entries never lag behind the paper's current form.
+        // Each owner keeps its own menu. Form changes alone need no replacement:
+        // BuildPaperContextMenu repopulates the entries on Opened.
         _paperChrome.ContextMenu = BuildPaperContextMenu();
 
         if (_capsuleLeftArea != null)
@@ -195,11 +194,27 @@ public sealed partial class PaperWindow
 
         _capsuleLabelText.Text = _controller.PaperCapsuleTitle(_paper);
         _capsuleLabelText.ToolTip = _controller.PaperTitleText(_paper);
+        _capsuleLabelText.Foreground = WeakTextBrush;
         if (_capsuleIconText != null)
         {
             _capsuleIconText.Text = CapsuleIconText();
             _capsuleIconText.FontSize = CapsuleIconFontSizeForCurrentPaper();
             _capsuleIconText.Foreground = BrightWeakTextBrush;
+        }
+        if (_capsuleCloseGlyph != null)
+        {
+            _capsuleCloseGlyph.Foreground = _capsuleCloseArea?.IsMouseOver == true
+                ? TextBrush
+                : WeakTextBrush;
+        }
+        if (_capsuleCloseArea?.IsMouseOver == true)
+        {
+            _capsuleCloseArea.Background = HoverBrush;
+        }
+        if (_capsuleLeftArea?.IsMouseOver == true &&
+            _capsulePointerState != CapsulePointerState.NativeMoving)
+        {
+            _capsuleLeftArea.Background = HoverBrush;
         }
         if (_capsuleShell != null)
         {
@@ -537,8 +552,7 @@ public sealed partial class PaperWindow
                 CapsuleIconFontSizeForCurrentPaper();
             _capsuleCloseArea.ToolTip =
                 _controller.PaperTitleText(_paper);
-            _capsuleCloseArea.ContextMenu =
-                BuildPaperContextMenu();
+            _capsuleCloseArea.ContextMenu ??= BuildPaperContextMenu();
             return;
         }
 
@@ -852,7 +866,7 @@ var expandedHeight = collapsed
 
             if (_paper.Type == PaperTypes.Todo)
             {
-                RebuildTodoRows();
+                PrepareTodoRowsForExpand();
             }
         }
 
@@ -1099,8 +1113,7 @@ var expandedHeight = collapsed
             }
         }
 
-        RefreshPaperContextMenus();
-        _controller.RefreshTodoRowsForLinkedPaper(_paper.Id);
+        _controller.RefreshLinkedPaperButtons(_paper.Id);
 
         if (!collapsed && activateOnExpand)
         {

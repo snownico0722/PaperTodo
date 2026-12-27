@@ -38,14 +38,15 @@ internal static class Program
         var total = 0;
         foreach (var visibility in new[] { "normal", "taskbar-hidden", "switcher-hidden" })
         foreach (var operation in new[] { "delete", "close-hide", "button-hide", "background-delete", "background-hide",
-            "animated-hide", "focus-change-during-fade", "hide-all", "peer-next", "animated-reopen", "fullscreen-pin" })
+            "animated-hide", "focus-change-during-fade", "hide-all", "peer-next", "animated-reopen", "fullscreen-pin",
+            "taskbar-minimize" })
         {
             // Run every close route with the hidden native owner, where owner activation
             // can disturb the external window stack. Unowned and taskbar-only windows
             // retain destructive-close, cancelled-close and animated-close representatives;
             // the common target-selection policy is covered by WindowCloseActivationChecks.
-            if (visibility == "normal" && operation is not ("delete" or "animated-reopen")) continue;
-            if (visibility == "taskbar-hidden" && operation != "animated-hide") continue;
+            if (visibility == "normal" && operation is not ("delete" or "animated-reopen" or "taskbar-minimize")) continue;
+            if (visibility == "taskbar-hidden" && operation is not ("animated-hide" or "taskbar-minimize")) continue;
             total++;
             try { RunIsolated(visibility, operation); }
             catch (Exception ex) { failed++; Console.Error.WriteLine(ex); }
@@ -187,6 +188,52 @@ internal static class Program
             await Settle();
             Require(Stack(known).SequenceEqual(initialStack), "Could not establish Z0/Z1/Z2/Z3: " + Describe(known));
             Console.WriteLine($"BEFORE {visibility}/{operation} {Describe(known)} managedOwner={new WindowInteropHelper(closing).Owner} nativeOwner={GetWindow(z0, 4)}");
+
+            if (operation == "taskbar-minimize")
+            {
+                var enteredMinimized = false;
+                closing.StateChanged += (_, _) => enteredMinimized |= closing.WindowState == WindowState.Minimized;
+                SystemCommands.MinimizeWindow(closing);
+                await Settle();
+                Require(closing.HasExpandedPaperSurface && GetForegroundWindow() == z0,
+                    "Minimize changed the foreground paper with capsule mode off.");
+
+                controller.State.UseCapsuleMode = true;
+                controller.State.EnableAnimations = true;
+                if (visibility == "normal")
+                {
+                    var setLock = typeof(PaperWindow).GetMethod("SetAdvancedInteractionLocked",
+                        BindingFlags.Instance | BindingFlags.NonPublic)!;
+                    setLock.Invoke(closing, [true]);
+                    SystemCommands.MinimizeWindow(closing);
+                    await Settle();
+                    Require(closing.HasExpandedPaperSurface && GetForegroundWindow() == z0,
+                        "Minimize bypassed the interaction lock.");
+                    setLock.Invoke(closing, [false]);
+                }
+
+                SystemCommands.MinimizeWindow(peer);
+                SystemCommands.MinimizeWindow(closing);
+                if (visibility == "normal")
+                {
+                    // Taskbar membership changes at the end of each form animation.
+                    await Until(() => paper.IsCollapsed && !closing.ShowInTaskbar,
+                        "The foreground paper did not leave the taskbar after collapse.");
+                    Require(closing.IsVisible && closing.WindowState == WindowState.Normal,
+                        "Expected a visible floating capsule.");
+                    closing.SetCollapsedState(false);
+                    await Until(() => closing.HasExpandedPaperSurface && closing.ShowInTaskbar,
+                        "Expanding the capsule did not restore the taskbar button.");
+                }
+                else
+                {
+                    await Settle();
+                    Require(closing.HasExpandedPaperSurface, "Minimize collapsed a paper hidden from the taskbar.");
+                }
+                Require(!enteredMinimized, "The paper briefly entered native minimize.");
+                Require(peer.HasExpandedPaperSurface, "Minimize collapsed a background paper.");
+                return;
+            }
 
             if (operation == "fullscreen-pin")
             {

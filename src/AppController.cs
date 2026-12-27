@@ -241,6 +241,7 @@ public sealed partial class AppController : IDisposable
         // the ordinary guarded writer. This never runs after a failed/busy load.
         if (_store.NeedsStartupRecoverySave)
             SaveNow(sync: true);
+        NotifyVerifiedWorkspaceRecoveries();
         InitializeGlobalHotkeys();
         _ = Task.Run(ScriptExecutionService.CleanupOldScriptCapsuleTempFiles);
         _ = Application.Current.Dispatcher.BeginInvoke(
@@ -873,6 +874,11 @@ public sealed partial class AppController : IDisposable
     }
 
     public void NotifyPaperDisplayTitleChanged(string? paperId)
+        => RefreshLinkedPaperButtons(paperId);
+
+    // Visibility and display title changes only affect registered link buttons.
+    // A change to the link itself still goes through row reconciliation.
+    internal void RefreshLinkedPaperButtons(string? paperId)
     {
         if (string.IsNullOrWhiteSpace(paperId))
         {
@@ -977,14 +983,12 @@ public sealed partial class AppController : IDisposable
 
                 if (State.CollapseExpandedDeepCapsuleOnClick && window.TryHandleLinkedPaperRepeatedOpenAsDeepCapsuleToggle())
                 {
-                    RefreshTodoRowsForLinkedPaper(paper.Id);
                     RefreshTrayMenu();
                     MarkDirty();
                     return;
                 }
 
                 BringPaperToFront(paper);
-                RefreshTodoRowsForLinkedPaper(paper.Id);
                 return;
             }
 
@@ -1005,7 +1009,7 @@ public sealed partial class AppController : IDisposable
             }
 
             ForceWindowToFront(window);
-            RefreshTodoRowsForLinkedPaper(paper.Id);
+            RefreshLinkedPaperButtons(paper.Id);
             RefreshTrayMenu();
             MarkDirty();
             return;
@@ -1018,7 +1022,6 @@ public sealed partial class AppController : IDisposable
         {
             ForceWindowToFront(window);
         }
-        RefreshTodoRowsForLinkedPaper(paper.Id);
     }
 
     public void BeginPaperLinkDrag(PaperData sourcePaper)
@@ -1433,7 +1436,7 @@ public sealed partial class AppController : IDisposable
             ScheduleDeferredShellPrewarm(paper, window);
         }
         RefreshTrayMenu();
-        if (!_suppressDirty) RefreshTodoRowsForLinkedPaper(paper.Id);
+        if (!_suppressDirty) RefreshLinkedPaperButtons(paper.Id);
         MarkDirty();
     }
 
@@ -1915,7 +1918,7 @@ public sealed partial class AppController : IDisposable
 
         ArrangeDeepCapsules(animate: State.EnableAnimations);
         RefreshTrayMenu();
-        RefreshTodoRowsForLinkedPaper(paper.Id);
+        RefreshLinkedPaperButtons(paper.Id);
         MarkDirty();
     }
 
@@ -3182,7 +3185,7 @@ public sealed partial class AppController : IDisposable
                         deferInitialPresentation: flushInitialPresentations);
                 }
             }
-            else
+            else if (window.IsWindowAlive)
             {
                 if (!paper.IsVisible && window.IsDeepCapsuleLeavingQueue)
                 {
@@ -3358,7 +3361,9 @@ public sealed partial class AppController : IDisposable
 
     private bool ShouldPaperOccupyDeepCapsuleSlot(PaperData paper, PaperWindow window)
     {
-        if (!paper.IsVisible ||
+        // Body disposal can re-enter layout before the Closed handler removes this window.
+        if (!window.IsWindowAlive ||
+            !paper.IsVisible ||
             !CanPaperDisplayAsCapsule(paper) ||
             window.SuppressesExpandedDeepCapsuleSlot)
         {
@@ -3421,6 +3426,7 @@ public sealed partial class AppController : IDisposable
             if (sync)
             {
                 store.SaveJsonSync(json, version);
+                NotifyVerifiedWorkspaceRecoveries();
                 CompleteStateSaveMaintenance(releaseImageCache: true);
                 _hasShownSaveFailure = false;
             }
@@ -3435,6 +3441,7 @@ public sealed partial class AppController : IDisposable
                         Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                         {
                             _pendingAsyncSaves.Remove((store, version));
+                            NotifyVerifiedWorkspaceRecoveries();
                             if (workspaceGeneration != Interlocked.Read(ref _workspaceGeneration) || IsExiting) return;
                             if (version == Interlocked.Read(ref _saveVersion) &&
                                 stateRevision == Interlocked.Read(ref _stateRevision))

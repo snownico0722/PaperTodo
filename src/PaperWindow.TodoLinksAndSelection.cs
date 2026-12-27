@@ -382,6 +382,9 @@ public sealed partial class PaperWindow
 
     private void CancelTodoSweepSelection(bool clearSelection)
     {
+        if (_todoSweepSelection == null && !_todoSweepOwnsMouseCapture && _selectedTodoItemIds.Count == 0)
+            return;
+
         StopTodoSweepTracking();
         _todoSweepSelection = null;
         if (clearSelection)
@@ -421,14 +424,7 @@ public sealed partial class PaperWindow
     }
 
     private void OnTodoSweepWindowDeactivated(object? sender, EventArgs e)
-    {
-        if (_todoSweepSelection != null ||
-            _todoSweepOwnsMouseCapture ||
-            _selectedTodoItemIds.Count > 0)
-        {
-            CancelTodoSweepSelection(clearSelection: true);
-        }
-    }
+        => CancelTodoSweepSelection(clearSelection: true);
 
     private void AutoScrollTodoSelection(Point pointOnWindow)
     {
@@ -650,12 +646,8 @@ public sealed partial class PaperWindow
     {
         var itemId = row.Tag as string;
         var selected = itemId != null && _selectedTodoItemIds.Contains(itemId);
-        var reminding = itemId != null &&
-            _controller.State.ExperimentalTodoReminders &&
-            _paper.Items.Any(item =>
-                string.Equals(item.Id, itemId, StringComparison.Ordinal) &&
-                !item.Done &&
-                item.ReminderTriggered);
+        var reminding = _controller.State.ExperimentalTodoReminders &&
+            row.DataContext is PaperItem { Done: false, ReminderTriggered: true };
         row.Background = selected
             ? TodoSelectionBrush
             : reminding
