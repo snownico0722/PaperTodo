@@ -156,6 +156,12 @@ internal static partial class Program
               !manager.ActiveBindings.ContainsKey("edge.left.10"),
               "Editing an unrelated binding must keep the nine old digits and the existing zero shortcut.");
 
+        var row = (UIElement)Invoke(c, "BuildShortcutRow", GlobalShortcutCatalog.Find("edge.left.1")!, manager.ActiveBindings)!;
+        var zero = ShortcutGesture.ForEdgeOrdinal(alt, 10).ToDisplayString();
+        Check(SettingsControls<System.Windows.Controls.TextBlock>(row).Any(t =>
+                  t.Text.Contains(zero) && t.Text.Contains(Strings.Get("ShortcutStatusRegistrationFailed"))),
+              "Only the unavailable zero should be identified in the old sequence.");
+
         var oldIds = GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeLeft).Select(d => d.Id).ToArray();
         c.State.GlobalHotkeyEnabled[GlobalShortcutCatalog.NewNote] = false;
         var builtIns = (HashSet<ShortcutGesture>)Invoke(c, "ConfiguredBuiltInRegistrationGestures")!;

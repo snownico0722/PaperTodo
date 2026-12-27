@@ -613,7 +613,10 @@ public sealed partial class AppController
         var id = definition.Id;
         var binding = _shortcutDraft![id];
         var enabled = _shortcutEnabledDraft![id];
-        var status = ShortcutStatusFor(definition, active);
+        string? unavailable = null;
+        var status = edge
+            ? EdgeSequenceStatusFor(definition.Group, active, out unavailable)
+            : ShortcutStatusFor(definition, active);
         var name = new TextBlock
         {
             Text = Strings.Get(definition.LabelKey), Foreground = TrayTextBrush, FontSize = AppTypography.Scale(12.5),
@@ -770,6 +773,7 @@ public sealed partial class AppController
             var error = status == ShortcutUiStatus.Duplicate && _shortcutConflictLabel != null
                 ? Strings.Format("ShortcutConflictWith", Strings.Get(_shortcutConflictLabel))
                 : Strings.Get(StatusResourceKey(status));
+            if (unavailable != null) error = $"{DisplayShortcut(unavailable)} · {error}";
             row.Children.Add(new TextBlock { Text = error, Foreground = StatusBrush(status), TextWrapping = TextWrapping.Wrap,
                 FontSize = AppTypography.Scale(11.5), Margin = new Thickness(12, 0, 10, 4) });
         }
@@ -969,11 +973,6 @@ public sealed partial class AppController
 
     private ShortcutUiStatus ShortcutStatusFor(GlobalShortcutDefinition definition, IReadOnlyDictionary<string, string>? active)
     {
-        if (definition.IsEdgeCapsule)
-        {
-            return EdgeSequenceStatusFor(definition.Group, active);
-        }
-
         var binding = _shortcutDraft![definition.Id];
         var enabled = _shortcutEnabledDraft![definition.Id];
         if (_shortcutApplyFailureId == definition.Id)
@@ -1003,8 +1002,10 @@ public sealed partial class AppController
             : ShortcutUiStatus.RegistrationFailed;
     }
 
-    private ShortcutUiStatus EdgeSequenceStatusFor(GlobalShortcutGroup group, IReadOnlyDictionary<string, string>? active)
+    private ShortcutUiStatus EdgeSequenceStatusFor(
+        GlobalShortcutGroup group, IReadOnlyDictionary<string, string>? active, out string? unavailable)
     {
+        unavailable = null;
         var definitions = GlobalShortcutCatalog.DefinitionsInGroup(group);
         var representative = definitions[0];
         var enabled = _shortcutEnabledDraft![representative.Id];
@@ -1041,9 +1042,9 @@ public sealed partial class AppController
         foreach (var item in definitions)
         {
             if (active?.ContainsKey(item.Id) == true) continue;
-            return GlobalShortcutCatalog.IsOptionalZero(_shortcutDraft!, item.Id)
-                ? ShortcutUiStatus.SystemOccupied
-                : ShortcutUiStatus.RegistrationFailed;
+            if (GlobalShortcutCatalog.IsOptionalZero(_shortcutDraft!, item.Id))
+                unavailable = _shortcutDraft![item.Id];
+            return ShortcutUiStatus.RegistrationFailed;
         }
         return ShortcutUiStatus.Registered;
     }
