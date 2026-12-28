@@ -290,14 +290,14 @@ public sealed partial class AppController
         }
         catch
         {
-            // A stale paper surface may still allow the tray notification to surface.
+            // A stale paper surface may still allow a notification to surface.
         }
 
-        var balloonSurfaced = false;
+        var notificationSurfaced = false;
         try
         {
             if (defaultDue.Count > 0)
-                balloonSurfaced = ShowTodoReminderBalloon(defaultDue);
+                notificationSurfaced = ShowTodoReminderNotification(defaultDue);
         }
         catch
         {
@@ -310,7 +310,7 @@ public sealed partial class AppController
             ? _paperBodyPluginEvents?.CaptureReminderPresentationChanges(defaultDue[0].Paper, now)
             : null;
 
-        var deliveredCount = TodoReminderPolicy.DeliveredCount(defaultDue.Count, openedFirst, balloonSurfaced);
+        var deliveredCount = TodoReminderPolicy.DeliveredCount(defaultDue.Count, openedFirst, notificationSurfaced);
         if (deliveredCount == 0 && suppressed.Count == 0)
         {
             ScheduleTodoReminderRetry();
@@ -380,10 +380,10 @@ public sealed partial class AppController
         }
     }
 
-    private bool ShowTodoReminderBalloon(
+    private bool ShowTodoReminderNotification(
         IReadOnlyList<(PaperData Paper, PaperItem Item)> due)
     {
-        if (_trayIcon == null || due.Count == 0)
+        if (!State.HideTrayIcon && _trayIcon == null)
         {
             return false;
         }
@@ -399,10 +399,16 @@ public sealed partial class AppController
                 "TodoReminderBalloonMultipleFormat",
                 due.Count,
                 firstText);
-        _trayIcon.ShowBalloonTip(
-            Strings.Get("TodoReminderBalloonTitle"),
-            message,
-            BalloonIcon.Info);
+        var title = Strings.Get("TodoReminderBalloonTitle");
+        if (State.HideTrayIcon)
+        {
+            var window = _windows.GetValueOrDefault(first.Paper.Id);
+            PaperNoticeDialog.ShowTransient(window is { IsVisible: true } ? window : null, title, message);
+        }
+        else
+        {
+            _trayIcon!.ShowBalloonTip(title, message, BalloonIcon.Info);
+        }
         return true;
     }
 
@@ -586,7 +592,7 @@ internal static class TodoReminderPolicy
     public static bool IsDue(PaperItem item, DateTimeOffset now) =>
         IsPending(item) && item.ReminderAt <= now;
 
-    // A batch balloon represents every due item; opening one paper represents only its first item.
-    public static int DeliveredCount(int dueCount, bool openedFirst, bool balloonSurfaced) =>
-        balloonSurfaced ? dueCount : openedFirst ? Math.Min(1, dueCount) : 0;
+    // A batch notification represents every due item; opening one paper represents only its first item.
+    public static int DeliveredCount(int dueCount, bool openedFirst, bool notificationSurfaced) =>
+        notificationSurfaced ? dueCount : openedFirst ? Math.Min(1, dueCount) : 0;
 }

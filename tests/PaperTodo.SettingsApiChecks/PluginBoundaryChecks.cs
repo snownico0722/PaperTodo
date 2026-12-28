@@ -498,6 +498,7 @@ internal static partial class Program
     {
         var previousEnabled = c.State.ExperimentalTodoReminders;
         var previousSound = c.State.ExperimentalTodoReminderSoundEnabled;
+        var previousTrayHidden = c.State.HideTrayIcon;
         var tray = ReadField<object?>(c, "_trayIcon");
         var now = DateTimeOffset.Now;
         var paper = new PaperData
@@ -668,11 +669,26 @@ internal static partial class Program
             var timer = ReadField<System.Windows.Threading.DispatcherTimer?>(c, "_todoReminderTimer");
             Check(timer?.IsEnabled == true,
                 "A remaining future reminder must stay scheduled.");
+
+            c.State.HideTrayIcon = true;
+            var batch = new[]
+            {
+                new PaperItem { Id = "hidden-tray-first", Text = "first", ReminderAt = now },
+                new PaperItem { Id = "hidden-tray-second", Text = "second", ReminderAt = now }
+            };
+            paper.Items.AddRange(batch);
+            _ = Invoke(c, "ProcessDueTodoReminders", now);
+            var notice = Application.Current.Windows.OfType<Window>()
+                .SingleOrDefault(window => window.Title == Strings.Get("TodoReminderBalloonTitle"));
+            Check(notice is { IsVisible: true, ShowActivated: false } && batch.All(item => item.ReminderTriggered),
+                "A hidden tray must deliver the whole reminder batch in one non-activating notice.");
+            notice!.Close();
         }
         finally
         {
             _ = Invoke(c, "StopTodoReminderTimer");
             Field(c, "_trayIcon", tray!);
+            c.State.HideTrayIcon = previousTrayHidden;
             c.State.ExperimentalTodoReminders = previousEnabled;
             c.State.ExperimentalTodoReminderSoundEnabled = previousSound;
             if (c.State.Papers.Contains(cancelledPaper))

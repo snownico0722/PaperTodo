@@ -5,7 +5,11 @@ using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
 using System.Windows.Threading;
+using Hardcodet.Wpf.TaskbarNotification;
 using PaperTodo;
 using PaperTodo.Plugin;
 
@@ -279,8 +283,33 @@ internal static partial class Program
             ReviewArchiveUnreadableDataFailsClosed();
             await ArchiveNotificationsCannotBlockPersistence();
             await PresentationPipeBehavior();
+            await TraySettingsBehavior(c);
         }
         Console.WriteLine($"Presentation ({(edge ? "edge" : "normal")}): {_checks} behavior checks passed.");
+    }
+
+    private static async Task TraySettingsBehavior(AppController controller)
+    {
+        TaskbarIcon? Tray() => ReadField<TaskbarIcon?>(controller, "_trayIcon");
+        var originalTray = Tray();
+        Check(originalTray is { Visibility: Visibility.Visible }, "Startup must create the enabled tray icon.");
+        controller.PublicSettings.Set("window.hide_tray_icon", Json(true));
+        Check(originalTray!.IsDisposed && Tray() == null, "Hiding the tray must remove its live icon.");
+
+        controller.ExecuteStartupCommand(new(StartupCommandKind.OpenMenu));
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var menu = ReadField<ContextMenu>(controller, "_trayMenu");
+        Check(menu.IsOpen && menu.Placement == PlacementMode.MousePoint &&
+              PresentationSource.FromVisual(menu) is HwndSource source && source.Handle != IntPtr.Zero,
+            "The shortcut must open a real menu at the cursor with the icon hidden.");
+        var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        menu.Closed += (_, _) => closed.TrySetResult();
+        menu.IsOpen = false;
+        await closed.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Invoke(controller, "RestoreSettingsSidebarGeneralDefaults");
+        Check(!controller.State.HideTrayIcon && Tray() is { Visibility: Visibility.Visible },
+            "Restoring General defaults must restore the tray icon too.");
     }
 
     private static async Task PresentationPipeBehavior()

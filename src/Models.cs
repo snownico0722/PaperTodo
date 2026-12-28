@@ -496,6 +496,7 @@ public sealed class AppState
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<string>? NoteTopBarShortcuts { get; set; }
     public bool HidePapersFromTaskbar { get; set; } = true;
+    public bool HideTrayIcon { get; set; }
     public bool HidePapersFromWindowSwitcher { get; set; } = true;
     public bool HidePapersInCapture { get; set; }
     public bool HideCapsulesInCapture { get; set; }

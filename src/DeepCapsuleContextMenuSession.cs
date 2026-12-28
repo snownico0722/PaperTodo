@@ -42,7 +42,7 @@ internal sealed class DeepCapsuleContextMenuSession
         _activeMenu = menu;
         _controller.SetDeepCapsuleContextMenuOpen(_ownerId, true);
         _onOpenChanged?.Invoke(true);
-        QueuePopupActivation(menu);
+        QueuePopupActivation(menu, hasCapsuleOwner: true);
     }
 
     public void HandleClosed(ContextMenu menu)
@@ -101,7 +101,7 @@ internal sealed class DeepCapsuleContextMenuSession
         };
     }
 
-    private static void QueuePopupActivation(ContextMenu menu)
+    internal static void QueuePopupActivation(ContextMenu menu, bool hasCapsuleOwner)
     {
         // ContextMenu.Opened runs after WPF entered menu mode. One Input turn is only to resolve
         // the real popup HWND; if it is still unavailable, leave the lifecycle to WPF.
@@ -116,16 +116,11 @@ internal sealed class DeepCapsuleContextMenuSession
                     return;
                 }
 
-                WindowNative.ApplyTopmostZOrder(
-                    source.Handle,
-                    topmost: true,
-                    insertAfter: IntPtr.Zero);
-
-                // MaterialContextMenu is prepared before WPF enters menu mode; activating
-                // its owner here would close an already-open popup (#227).
-                if (menu is MaterialContextMenu)
+                if (hasCapsuleOwner)
                 {
-                    return;
+                    WindowNative.ApplyTopmostZOrder(source.Handle, topmost: true, insertAfter: IntPtr.Zero);
+                    // Activating an already prepared capsule menu again dismisses it (#227).
+                    if (menu is MaterialContextMenu) return;
                 }
 
                 WindowNative.TrySetForegroundWindow(source.Handle);

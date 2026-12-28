@@ -22,6 +22,8 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Settings & Appearance
 
+- **Hide the system tray icon.** Settings → General → Windows adds a "Hide system tray icon" toggle. PaperTodo keeps running in the background and shows in-app alerts when todos are due. Open Settings from a paper or docked capsule context menu, or bind the "Open main menu" global shortcut to show the main menu at the cursor. Turn the toggle off to restore the icon immediately.
+
 - **Defaults for new users.** The top bar shows New Note and New Todo by default, and notes use Full Markdown rendering. Todo reminders are on by default. Inline bell buttons are hidden by default, and you can set reminders from a todo's context menu. Upgrades from 3.x switch the old Enhanced mode to Full.
 
 - **Note line spacing and to-do item spacing.** Both controls are shown only in Advanced mode, with independent Small, Medium and Large levels. Use Tab to reach each selector and the arrow keys to switch levels. Changes apply immediately. Medium preserves the previous layout.

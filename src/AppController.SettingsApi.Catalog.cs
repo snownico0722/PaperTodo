@@ -287,6 +287,11 @@ public sealed partial class AppController
             value => State.HidePapersFromWindowSwitcher = value,
             SettingEffects.SystemVisibility,
             title: Strings.Get("SettingsHidePapersFromWindowSwitcher"));
+        yield return DefineSetting<bool>("window.hide_tray_icon",
+            () => State.HideTrayIcon,
+            value => State.HideTrayIcon = value,
+            SettingEffects.TrayIcon,
+            title: Strings.Get("SettingsHideTrayIcon"));
         yield return DefineSetting<bool>("window.hide_papers_in_capture",
             () => State.HidePapersInCapture,
             value => State.HidePapersInCapture = value,
