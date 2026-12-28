@@ -522,7 +522,7 @@ Debug 包可显式启用内存诊断：`EdgeDiagnosticObservation` 观察既有�
 
 全局 watcher 可以触发 visibility、z-order、monitor placement 等变化，但进入具体 Paper/Edge surface 后，仍应回到对应 subsystem authority，而不是在 watcher 中复制 geometry 或 presentation state。
 
-全局快捷键由 `GlobalHotkeyBroker` 统一注册和分发。只有已生效的侧边胶囊快捷键使用小键盘时，才启动独立消息线程 `PaperTodo.Keypad` 承载 `WH_KEYBOARD_LL`，用于区分小键盘产生的导航键与独立导航键。钩子只读取已提交的按键映射快照，匹配后向宿主隐藏窗口投递 `WM_HOTKEY`，由界面线程分发命令。最后一组相关快捷键停用后，监听线程退出。
+全局快捷键由 `GlobalHotkeyBroker` 统一注册和分发。只有已生效的侧边胶囊快捷键使用小键盘时，才启动独立消息线程 `PaperTodo.Keypad` 承载 `WH_KEYBOARD_LL`，用于区分小键盘产生的导航键与独立导航键。钩子只读取已提交的按键映射快照，匹配后向宿主隐藏窗口投递 `WM_HOTKEY`，由界面线程分发命令。该线程收到 `EVENT_SYSTEM_DESKTOPSWITCH` 时清除按键和临时 Shift 状态。最后一组相关快捷键停用后，线程解除监听并退出。
 
 `GlobalHotkeys` 中已有启动序列但缺少对应 `*.digits` 的配置沿用旧版主键盘 1～9。新增的 0 仅在空闲时生效，显式绑定和暂停期间保留的插件快捷键优先。规范化及保存时保留这一缺省状态，直到用户重设该序列或选择数字键来源，此后十个键都参与冲突检查。
 

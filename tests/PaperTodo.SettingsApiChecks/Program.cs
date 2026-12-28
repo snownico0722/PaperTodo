@@ -140,6 +140,25 @@ internal static partial class Program
         keypad.TrackKey(0xA1, 0x36, false, true);
         Check(keypad.HeldState(Key.NumPad0) == (true, false),
               "Releasing physical Shift before the digit ends the correction immediately.");
+        keypad.TrackKey(0x2D, scans[0], false, false, 1000);
+        keypad.TrackKey(0x2D, scans[0], false, false, 1600);
+        Check(keypad.HeldState(Key.NumPad0).Held,
+              "Repeats after releasing modifiers must remain consumed.");
+        // Lose NumPad0 up, then type the same physical key without a shortcut.
+        keypad.TrackKey(0x60, scans[0], false, false, 3600);
+        Check(!keypad.HeldState(Key.NumPad0).Held, "A lost release swallowed a later ordinary digit.");
+        // Leave another stale down bit. New Shift compensation must end with the new digit.
+        keypad.TrackKey(0xA0, 0x22A, false, true, 5600);
+        keypad.TrackKey(0x23, scans[1], false, false, 5601);
+        keypad.HeldDigits = 1 << 1;
+        Check(keypad.HeldState(Key.NumPad1) == (true, true), "Fresh simulated Shift was discarded.");
+        keypad.TrackKey(0x23, scans[1], false, true, 5650);
+        keypad.TrackKey(0x28, scans[2], false, false, 5700);
+        keypad.HeldDigits = 1 << 2;
+        Check(keypad.HeldState(Key.NumPad2) == (true, false), "A stale digit extended simulated Shift.");
+        keypad.ResetKeys(); // Switch desktops before NumPad2 up.
+        keypad.TrackKey(0x28, scans[2], false, false, 5750);
+        Check(!keypad.HeldState(Key.NumPad2).Held, "A desktop switch left a consumed digit behind.");
 
         // Use reservations for the full four-sequence matrix.
         const ModifierKeys shift = ModifierKeys.Control | ModifierKeys.Shift;

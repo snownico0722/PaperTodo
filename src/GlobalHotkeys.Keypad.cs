@@ -72,6 +72,7 @@ internal static partial class GlobalHotkeyBroker
         public volatile int HeldDigits;
         private volatile bool _simulatedShiftUp;
         private int _downDigits;
+        private uint _lastKeypadDown;
         private Dispatcher? _dispatcher;
 
         // Only a navigation key consumed by this hook needs the temporary Shift correction.
@@ -92,9 +93,16 @@ internal static partial class GlobalHotkeyBroker
                 var hook = SetWindowsHookEx(WhKeyboardLl, callback, GetModuleHandle(null), 0);
                 ready.SetResult(hook == IntPtr.Zero ? null : dispatcher);
                 if (hook == IntPtr.Zero) return;
+                // A secure desktop can receive the key-up instead. Out-of-context
+                // desktop events run on this same message thread.
+                const uint DesktopSwitch = 0x0020;
+                DesktopProc switched = (_, _, _, _, _, _, _) => ResetKeys();
+                var desktopHook = SetWinEventHook(DesktopSwitch, DesktopSwitch, IntPtr.Zero, switched, 0, 0, 0);
                 try { Dispatcher.Run(); }
                 finally
                 {
+                    if (desktopHook != IntPtr.Zero) UnhookWinEvent(desktopHook);
+                    GC.KeepAlive(switched);
                     UnhookWindowsHookEx(hook);
                     GC.KeepAlive(callback);
                 }
@@ -106,13 +114,27 @@ internal static partial class GlobalHotkeyBroker
 
         public void Stop() => _dispatcher?.BeginInvokeShutdown(DispatcherPriority.Send);
 
-        // Track physical digits even when another app receives the navigation event.
-        internal int TrackKey(int vk, int scan, bool extended, bool released)
+        internal void ResetKeys()
         {
-            if (vk is 0xA0 or 0xA1)
-                _simulatedShiftUp = released && (scan & 0x200) != 0;
+            HeldDigits = _downDigits = 0;
+            _simulatedShiftUp = false;
+        }
 
+        // Track physical digits even when another app receives the navigation event.
+        internal int TrackKey(int vk, int scan, bool extended, bool released, uint time = 0)
+        {
             var digit = KeypadDigit(scan, extended);
+            var shift = vk is 0xA0 or 0xA1;
+            var simulatedUp = shift && released && (scan & 0x200) != 0;
+            if (simulatedUp || (digit >= 0 && !released))
+            {
+                // A hook can miss a release. No modifiers alone isn't proof: the digit
+                // can still repeat. Allow the longest standard repeat delay (~1 s) plus
+                // slack, and reset before applying a fresh synthetic Shift-up.
+                if (unchecked(time - _lastKeypadDown) > 1500) ResetKeys();
+                _lastKeypadDown = time;
+            }
+            if (shift) _simulatedShiftUp = simulatedUp;
             if (digit < 0) return digit;
             if (released)
             {
@@ -130,7 +152,7 @@ internal static partial class GlobalHotkeyBroker
             {
                 int vk = Marshal.ReadInt32(data), scan = Marshal.ReadInt32(data, 4), flags = Marshal.ReadInt32(data, 8);
                 var released = (flags & 0x80) != 0;
-                var digit = TrackKey(vk, scan, (flags & 1) != 0, released);
+                var digit = TrackKey(vk, scan, (flags & 1) != 0, released, (uint)Marshal.ReadInt32(data, 12));
                 if (digit >= 0)
                 {
                     var mask = 1 << digit;
@@ -155,6 +177,12 @@ internal static partial class GlobalHotkeyBroker
         }
     }
 
+    private delegate void DesktopProc(IntPtr hook, uint type, IntPtr window, int obj, int child, uint thread, uint time);
+    [DllImport("user32.dll")]
+    private static extern IntPtr SetWinEventHook(uint min, uint max, IntPtr module, DesktopProc callback,
+        uint process, uint thread, uint flags);
+    [DllImport("user32.dll")]
+    private static extern bool UnhookWinEvent(IntPtr hook);
     private delegate IntPtr KeypadProc(int code, IntPtr message, IntPtr data);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr SetWindowsHookEx(int id, KeypadProc callback, IntPtr module, uint threadId);
