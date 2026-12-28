@@ -68,10 +68,13 @@ internal static partial class Program
                 Require(ok, name + " demand");
                 if (name == "list")
                 {
-                    Require(box.Text.EndsWith("\n- ", StringComparison.Ordinal), "list marker");
-                    Require(box.Undo() && box.Text == source, "list restore");
+                    // Reading Text after Undo would prime the next sample's full-document cache.
+                    Require(box.Document.GetText(source.Length, box.Document.TextLength - source.Length) == "\n- ",
+                        "list marker");
+                    Require(box.Undo() && box.Document.TextLength == source.Length, "list restore");
                 }
             }
+            if (name == "list") Equal(source, box.Text, "list round trip");
             Array.Sort(times);
             Console.WriteLine(FormattableString.Invariant(
                 $"MDDEMAND {name} {source.Length} n={times.Length} p50={times[times.Length/2-1]:F5} p95={times[(int)Math.Ceiling(times.Length*0.95)-1]:F5} bytes={bytes/times.Length}"));

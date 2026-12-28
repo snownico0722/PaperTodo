@@ -22,13 +22,17 @@ internal static partial class Program
             return result;
         }
 
+        var allItems = string.Concat(Enumerable.Repeat("- item\r\n", 1100)) + "- last";
+        Equal(Enter(allItems, true), Enter(allItems, false), "flat list up to document start");
+
         var lead = string.Concat(Enumerable.Repeat("plain **text**\n\n", 550));
         foreach (var tail in new[]
         {
             "- first\n- 第二项", "- x\r\n- y", "- a\r- b", "- x\n- y z",
             "- outer\n  - inner", "    - code", "> - quote", "- ", "- [ ] task",
             "- item\n\n    - nested", "~~~\n\n- inside", "<pre>\n\n- raw", "1. ordered",
-            "- " + new string('a', 513), "- a\n  wrapped\n- item"
+            "- " + new string('a', 513), "- a\n  wrapped\n- item",
+            "- a\r\n- 第二项\n- third", "```\n\n- first\n- second", "- x\n\t- y\n- last"
         })
         {
             var source = lead + tail;

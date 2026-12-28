@@ -1,4 +1,3 @@
-using System.Buffers;
 using System.Text;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -114,7 +113,7 @@ public sealed partial class MarkdownTextBox
             if (_semanticDocument is { HasCurrentSnapshot: false } &&
                 CaretOffset == Document.TextLength && line.EndOffset == CaretOffset &&
                 Document.TextLength is >= MarkdownSemanticDocument.FullParseThresholdChars and <= 100_000 &&
-                PlainDashItem(text) && IsIsolatedDashTail(Document.Text) &&
+                IsIsolatedDashTail(line) &&
                 MarkdownListEditing.TryBuildContinuationPlan(text, 0, MarkdownSemanticSnapshot.Parse(text), out plan))
                 return true;
         }
@@ -126,34 +125,28 @@ public sealed partial class MarkdownTextBox
                 out plan);
     }
 
-    private static readonly SearchValues<char> OffListContextMarks =
-        SearchValues.Create("`~<>\\\t\0");
+    private static readonly char[] OffListContextMarks = "`~<>\\\t\0".ToCharArray();
 
-    private static bool PlainDashItem(ReadOnlySpan<char> line)
+    // Check every item back to a real blank row or BOF. A blank row cannot rule
+    // out an earlier fence or HTML block, so also scan the prefix on the rope.
+    private bool IsIsolatedDashTail(DocumentLine line)
     {
-        if (line.Length is < 3 or > 512 || !line.StartsWith("- ") || !char.IsLetterOrDigit(line[2]))
-            return false;
-        foreach (char c in line[3..])
-            if (c != ' ' && !char.IsLetterOrDigit(c)) return false;
-        return true;
-    }
-
-    // Bound the scan even for standalone editors. Reject possible fences, HTML,
-    // quotes and escapes anywhere; a blank line alone cannot close those constructs.
-    // Check the entire tail back to a truly blank row or BOF, not a fixed-size window.
-    private static bool IsIsolatedDashTail(ReadOnlySpan<char> source)
-    {
-        if (source.ContainsAny(OffListContextMarks)) return false;
-        while (!source.IsEmpty)
+        for (var row = line; row != null; row = row.PreviousLine)
         {
-            int separator = source.LastIndexOfAny('\r', '\n');
-            var row = source[(separator + 1)..];
-            if (row.IsEmpty) return true;
-            if (!PlainDashItem(row)) return false;
-            if (separator < 0) return true;
-            if (separator > 0 && source[separator] == '\n' && source[separator - 1] == '\r')
-                separator--;
-            source = source[..separator];
+            if (row.Length == 0)
+                return Document.IndexOfAny(OffListContextMarks, 0, row.Offset) < 0;
+
+            int start = row.Offset;
+            if (row.Length is < 3 or > 512 || Document.GetCharAt(start) != '-' ||
+                Document.GetCharAt(start + 1) != ' ' || !char.IsLetterOrDigit(Document.GetCharAt(start + 2)))
+                return false;
+
+            int end = row.EndOffset;
+            for (int i = start + 3; i < end; i++)
+            {
+                char c = Document.GetCharAt(i);
+                if (c != ' ' && !char.IsLetterOrDigit(c)) return false;
+            }
         }
         return true;
     }
