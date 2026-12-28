@@ -149,6 +149,16 @@ internal static partial class Program
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Main);
         GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewRight, shift, EdgeDigitSource.Main);
         bindings = GlobalShortcutCatalog.NormalizeBindings(bindings);
+        var shortcuts = Controller();
+        shortcuts.State.GlobalHotkeys = bindings;
+        var saves = 0;
+        var settings = SettingsFor(shortcuts, () => { saves++; return true; }, _ => { });
+        var launch = settings.Set("shortcuts.edge_left.gesture", Json("Ctrl+Shift+1"));
+        var preview = settings.Set("shortcuts.preview_right.gesture", Json("Ctrl+Shift+NumPad1"));
+        Check(!launch.Changed && launch.Setting.Value.GetString() == "Ctrl+Shift+NumPad1" &&
+              !preview.Changed && preview.Setting.Value.GetString() == "Ctrl+Shift+1" && saves == 0,
+              "Equivalent sequence spellings must respect .digits without saving.");
+
         var ids = GlobalShortcutCatalog.Definitions.Where(d => d.IsEdgeCapsule).Select(d => d.Id).ToArray();
         using var manager = new GlobalHotkeyManager();
         Check(ids.Length == 40 && bindings["edge.right.10"] == "Ctrl+Alt+NumPad0" &&

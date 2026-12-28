@@ -63,10 +63,15 @@ public sealed partial class AppController
                     if (value.ValueKind != JsonValueKind.String || value.GetString()!.Length > 80 ||
                         !ShortcutGesture.TryParse(value.GetString(), out var gesture))
                         throw PaperSettingsService.Error("invalid_setting_value", "Invalid shortcut gesture.");
-                    if (command.IsEdgeCapsule && !(command.IsPreview && gesture.Key == Key.None) &&
-                        (!ShortcutGesture.HasEdgePrefixModifiers(gesture.Modifiers) ||
-                        !ShortcutGesture.IsEdgeOrdinalKey(gesture.Key, 1)))
-                        throw PaperSettingsService.Error("invalid_setting_value", "Use a 2-3 modifier chord plus 1 for an edge sequence.");
+                    if (command.IsEdgeCapsule && !(command.IsPreview && gesture.Key == Key.None))
+                    {
+                        if (!ShortcutGesture.HasEdgePrefixModifiers(gesture.Modifiers) ||
+                            !ShortcutGesture.IsEdgeOrdinalKey(gesture.Key, 1))
+                            throw PaperSettingsService.Error("invalid_setting_value", "Use a 2-3 modifier chord plus 1 for an edge sequence.");
+                        // .digits owns the keyboard choice, including for the service's no-op comparison.
+                        gesture = ShortcutGesture.ForEdgeOrdinal(gesture.Modifiers, 1,
+                            GlobalShortcutCatalog.DigitSource(State.GlobalHotkeys, command.Group));
+                    }
                     return JsonSerializer.SerializeToElement(gesture.ToStorageString());
                 },
                 Begin = value =>
