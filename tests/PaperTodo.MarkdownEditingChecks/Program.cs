@@ -82,6 +82,7 @@ internal static partial class Program
                 Equal(expected, MarkdownTextBox.HasInternalImageReference(text), "internal image: " + text);
         });
         Check("Full plain typing, Backspace and late caret movement keep visible rows current", CheckPlainTyping);
+        Check("Full local typing preserves inline layout, selections and undo", CheckFullInlineTyping);
         Check("Repeated fence rows stay synchronized after deletion and undo", CheckRepeatedFences);
         Check("Full edit refreshes the other end of a multiline span", () => CheckFullEditRedraw(false));
         Check("Full undo clears a reveal beyond the edit window", () => CheckFullEditRedraw(true));

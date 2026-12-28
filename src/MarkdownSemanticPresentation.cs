@@ -350,7 +350,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
 
     private void DetachCaretTracking()
     {
-        _plainInput = null;
+        _lineInput = null;
         _editor.TextArea.TextEntering -= BeginTyping;
         _editor.TextArea.TextEntered -= EndTyping;
         _editor.NoteBackspaceInput -= NoteBackspace;
@@ -373,7 +373,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
         }
 
         SyncCaretReveal();
-        if (_pendingPlainEdit is { } edit && CaretReveal != new MarkdownCaretReveal(edit.FinalCaret, edit.Line))
+        if (_pendingLineEdit is { } edit && CaretReveal != new MarkdownCaretReveal(edit.FinalCaret, edit.Line))
             _redrawAllQueued = true;
         SyncRevealFade();
         AlignCollapseTableToReveal(scheduleRedraw: true);
@@ -466,7 +466,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
             _collapseTable = null;
         }
 
-        if (TryQueuePlainInput(change)) return;
+        if (TryQueueLineInput(change)) return;
 
         // In Full editing, even an unchanged span can change its reveal state on another
         // line. AvalonEdit publishes the final caret after TextChanged, so redraw the view.
@@ -522,7 +522,7 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
             {
                 _redrawQueued = false;
                 // Consume the pending edit even if a later change already requested the whole view.
-                var redrawAll = MustExpandPlainRedraw() || _redrawAllQueued;
+                var redrawAll = MustExpandLineRedraw() || _redrawAllQueued;
                 var redrawStart = _redrawStart;
                 var redrawEnd = _redrawEnd;
                 _redrawAllQueued = false;

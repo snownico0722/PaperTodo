@@ -33,6 +33,50 @@ internal static partial class Program
         });
     }
 
+    private static void CheckFullInlineTyping()
+    {
+        const string prefix = "ordinary text\n\nsee **bold** with [link](https://example.com)\n\n";
+        var source = prefix + string.Concat(Enumerable.Repeat("paragraph\n\n", 900));
+        WithVisibleNote(source, MarkdownRenderModes.Full, (box, verify) =>
+        {
+            void Insert(int position, string value)
+            {
+                box.CaretOffset = position;
+                Pump();
+                box.TextArea.PerformTextInput(value);
+                Equal(source.Insert(position, value), box.Text, "single-line text");
+                Equal(position + value.Length, box.CaretOffset, "single-line caret");
+                verify("input " + value);
+                Require(box.Undo(), "undo input");
+                Equal(source, box.Text, "input undo");
+                verify("undo " + value);
+            }
+
+            Insert(5, "中文输入");
+            Insert(5, "，");
+            Insert(5, " ");
+            Insert(5, "**new**");
+            Insert(prefix.IndexOf("bold", StringComparison.Ordinal) + 2, "词");
+            Insert(prefix.IndexOf("link", StringComparison.Ordinal) + 2, "词");
+            box.Select(2, 4);
+            box.TextArea.PerformTextInput("替换");
+            Equal(source.Remove(2, 4).Insert(2, "替换"), box.Text, "replace selection");
+            verify("replace selection");
+        });
+
+        var crossing = "opening **bold\nends** tail\n\n" + source;
+        WithVisibleNote(crossing, MarkdownRenderModes.Full, (box, verify) =>
+        {
+            box.CaretOffset = crossing.IndexOf(" tail", StringComparison.Ordinal);
+            Pump();
+            box.TextArea.PerformTextInput("，");
+            verify("leaving a multiline span with an unchanged opening delimiter");
+            Require(box.TryHandleSemanticBackspace(), "multiline boundary Backspace");
+            Equal(crossing, box.Text, "multiline boundary round trip");
+            verify("returning to a multiline span");
+        });
+    }
+
     private static void CheckRepeatedFences()
     {
         // Deleting a repeated prefix can move the canonical diff to EOF. Element styles

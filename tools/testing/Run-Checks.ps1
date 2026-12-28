@@ -108,6 +108,18 @@ if ($Group -eq 'regression' -and ($results | Where-Object { $_.Passed -and $_.Ch
         dotnet run --no-build --project (Join-Path $path $project) -c Release -- $arg
         if ($LASTEXITCODE) { throw "benchmark $path" }
     }
+    $env:DOTNET_TieredCompilation = '0'
+    # Each of the fixtures trigger disjoint fast paths. In a disposable copy only, let each
+    # fall through to the same full-snapshot path while keeping both prefilters.
+    $control = New-MeasurementTree 'control' 'HEAD'
+    $hover = Join-Path $control 'src/MarkdownTextBox.LinkHover.cs'
+    $listSource = Join-Path $control 'src/MarkdownTextBox.SemanticEditing.cs'
+    (Get-Content $hover -Raw).Replace('snapshot = IsolatedOpeningUrl(line);', 'snapshot = null;') | Set-Content $hover -NoNewline
+    (Get-Content $listSource -Raw).Replace('PlainDashItem(text) && IsIsolatedDashTail(Document.Text)', 'PlainDashItem(text) && false') | Set-Content $listSource -NoNewline
+    Build-Measurement $control
+    foreach ($path in @($control,$repository,$repository,$control)) {
+        Invoke-Measurement $path '--benchmark-demand'
+    }
     $base = New-MeasurementTree 'main' 'c9d3469875854192388d66c2d4f9cda73640ea5a'
     $file = "$project/MarkdownBenchmark.cs"
     (Get-Content $file -Raw).Replace('box.Document, mode != MarkdownRenderModes.Off', 'box.Document') |
@@ -116,20 +128,10 @@ if ($Group -eq 'regression' -and ($results | Where-Object { $_.Passed -and $_.Ch
     (Get-Content $program -Raw).Replace('var failures = 0;', 'if (args is ["--benchmark-notes"]) { RunMarkdownBenchmark(false); return 0; } var failures = 0;') |
         Set-Content $program -NoNewline
     Build-Measurement $base
-    $env:DOTNET_TieredCompilation = '0'
-    foreach ($path in @($base, $repository, $repository, $base)) {
+    $tierOne = New-MeasurementTree 'tier1' '21831f1b297ca884d0547df6896fcd19e1f66c6d'
+    Build-Measurement $tierOne
+    foreach ($path in @($base, $tierOne, $repository, $repository, $tierOne, $base)) {
         Invoke-Measurement $path '--benchmark-notes'
-    }
-    # The fixtures trigger disjoint fast paths. In a disposable copy only, let each
-    # fall through to the same full-snapshot path while keeping both prefilters.
-    $control = New-MeasurementTree 'control' 'HEAD'
-    $hover = Join-Path $control 'src/MarkdownTextBox.LinkHover.cs'
-    $list = Join-Path $control 'src/MarkdownTextBox.SemanticEditing.cs'
-    (Get-Content $hover -Raw).Replace('snapshot = IsolatedOpeningUrl(line);', 'snapshot = null;') | Set-Content $hover -NoNewline
-    (Get-Content $list -Raw).Replace('PlainDashItem(text) && IsIsolatedDashTail(Document.Text)', 'PlainDashItem(text) && false') | Set-Content $list -NoNewline
-    Build-Measurement $control
-    foreach ($path in @($control,$repository,$repository,$control)) {
-        Invoke-Measurement $path '--benchmark-demand'
     }
     $prior = New-MeasurementTree 'previous' 'e80c708c027a8000ea620e1d77b9b45367f33a56'
     Copy-Item "$project/MarkdownDemandBenchmark.cs" (Join-Path $prior $project)
