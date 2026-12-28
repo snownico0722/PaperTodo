@@ -15,9 +15,14 @@ internal static partial class Program
             return clipboardResult;
 
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        if (args is ["--benchmark"])
+        if (args is ["--benchmark-demand"])
         {
-            RunMarkdownBenchmark();
+            RunOffDemandBenchmark();
+            return 0;
+        }
+        if (args is ["--benchmark"] or ["--benchmark-notes"])
+        {
+            RunMarkdownBenchmark(args[0] == "--benchmark");
             return 0;
         }
         var failures = 0;

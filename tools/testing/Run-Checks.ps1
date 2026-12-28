@@ -86,3 +86,58 @@ $results | Format-Table -AutoSize | Out-Host
 $failed = @($results | Where-Object { -not $_.Passed }).Count
 if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
 Write-Host "All $($results.Count) selected check groups passed."
+
+# Temporary same-runner comparison for PR 499. Do not change normal CI steps.
+if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-lifecycle') {
+    $project = 'tests/PaperTodo.MarkdownEditingChecks'
+    function New-MeasurementTree([string]$label, [string]$ref) {
+        $path = Join-Path $env:RUNNER_TEMP "md-$label"
+        git worktree add --quiet --detach $path $ref | Out-Host
+        if ($LASTEXITCODE) { throw "checkout $ref" }
+        $vendor = Join-Path $path 'vendor/wpf-notifyicon'
+        git clone --local --quiet --no-checkout (Resolve-Path 'vendor/wpf-notifyicon').Path $vendor | Out-Host
+        if ($LASTEXITCODE) { throw 'tray clone' }
+        git -C $vendor checkout --quiet --detach (git -C vendor/wpf-notifyicon rev-parse HEAD) | Out-Host
+        if ($LASTEXITCODE) { throw 'tray checkout' }
+        return $path
+    }
+    function Build-Measurement([string]$path) {
+        dotnet build (Join-Path $path $project) -c Release -v:q | Out-Host
+        if ($LASTEXITCODE) { throw "build $path" }
+    }
+    function Invoke-Measurement([string]$path, [string]$arg) {
+        Write-Host "MDROOT $path $arg"
+        dotnet run --no-build --project (Join-Path $path $project) -c Release -- $arg
+        if ($LASTEXITCODE) { throw "benchmark $path" }
+    }
+    $base = New-MeasurementTree 'main' 'c9d3469875854192388d66c2d4f9cda73640ea5a'
+    $file = "$project/MarkdownBenchmark.cs"
+    (Get-Content $file -Raw).Replace('box.Document, mode != MarkdownRenderModes.Off', 'box.Document') |
+        Set-Content (Join-Path $base $file) -NoNewline
+    $program = Join-Path $base "$project/Program.cs"
+    (Get-Content $program -Raw).Replace('var failures = 0;', 'if (args is ["--benchmark-notes"]) { RunMarkdownBenchmark(false); return 0; } var failures = 0;') |
+        Set-Content $program -NoNewline
+    Build-Measurement $base
+    $env:DOTNET_TieredCompilation = '0'
+    foreach ($path in @($base, $repository, $repository, $base)) {
+        Invoke-Measurement $path '--benchmark-notes'
+    }
+    # The fixtures trigger disjoint fast paths. In a disposable copy only, let each
+    # fall through to the same full-snapshot path while keeping both prefilters.
+    $control = New-MeasurementTree 'control' 'HEAD'
+    $hover = Join-Path $control 'src/MarkdownTextBox.LinkHover.cs'
+    $list = Join-Path $control 'src/MarkdownTextBox.SemanticEditing.cs'
+    (Get-Content $hover -Raw).Replace('snapshot = IsolatedOpeningUrl(line);', 'snapshot = null;') | Set-Content $hover -NoNewline
+    (Get-Content $list -Raw).Replace('PlainDashItem(text) && IsIsolatedDashTail(Document.Text)', 'PlainDashItem(text) && false') | Set-Content $list -NoNewline
+    Build-Measurement $control
+    foreach ($path in @($control,$repository,$repository,$control)) {
+        Invoke-Measurement $path '--benchmark-demand'
+    }
+    $prior = New-MeasurementTree 'previous' 'e80c708c027a8000ea620e1d77b9b45367f33a56'
+    Copy-Item "$project/MarkdownDemandBenchmark.cs" (Join-Path $prior $project)
+    $program = Join-Path $prior "$project/Program.cs"
+    (Get-Content $program -Raw).Replace('var failures = 0;', 'if (args is ["--benchmark-demand"]) { RunOffDemandBenchmark(); return 0; } var failures = 0;') |
+        Set-Content $program -NoNewline
+    Build-Measurement $prior
+    Invoke-Measurement $prior '--benchmark-demand'
+}
