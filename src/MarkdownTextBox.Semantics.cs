@@ -20,7 +20,7 @@ public sealed partial class MarkdownTextBox
             DisableSemanticImagePresentation();
         }
 
-        _lastLineWithoutHttpScheme = null;
+        _httpSchemeLine = null;
         _offOpeningUrl = null;
         _semanticDocument = semanticDocument;
         if (_semanticDocument != null)
@@ -105,7 +105,7 @@ public sealed partial class MarkdownTextBox
 
     private void OnSemanticDocumentChanged(object? sender, DocumentChangeEventArgs e)
     {
-        _lastLineWithoutHttpScheme = null;
+        _httpSchemeLine = null;
         _offOpeningUrl = null;
         if (_hadInternalImageReferences || e.InsertedText.TextLength <= 0)
         {

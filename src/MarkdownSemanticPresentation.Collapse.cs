@@ -256,6 +256,7 @@ internal sealed partial class MarkdownSemanticPresentation
             }
 
             var line = context.VisualLine.FirstDocumentLine;
+            if (!snapshot.GetLine(line.LineNumber - 1).IsQuoted) return;
             var container = _owner._markerSlotGenerator?.PrefixFor(context.VisualLine) ??
                 MarkdownContainerPrefix.Parse(context.Document.GetText(line), snapshot, line.Offset, line.EndOffset);
 

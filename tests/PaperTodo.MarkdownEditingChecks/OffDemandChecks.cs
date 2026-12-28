@@ -80,6 +80,18 @@ internal static partial class Program
             var sameLine = Hit(24);
             Require(sameLine.EndsWith("/test"), $"actual link on the same line: {sameLine}, full={editor.HasSnapshot}");
 
+            // Repeated misses on a wrapped line with a distant scheme must not mask
+            // edits to that same DocumentLine (including undo/redo).
+            box.Text = "ordinary word " + new string('h', 4500) + " " + url + "\n\n" + body;
+            for (var i = 0; i < 3; i++)
+                Require(Hit(3) == "" && !editor.HasSnapshot, "long row, another word");
+            box.Document.Remove(4515, url.Length);
+            Require(Hit(3) == "" && !editor.HasSnapshot, "last scheme removed");
+            box.Document.Insert(0, url + " ");
+            Require(Hit(10).EndsWith("/test"), "scheme inserted on cached row");
+            Require(box.Undo() && Hit(3) == "", "undo invalidates positive hint");
+            Require(box.Redo() && Hit(10).EndsWith("/test"), "redo invalidates negative hint");
+
             var prefix = "`link " + url + "\n" + string.Concat(Enumerable.Repeat("same paragraph\n", 400));
             box.Text = prefix + "x\n\n" + body;
             Require(Hit(15).EndsWith("/test"), "unpaired backtick");

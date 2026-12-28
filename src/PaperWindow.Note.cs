@@ -1157,7 +1157,7 @@ public sealed partial class PaperWindow
 
     private static bool IsScriptCapsuleDocument(MarkdownTextBox box) =>
         box.Document.TextLength > 0 &&
-        ScriptExecutionService.IsMarker(box.Document.GetText(box.Document.GetLineByNumber(1)));
+        ScriptExecutionService.IsMarker(box.GetMarkerLine(box.Document.GetLineByNumber(1), "!"));
 
     private void ShowScriptCapsuleFailure(string message)
     {

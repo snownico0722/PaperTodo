@@ -209,6 +209,9 @@ internal sealed partial class MarkdownSemanticPresentation
             }
 
             var line = context.VisualLine.FirstDocumentLine;
+            const MarkdownSemanticLineTraits containers = MarkdownSemanticLineTraits.Quote |
+                MarkdownSemanticLineTraits.UnorderedList | MarkdownSemanticLineTraits.OrderedList;
+            if ((snapshot.GetLine(line.LineNumber - 1).Traits & containers) == 0) return;
             var text = context.Document.GetText(line);
             var container = MarkdownContainerPrefix.Parse(
                 text,

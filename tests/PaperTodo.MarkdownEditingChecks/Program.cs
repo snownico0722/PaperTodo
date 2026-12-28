@@ -52,6 +52,20 @@ internal static partial class Program
             Require(Hit(10), "a mixed-case literal URL opens after editing the same line");
             Require(!Hit(url.Length + 13), "inline code remains inert");
         });
+        Check("Long first and last lines preserve script and image rules", () =>
+        {
+            var box = new MarkdownTextBox();
+            foreach (var row in new[] { "", new string('a', 12000), "  ", "  !PoWeRf  ", "\t!pwsh",
+                         "!unknown", "text !p", "\u3000![image](i:123)", "![image](i:123)", "![" })
+            {
+                box.Text = row;
+                var first = box.Document.GetLineByNumber(1);
+                Equal(ScriptExecutionService.IsMarker(row),
+                    ScriptExecutionService.IsMarker(box.GetMarkerLine(first, "!")), "first-line marker");
+                var anchor = MarkdownImageReferences.TryParseReferenceLine(row, out _);
+                Equal(anchor ? row + Environment.NewLine : row, box.Text, "structural delimiter");
+            }
+        });
         Check("Image presence hints retain the semantic image rules", () =>
         {
             foreach (var (text, expected) in new[]
@@ -289,6 +303,22 @@ internal static partial class Program
             Require(ForegroundAlphaAtOffset(editor.Box, quote) > 0, "list-contained quote marker reveals on its active line");
         });
 
+        Check("Rebasing a mixed note leaves the previous collapse table intact", () =>
+        {
+            const string prefix = "> - [x] **task**\n> lazy\n\n";
+            var source = prefix + string.Concat(Enumerable.Repeat("plain\n\n", 1300)) +
+                "[link](https://example.org) and *tail*";
+            var before = MarkdownSemanticSnapshot.Parse(source);
+            var original = MarkdownCollapseTable.Build(before, source, MarkdownCaretReveal.None);
+            var saved = original.Runs.ToArray();
+            var changed = source.Insert(3000, "**new**");
+            Require(MarkdownSemanticSnapshot.TryParseIncrementalLocal(source, before, changed,
+                out var next, out var window), "mixed incremental parse");
+            var rebased = original.Rebase(next, changed, window, MarkdownCaretReveal.None)!;
+            WalkCaret(changed, next, rebased, changed.Length - 35, changed.Length);
+            Require(saved.SequenceEqual(original.Runs), "new caret does not change old runs");
+            WalkCaret(source, before, original, 0, prefix.Length);
+        });
         Check("Link escapes have nonoverlapping collapse runs in both caret directions", () =>
         {
             foreach (var syntax in new[] {

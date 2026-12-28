@@ -1370,6 +1370,20 @@ public sealed partial class MarkdownTextBox : TextEditor
         return true;
     }
 
+    // Both checks run on every edit. Reject ordinary long lines before copying them.
+    // Keep leading whitespace for the actual script/image parsers.
+    internal string GetMarkerLine(DocumentLine line, string prefix)
+    {
+        int start = line.Offset, end = line.EndOffset;
+        if (start < end && char.IsWhiteSpace(Document.GetCharAt(start)) &&
+            Document.IndexOf(prefix[0], start, end - start) < 0) return string.Empty;
+        while (start < end && char.IsWhiteSpace(Document.GetCharAt(start))) start++;
+        if (end - start < prefix.Length) return string.Empty;
+        for (var i = 0; i < prefix.Length; i++)
+            if (Document.GetCharAt(start + i) != prefix[i]) return string.Empty;
+        return Document.GetText(line);
+    }
+
     private bool EnsureTrailingImageAnchorLine()
     {
         if (Document == null || Document.TextLength <= 0 || _isEnsuringImageAnchorLine)
@@ -1378,7 +1392,7 @@ public sealed partial class MarkdownTextBox : TextEditor
         }
 
         var lastLine = Document.GetLineByOffset(Document.TextLength);
-        if (!MarkdownImageReferences.TryParseReferenceLine(Document.GetText(lastLine), out _))
+        if (!MarkdownImageReferences.TryParseReferenceLine(GetMarkerLine(lastLine, "!["), out _))
         {
             return false;
         }

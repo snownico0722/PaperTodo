@@ -101,14 +101,23 @@ public sealed partial class MarkdownTextBox
     }
 
     private static readonly char[] HttpInitials = ['h', 'H'];
-    private DocumentLine? _lastLineWithoutHttpScheme;
+    private DocumentLine? _httpSchemeLine;
+    private bool _lineHasHttpScheme;
 
-    // A negative hint only, cleared on every edit. The string overload of AvalonEdit's
+    // Only a hint, cleared on every edit. The string overload of AvalonEdit's
     // IndexOf copies the entire line. Scan the rope instead and leave context to Markdig.
     private bool MayContainHttpLink(DocumentLine line)
     {
-        if (ReferenceEquals(line, _lastLineWithoutHttpScheme)) return false;
+        if (!ReferenceEquals(line, _httpSchemeLine))
+        {
+            _lineHasHttpScheme = ContainsHttpScheme(line);
+            _httpSchemeLine = line;
+        }
+        return _lineHasHttpScheme;
+    }
 
+    private bool ContainsHttpScheme(DocumentLine line)
+    {
         var end = line.EndOffset;
         for (var i = line.Offset; i < end; i++)
         {
@@ -117,7 +126,6 @@ public sealed partial class MarkdownTextBox
             if (HasHttpSchemeAt(Document, i, end)) return true;
         }
 
-        _lastLineWithoutHttpScheme = line;
         return false;
     }
 
