@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -125,17 +126,14 @@ public sealed partial class MarkdownTextBox
                 out plan);
     }
 
-    private static readonly char[] OffListContextMarks = "`~<>\\\t\0".ToCharArray();
+    private static readonly SearchValues<char> OffListContextMarks =
+        SearchValues.Create("`~<>\\\t\0");
 
-    // Check every item back to a real blank row or BOF. A blank row cannot rule
-    // out an earlier fence or HTML block, so also scan the prefix on the rope.
+    // Check every item back to a real blank row or BOF.
     private bool IsIsolatedDashTail(DocumentLine line)
     {
-        for (var row = line; row != null; row = row.PreviousLine)
+        for (var row = line; row is { Length: > 0 }; row = row.PreviousLine)
         {
-            if (row.Length == 0)
-                return Document.IndexOfAny(OffListContextMarks, 0, row.Offset) < 0;
-
             int start = row.Offset;
             if (row.Length is < 3 or > 512 || Document.GetCharAt(start) != '-' ||
                 Document.GetCharAt(start + 1) != ' ' || !char.IsLetterOrDigit(Document.GetCharAt(start + 2)))
@@ -148,6 +146,14 @@ public sealed partial class MarkdownTextBox
                 if (c != ' ' && !char.IsLetterOrDigit(c)) return false;
             }
         }
+
+        // Blank lines don't rule out an earlier fence or HTML block. Search one
+        // chunk at a time without materializing Document.Text or retaining a buffer.
+        using var reader = Document.CreateReader();
+        var buffer = new char[512];
+        int count;
+        while ((count = reader.Read(buffer, 0, buffer.Length)) > 0)
+            if (buffer.AsSpan(0, count).ContainsAny(OffListContextMarks)) return false;
         return true;
     }
 
