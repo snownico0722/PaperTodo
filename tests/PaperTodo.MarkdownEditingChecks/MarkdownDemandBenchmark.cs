@@ -69,8 +69,8 @@ internal static partial class Program
                 if (name == "list")
                 {
                     // Reading Text after Undo would prime the next sample's full-document cache.
-                    Require(box.Document.GetText(source.Length, box.Document.TextLength - source.Length) == "\n- ",
-                        "list marker");
+                    Require(box.Document.GetText(source.Length, box.Document.TextLength - source.Length) ==
+                        Environment.NewLine + "- ", "list marker");
                     Require(box.Undo() && box.Document.TextLength == source.Length, "list restore");
                 }
             }
