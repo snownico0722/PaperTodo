@@ -37,7 +37,9 @@ internal sealed partial class MarkdownSemanticPresentation
     }
 
     private bool CanUseLocalView => !_disposed && FullRevealEnabled && !_revealGestureFrozen &&
-        !_transientFindReveal.Active && !_localRedrawQueued && _fadeTimer?.IsEnabled != true &&
+        !_transientFindReveal.Active && !_localRedrawQueued &&
+        // Both snapshots must still prove that every affected delimiter is on this row.
+        (_fadeTimer?.IsEnabled != true || _lastRevealCaretLine == CaretReveal.CaretLineZeroBased) &&
         !_editor.IsReadOnly && _editor.SelectionLength == 0 && !_editor.TextArea.OverstrikeMode;
 
     private void BeginLineInput(string? inserted)
@@ -52,8 +54,10 @@ internal sealed partial class MarkdownSemanticPresentation
         int index = line.LineNumber - 1;
         if (CaretReveal != new MarkdownCaretReveal(caret, index) ||
             _collapseTable == null || _collapseTable.Caret != CaretReveal ||
-            caret - (inserted == null ? 1 : 0) <= line.Offset || caret > line.EndOffset ||
-            !char.IsLetterOrDigit(doc.GetCharAt(line.Offset))) return;
+            caret - (inserted == null ? 1 : 0) <= line.Offset || caret > line.EndOffset) return;
+        // Keep ASCII Markdown prefixes and indentation out, but allow prose such as “你好” or 《书名》.
+        char first = doc.GetCharAt(line.Offset);
+        if (!char.IsLetterOrDigit(first) && (char.IsAscii(first) || !char.IsPunctuation(first))) return;
         _lineInput = new LineInput(index, caret, doc.TextLength, inserted);
     }
 

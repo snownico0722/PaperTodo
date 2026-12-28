@@ -23,17 +23,25 @@ internal static partial class Program
                 Run(mode, 100000, 50, true, "multi", "中文输入");
                 Run(mode, 100000, 50, true, "punct", "，");
                 Run(mode, 100000, 50, true, "bold", "测");
+                if (mode == MarkdownRenderModes.Full)
+                {
+                    Run(mode, 100000, 50, true, "after-bold", "，", "see **bold**");
+                    Run(mode, 100000, 50, true, "close-fade", "*", "see *italic", animate: true);
+                    Run(mode, 100000, 50, true, "quote", "测", "“正文");
+                }
             }
         }
         finally { window.Close(); }
 
-        void Run(string mode, int size, int samples, bool report, string scenario = "pair", string input = "测")
+        void Run(string mode, int size, int samples, bool report, string scenario = "pair", string input = "测",
+            string? prefix = null, bool animate = false)
         {
             Require(samples > 0 && samples % 2 == 0, "benchmark needs insertion/deletion pairs");
             var text = string.Concat(Enumerable.Repeat(paragraph, size / paragraph.Length + 1))[..size];
+            if (prefix != null) text = prefix + "\n\n" + text[(prefix.Length + 2)..];
             var start = Stopwatch.GetTimestamp();
             var box = new MarkdownTextBox { Text = text, WordWrap = true };
-            box.SetMarkdownEditAnimationEnabled(false);
+            box.SetMarkdownEditAnimationEnabled(animate);
             box.SetMarkdownRenderMode(mode);
             using var semantics = new MarkdownSemanticDocument(box.Document, mode != MarkdownRenderModes.Off);
             box.SetSemanticDocument(semantics);
@@ -56,7 +64,7 @@ internal static partial class Program
             semantics.SnapshotChanged += _ => publications++;
             var times = new double[samples];
             long bytes = 0;
-            int position = scenario == "bold" ? text.IndexOf("粗体", StringComparison.Ordinal) + 1 : 7;
+            int position = prefix?.Length ?? (scenario == "bold" ? text.IndexOf("粗体", StringComparison.Ordinal) + 1 : 7);
             box.CaretOffset = position;
             Layout();
             var lines = 0;

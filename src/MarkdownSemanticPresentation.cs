@@ -373,10 +373,13 @@ internal sealed partial class MarkdownSemanticPresentation : IDisposable
         }
 
         SyncCaretReveal();
-        if (_pendingLineEdit is { } edit && CaretReveal != new MarkdownCaretReveal(edit.FinalCaret, edit.Line))
-            _redrawAllQueued = true;
+        // The pending text redraw already covers the expected same-line reveal transition.
+        // Keep the table and fade in sync without queuing a second caret redraw.
+        var covered = _pendingLineEdit is { } edit &&
+            CaretReveal == new MarkdownCaretReveal(edit.FinalCaret, edit.Line);
+        if (_pendingLineEdit != null && !covered) _redrawAllQueued = true;
         SyncRevealFade();
-        AlignCollapseTableToReveal(scheduleRedraw: true);
+        AlignCollapseTableToReveal(scheduleRedraw: !covered);
     }
 
     private void OnEditorGotFocus(object? sender, KeyboardFocusChangedEventArgs e)

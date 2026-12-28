@@ -35,7 +35,7 @@ internal static partial class Program
 
     private static void CheckFullInlineTyping()
     {
-        const string prefix = "ordinary text\n\nsee **bold** with [link](https://example.com)\n\n";
+        const string prefix = "ordinary text\n\nsee **bold** with [link](https://example.com)\n\n“你好”\n\n";
         var source = prefix + string.Concat(Enumerable.Repeat("paragraph\n\n", 900));
         WithVisibleNote(source, MarkdownRenderModes.Full, (box, verify) =>
         {
@@ -58,10 +58,37 @@ internal static partial class Program
             Insert(5, "**new**");
             Insert(prefix.IndexOf("bold", StringComparison.Ordinal) + 2, "词");
             Insert(prefix.IndexOf("link", StringComparison.Ordinal) + 2, "词");
+            Insert(prefix.IndexOf(" with", StringComparison.Ordinal), "，");
+            Insert(prefix.IndexOf(')') + 1, " ");
+            Insert(prefix.IndexOf('“') + 2, "们");
             box.Select(2, 4);
             box.TextArea.PerformTextInput("替换");
             Equal(source.Remove(2, 4).Insert(2, "替换"), box.Text, "replace selection");
             verify("replace selection");
+        });
+
+        const string opening = "see *italic";
+        var animated = opening + "\n\n" + source;
+        WithVisibleNote(animated, MarkdownRenderModes.Full, (box, verify) =>
+        {
+            box.SetMarkdownEditAnimationEnabled(true);
+            box.CaretOffset = opening.Length;
+            Pump();
+            box.TextArea.PerformTextInput("*");
+            Pump();
+            // The fade changes color, not geometry. Test the boundary without waiting for a frame.
+            double Width() => box.TextArea.TextView.GetOrConstructVisualLine(box.Document.GetLineByNumber(1))
+                .TextLines.Sum(t => t.WidthIncludingTrailingWhitespace);
+            var revealed = Width();
+            box.TextArea.PerformTextInput(" ");
+            Pump();
+            Require(Width() < revealed, "leaving emphasis collapses the markers");
+            Require(box.TryHandleSemanticBackspace(), "Backspace into emphasis");
+            Pump();
+            Near(revealed, Width(), "Backspace reveals both markers again");
+            Equal(animated.Insert(opening.Length, "*"), box.Text, "animated round trip");
+            box.CaretOffset = 0;
+            verify("leave animated emphasis");
         });
 
         var crossing = "opening **bold\nends** tail\n\n" + source;
