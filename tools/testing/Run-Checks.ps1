@@ -84,11 +84,9 @@ finally { Pop-Location }
 
 $results | Format-Table -AutoSize | Out-Host
 $failed = @($results | Where-Object { -not $_.Passed }).Count
-if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
-Write-Host "All $($results.Count) selected check groups passed."
 
 # Temporary same-runner comparison for PR 499. Do not change normal CI steps.
-if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-lifecycle') {
+if ($Group -eq 'regression' -and ($results | Where-Object { $_.Passed -and $_.Check -like 'PaperTodo.MarkdownEditingChecks *' }) -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-lifecycle') {
     $project = 'tests/PaperTodo.MarkdownEditingChecks'
     function New-MeasurementTree([string]$label, [string]$ref) {
         $path = Join-Path $env:RUNNER_TEMP "md-$label"
@@ -141,3 +139,6 @@ if ($Group -eq 'regression' -and $env:GITHUB_REF_NAME -eq 'perf/markdown-render-
     Build-Measurement $prior
     Invoke-Measurement $prior '--benchmark-demand'
 }
+
+if ($failed) { throw "$failed check group(s) failed. See the original errors above." }
+Write-Host "All $($results.Count) selected check groups passed."

@@ -85,7 +85,7 @@ internal static partial class Program
             box.Text = "ordinary word " + new string('h', 4500) + " " + url + "\n\n" + body;
             for (var i = 0; i < 3; i++)
                 Require(Hit(3) == "" && !editor.HasSnapshot, "long row, another word");
-            box.Document.Remove(4515, url.Length);
+            box.Document.Remove(box.Document.GetLineByNumber(1).EndOffset - url.Length, url.Length);
             Require(Hit(3) == "" && !editor.HasSnapshot, "last scheme removed");
             box.Document.Insert(0, url + " ");
             Require(Hit(10).EndsWith("/test"), "scheme inserted on cached row");

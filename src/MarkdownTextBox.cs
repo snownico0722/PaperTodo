@@ -1375,8 +1375,6 @@ public sealed partial class MarkdownTextBox : TextEditor
     internal string GetMarkerLine(DocumentLine line, string prefix)
     {
         int start = line.Offset, end = line.EndOffset;
-        if (start < end && char.IsWhiteSpace(Document.GetCharAt(start)) &&
-            Document.IndexOf(prefix[0], start, end - start) < 0) return string.Empty;
         while (start < end && char.IsWhiteSpace(Document.GetCharAt(start))) start++;
         if (end - start < prefix.Length) return string.Empty;
         for (var i = 0; i < prefix.Length; i++)
