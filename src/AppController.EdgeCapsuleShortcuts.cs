@@ -35,27 +35,32 @@ public sealed partial class AppController
             return;
         }
 
-        // The dedicated shortcut shows the card immediately. Only a dual-purpose
-        // launch key waits for release before opening the full paper.
+        // Sample once before building a cold preview. A queued hold that has
+        // already ended needs neither a preview nor a release notification.
         var press = new EdgeShortcutPress(window, gesture, pressedAt, command.IsPreview);
+        var down = GlobalHotkeyBroker.IsChordDown(gesture);
+        var held = press.Held;
+        if (!down && held)
+        {
+            CancelEdgeShortcut();
+            return;
+        }
+
         _edgePress = press;
-        _ = TrackEdgeShortcutAsync(press);
+        _ = TrackEdgeShortcutAsync(press, down, held);
         if (command.IsPreview) ShowShortcutPreview(window);
     }
 
-    private async Task TrackEdgeShortcutAsync(EdgeShortcutPress press)
+    private async Task TrackEdgeShortcutAsync(EdgeShortcutPress press, bool down, bool held)
     {
         var dispatcher = press.Window.Dispatcher;
         var waitForPreview = !press.PreviewOnly;
-        void Notify(bool down, bool held) =>
-            _ = dispatcher.InvokeAsync(() => UpdateEdgeShortcut(press, down, held), DispatcherPriority.Input);
+        void Notify(bool isDown, bool isHeld) =>
+            _ = dispatcher.InvokeAsync(() => UpdateEdgeShortcut(press, isDown, isHeld), DispatcherPriority.Input);
 
         using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(16));
-        // Sample before opening a cold preview. Layout must not turn a tap into a hold.
         while (ReferenceEquals(_edgePress, press))
         {
-            var down = GlobalHotkeyBroker.IsChordDown(press.Gesture);
-            var held = press.Held;
             if (!down || (waitForPreview && held))
             {
                 Notify(down, held);
@@ -63,6 +68,8 @@ public sealed partial class AppController
                 waitForPreview = false;
             }
             await timer.WaitForNextTickAsync().ConfigureAwait(false);
+            down = GlobalHotkeyBroker.IsChordDown(press.Gesture);
+            held = press.Held;
         }
     }
 

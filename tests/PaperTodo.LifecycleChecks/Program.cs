@@ -595,6 +595,11 @@ internal static class Program
                 {
                     Require(ShortcutGesture.TryParse(keys, out var gesture), "fixture shortcut");
                     dispatch.Invoke(controller, [id, gesture, Environment.TickCount64 - elapsed]);
+                    // Queue behind the hotkey but ahead of any release it posts at the same priority.
+                    if (elapsed > 0)
+                        await Dispatcher.CurrentDispatcher.InvokeAsync(() =>
+                            Require(windows.Values.All(w => !w.IsEdgeCapsulePreviewOpen && !controller.IsEdgeCapsulePreviewOwner(w)),
+                                "released hold opened a transient preview"), DispatcherPriority.Input);
                     await Dispatcher.CurrentDispatcher.InvokeAsync(static () => { }, DispatcherPriority.ApplicationIdle);
                 }
 
