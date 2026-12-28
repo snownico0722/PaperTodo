@@ -630,6 +630,16 @@ internal static class Program
                 await InvokeShortcut("preview.right.1", "Ctrl+Alt+1", elapsed: 205);
                 Require(windows.Values.All(w => !w.IsEdgeCapsulePreviewOpen),
                     "released dedicated hold left a preview open");
+
+                // Hiding a paper cancels interactions even when the same editor survives.
+                Keyboard.ClearFocus();
+                Require(editor.IsPreviewMode && !editor.IsKeyboardFocusWithin, "editor did not leave edit mode");
+                window.FocusNewNoteFromShortcut();
+                window.CancelCurrentPaperBodyInteractions();
+                await Dispatcher.CurrentDispatcher.InvokeAsync(static () => { }, DispatcherPriority.ApplicationIdle);
+                Require(editor.IsPreviewMode && !editor.IsKeyboardFocusWithin,
+                    "a cancelled shortcut stole focus back into the editor");
+
                 await InvokeShortcut("edge.right.1", "Ctrl+Alt+1");
                 Require(controller.State.Papers.Count(p => p.Id.StartsWith("fixture-") && !p.IsCollapsed) == 1,
                     "short tap did not launch exactly one capsule");
