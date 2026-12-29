@@ -832,7 +832,8 @@ public sealed partial class AppController : IDisposable
         return paper != null &&
             _windows.TryGetValue(paper.Id, out var window) &&
             paper.IsVisible &&
-            (window.HasExpandedPaperSurface || window.IsExpandedEditorHosted);
+            (window.HasExpandedPaperSurface ||
+             window.ExpandedEditorHostWindow is { WindowState: not WindowState.Minimized });
     }
 
     public bool ShouldRunLinkedScriptCapsule(string? noteId)
@@ -971,7 +972,6 @@ public sealed partial class AppController : IDisposable
             hostedWindow.ExpandedEditorHostWindow is { } editor)
         {
             editor.ActivateEditor();
-            RefreshTodoRowsForLinkedPaper(paper.Id);
             return;
         }
 

@@ -178,6 +178,7 @@ public sealed partial class PaperWindow
         {
             var visible = host.WindowState != WindowState.Minimized;
             NotifyCurrentPaperBodyVisibility(visible);
+            _controller.RefreshLinkedPaperButtons(_paper.Id);
             if (!visible) HideBuiltInFind(restoreFocus: false);
         }
         RefreshExpandedEditorTopBarControls();

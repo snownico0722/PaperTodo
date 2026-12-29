@@ -134,6 +134,17 @@ internal static class TodoVisibilityChecks
         target.WindowState = WindowState.Normal;
         await Idle();
         RequireLinkActivity(linkedWindow, "note-link", active: true);
+        controller.OpenExpandedEditorFor(target);
+        var studio = target.ExpandedEditorHostWindow ?? throw new InvalidOperationException("Studio failed to open");
+        studio.WindowState = WindowState.Minimized;
+        await Idle();
+        RequireLinkActivity(linkedWindow, "note-link", active: false);
+        Click(LinkButton(linkedWindow, "note-link")!);
+        await Idle();
+        Require(studio.WindowState != WindowState.Minimized, "clicking a link failed to restore its Studio");
+        RequireLinkActivity(linkedWindow, "note-link", active: true);
+        studio.ReturnToPaper();
+        await Idle();
         controller.State.HideLinkedPapersFromCapsules = false;
         target.SetCollapsedState(true, animate: false, saveGeometry: false);
         RequireLinkActivity(linkedWindow, "note-link", active: false);
