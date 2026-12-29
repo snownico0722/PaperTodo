@@ -264,13 +264,7 @@ public sealed partial class AppController
     private UIElement CreateUiLanguageSelector()
     {
         return CreateSettingsSelect(
-            [
-                (UiLanguages.System, Strings.Get("UiLanguageSystem")),
-                (UiLanguages.ChineseSimplified, Strings.Get("UiLanguageZhHans")),
-                (UiLanguages.English, Strings.Get("UiLanguageEnglish")),
-                (UiLanguages.Japanese, Strings.Get("UiLanguageJapanese")),
-                (UiLanguages.Korean, Strings.Get("UiLanguageKorean"))
-            ],
+            UiLanguages.Options.Select(option => (option.Id, Strings.Get(option.LabelKey))).ToArray(),
             UiLanguages.Normalize(State.UiLanguage),
             SetUiLanguage);
     }
@@ -326,10 +320,10 @@ public sealed partial class AppController
     private UIElement CreateAnonymousUsageStatisticsSettingsRow() =>
         WrapWithHint(
             SettingsToggle(
-                TelemetryStrings.Get("HelpImprove"),
+                Strings.Get("HelpImprove"),
                 State.TelemetryEnabled,
                 ToggleAnonymousUsageStatistics),
-            BuildSettingsHintTooltip(TelemetryStrings.Get("Description")));
+            BuildSettingsHintTooltip(Strings.Get("Description")));
 
     private void ToggleAnonymousUsageStatistics() =>
         SetSettingFromUi("privacy.anonymous_usage", !State.TelemetryEnabled);

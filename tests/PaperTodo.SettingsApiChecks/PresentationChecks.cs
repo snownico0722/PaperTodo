@@ -15,7 +15,7 @@ internal static partial class Program
 
     private static void IsolatedPresentationBehavior()
     {
-        foreach (var mode in new[] { "normal", "edge" })
+        foreach (var mode in new[] { "normal", "edge", "language" })
         {
             var root = Path.Combine(Path.GetTempPath(), "PaperTodo.PresentationChecks", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(root);
@@ -34,28 +34,34 @@ internal static partial class Program
                     File.Copy(file, target);
                 }
                 File.WriteAllText(Path.Combine(root, PresentationMarker), "isolated");
-                var start = new ProcessStartInfo(Path.Combine(root, "PaperTodo.SettingsApiChecks.exe"))
-                {
-                    WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true,
-                    RedirectStandardOutput = true, RedirectStandardError = true
-                };
-                start.ArgumentList.Add("--presentation-fixture");
-                start.ArgumentList.Add(mode);
-                using var child = Process.Start(start)!;
-                var stdout = child.StandardOutput.ReadToEndAsync();
-                var stderr = child.StandardError.ReadToEndAsync();
-                if (!child.WaitForExit(90_000))
-                {
-                    child.Kill(entireProcessTree: true);
-                    child.WaitForExit();
-                    throw new TimeoutException("Presentation fixture timed out: " + mode);
-                }
-                Console.Write(stdout.GetAwaiter().GetResult());
-                Console.Error.Write(stderr.GetAwaiter().GetResult());
-                Check(child.ExitCode == 0, "Real presentation fixture failed: " + mode);
+                if (mode == "language") RunLanguageProcesses(root);
+                else RunFixtureProcess(root, mode);
             }
             finally { try { Directory.Delete(root, recursive: true); } catch (IOException) { } }
         }
+    }
+
+    private static void RunFixtureProcess(string root, string mode)
+    {
+        var start = new ProcessStartInfo(Path.Combine(root, "PaperTodo.SettingsApiChecks.exe"))
+        {
+            WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true,
+            RedirectStandardOutput = true, RedirectStandardError = true
+        };
+        start.ArgumentList.Add("--presentation-fixture");
+        start.ArgumentList.Add(mode);
+        using var child = Process.Start(start)!;
+        var stdout = child.StandardOutput.ReadToEndAsync();
+        var stderr = child.StandardError.ReadToEndAsync();
+        if (!child.WaitForExit(90_000))
+        {
+            child.Kill(entireProcessTree: true);
+            child.WaitForExit();
+            throw new TimeoutException("Presentation fixture timed out: " + mode);
+        }
+        Console.Write(stdout.GetAwaiter().GetResult());
+        Console.Error.Write(stderr.GetAwaiter().GetResult());
+        Check(child.ExitCode == 0, "Real presentation fixture failed: " + mode);
     }
 
     private static int RunPresentationFixture(string mode)
@@ -66,7 +72,12 @@ internal static partial class Program
         var result = 1;
         app.Dispatcher.InvokeAsync(async () =>
         {
-            try { await PresentationBehavior(mode == "edge"); result = 0; }
+            try
+            {
+                if (mode.StartsWith("language-", StringComparison.Ordinal)) LanguageBehavior(mode);
+                else await PresentationBehavior(mode == "edge");
+                result = 0;
+            }
             catch (Exception ex) { Console.Error.WriteLine(ex); result = 1; }
             finally { app.Shutdown(); }
         });
