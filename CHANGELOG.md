@@ -22,7 +22,7 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Settings & Appearance
 
-- **Shortcuts**. Open or preview the first ten edge capsules with 1–9 and 0. Choose the number row, numpad or both separately for each side and action. Optionally hold a launch shortcut to preview until release. You can type immediately in notes created by shortcut and reset individual shortcut rows.
+- **Shortcuts**. Open or preview the first ten edge capsules with 1–9 and 0. Choose the number row, numpad or both separately for each side and action. Optionally hold a launch shortcut to preview until release. You can type immediately in notes created by shortcut and reset individual shortcut rows. Plugin shortcuts resume automatically when a built-in shortcut change frees their keys.
 
 - **Editing long notes.** With Markdown rendering off, ordinary typing skips Markdown parsing and moving the pointer along a long line reuses the URL check. Basic mode reformats fewer lines during local edits. Full mode can also reformat fewer lines when typing text, adding punctuation after bold text or a link, closing italic markup, or pressing Backspace. Opening notes without an internal image prefix skips an extra image scan.
 
