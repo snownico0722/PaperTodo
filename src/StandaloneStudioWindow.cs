@@ -347,19 +347,27 @@ internal sealed class StandaloneStudioWindow : Window
     {
         _document.Text = _editor.Text;
         var path = _document.FilePath;
+        if (path != null && !_document.IsDirty) return true;
         if (path == null)
         {
+            // The document checks the actual destination immediately before publication.
             var picker = new SaveFileDialog { Filter = Strings.Get("StudioFileFilter"), DefaultExt = ".md", AddExtension = true,
-                FileName = Strings.Get("StudioUntitled") + ".md", OverwritePrompt = true };
+                FileName = Strings.Get("StudioUntitled") + ".md", OverwritePrompt = false };
             if (picker.ShowDialog(this) != true) return false;
             path = picker.FileName;
         }
+
+        bool ConfirmDiskChange(bool missing) => PaperNoticeDialog.ShowOptions(this, Strings.Get("StudioSave"),
+            Strings.Format(missing ? "StudioFileMissing" : "StudioFileChanged", path),
+            [Strings.Get(missing ? "StudioRecreate" : "StudioOverwrite"), Strings.Get("CommonCancel")],
+            primaryIndex: 1) == 0;
+
         try
         {
             using var prepared = _document.IsMarkdown ? _images.PrepareSave(_editor.Text, path) : null;
             var savedText = prepared?.Text ?? _editor.Text;
             var wasMarkdown = _document.IsMarkdown;
-            _document.Save(path, savedText);
+            if (!_document.Save(path, savedText, ConfirmDiskChange)) return false;
             if (prepared != null) prepared.Committed = true;
             _loading = true;
             try

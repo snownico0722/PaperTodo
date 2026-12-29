@@ -48,6 +48,13 @@ internal static class ExpandedEditorChecks
         window.Initialize(launch.FilePath);
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Check(window.Editor.Text == original && !window.Document.IsDirty, "Opening changed file text");
+        var save = typeof(StandaloneStudioWindow).GetMethod("SaveDocument", Private)!;
+        const string external = "- FIRST\n- SECOND";
+        var timestamp = File.GetLastWriteTimeUtc(note);
+        File.WriteAllText(note, external, new UTF8Encoding(false));
+        File.SetLastWriteTimeUtc(note, timestamp);
+        Check((bool)save.Invoke(window, null)! && File.ReadAllText(note) == external,
+            "Saving an unmodified editor overwrote another program's changes");
         var semanticField = typeof(StandaloneStudioWindow).GetField("_semantics", Private)!;
         var semantics = (MarkdownSemanticDocument)semanticField.GetValue(window)!;
         Check(window.Editor.MarkdownRenderMode == MarkdownRenderModes.Off && !semantics.HasCurrentSnapshot,
@@ -143,8 +150,14 @@ internal static class ExpandedEditorChecks
         var scene = recovery.Load()!;
         Check(scene.Text == window.Editor.Text && Directory.GetFiles(recovery.AssetsDirectory).Length > 0,
             "Recovery did not retain both text and temporary images");
-        var save = typeof(StandaloneStudioWindow).GetMethod("SaveDocument", Private)!;
-        Check((bool)save.Invoke(window, null)!, "Document save failed");
+        ChooseNext(Strings.Get("CommonCancel"));
+        Check(!(bool)save.Invoke(window, null)! && window.Document.IsDirty && window.Editor.Text == scene.Text &&
+              File.ReadAllText(note) == external && Directory.GetFiles(recovery.AssetsDirectory).Length > 0 &&
+              (!Directory.Exists(Path.Combine(root, "Note.assets")) || Directory.GetFiles(Path.Combine(root, "Note.assets")).Length == 0),
+            "Canceling an external edit conflict changed the file, draft or published images");
+        ChooseNext(Strings.Get("StudioOverwrite"));
+        Check((bool)save.Invoke(window, null)! && File.ReadAllText(note) == window.Editor.Text && !window.Document.IsDirty,
+            "Confirmed overwrite did not publish the edited document");
         Check(!window.Editor.Text.Contains(recovery.RootDirectory, StringComparison.OrdinalIgnoreCase) &&
               window.Editor.Text.Contains(".assets/", StringComparison.Ordinal) &&
               Directory.GetFiles(Path.Combine(root, "Note.assets")).Length > 0,

@@ -3470,6 +3470,22 @@
     <value>是否替换当前文档？已保存的原文件不会被删除。</value>
     <comment>reviewed=true</comment>
   </data>
+  <data name="StudioFileChanged" xml:space="preserve">
+    <value>磁盘上的“{0}”已有其他内容。要用当前文档覆盖它吗？</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="StudioFileMissing" xml:space="preserve">
+    <value>“{0}”已被移动或删除。要在原位置重新创建文件吗？</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="StudioOverwrite" xml:space="preserve">
+    <value>覆盖</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="StudioRecreate" xml:space="preserve">
+    <value>重新创建</value>
+    <comment>reviewed=true</comment>
+  </data>
   <data name="StudioUnsavedTitle" xml:space="preserve">
     <value>保存更改</value>
     <comment>reviewed=true</comment>

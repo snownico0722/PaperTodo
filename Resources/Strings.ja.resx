@@ -3376,6 +3376,22 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>現在の文書を置き換えますか？保存済みのファイルは削除されません。</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="StudioFileChanged" xml:space="preserve">
+    <value>ディスク上の「{0}」には別の内容が保存されています。現在の文書で上書きしますか？</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileMissing" xml:space="preserve">
+    <value>「{0}」は移動または削除されました。元の場所にファイルを作成し直しますか？</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioOverwrite" xml:space="preserve">
+    <value>上書き</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecreate" xml:space="preserve">
+    <value>再作成</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="StudioUnsavedTitle" xml:space="preserve">
     <value>変更を保存</value>
     <comment>reviewed=false</comment>

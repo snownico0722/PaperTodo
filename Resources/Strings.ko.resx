@@ -3376,6 +3376,22 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>현재 문서를 바꿀까요? 저장된 원본 파일은 삭제되지 않습니다.</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="StudioFileChanged" xml:space="preserve">
+    <value>디스크의 “{0}”에 다른 내용이 저장되어 있습니다. 현재 문서로 덮어쓸까요?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileMissing" xml:space="preserve">
+    <value>“{0}” 파일이 이동되었거나 삭제되었습니다. 원래 위치에 다시 만들까요?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioOverwrite" xml:space="preserve">
+    <value>덮어쓰기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecreate" xml:space="preserve">
+    <value>다시 만들기</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="StudioUnsavedTitle" xml:space="preserve">
     <value>변경 내용 저장</value>
     <comment>reviewed=false</comment>

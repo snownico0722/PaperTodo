@@ -28,6 +28,7 @@ internal sealed class StandaloneStudioRecovery
             FilePath = document.FilePath,
             Text = document.Text,
             SavedText = document.SavedText,
+            SavedFileHash = document.SavedFileHash,
             EncodingCodePage = document.EncodingCodePage,
             HasBom = document.HasBom,
             NewLine = document.NewLine
@@ -45,7 +46,7 @@ internal sealed class StandaloneStudioRecovery
             snapshot.SavedText == null || snapshot.NewLine == null)
             throw new InvalidDataException("Invalid studio recovery document.");
         return StandaloneStudioDocument.Restore(snapshot.FilePath, snapshot.Text, snapshot.SavedText,
-            snapshot.EncodingCodePage, snapshot.HasBom, snapshot.NewLine);
+            snapshot.EncodingCodePage, snapshot.HasBom, snapshot.NewLine, snapshot.SavedFileHash);
     }
 
     internal void Discard()
@@ -73,6 +74,7 @@ internal sealed class StandaloneStudioRecovery
         public string? FilePath { get; set; }
         public string? Text { get; set; }
         public string? SavedText { get; set; }
+        public string? SavedFileHash { get; set; }
         public int EncodingCodePage { get; set; }
         public bool HasBom { get; set; }
         public string? NewLine { get; set; }

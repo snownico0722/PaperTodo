@@ -1,4 +1,5 @@
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -26,6 +27,7 @@ internal sealed class StandaloneStudioDocument
     internal string? FilePath { get; private set; }
     internal string Text { get; set; }
     internal string SavedText { get; private set; }
+    internal string? SavedFileHash { get; private set; }
     internal int EncodingCodePage { get; }
     internal bool HasBom { get; }
     internal string NewLine { get; }
@@ -48,10 +50,13 @@ internal sealed class StandaloneStudioDocument
         var bytes = File.ReadAllBytes(fullPath);
         var (encoding, preambleLength) = DetectEncoding(bytes, fullPath);
         var text = encoding.GetString(bytes, preambleLength, bytes.Length - preambleLength);
-        return new(fullPath, text, text, encoding.CodePage, preambleLength != 0, FindNewLine(text));
+        return new StandaloneStudioDocument(fullPath, text, text, encoding.CodePage, preambleLength != 0, FindNewLine(text))
+        {
+            SavedFileHash = Convert.ToHexString(SHA256.HashData(bytes))
+        };
     }
 
-    internal void Save(string path, string? text = null)
+    internal bool Save(string path, string? text = null, Func<bool, bool>? confirmReplace = null)
     {
         var fullPath = Path.GetFullPath(path);
         if (!IsSupportedPath(fullPath))
@@ -64,27 +69,61 @@ internal sealed class StandaloneStudioDocument
         var bytes = new byte[preamble.Length + body.Length];
         preamble.CopyTo(bytes, 0);
         body.CopyTo(bytes, preamble.Length);
-        AtomicWriteBytes(fullPath, bytes);
+        var nextHash = Convert.ToHexString(SHA256.HashData(bytes));
+        if (!NotePortableExport.SaveAtomic(fullPath, stream => stream.Write(bytes),
+                canPublish: () => CanReplace(fullPath, confirmReplace)))
+            return false;
 
         // Path, clean baseline and rewritten image references change together only
         // after the original file has been replaced successfully.
         FilePath = fullPath;
         Text = candidate;
         SavedText = candidate;
+        SavedFileHash = nextHash;
+        return true;
+    }
+
+    private bool CanReplace(string path, Func<bool, bool>? confirmReplace)
+    {
+        // Check after temporary files have been written. Equal size and timestamp
+        // do not imply equal content. Older recovery snapshots have no baseline hash.
+        var current = ReadFileHash(path);
+        var samePath = string.Equals(FilePath, path, StringComparison.OrdinalIgnoreCase);
+        if (samePath ? SavedFileHash != null && current == SavedFileHash : current == null)
+            return true;
+
+        // A modal choice only authorizes the version observed before that choice.
+        while (confirmReplace?.Invoke(current == null) == true)
+        {
+            var latest = ReadFileHash(path);
+            if (latest == current) return true;
+            current = latest;
+        }
+        return false;
+    }
+
+    private static string? ReadFileHash(string path)
+    {
+        try
+        {
+            using var file = File.OpenRead(path);
+            return Convert.ToHexString(SHA256.HashData(file));
+        }
+        catch (FileNotFoundException) { return null; }
     }
 
     internal static void AtomicWriteBytes(string path, byte[] bytes) =>
         NotePortableExport.SaveAtomic(path, bytes);
 
     internal static StandaloneStudioDocument Restore(string? path, string text, string savedText,
-        int encodingCodePage, bool hasBom, string newLine)
+        int encodingCodePage, bool hasBom, string newLine, string? savedFileHash)
     {
         if (path != null && !IsSupportedPath(path))
             throw new InvalidDataException("Unsupported recovered document type.");
         if (newLine is not ("\r\n" or "\n" or "\r"))
             throw new InvalidDataException("Invalid recovered line ending.");
         _ = GetEncoding(encodingCodePage, hasBom);
-        return new(path, text, savedText, encodingCodePage, hasBom, newLine);
+        return new(path, text, savedText, encodingCodePage, hasBom, newLine) { SavedFileHash = savedFileHash };
     }
 
     private static Encoding GetEncoding(int codePage, bool bom)

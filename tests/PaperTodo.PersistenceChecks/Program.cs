@@ -135,6 +135,37 @@ static void StudioRecoveryKeepsDocumentAndPendingImages()
     using (var locked = new FileStream(image, FileMode.Open, FileAccess.Read, FileShare.None))
         recovery.Discard();
     Assert(!recovery.HasSnapshot, "image cleanup failure kept a discarded recovery scene active");
+
+    var path = Path.Combine(scope.Path, "recovered.md");
+    File.WriteAllText(path, "base");
+    var draft = StandaloneStudioDocument.Load(path);
+    draft.Text = "my edit";
+    recovery.Save(draft);
+    File.WriteAllText(path, "disk");
+    var reopened = recovery.Load()!;
+    var prompts = 0;
+    Assert(!reopened.Save(path, confirmReplace: missing =>
+    {
+        Assert(!missing, "An external edit was treated as deletion");
+        if (++prompts != 1) return false;
+        File.WriteAllText(path, "newer");
+        return true;
+    }) && prompts == 2 && File.ReadAllText(path) == "newer" && reopened.IsDirty &&
+        reopened.SavedText == "base" && reopened.Text == "my edit",
+        "Confirmation covered a later external edit or lost the recovered draft");
+    File.Delete(path);
+    Assert(!reopened.Save(path, confirmReplace: _ => false) && !File.Exists(path),
+        "Canceled save recreated a deleted file");
+    Assert(reopened.Save(path, confirmReplace: missing => missing) && File.ReadAllText(path) == "my edit",
+        "Confirmed recovery did not recreate the file");
+    reopened.Text = "another edit";
+    recovery.Save(reopened);
+    Assert(recovery.Load()!.Save(path) && File.ReadAllText(path) == "another edit",
+        "Recovery failed to preserve the updated baseline");
+    var fresh = StandaloneStudioDocument.New();
+    fresh.Text = "new draft";
+    Assert(!fresh.Save(path) && fresh.FilePath == null && fresh.IsDirty && File.ReadAllText(path) == "another edit",
+        "First save overwrote an existing file without confirmation");
 }
 
 static void NewWorkspaceAndLegacyMarkdownDefaults()

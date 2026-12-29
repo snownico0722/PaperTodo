@@ -3376,6 +3376,22 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <value>Replace the current document? The saved file will remain on disk.</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="StudioFileChanged" xml:space="preserve">
+    <value>The file “{0}” on disk differs from your document. Overwrite it with your version?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileMissing" xml:space="preserve">
+    <value>“{0}” has been moved or deleted. Recreate it at its original location?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioOverwrite" xml:space="preserve">
+    <value>Overwrite</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecreate" xml:space="preserve">
+    <value>Recreate</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="StudioUnsavedTitle" xml:space="preserve">
     <value>Save changes</value>
     <comment>reviewed=false</comment>

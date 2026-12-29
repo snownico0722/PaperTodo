@@ -201,6 +201,8 @@ Run `PaperTodo.exe --studio --standalone` to open a separate file editor, or add
 
 Open or drag in `.md`, `.txt`, `.html`, or `.htm` files. Markdown uses the existing editing and rendering tools; TXT is plain text, and HTML is edited and saved as source. <kbd>Ctrl</kbd> + <kbd>S</kbd> saves to the original path; a new document asks for a location on its first save. Replacing or closing a modified document offers Save, Discard, and Cancel. Saves retain recognizable encoding and line endings; a failed save preserves the original file and your edits.
 
+Ctrl+S skips writing an existing file when you have no local edits. If another app changed the file, Studio asks before overwriting it. If the file was moved or deleted, Studio asks before recreating it at the original path. Cancel is the default and keeps your edits open.
+
 Local Markdown images resolve relative to the document's directory. An image on its own line can be previewed, including paths with parentheses, angle-bracket-wrapped paths, and image titles. Paste clipboard images, copied local image files, or a single image copied from a normal PaperTodo paper. Dragging an image over the document body shows its insertion position; releasing inserts it there. Dropping a document file still opens it. New images are kept temporarily, then saved in an asset folder beside the document. Keep that folder and existing images at their relative paths when sharing the document.
 
 Standalone Studio does not load the paper list, default image library, plugins, or other workspace features. Applicable settings start from the main workspace's saved preferences and last for this run only. Recovery after an unexpected exit includes unsaved text and temporary images.
