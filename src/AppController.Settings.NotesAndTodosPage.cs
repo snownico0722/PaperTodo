@@ -49,7 +49,7 @@ public sealed partial class AppController
         {
             content.Children.Add(BuildSettingsLiveRegion("note.images", () => AdvancedSettingsBlock(
                 SettingsSectionLabel(
-                    SettingsSidebarLocalized("图片", "Images", "画像", "이미지")),
+                    Strings.Get("SettingsImages")),
                 WrapWithHint(
                     WrappingSettingsToggle(
                         Strings.Get("SettingsAutoCompressLargeImages"),
@@ -88,7 +88,7 @@ public sealed partial class AppController
     {
         var content = new StackPanel();
         content.Children.Add(SettingsSectionLabel(
-            SettingsSidebarLocalized("Markdown", "Markdown", "Markdown", "Markdown")));
+            Strings.Get("SettingsMarkdown")));
         content.Children.Add(WrapWithHint(
             SettingsFieldLabel(Strings.Get("TrayMarkdownRenderMode")),
             "TipMarkdownRender"));
@@ -221,7 +221,7 @@ public sealed partial class AppController
             "TipAutoMoveCompletedTodosToBottom"));
 
         content.Children.Add(SettingsSectionLabel(
-            SettingsSidebarLocalized("纸片关联", "Paper links", "紙片リンク", "종이 연결")));
+            Strings.Get("SettingsPaperLinks")));
         content.Children.Add(WrapWithHint(
             WrappingSettingsToggle(
                 Strings.Get("SettingsEnableTodoPaperLinks"),

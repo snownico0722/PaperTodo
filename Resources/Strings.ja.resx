@@ -17,21 +17,27 @@
 既存データの上書きを防ぐため、起動を停止しました。
 
 エラー情報：{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ResourceTextVersion" xml:space="preserve">
     <value>3.1</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureTitle" xml:space="preserve">
     <value>PaperTodo - 起動失敗</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppUnhandledExceptionMessage" xml:space="preserve">
     <value>未処理のエラーが発生しました。クラッシュログを PaperTodo.crash.log に書き込みました。&#x0A;&#x0A;アプリを再起動してください。直近の変更は自動保存と data.backup.json に依存します。&#x0A;&#x0A;エラー: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppUnhandledExceptionTitle" xml:space="preserve">
     <value>PaperTodo - 異常終了</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureTitle" xml:space="preserve">
     <value>PaperTodo - .NET 実行環境コンポーネントの読み込み失敗</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureMessage" xml:space="preserve">
     <value>.NET 実行環境コンポーネントを読み込めなかったため、アプリを完全に終了します。クラッシュログを PaperTodo.crash.log に書き込みました。
@@ -39,1702 +45,2240 @@
 PaperTodo を手動でもう一度開いてください。問題が繰り返される場合は、PC を再起動するか、.NET Desktop Runtime を修復 / 再インストールしてください。
 
 エラー: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppendAreaToolTip" xml:space="preserve">
     <value>クリックして内容を追加、ドラッグして削除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleNote" xml:space="preserve">
     <value>メモ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleTodo" xml:space="preserve">
     <value>ToDo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleTodoCount" xml:space="preserve">
     <value>{0}件</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CommonCancel" xml:space="preserve">
     <value>キャンセル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CommonOk" xml:space="preserve">
     <value>OK</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperBody" xml:space="preserve">
     <value>削除すると完全に取り除かれ、トレイからは復元できません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperQuestion" xml:space="preserve">
     <value>この紙片を削除しますか？</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperTitle" xml:space="preserve">
     <value>紙片を削除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DragSortToolTip" xml:space="preserve">
     <value>ドラッグして並べ替え</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EmptyNotePaper" xml:space="preserve">
     <value>空のメモ紙</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EmptyTodoPaper" xml:space="preserve">
     <value>空のToDo紙</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownDefaultLinkLabel" xml:space="preserve">
     <value>リンク</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToTodo" xml:space="preserve">
     <value>ToDo項目の上へドラッグして紙片を関連付け</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToAssociation" xml:space="preserve">
     <value>ToDo項目または別のウィンドウへドラッグして紙片を関連付け</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AssociationDropTodo" xml:space="preserve">
     <value>離してこのToDoに関連付け</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipOpenLinkedPaper" xml:space="preserve">
     <value>関連紙片を開く: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipRunLinkedScriptCapsule" xml:space="preserve">
     <value>関連スクリプトを実行: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderBasic" xml:space="preserve">
     <value>基本</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderFull" xml:space="preserve">
     <value>完全レンダリング</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderOff" xml:space="preserve">
     <value>オフ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeAvoid" xml:space="preserve">
     <value>避ける</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeStayOnTop" xml:space="preserve">
     <value>最前面のまま</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownPreviewFailure" xml:space="preserve">
     <value>*プレビューに失敗しました。原文は保持されました。エラー: {0}*</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="OpenMarkdownFailureMessage" xml:space="preserve">
     <value>既定の {0} エディターを起動できませんでした:&#x0A;{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="OpenMarkdownFailureTitle" xml:space="preserve">
     <value>外部で開けません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleEmptyMessage" xml:space="preserve">
     <value>このスクリプトカプセルには実行できる内容がありません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleEditMenu" xml:space="preserve">
     <value>スクリプトカプセルを編集</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleExitFailureMessage" xml:space="preserve">
     <value>スクリプトが終了コード {0} で失敗しました。&#x0A;{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleFailureTitle" xml:space="preserve">
     <value>スクリプト実行に失敗</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleNoOutput" xml:space="preserve">
     <value>出力はありません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleStartFailureMessage" xml:space="preserve">
     <value>PowerShell を起動できません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsulePowerShell7NotFound" xml:space="preserve">
     <value>PowerShell 7（pwsh.exe）が見つかりません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuBold" xml:space="preserve">
     <value>太字</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCodeBlock" xml:space="preserve">
     <value>コードブロック</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCollapseToCapsule" xml:space="preserve">
     <value>カプセルに折りたたむ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDelete" xml:space="preserve">
     <value>削除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDeleteItem" xml:space="preserve">
     <value>この項目を削除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuFormat" xml:space="preserve">
     <value>書式</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuHeading" xml:space="preserve">
     <value>見出し</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuHide" xml:space="preserve">
     <value>隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuInsertLink" xml:space="preserve">
     <value>リンクを挿入</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuInsertImage" xml:space="preserve">
     <value>画像を挿入</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCopyImage" xml:space="preserve">
     <value>画像をコピー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDeleteImage" xml:space="preserve">
     <value>画像参照を削除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageMissing" xml:space="preserve">
     <value>画像を表示できません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageCorrupted" xml:space="preserve">
     <value>画像が破損しています</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageFileDialogFilter" xml:space="preserve">
     <value>画像ファイル|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff;*.webp|すべてのファイル|*.*</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFailureTitle" xml:space="preserve">
     <value>画像の挿入に失敗</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFailureMessage" xml:space="preserve">
     <value>画像を挿入できませんでした:&#x0A;{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteRejectedTitle" xml:space="preserve">
     <value>貼り付けできません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteRejectedMessage" xml:space="preserve">
     <value>貼り付け内容が 30,000 文字、1 行 6,000 文字、またはメモ全体の 100,000 文字の上限を超えるため、何も挿入されませんでした。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>画像データファイルを読み込めませんでした。既存画像の上書きを避けるため、画像データの書き込みを停止しています。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreFailureDetails" xml:space="preserve">
     <value>{0}&#xA;ワークスペース {1}&#xA;失敗した操作 {2}&#xA;ファイル {3}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreNativeErrorCode" xml:space="preserve">
     <value>LMDB エラーコード {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreMissing" xml:space="preserve">
     <value>このワークスペースの画像データベースが見つかりません。対応するファイルを戻し、PaperTodo を再起動してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreProtectionUnverified" xml:space="preserve">
     <value>既存データが以前の画像を参照しているか確認できないため、新しい画像データベースの作成を一時停止しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreUnloaded" xml:space="preserve">
     <value>ワークスペースの読み込み後に画像データベースが見つかりました。ワークスペースを開き直して画像インデックスを読み込んでください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreAccessDenied" xml:space="preserve">
     <value>Windows が画像データベースへのアクセスを拒否しました。ファイルまたはフォルダーのアクセス許可を確認してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
     <value>画像データベースは使用中です。使用中のアプリを閉じてから、このワークスペースを開き直すか、PaperTodo を再起動してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>画像データベースの形式、構造、またはインデックスに問題があります。現在のファイルを保管してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
     <value>画像データベースに必要なネイティブコンポーネントを読み込めませんでした。PaperTodo のパッケージが揃っているか確認してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreFailureUnknown" xml:space="preserve">
     <value>画像データベースの操作を完了できませんでした。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
     <value>参照先の画像 {0} を読み込めませんでした。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationCheck" xml:space="preserve">
     <value>画像データベースファイルの確認</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationOpen" xml:space="preserve">
     <value>画像データベースを開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationCreate" xml:space="preserve">
     <value>画像データベースの作成</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationReadIndex" xml:space="preserve">
     <value>画像インデックスの読み込みまたは検証</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationProtect" xml:space="preserve">
     <value>既存の画像参照の確認</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationReadImage" xml:space="preserve">
     <value>元の画像の読み込み</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationWrite" xml:space="preserve">
     <value>画像の書き込み</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>画像を関連付けるメモを特定できません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFileMissing" xml:space="preserve">
     <value>画像ファイルが存在しません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnsupported" xml:space="preserve">
     <value>挿入できる画像が見つからないか、画像形式が対応していません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnsupportedFiles" xml:space="preserve">
     <value>次の画像ファイルはサポートされていません：{0}。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnknownFile" xml:space="preserve">
     <value>名前のないファイル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportAdditionalFiles" xml:space="preserve">
     <value>、ほか {0} 件</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportDimensionsTooLarge" xml:space="preserve">
     <value>画像サイズが上限を超えています。幅と高さはいずれも {0} ピクセル以下である必要があります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTooLargeCompressionDisabled" xml:space="preserve">
     <value>画像が {0} MB を超えています。自動圧縮が無効なため、有効にしてから再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionUnsafe" xml:space="preserve">
     <value>画像の内容を保ったまま安全に圧縮できないため、インポートを中止しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionFailed" xml:space="preserve">
     <value>画像の圧縮に失敗したため、インポートを中止しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionNotSmaller" xml:space="preserve">
     <value>圧縮後のファイルが小さくならなかったため、インポートを中止しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressedTooLarge" xml:space="preserve">
     <value>圧縮後も画像が {0} MB を超えているため、インポートを中止しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTooLarge" xml:space="preserve">
     <value>画像 1 枚の上限は {0} MB です。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportSourceTooLarge" xml:space="preserve">
     <value>元の画像ファイルが大きすぎます。読み込み前の上限は {0} MB です。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ExternalMarkdownImageExportFailed" xml:space="preserve">
     <value>ノート内の画像をエクスポートできなかったため、外部エディターを開く操作を中止しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTotalTooLarge" xml:space="preserve">
     <value>画像保存容量の上限（{0} MB）に達しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenLinkedPaper" xml:space="preserve">
     <value>関連紙片を開く: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuEditLinkedScriptCapsule" xml:space="preserve">
     <value>関連スクリプトを編集: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuUnlinkPaper" xml:space="preserve">
     <value>紙片の関連付けを解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuItalic" xml:space="preserve">
     <value>斜体</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuList" xml:space="preserve">
     <value>リスト</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNew" xml:space="preserve">
     <value>新規</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuQuick" xml:space="preserve">
     <value>クイック</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNewNotePaper" xml:space="preserve">
     <value>＋ メモ紙</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNewTodoPaper" xml:space="preserve">
     <value>＋ ToDo紙</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuQuote" xml:space="preserve">
     <value>引用</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuRenameTitle" xml:space="preserve">
     <value>タイトルを変更</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuRestoreWindow" xml:space="preserve">
     <value>紙片として展開</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuStrikethrough" xml:space="preserve">
     <value>取り消し線</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCopy" xml:space="preserve">
     <value>コピー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuPaste" xml:space="preserve">
     <value>貼り付け</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuSelectAll" xml:space="preserve">
     <value>すべて選択</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuText" xml:space="preserve">
     <value>テキスト</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuThisPaper" xml:space="preserve">
     <value>この紙片</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTodo" xml:space="preserve">
     <value>ToDo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTodoItem" xml:space="preserve">
     <value>項目</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperKindNote" xml:space="preserve">
     <value>メモ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperKindTodo" xml:space="preserve">
     <value>ToDo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLabelFormat" xml:space="preserve">
     <value>{0} {1} · {2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLimitMessage" xml:space="preserve">
     <value>紙片の数が上限の 200 枚に達しました。&#x0A;不要な紙片を削除してから新規作成してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLimitTitle" xml:space="preserve">
     <value>紙片数が上限です</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="Pin" xml:space="preserve">
     <value>最前面に固定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureIgnore" xml:space="preserve">
     <value>今回は無視</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ExitSaveFailureMessage" xml:space="preserve">
     <value>PaperTodo は保存に失敗したため終了します。未保存の変更は失われる可能性があります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureMessage" xml:space="preserve">
     <value>データの保存に失敗しました:&#x0A;{0}&#x0A;ディスク容量または権限を確認してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureTitle" xml:space="preserve">
     <value>保存失敗</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StateLoadFailed" xml:space="preserve">
     <value>データの読み込みに失敗しました。ファイルが使用中、または破損している可能性があります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StartupFailureMessage" xml:space="preserve">
     <value>自動起動の設定に失敗しました。権限が不足しているか、セキュリティソフトにブロックされている可能性があります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StartupFailureTitle" xml:space="preserve">
     <value>自動起動の設定失敗</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeDark" xml:space="preserve">
     <value>ダーク</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsColorScheme" xml:space="preserve">
     <value>配色</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsFontGroup" xml:space="preserve"><value>フォント設定</value></data>
+  <data name="SettingsFontGroup" xml:space="preserve"><value>フォント設定</value><comment>reviewed=false</comment></data>
   <data name="SettingsUiFont" xml:space="preserve">
     <value>フォント</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontDefault" xml:space="preserve">
     <value>言語既定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontYaHei" xml:space="preserve">
     <value>YaHei</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontDengXian" xml:space="preserve">
     <value>DengXian</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTextRenderingProfile" xml:space="preserve">
     <value>文字レンダリング</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingStandard" xml:space="preserve">
     <value>標準</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingSoft" xml:space="preserve">
     <value>ソフト</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingSharp" xml:space="preserve">
     <value>シャープ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeWarm" xml:space="preserve">
     <value>紙</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeInk" xml:space="preserve">
     <value>墨</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeForest" xml:space="preserve">
     <value>森</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeRose" xml:space="preserve">
     <value>霞</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeLight" xml:space="preserve">
     <value>ライト</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeSystem" xml:space="preserve">
     <value>システムに合わせる</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipCollapseToCapsule" xml:space="preserve">
     <value>カプセルに折りたたむ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipHideThisPaper" xml:space="preserve">
     <value>この紙片を隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipEditTitle" xml:space="preserve">
     <value>クリックしてタイトルを編集</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipOpenMarkdownEditor" xml:space="preserve">
     <value>{0} エディターで開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipResetTextZoom" xml:space="preserve">
     <value>クリックして 100% に戻す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipNewNotePaper" xml:space="preserve">
     <value>メモ紙を新規作成</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipNewTodoPaper" xml:space="preserve">
     <value>ToDo紙を新規作成</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayCapsuleMode" xml:space="preserve">
     <value>カプセルモード</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayDeepCapsuleMode" xml:space="preserve">
     <value>カプセル端寄せモード</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMaxTitleLength" xml:space="preserve">
     <value>タイトル文字数上限</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleCollapseAll" xml:space="preserve">
     <value>メインカプセルを表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>展開中も端のカプセルを残す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>展開位置を記憶</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>カプセルの再クリックで戻す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
     <value>閉じるボタンを隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllLabel" xml:space="preserve">
     <value>折りたたむ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllExpandedTip" xml:space="preserve">
     <value>現在のカプセル列を折りたたむ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllCollapsedTip" xml:space="preserve">
     <value>現在のカプセル列を展開</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllCountFormat" xml:space="preserve">
     <value>{0} 個</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>終了</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayHideAll" xml:space="preserve">
     <value>すべての紙片を隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayMarkdownRenderMode" xml:space="preserve">
     <value>Markdown 表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsFullscreenTopmostMode" xml:space="preserve">
     <value>全画面を避ける</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoVisualSize" xml:space="preserve">
     <value>ToDo サイズ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeSmall" xml:space="preserve">
     <value>小</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeMedium" xml:space="preserve">
     <value>中</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeLarge" xml:space="preserve">
     <value>大</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeExtraLarge" xml:space="preserve">
     <value>特大</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayInlineConfirmDelete" xml:space="preserve">
     <value>⚠ 削除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayInlineConfirmAction" xml:space="preserve">
     <value>確認</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayNewNote" xml:space="preserve">
     <value>メモ紙を作成</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayNewTodo" xml:space="preserve">
     <value>ToDo紙を作成</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayPapers" xml:space="preserve">
     <value>紙片</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayShowAll" xml:space="preserve">
     <value>すべての紙片を表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TraySettings" xml:space="preserve">
     <value>設定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsExternalMarkdownExtension" xml:space="preserve">
     <value>外部で開くファイル形式</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsQuickActions" xml:space="preserve">
     <value>クイック操作</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDisplay" xml:space="preserve">
     <value>表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsExternalOpen" xml:space="preserve">
     <value>外部で開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsScriptCapsule" xml:space="preserve">
     <value>スクリプトカプセル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTopBarButtons" xml:space="preserve">
     <value>上部バーのボタン</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsBehavior" xml:space="preserve">
     <value>基本動作</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAdvancedMode" xml:space="preserve">
     <value>詳細モード</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRestorePageDefaults" xml:space="preserve">
     <value>既定に戻す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAdvancedSettingsMode" xml:space="preserve">
     <value>オンにすると詳細設定を表示します。
 オフにしても項目が隠れるだけで、選択済みの値は変わりません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsule" xml:space="preserve">
     <value>カプセル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoPaper" xml:space="preserve">
     <value>ToDo とノート</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>関連スクリプトを直接実行</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsGeneral" xml:space="preserve">
     <value>一般</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipThemeMode" xml:space="preserve">
     <value>ライト、ダーク、または Windows のシステムテーマに合わせます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipColorScheme" xml:space="preserve">
     <value>紙片の配色：背景、アクセント、弱い文字色。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipUiFont" xml:space="preserve">
     <value>「既定」は画面言語に合わせてシステムフォントを選び、画面とノート本文で異なる場合があります。「Microsoft YaHei」または「DengXian」を選ぶと、画面、トレイ、カプセル、ToDo、ノートで同じフォントを使用します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTextRenderingProfile" xml:space="preserve">
     <value>標準：Windows 既定の文字表示方式で、互換性を重視します。柔和：輪郭を滑らかにしますが、表示倍率によって少しぼやけることがあります。鮮明：輪郭がくっきりしますが、一部のフォントで字幅や間隔が少し変わることがあります。いずれも文字内容は変更しません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCustomFontEnhancedBold" xml:space="preserve">
     <value>カスタムフォントの太字強化</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCustomFontEnhancedBold" xml:space="preserve">
     <value>カスタムフォントと組み合わせて使用します。独立した太字フォントを `papertodo_bold.ttf`（または `.otf`）という名前でアプリのフォルダーに置き、この項目を有効にすると、太字の文字にその書体を直接使用します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMarkdownRender" xml:space="preserve">
     <value>基本レンダリング：Markdown の記号を薄く残し、箇条書きの点や区切り線など簡単な書式を表示します。完全レンダリング：見出し・リスト・引用・コードブロックを完成形に近い見た目にし、多くの記号を隠します。編集時はカーソルのあるブロックの記号を再表示します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMarkdownEditAnimation" xml:space="preserve">
     <value>Markdown 編集アニメーション</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMarkdownEditAnimation" xml:space="preserve">
     <value>Markdown の編集中、再表示される構文記号がフェードインし、編集状態の切り替えが自然になります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipFullscreenTopmostMode" xml:space="preserve">
     <value>動画やゲームなどが全画面表示になると、固定していない紙片と端のカプセルを一時的に背面にできます。
 ピンで固定した紙片は最前面に表示されます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTodoVisualSize" xml:space="preserve">
     <value>ToDo の文字、行高、間隔を調整します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableTodoPaperLinks" xml:space="preserve">
     <value>任意の紙片を ToDo 項目へドラッグして関連付け、その項目から紙片を開けます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowLinkedPaperName" xml:space="preserve">
     <value>ToDo の後ろに関連紙片のタイトルを表示します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>有効にすると、ToDo の後ろに表示する関連タイトルの幅が広がり、文字が途中で省略されにくくなります。1 行なら全角約 5 文字、複数行なら約 10 文字まで表示できます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>ToDo に関連付けた紙片はカプセル一覧に出さず、入口の重複を避けます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>関連先がスクリプトカプセルのとき：左クリックで実行、右クリックで編集。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNewTodoButton" xml:space="preserve">
     <value>紙片上部バーに「新規 ToDo」を表示します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNewNoteButton" xml:space="preserve">
     <value>紙片上部バーに「新規ノート」を表示します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipExternalOpenButton" xml:space="preserve">
     <value>上部バーの外部で開く：ノートを一時ファイルに書き、既定アプリに渡します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipExternalExtension" xml:space="preserve">
     <value>外部で開くときの拡張子。例：.md、.txt。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleMode" xml:space="preserve">
     <value>紙片を小さなカプセルに折りたたみ、デスクトップを空けます。端寄せなどは先にこれをオンにします。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleMode" xml:space="preserve">
     <value>カプセルを画面端に固定して列に並べ、ホバーでスライド表示します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>端のカプセルから開いた後も入口を残します。オフでは開いている間だけ隠します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>端から開くとき、前回の位置とサイズを復元します。使えない場合は端寄せで開きます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>展開中の紙片は同じカプセルを再クリックすると戻ります。関連紙片をカプセルに表示しない場合は、関連入口を再クリックすると非表示になります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleCollapseAll" xml:space="preserve">
     <value>列の先頭にメインカプセルを表示し、現在の列を一括で折りたたみ／展開します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
     <value>有効にすると、通常の端のカプセルはホバー中やアクティブ時に閉じるボタンもその領域も表示しません。隠すには右クリックメニューから「非表示」を選びます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMaxTitleLength" xml:space="preserve">
     <value>紙片タイトルの最大表示文字数を設定します。中国語や全角文字は 1 文字、英数字などの半角文字は 0.5 文字として数えます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipStartup" xml:space="preserve">
     <value>Windows 起動時に PaperTodo を自動起動します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableToolTips" xml:space="preserve">
     <value>ホバー時のヒントを有効化</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>タスクバーからアイコンを隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>展開中の紙片をタスクバーに出しません。
 トレイ、デスクトップ上の紙片、カプセルからは引き続き開けます。
 「ウィンドウ切替で紙片を隠す」をオンにすると同時に有効になります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>ウィンドウ切替で紙片を隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>展開中の紙片は Alt+Tab・タスクビュー・タスクバーに表示されませんが、トレイ、デスクトップ上の紙片、カプセルからアクセスできます。ただし、すべての仮想デスクトップに表示され、ラボの「現在のデスクトップで呼び出す」機能は使えなくなります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableToolTips" xml:space="preserve">
     <value>ボタンや操作できる領域にポインターを置いたとき短い説明を表示します。
 設定の説明アイコンは常に使えます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableAnimations" xml:space="preserve">
     <value>画面遷移のアニメを有効化</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableAnimations" xml:space="preserve">
     <value>よく使う操作に遷移アニメーションを付けます。オフにすると反応がより直接的になります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsFastAnimations" xml:space="preserve">
     <value>高速アニメを有効化</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipFastAnimations" xml:space="preserve">
     <value>画面アニメーションの時間を通常の約 60% に短縮し、遷移効果を残したまま操作を素早くします。「アニメーションを有効化」がオフの場合は適用されません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleOutlineEnhancement" xml:space="preserve">
     <value>カプセルの枠線強調を有効化</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleOutlineEnhancement" xml:space="preserve">
     <value>オンにすると、アクティブな画面端のカプセルに細い半透明の外枠線を追加し、似た色のデスクトップ背景でも見分けやすくします。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPersistentPowerShellProcess" xml:space="preserve">
     <value>!pf / !powerf は常駐プロセスを使い起動を速くしますが、変数や状態がスクリプト間に残ることがあります。
 オフにするとそのプロセスを終了します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPreferPowerShell7" xml:space="preserve">
     <value>スクリプト実行時は PowerShell 7（pwsh.exe）を優先します。未インストールの場合は Windows 標準の PowerShell を使用します。スクリプト内の !pwsh または !ps5 でバージョンを指定できます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideScriptRunWindow" xml:space="preserve">
     <value>有効にすると、スクリプト実行時に PowerShell ウィンドウを表示しません。!p／!power は終了まで待機してエラーを取得し、!pf／!powerf は常駐プロセスに実行を任せます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAutoClearCompletedTodos" xml:space="preserve">
     <value>完了にした直後、現在の紙片から削除します。元に戻すで復元できます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAutoCompressLargeImages" xml:space="preserve">
     <value>8 MB 超、またはいずれかの辺が 2048 ピクセル超のとき、最長辺 2048 まで縮小して再エンコードを試みます。
 安全に圧縮できない・失敗・なお 8 MB 超・小さくならない場合はインポートを中止します。
 オフでは圧縮せず、8 MB 超は直ちに拒否します。
 設定に関係なく、いずれかの辺が 4096 ピクセル超なら拒否します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableTodoPaperLinks" xml:space="preserve">
     <value>ToDo と紙片の関連付けを有効化</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAutoClearCompletedTodos" xml:space="preserve">
     <value>完了した ToDo を自動クリア</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAutoCompressLargeImages" xml:space="preserve">
     <value>大きすぎる画像を自動圧縮</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPersistentPowerShellProcess" xml:space="preserve">
     <value>PowerShell プロセスを常駐</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPreferPowerShell7" xml:space="preserve">
     <value>PowerShell 7 を優先</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideScriptRunWindow" xml:space="preserve">
     <value>スクリプトウィンドウを隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarNewTodoButton" xml:space="preserve">
     <value>新規 ToDo ボタンを表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarNewNoteButton" xml:space="preserve">
     <value>新規ノートボタンを表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarExternalOpenButton" xml:space="preserve">
     <value>外部で開くボタンを表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowLinkedPaperName" xml:space="preserve">
     <value>関連紙片のタイトルを表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>関連タイトルを長めに表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>関連紙片のカプセルを隠す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsResetNoteZoom" xml:space="preserve">
     <value>ノートのズームを戻す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRestoreAllCapsules" xml:space="preserve">
     <value>すべてのカプセルを展開</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayStartup" xml:space="preserve">
     <value>Windows 起動時に開始</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayThemeMode" xml:space="preserve">
     <value>テーマ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="Unpin" xml:space="preserve">
     <value>固定を解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShortcuts" xml:space="preserve">
     <value>ショートカット</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsVisual" xml:space="preserve">
     <value>表示と文字</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsLabs" xml:space="preserve">
     <value>ラボ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsLabsIntro" xml:space="preserve">
     <value>これらは試験中の機能で、動作や設定項目が今後変わる場合があります。各機能は個別に有効化され、オフにすると関連する動作状態を直ちに停止します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsFocusBehavior" xml:space="preserve">
     <value>フォーカスと待機時の動作</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>エッジプレビューのホバー判定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>ホバープレビューを有効にする</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>エッジカプセルをホバーでプレビュー展開するかを制御します。オフにすると現在のプレビューを直ちに閉じますが、クリック、ドラッグ、カプセル自体の動作には影響しません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>ポインター意図予測を有効にする</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>有効にすると、マウスの速度と方向からプレビューの意図を判断し、通り過ぎただけで展開するのを防ぎます。展開後、列内の空白を横切る場合は次の対象へ向かっているかを判断し、対象がなければ通常 0.2～0.8 秒後に閉じます。列の外へ出るとすぐに閉じます。無効時は最初のホバーですぐ展開し、切り替え前に約 50 ミリ秒待機、空白では約 1 秒保持します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>ホバーの感度</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>ホバープレビューがマウスの動きに反応する度合いを 5 段階で調整します。低いほど対象へ明確に近づいたときだけ開き、空白でも長く保持します。高いほど開きやすくなりますが、対象が不明な場合は早く閉じます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryLow" xml:space="preserve">
     <value>最低</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityLow" xml:space="preserve">
     <value>低</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityMedium" xml:space="preserve">
     <value>中</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityHigh" xml:space="preserve">
     <value>高</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryHigh" xml:space="preserve">
     <value>最高</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowCoordination" xml:space="preserve">
     <value>ウィンドウ連携システム</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>フォーカスを失ったら付箋を自動で折りたたむ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>フォーカスを失った付箋をカプセルに折りたたみます。ドラッグ中、タイトル編集中、メニューやドロップダウンを開いている間は実行されません。カプセルモードが必要です。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsPaperOpacity" xml:space="preserve">
     <value>付箋の透明度</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableInactivePaperOpacity" xml:space="preserve">
     <value>フォーカスを失うと半透明に</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsInactivePaperOpacity" xml:space="preserve">
     <value>展開中の紙片はフォーカスを失うと自動的に半透明になり、デスクトップを隠しにくくなります。再びクリックまたはアクティブにすると、元の不透明度に戻ります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsInactivePaperOpacityLevel" xml:space="preserve">
     <value>非アクティブ時の不透明度</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleOpacity" xml:space="preserve">
     <value>カプセルの透明度</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableRestingCapsuleOpacity" xml:space="preserve">
     <value>待機中に半透明にする</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsRestingCapsuleOpacity" xml:space="preserve">
     <value>通常カプセルと端カプセルの待機中だけに適用されます。ホバー、アクティブ、ドラッグ時は不透明に戻り、メインカプセルは変わりません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsRestingCapsuleOpacityLevel" xml:space="preserve">
     <value>待機中の不透明度</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableCapsuleMagnetism" xml:space="preserve">
     <value>通常カプセルのスナップを有効にする</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCapsuleMagnetism" xml:space="preserve">
     <value>通常のカプセルをドラッグすると吸着位置が表示されます。画面端や別のアプリのウィンドウ付近で離すと吸着します。ウィンドウ連動も有効な場合、そのカプセルから開いた紙片も対象ウィンドウに追従します。端の列に入っていない通常のカプセルのみが対象です。再ドラッグ、対象の消失、機能の無効化で吸着は解除されます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleMagnetEdgeModeNotice" xml:space="preserve">
     <value>端のカプセルモードが有効なため、折りたたんだ紙片は直接端の列に入ります。通常のカプセルの磁気吸着は現在利用できません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetScreenEdges" xml:space="preserve">
     <value>画面の端</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetWindowEdges" xml:space="preserve">
     <value>ウィンドウの端</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetDistance" xml:space="preserve">
     <value>反応距離</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetDistanceValueFormat" xml:space="preserve">
     <value>約 {0} px</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleMagnetDetach" xml:space="preserve">
     <value>カプセルの吸着を解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableWindowTethering" xml:space="preserve">
     <value>ウィンドウ連携を有効にする</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsWindowTethering" xml:space="preserve">
     <value>上部の連携アイコンを別アプリのウィンドウへドラッグすると連携します。折りたたみ・展開やアプリ終了後も連携を保持し、アイコンの右クリックからアプリを再起動できます。起動中の対象が最小化・非表示になると紙も一時的に隠れ、この状態で紙を手動表示すると連携を解除します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherPreferredEdge" xml:space="preserve">
     <value>連携位置</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeAuto" xml:space="preserve">
     <value>自動</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeLeft" xml:space="preserve">
     <value>左</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeRight" xml:space="preserve">
     <value>右</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeTop" xml:space="preserve">
     <value>上</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeBottom" xml:space="preserve">
     <value>下</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherGap" xml:space="preserve">
     <value>対象との間隔</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherGapValueFormat" xml:space="preserve">
     <value>約 {0} px</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherDetach" xml:space="preserve">
     <value>ウィンドウ連携を解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToWindow" xml:space="preserve">
     <value>別のアプリのウィンドウへドラッグして連携</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipWindowBindingActiveFormat" xml:space="preserve">
     <value>「{0}」と連携中。ドラッグで変更、ダブルクリックで解除、右クリックで連携先を開くか解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingDragHint" xml:space="preserve">
     <value>連携するアプリのウィンドウへドラッグ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingDropTargetFormat" xml:space="preserve">
     <value>離すと「{0}」に連携</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminders" xml:space="preserve">
     <value>ToDo リマインダー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableTodoReminders" xml:space="preserve">
     <value>ToDo リマインダーを有効にする</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsTodoReminders" xml:space="preserve">
     <value>ToDo の横の通知ボタンか右クリックメニューから時刻を設定できます。設定後はカウントダウンが表示され、クリックして変更や解除ができます。指定時刻になるとシステム通知が届きます。ToDo 通知を無効にするとカウントダウンと操作入口は消えますが、設定時刻は保存されたままです。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminderShowButton" xml:space="preserve">
     <value>行内リマインダーボタンを表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsTodoReminderShowButton" xml:space="preserve">
     <value>オフにするとベルボタンを隠し、新しいリマインダーは ToDo の右クリックメニューから作成します。設定済みのカウントダウンは表示され、クリックして変更または解除できます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminderQuickMinutes" xml:space="preserve">
     <value>既定のクイックリマインダー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMinutesValueFormat" xml:space="preserve">
     <value>{0} 分</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSetForFormat" xml:space="preserve">
     <value>リマインダー：{0}。クリックで変更または解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSet" xml:space="preserve">
     <value>リマインダーを設定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMenuHeader" xml:space="preserve">
     <value>リマインダー時刻</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMenuUnavailable" xml:space="preserve">
     <value>現在はリマインダーを設定できません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInMinutesFormat" xml:space="preserve">
     <value>{0} 分後</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderDefaultSuffix" xml:space="preserve">
     <value>（既定）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderPresetAtFormat" xml:space="preserve">
     <value>{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustom" xml:space="preserve">
     <value>時刻を指定…</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderClear" xml:space="preserve">
     <value>リマインダーを解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustomTitle" xml:space="preserve">
     <value>ToDo リマインダーの指定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustomHint" xml:space="preserve">
     <value>日付と時刻を直接入力できます。加減ボタンの長押しで素早く調整できます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderDate" xml:space="preserve">
     <value>日付</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderTime" xml:space="preserve">
     <value>時刻</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderToday" xml:space="preserve">
     <value>今日</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderTomorrow" xml:space="preserve">
     <value>明日</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidDate" xml:space="preserve">
     <value>2026-08-01 のような有効な日付を入力してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidTime" xml:space="preserve">
     <value>09:30 のような有効な時刻を入力してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSelectionFormat" xml:space="preserve">
     <value>{0}・{1:00}:{2:00}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderFutureRequired" xml:space="preserve">
     <value>現在より後の時刻を選択してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidLocalTime" xml:space="preserve">
     <value>夏時間の切り替えにより存在しない時刻です。別の時刻を選択してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonTitle" xml:space="preserve">
     <value>ToDo リマインダー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonSingleFormat" xml:space="preserve">
     <value>{0}・{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonMultipleFormat" xml:space="preserve">
     <value>{0} 件の ToDo が期限です。先頭：{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderUnnamed" xml:space="preserve">
     <value>（名前のない ToDo）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownNow" xml:space="preserve">
     <value>今</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownMinutesFormat" xml:space="preserve">
     <value>{0}分</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownHoursFormat" xml:space="preserve">
     <value>{0}時間</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownDaysFormat" xml:space="preserve">
     <value>{0}日</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsPassiveMode" xml:space="preserve">
     <value>ショートカットで背面化</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCurrentPaperPassive" xml:space="preserve">
     <value>現在の付箋をクリック透過して背面へ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCurrentPaperPassive" xml:space="preserve">
     <value>ショートカットを押すと、最後にアクティブだった付箋が他のウィンドウの背面に移動し、クリックが透過します。もう一度押すと復元し、このスイッチをオフにしてもすぐ復元します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsAllSurfacesPassive" xml:space="preserve">
     <value>すべての付箋とカプセルをクリック透過して背面へ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsAllSurfacesPassive" xml:space="preserve">
     <value>すべての付箋、通常カプセル、端カプセル、メインカプセルが対象です。もう一度押すと復元します。カプセルのドラッグ中は切り替わりません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsShortcut" xml:space="preserve">
     <value>ショートカット</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayRestoreInteraction" xml:space="preserve">
     <value>付箋とカプセルの操作を復元</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOverallFontScale" xml:space="preserve">
     <value>全体の文字サイズ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipOverallFontScale" xml:space="preserve">
     <value>全体の文字を 80%～120% で 5% 刻みに調整します。
 ノートごとの倍率はさらに加算されます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsImageReferenceText" xml:space="preserve">
     <value>画像マークアップ表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipImageReferenceText" xml:space="preserve">
     <value>ノート内の画像に対応する Markdown 記号の表示方法を選びます。「編集中のみ」は編集中に表示し、閲覧時には隠します。「常に非表示」は編集中も見せませんが、文字の選択は可能です。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextAlways" xml:space="preserve">
     <value>常に表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextEditing" xml:space="preserve">
     <value>編集時のみ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextHidden" xml:space="preserve">
     <value>常に非表示</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>文字サイズ</value></data>
-  <data name="SettingsLineSpacing" xml:space="preserve"><value>行間</value></data>
-  <data name="SettingsItemSpacing" xml:space="preserve"><value>項目の間隔</value></data>
+  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>文字サイズ</value><comment>reviewed=false</comment></data>
+  <data name="SettingsLineSpacing" xml:space="preserve"><value>行間</value><comment>reviewed=false</comment></data>
+  <data name="SettingsItemSpacing" xml:space="preserve"><value>項目の間隔</value><comment>reviewed=false</comment></data>
   <data name="SettingsTextBold" xml:space="preserve">
     <value>太字</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsNoteBodyText" xml:space="preserve">
     <value>ノート本文</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNoteBodyTextStyle" xml:space="preserve">
     <value>全体サイズの上に小／中／大を載せ、太字も切り替えます。
 ノートごとの倍率はさらに加算されます。
 行間は編集時と閲覧時の両方に適用されます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoBodyText" xml:space="preserve">
     <value>ToDo 本文</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTodoBodyTextStyle" xml:space="preserve">
     <value>文字サイズと太字を設定できます。項目の間隔は隣り合う ToDo の間の余白に適用されます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTitleText" xml:space="preserve">
     <value>タイトル文字</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTitleTextStyle" xml:space="preserve">
     <value>紙片上部タイトル：小／中／大、太字可。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleText" xml:space="preserve">
     <value>カプセル文字</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleTextStyle" xml:space="preserve">
     <value>通常・エッジ・ドラッグ・マスターのカプセル文字：共通の小／中／大と太字。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>端のカプセルのタイトル字数</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>端に固定したカプセルが静止中に表示するタイトルの文字数を設定します。「無制限」または 0～20 を選べます。0 にするとアイコンだけを表示し、タイトル文字を隠します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCompactMasterCapsule" xml:space="preserve">
     <value>メインカプセルを短縮</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCompactMasterCapsule" xml:space="preserve">
     <value>有効にすると、メインカプセルは矢印のみを表示し、現在のキューのカプセル数を非表示にします。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAllCharacters" xml:space="preserve">
     <value>無制限</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEnabledHeader" xml:space="preserve">
     <value>有効</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEnableTip" xml:space="preserve">
     <value>切り替えると、このグローバルショートカットをすぐに登録または解除します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>無効</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
     <value>一般</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
     <value>サイドカプセルをすばやく起動</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
     <value>修飾キー + 数字 1～9 でサイドキューの N 番目のカプセルを開きます。
 マスターカプセルは番号に含みません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
     <value>切り替えると、同じ側の 1～9 をすぐに登録または解除します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
     <value>修飾キー（Ctrl / Alt / Shift / Win）を 2～3 個同時に押して離すと記録完了です。
 数字 1～9 は固定。左右で同じ修飾キーは使えません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
     <value>左側キュー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
     <value>右側キュー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
     <value>このモニターの左キュー 1～9 を優先し、対側・隣接モニターの順で探します。
 既定の修飾キー：Ctrl+Shift。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
     <value>このモニターの右キュー 1～9 を優先し、対側・隣接モニターの順で探します。
 既定の修飾キー：Ctrl+Alt。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
     <value>1–9</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
     <value>数字は 1～9 固定。変更できるのは修飾キーだけです。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>キューのショートカットをマウス位置で開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>オンにすると、サイドキューのショートカットで紙をマウス位置に展開します。
 オフのときは貼り付け辺または記憶した位置で開きます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutCommandHeader" xml:space="preserve">
     <value>コマンド</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
     <value>ショートカット</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>状態</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRecording" xml:space="preserve">
     <value>キーを入力</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutUnassigned" xml:space="preserve">
     <value>未設定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRestoreDefault" xml:space="preserve">
     <value>既定に戻す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRestoreAll" xml:space="preserve">
     <value>既定に戻す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusUnassigned" xml:space="preserve">
     <value>未設定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusRegistered" xml:space="preserve">
     <value>登録済み</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusDuplicate" xml:space="preserve">
     <value>アプリ内で重複</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusSystemOccupied" xml:space="preserve">
     <value>システムで使用中</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusRegistrationFailed" xml:space="preserve">
     <value>登録失敗</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutShowAll" xml:space="preserve">
     <value>すべて表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutHideAll" xml:space="preserve">
     <value>すべて非表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutToggleVisibility" xml:space="preserve">
     <value>表示切替</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNewTodo" xml:space="preserve">
     <value>ToDo を新規</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNewNote" xml:space="preserve">
     <value>ノートを新規</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>終了</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="LabsMcp" xml:space="preserve"><value>ローカル MCP インターフェース</value></data>
-  <data name="LabsMcpEnable" xml:space="preserve"><value>MCP 接続を有効化</value></data>
-  <data name="TipLabsMcpEnable" xml:space="preserve"><value>有効にすると、この PC の MCP 対応 AI ツールが PaperTodo に接続し、紙片の内容を読み取れます。変更や削除には下の権限を別途有効にする必要があります。MCP を無効にすると接続はすぐに停止します。</value></data>
-  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>新規作成と追記を許可</value></data>
-  <data name="TipLabsMcpBlankWrites" xml:space="preserve"><value>接続中の AI に紙片の作成、ToDo の追加、空欄への入力、既存ノート末尾への追記を許可します。書かれた内容の置き換えや上書きは許可しません。</value></data>
-  <data name="LabsMcpFullWrites" xml:space="preserve"><value>既存の内容の変更を許可</value></data>
-  <data name="TipLabsMcpFullWrites" xml:space="preserve"><value>接続中の AI に既存の ToDo の変更、ノート本文の置換、完了状態や通知時刻の変更を許可します。紙片の作成、ToDo の追加、追記の権限も含まれます。</value></data>
-  <data name="LabsMcpDeletes" xml:space="preserve"><value>内容の削除を許可</value></data>
-  <data name="TipLabsMcpDeletes" xml:space="preserve"><value>有効にすると、接続中の AI が確認画面なしで紙片や ToDo を直接削除できます。削除は自動では元に戻せません。信頼できる AI ツールにのみ許可してください。</value></data>
-  <data name="LabsMcpStatusReady" xml:space="preserve"><value>ローカル MCP は準備完了</value></data>
-  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>ローカル MCP は無効</value></data>
-  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>Codex 設定をコピー</value></data>
-  <data name="LabsMcpCopyJson" xml:space="preserve"><value>JSON 設定をコピー</value></data>
-  <data name="LabsMcpCopied" xml:space="preserve"><value>コピーしました</value></data>
-  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>コピーに失敗しました</value></data>
+  <data name="LabsMcp" xml:space="preserve"><value>ローカル MCP インターフェース</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpEnable" xml:space="preserve"><value>MCP 接続を有効化</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpEnable" xml:space="preserve"><value>有効にすると、この PC の MCP 対応 AI ツールが PaperTodo に接続し、紙片の内容を読み取れます。変更や削除には下の権限を別途有効にする必要があります。MCP を無効にすると接続はすぐに停止します。</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>新規作成と追記を許可</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpBlankWrites" xml:space="preserve"><value>接続中の AI に紙片の作成、ToDo の追加、空欄への入力、既存ノート末尾への追記を許可します。書かれた内容の置き換えや上書きは許可しません。</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpFullWrites" xml:space="preserve"><value>既存の内容の変更を許可</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpFullWrites" xml:space="preserve"><value>接続中の AI に既存の ToDo の変更、ノート本文の置換、完了状態や通知時刻の変更を許可します。紙片の作成、ToDo の追加、追記の権限も含まれます。</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpDeletes" xml:space="preserve"><value>内容の削除を許可</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpDeletes" xml:space="preserve"><value>有効にすると、接続中の AI が確認画面なしで紙片や ToDo を直接削除できます。削除は自動では元に戻せません。信頼できる AI ツールにのみ許可してください。</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpStatusReady" xml:space="preserve"><value>ローカル MCP は準備完了</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>ローカル MCP は無効</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>Codex 設定をコピー</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyJson" xml:space="preserve"><value>JSON 設定をコピー</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopied" xml:space="preserve"><value>コピーしました</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>コピーに失敗しました</value><comment>reviewed=false</comment></data>
   <data name="SettingsPlugins" xml:space="preserve">
     <value>プラグイン</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsCurrentProtocolFormat" xml:space="preserve">
     <value>現在のプラグインプロトコル：{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsDescriptorVersionFormat" xml:space="preserve">
     <value>{0} · プラグイン v{1} · プロトコル {2} · 状態 {3}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsPageTitle" xml:space="preserve">
     <value>本文プラグイン</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsIntro" xml:space="preserve">
     <value>プラグインは現在のユーザー権限で動作します。信頼できる提供元のものだけを導入してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsMoreSettings" xml:space="preserve">
     <value>その他の設定</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsSettingsUnavailable" xml:space="preserve">
     <value>設定を読み込めません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLessSettings" xml:space="preserve">
     <value>設定を閉じる</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsProtocolTooltipFormat" xml:space="preserve">
     <value>プラグインプロトコル {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsOpenFolder" xml:space="preserve">
     <value>フォルダーを開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsRestartTooltip" xml:space="preserve">
     <value>PaperTodo を再起動してプラグインを再スキャン</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="PluginsRestartTitle" xml:space="preserve">
+  <data name="CommonRestartTitle" xml:space="preserve">
     <value>PaperTodo を再起動</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsRestartMessage" xml:space="preserve">
     <value>再起動して本文プラグインを再スキャンし、読み込みますか？</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="PluginsRestartNow" xml:space="preserve">
+  <data name="CommonRestartNow" xml:space="preserve">
     <value>今すぐ再起動</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLoadedCountFormat" xml:space="preserve">
     <value>{0} 件</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLoadProblems" xml:space="preserve">
     <value>読み込みの問題</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsNative" xml:space="preserve">
     <value>ネイティブ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWeb" xml:space="preserve">
     <value>Web</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsBuiltIn" xml:space="preserve">
     <value>内蔵</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebLoading" xml:space="preserve">
     <value>Web プラグインを読み込み中…</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebNavigationFailed" xml:space="preserve">
     <value>Web プラグインのページを読み込めませんでした</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebProcessFailedFormat" xml:space="preserve">
     <value>Web プラグインのプロセス異常：{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsMissingProviderFormat" xml:space="preserve">
     <value>本文プラグインが見つかりません：{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsDisabledProviderFormat" xml:space="preserve">
     <value>{0}（無効）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperBodyMenu" xml:space="preserve">
     <value>本文の種類</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="BodyProviderMarkdown" xml:space="preserve">
     <value>Markdown ノート</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="BodyProviderMarkdownDescription" xml:space="preserve">
     <value>PaperTodo 内蔵の Markdown 編集・プレビュー・画像本文です。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyDisabledTitle" xml:space="preserve">
     <value>本文プラグインは無効です</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyDisabledMessageFormat" xml:space="preserve">
     <value>「{0}」は無効です。設定 → プラグインから再度有効にできます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyFailureTitle" xml:space="preserve">
     <value>本文プラグインを実行できません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyFailureMessageFormat" xml:space="preserve">
     <value>{0}
 
 {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyRetry" xml:space="preserve">
     <value>再試行</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyUseMarkdown" xml:space="preserve">
     <value>Markdown に戻す</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuSelectedTodoCount" xml:space="preserve"><value>{0} 件を選択中</value></data>
-  <data name="MenuCopySelectedTodos" xml:space="preserve"><value>選択項目をコピー</value></data>
-  <data name="MenuCompleteSelectedTodos" xml:space="preserve"><value>すべて完了</value></data>
-  <data name="MenuUncompleteSelectedTodos" xml:space="preserve"><value>すべて未完了に戻す</value></data>
-  <data name="MenuDeleteSelectedTodos" xml:space="preserve"><value>選択した {0} 件を削除</value></data>
-  <data name="TodoDragSelectedCount" xml:space="preserve"><value>{0} 件を選択中</value></data>
-  <data name="TodoMultiSelectToolTip" xml:space="preserve"><value>上下にドラッグして複数のタスクを選択</value></data>
-  <data name="MenuOpenLinkedPath" xml:space="preserve"><value>関連パスを開く：{0}</value></data>
-  <data name="MenuOpenLinkedPathLocation" xml:space="preserve"><value>保存場所を開く</value></data>
-  <data name="MenuUnlinkPath" xml:space="preserve"><value>パスの関連付けを解除</value></data>
-  <data name="ToolTipOpenLinkedPath" xml:space="preserve"><value>関連パスを開く：{0}</value></data>
-  <data name="ToolTipLinkedPathMissing" xml:space="preserve"><value>関連パスが見つかりません：{0}</value></data>
-  <data name="LinkedPathSingleDropMessage" xml:space="preserve"><value>1 件のタスクに関連付けられるファイルまたはフォルダーは 1 つだけです。</value></data>
-  <data name="LinkedPathDropFailureTitle" xml:space="preserve"><value>パスを関連付けできません</value></data>
-  <data name="LinkedPathDropFailureMessage" xml:space="preserve"><value>このファイルまたはフォルダーを関連付けできません：&#xA;{0}</value></data>
-  <data name="LinkedPathOpenFailureTitle" xml:space="preserve"><value>関連パスを開けません</value></data>
+  <data name="MenuSelectedTodoCount" xml:space="preserve"><value>{0} 件を選択中</value><comment>reviewed=false</comment></data>
+  <data name="MenuCopySelectedTodos" xml:space="preserve"><value>選択項目をコピー</value><comment>reviewed=false</comment></data>
+  <data name="MenuCompleteSelectedTodos" xml:space="preserve"><value>すべて完了</value><comment>reviewed=false</comment></data>
+  <data name="MenuUncompleteSelectedTodos" xml:space="preserve"><value>すべて未完了に戻す</value><comment>reviewed=false</comment></data>
+  <data name="MenuDeleteSelectedTodos" xml:space="preserve"><value>選択した {0} 件を削除</value><comment>reviewed=false</comment></data>
+  <data name="TodoDragSelectedCount" xml:space="preserve"><value>{0} 件を選択中</value><comment>reviewed=false</comment></data>
+  <data name="TodoMultiSelectToolTip" xml:space="preserve"><value>上下にドラッグして複数のタスクを選択</value><comment>reviewed=false</comment></data>
+  <data name="MenuOpenLinkedPath" xml:space="preserve"><value>関連パスを開く：{0}</value><comment>reviewed=false</comment></data>
+  <data name="MenuOpenLinkedPathLocation" xml:space="preserve"><value>保存場所を開く</value><comment>reviewed=false</comment></data>
+  <data name="MenuUnlinkPath" xml:space="preserve"><value>パスの関連付けを解除</value><comment>reviewed=false</comment></data>
+  <data name="ToolTipOpenLinkedPath" xml:space="preserve"><value>関連パスを開く：{0}</value><comment>reviewed=false</comment></data>
+  <data name="ToolTipLinkedPathMissing" xml:space="preserve"><value>関連パスが見つかりません：{0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathSingleDropMessage" xml:space="preserve"><value>1 件のタスクに関連付けられるファイルまたはフォルダーは 1 つだけです。</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathDropFailureTitle" xml:space="preserve"><value>パスを関連付けできません</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathDropFailureMessage" xml:space="preserve"><value>このファイルまたはフォルダーを関連付けできません：&#xA;{0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathOpenFailureTitle" xml:space="preserve"><value>関連パスを開けません</value><comment>reviewed=false</comment></data>
   <data name="LinkedPathOpenFailureMessage" xml:space="preserve"><value>関連付けたファイルまたはフォルダーを開けません：
-{0}</value></data>
-  <data name="LinkedPathMissingMessage" xml:space="preserve"><value>関連付けたファイルまたはフォルダーは移動または削除されています：&#xA;{0}</value></data>
+{0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathMissingMessage" xml:space="preserve"><value>関連付けたファイルまたはフォルダーは移動または削除されています：&#xA;{0}</value><comment>reviewed=false</comment></data>
   <data name="SettingsShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>関連ファイルは拡張子のみ表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>有効にすると、関連付けたファイルは .pdf や .png などの拡張子だけを表示し、ファイル名全体は表示しません。フォルダーと拡張子のないファイルは、引き続き名前を表示します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDeepCapsuleGap" xml:space="preserve">
     <value>エッジカプセルの間隔</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleGap" xml:space="preserve">
     <value>同じエッジキュー内のカプセル間の上下間隔を調整します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapNarrow" xml:space="preserve">
     <value>狭い</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapStandard" xml:space="preserve">
     <value>標準</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapWide" xml:space="preserve">
     <value>広い</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AdvancedFeatureBadgeTip" xml:space="preserve">
     <value>詳細モードで表示される拡張機能</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusIssue" xml:space="preserve">
     <value>プラグインに問題があります</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusStopped" xml:space="preserve">
     <value>プラグインは有効ですが、現在は実行されていません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusDisabled" xml:space="preserve">
     <value>プラグインは無効です</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusRunning" xml:space="preserve">
     <value>プラグインは実行中です</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
     <value>関連付けた紙片の非表示状態を保持</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginInstanceLimitTitle" xml:space="preserve">
     <value>プラグインのインスタンス上限</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginInstanceLimitMessage" xml:space="preserve">
     <value>「{0}」で作成できる紙片は最大 {1} 個です。既存のインスタンスを削除してから作成してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteImageTextOnlyTitle" xml:space="preserve">
     <value>一部の画像をテキストとして貼り付けました</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteImageTextOnlyMessage" xml:space="preserve">
     <value>取り込めなかった画像はテキストとして残しました。ほかの内容は貼り付けられました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteClipboardIncompleteTitle" xml:space="preserve">
     <value>操作をキャンセルしました</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteClipboardIncompleteMessage" xml:space="preserve">
     <value>選択した画像をすべてクリップボードにコピーできなかったため、元の内容を残しました。選択範囲を小さくして再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteCopyTextOnlyTitle" xml:space="preserve">
     <value>テキストのみコピーしました</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteCopyTextOnlyMessage" xml:space="preserve">
     <value>選択した画像の内容が大きすぎるため、今回はテキストのみコピーしました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeMica" xml:space="preserve">
     <value>マイカ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipColorSchemeMica" xml:space="preserve">
     <value>Windows 11 22H2 以降のネイティブ DWM Mica を使用します。壁紙を読み込んだり模倣したりせず、Windows が背景を合成します。展開した紙片と設定画面が対象です。カプセル、折りたたみアニメーション、半透明状態では単色描画を維持します。透明効果がオフ、高コントラストがオン、またはネイティブ API が利用できない場合は単色になります。他のスキンから初めて切り替えた後は PaperTodo を終了して開き直してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaRestartRequired" xml:space="preserve">
     <value>マイカの選択を保存しました。トレイから PaperTodo を終了して開き直すと、ネイティブ Mica が有効になります。現在のウィンドウは単色のままです。スキン変更で編集画面や元に戻す履歴は作り直しません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaUnsupported" xml:space="preserve">
     <value>ネイティブ Mica には Windows 11 22H2（ビルド 22621）以降が必要です。このシステムではマイカ配色の単色背景を使用します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaScope" xml:space="preserve">
     <value>ネイティブ Mica は展開した紙片と設定画面に適用されます。カプセル、折りたたみアニメーション、半透明状態では単色背景を使用します。Windows の透明効果や省電力設定によっても単色表示になります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMicaBackdrop" xml:space="preserve">
     <value>背景効果</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMicaBackdrop" xml:space="preserve">
     <value>標準マイカ、標準アクリル、透色アクリルから選べます。標準アクリルは柔らかなすりガラス効果、透色アクリルは薄い色の重ね合わせで背後の色をより透かします。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropMica" xml:space="preserve">
     <value>標準マイカ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropAcrylic" xml:space="preserve">
     <value>標準アクリル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropClearAcrylic" xml:space="preserve">
     <value>透色アクリル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMicaAlwaysActive" xml:space="preserve">
     <value>常にアクティブ時の素材を表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMicaAlwaysActive" xml:space="preserve">
     <value>展開したペーパーと設定ウィンドウは、フォーカスを失ってもアクティブ時の素材の見た目を保ちます。</value>
+    <comment>reviewed=false</comment>
   </data>
 
   <data name="ColorSchemeNeutral" xml:space="preserve">
     <value>ニュートラル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPaperSkin" xml:space="preserve">
     <value>スキン（実験）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPaperSkin" xml:space="preserve">
     <value>スキンは質感、配色は色を変更します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinPaper" xml:space="preserve">
     <value>標準の紙</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinTracingPaper" xml:space="preserve">
     <value>半透明トレーシングペーパー</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinAero" xml:space="preserve">
     <value>Aero ガラス</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinPixel" xml:space="preserve">
     <value>ピクセル</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinTracingPaper" xml:space="preserve">
     <value>乳白色と細かな繊維模様で背景色をほのかに透かし、文字の読みやすさを保ちます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinAero" xml:space="preserve">
     <value>淡い青の透明ガラスと斜めの反射。画面の取り込みは行いません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinPixel" xml:space="preserve">
     <value>レトロなクエストパネル風。小さな段状の角、一重の外枠、ピクセル整列アイコン、四角い操作部。本文は通常のフォントです。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinRestartRequired" xml:space="preserve">
     <value>ネイティブ背景を有効にするには PaperTodo を再起動してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinNativeUnsupported" xml:space="preserve">
     <value>ネイティブ背景には Windows 11 22H2 以降が必要です。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuPaperActions" xml:space="preserve">
     <value>紙片の操作</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCustomizeTopBar" xml:space="preserve">
     <value>タイトルバーをカスタマイズ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuReorderTopBar" xml:space="preserve">
     <value>ボタンの順序を変更</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarMoveLeft" xml:space="preserve">
     <value>左へ移動</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarMoveRight" xml:space="preserve">
     <value>右へ移動</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuAssociationTarget" xml:space="preserve"><value>関連付け先</value></data>
+  <data name="MenuAssociationTarget" xml:space="preserve"><value>関連付け先</value><comment>reviewed=false</comment></data>
   <data name="MenuTopBarAssociationDrag" xml:space="preserve">
     <value>ToDoまたはウィンドウへドラッグして関連付け</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarPluginActions" xml:space="preserve">
     <value>プラグイン操作</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarSettingsTitle" xml:space="preserve">
     <value>上部バーの操作</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTopBarShortcutSettings" xml:space="preserve">
     <value>ショートカットをドラッグして並べ替え、区切り線を越えて上部バーと拡張メニューの間を移動できます。「非表示」を選ぶと、上部バーと紙片メニューからその操作が隠れます。上部バーに空きがなくなると、ショートカットは一時的にまとめて拡張メニューへ移動します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarShownHeading" xml:space="preserve">
     <value>上部バーに表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarMenuHeading" xml:space="preserve">
     <value>拡張メニューに表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarEmptyDropArea" xml:space="preserve">
     <value>ここにドラッグ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarAssociation" xml:space="preserve">
     <value>関連付けドラッグ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarExternalEditor" xml:space="preserve">
     <value>外部エディターで開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictTitle" xml:space="preserve">
     <value>データの競合が見つかりました</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictPath" xml:space="preserve">
     <value>パス：{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictMemoryHeader" xml:space="preserve">
     <value>現在のデータ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictExternalHeader" xml:space="preserve">
     <value>取り込みデータ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictKeepMemory" xml:space="preserve">
     <value>現在を保持</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictKeepExternal" xml:space="preserve">
     <value>取り込み側を残す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictValueMissing" xml:space="preserve">
     <value>（この項目なし）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictMemoryOnlyTooltip" xml:space="preserve">
     <value>この項目は PaperTodo の現在のデータにだけ存在し、取り込みファイルにはありません。「現在を残す」を選ぶと保持し、「取り込み側を残す」を選ぶと現在のデータから削除します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictExternalOnlyTooltip" xml:space="preserve">
     <value>この項目は取り込みファイルにだけ存在し、PaperTodo の現在のデータにはありません。「取り込み側を残す」を選ぶと追加され、「現在を残す」を選ぶと取り込みません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictTitle" xml:space="preserve">
     <value>紙片の内容が競合しています</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictHeader" xml:space="preserve">
     <value>紙片番号：{0} · 種類：{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictField" xml:space="preserve">
     <value>競合項目：{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllMemory" xml:space="preserve">
     <value>すべて現在を保持</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllExternal" xml:space="preserve">
     <value>取り込み側をすべて残す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictWholePaper" xml:space="preserve">
     <value>（紙片全体）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsTitle" xml:space="preserve">
     <value>ワークスペース</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceTopBarNamePicker" xml:space="preserve">
     <value>名前で選択</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipWorkspaceTopBarNamePicker" xml:space="preserve">
     <value>オンにすると、上部バーのワークスペースボタンから名前の一覧を開いて選択できます。オフのときは、クリックするたびにワークスペースを順に切り替えます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsDescription" xml:space="preserve">
     <value>有効にすると、独立したワークスペースを複数作成できます。紙片・画像・配置・プラグインデータはそれぞれ別に保存され、紙片の上部バーや設定画面から切り替えられます。無効にしても既存データは削除されず、再度有効にすれば利用できます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceEnabled" xml:space="preserve">
     <value>ワークスペースを有効にする</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCount" xml:space="preserve">
     <value>ワークスペース数（メインを含む）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCountHint" xml:space="preserve">
     <value>最大5個。数を減らしたり無効にしてもファイルは削除されません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSelectLabel" xml:space="preserve">
     <value>現在のワークスペース</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMainSlotLabel" xml:space="preserve">
     <value>メインワークスペース（1）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSlotLabel" xml:space="preserve">
     <value>ワークスペース {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCurrent" xml:space="preserve">
     <value>現在のワークスペース：{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFollowMain" xml:space="preserve">
     <value>メイン設定に追従</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFollowHint" xml:space="preserve">
     <value>有効にすると、このワークスペースはメインのアプリ設定を使用しますが、紙片・画像・配置・プラグインデータは独立したままです。無効にすると、以前の個別設定に戻ります。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMainHint" xml:space="preserve">
     <value>メインのワークスペースです。設定を共有する他のワークスペースは、開くときにここの設定を使用します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceNext" xml:space="preserve">
     <value>次のワークスペース</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCycleTooltip" xml:space="preserve">
     <value>ワークスペース {0}
 クリックで {1} に切り替え</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceTrayCycle" xml:space="preserve">
     <value>ワークスペース切替（現在 {0} / {1}）</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsReadOnly" xml:space="preserve">
     <value>現在の設定はメインに従っています。メインで変更するか、「メインの設定を使用する」を解除してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspacePluginSettingsHint" xml:space="preserve">
     <value>プラグインの有効状態はメインに従います。プラグイン独自の設定・データはこのワークスペースに保存されます。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSwitching" xml:space="preserve">
     <value>ワークスペースの切り替え中です。完了後に操作してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSwitchFailed" xml:space="preserve">
     <value>ワークスペースを切り替えられませんでした</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSaveFailed" xml:space="preserve">
     <value>保存できないため、切り替えを中止しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceImagesMissing" xml:space="preserve">
     <value>画像への参照がありますが、画像データベースが見つかりません。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceImagesUnavailable" xml:space="preserve">
     <value>画像データベースを読み込めません：{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceStartupFallback" xml:space="preserve">
     <value>前回のワークスペースを開けないためメインを開きました。元のファイルは変更していません。
 {0}</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>データ統合時の競合</value></data>
-  <data name="DataMergeConflictAsk" xml:space="preserve"><value>競合時に確認（既定）</value></data>
-  <data name="DataMergeConflictExternal" xml:space="preserve"><value>取り込みデータを優先</value></data>
-  <data name="DataMergeConflictInternal" xml:space="preserve"><value>現在のデータを優先</value></data>
-  <data name="TipDataMergeConflicts" xml:space="preserve"><value>データ統合時、競合しない変更は両方とも残ります。同じ項目に競合がある場合は、選んだ方法でどちらを残すか決めます。「現在のデータ」は PaperTodo に保存されている内容、「取り込みデータ」は今回の外部ファイルの内容です。比較元の版がない場合は、引き続き確認を求めます。</value></data>
-  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>（空）</value></data>
+  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>データ統合時の競合</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictAsk" xml:space="preserve"><value>競合時に確認（既定）</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictExternal" xml:space="preserve"><value>取り込みデータを優先</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictInternal" xml:space="preserve"><value>現在のデータを優先</value><comment>reviewed=false</comment></data>
+  <data name="TipDataMergeConflicts" xml:space="preserve"><value>データ統合時、競合しない変更は両方とも残ります。同じ項目に競合がある場合は、選んだ方法でどちらを残すか決めます。「現在のデータ」は PaperTodo に保存されている内容、「取り込みデータ」は今回の外部ファイルの内容です。比較元の版がない場合は、引き続き確認を求めます。</value><comment>reviewed=false</comment></data>
+  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>（空）</value><comment>reviewed=false</comment></data>
   <data name="NoteHtmlSaved" xml:space="preserve"><value>保存先：{0}
-元のノートは保持されます。</value></data>
-  <data name="NoteExportCurrent" xml:space="preserve"><value>このメモをエクスポート</value></data>
-  <data name="NoteExportAll" xml:space="preserve"><value>すべてのノートとToDoをエクスポート</value></data>
-  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown 文書</value></data>
-  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML 文書</value></data>
-  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown ZIP</value></data>
-  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML ZIP</value></data>
-  <data name="NoteExportMissingImageText" xml:space="preserve"><value>画像がありません</value></data>
-  <data name="NoteExportSummary" xml:space="preserve"><value>{0}/{1} 件をエクスポートしました。&#xA;不足画像：{2} 件（{3} 件に影響）。&#xA;保存先：{4}</value></data>
-  <data name="NoteExportFailedNotes" xml:space="preserve"><value>エクスポートに失敗した項目：&#xA;{0}</value></data>
-  <data name="NoteExportFailure" xml:space="preserve"><value>エクスポートに失敗しました：{0}</value></data>
-  <data name="NoteExportNoNotes" xml:space="preserve"><value>選択した範囲にエクスポートできる用紙がありません。</value></data>
-  <data name="NoteExportCancelling" xml:space="preserve"><value>エクスポートをキャンセルしています…</value></data>
-  <data name="NoteExportProgress" xml:space="preserve"><value>エクスポート中 {0}/{1} 件</value></data>
-  <data name="TodoExportCurrent" xml:space="preserve"><value>この ToDo をエクスポート</value></data>
-  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>カプセルの自由キュー</value></data>
-  <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>有効にすると、カプセルを元の列から引き離して独立した列を作れます。Ctrl を押しながらドラッグするか、その列のメインカプセルをドラッグすると、列全体を移動できます。</value></data>
+元のノートは保持されます。</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportCurrent" xml:space="preserve"><value>このメモをエクスポート</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportAll" xml:space="preserve"><value>すべてのノートとToDoをエクスポート</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown 文書</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML 文書</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown ZIP</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML ZIP</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMissingImageText" xml:space="preserve"><value>画像がありません</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportSummary" xml:space="preserve"><value>{0}/{1} 件をエクスポートしました。&#xA;不足画像：{2} 件（{3} 件に影響）。&#xA;保存先：{4}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportFailedNotes" xml:space="preserve"><value>エクスポートに失敗した項目：&#xA;{0}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportFailure" xml:space="preserve"><value>エクスポートに失敗しました：{0}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportNoNotes" xml:space="preserve"><value>選択した範囲にエクスポートできる用紙がありません。</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportCancelling" xml:space="preserve"><value>エクスポートをキャンセルしています…</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportProgress" xml:space="preserve"><value>エクスポート中 {0}/{1} 件</value><comment>reviewed=false</comment></data>
+  <data name="TodoExportCurrent" xml:space="preserve"><value>この ToDo をエクスポート</value><comment>reviewed=false</comment></data>
+  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>カプセルの自由キュー</value><comment>reviewed=false</comment></data>
+  <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>有効にすると、カプセルを元の列から引き離して独立した列を作れます。Ctrl を押しながらドラッグするか、その列のメインカプセルをドラッグすると、列全体を移動できます。</value><comment>reviewed=false</comment></data>
   <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
     <value>ワークスペースの復元が完了しました</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
     <value>ワークスペース {0} · {1} · スナップショット日時 {2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
     <value>固定バックアップ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
     <value>一時スナップショット</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
     <value>履歴バックアップ</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
     <value>取得できません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
     <value>ワークスペース {0} の復元データを書き戻せませんでした。&#xA;ファイル {1}&#xA;{2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
     <value>ワークスペース {0} の復元データは書き戻されましたが、再読み込みまたは検証に失敗しました。&#xA;ファイル {1}&#xA;{2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>ワークスペースを復元</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryMessage" xml:space="preserve">
     <value>ワークスペース {0} のデータを読み取れません。
@@ -1742,175 +2286,782 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
 
 復元すると、この時点以降の変更は失われます。このワークスペースのメモ、タスク、設定のみを復元します。画像とプラグインデータは含まれません。
 「ワークスペースを再作成」を選ぶと、ワークスペース {0} のメモ、タスク、設定を空の状態から開始します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryRestore" xml:space="preserve">
     <value>バックアップからの復元を試す</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRetry" xml:space="preserve">
     <value>再試行</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureExit" xml:space="preserve">
     <value>PaperTodo を終了</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureHistoryChoiceRequired" xml:space="preserve">
     <value>利用可能な履歴バックアップがあります。このワークスペースを開き、復元または再作成を選択してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureAccessDenied" xml:space="preserve">
     <value>ワークスペースのファイルにアクセスする権限がありません。フォルダーの権限を確認して再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureMissing" xml:space="preserve">
     <value>必要なワークスペースのファイルまたはフォルダーが見つかりません。移動や削除がないか確認して再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureInvalidData" xml:space="preserve">
     <value>ワークスペースのデータ形式が無効なため、切り替えできませんでした。データファイルを確認して再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureBusy" xml:space="preserve">
     <value>ワークスペースのファイルが使用中です。アクセスしているプログラムを閉じて再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureDiskFull" xml:space="preserve">
     <value>ディスクの空き容量が不足しているため、ワークスペースのデータを保存できません。空き容量を確保して再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureIo" xml:space="preserve">
     <value>ワークスペースのファイルを読み書きできません。ディスクや記憶装置を確認して再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureUnknown" xml:space="preserve">
     <value>ワークスペースの切り替えを完了できませんでした。再試行しても失敗する場合は、PaperTodo を終了して開き直してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailurePrimaryChanged" xml:space="preserve">
     <value>復元中にデータファイルが別の操作で更新されました。新しい内容の上書きを防ぐため復元を中止しました。再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRecoveryChanged" xml:space="preserve">
     <value>復元元のファイルが変更されました。復元元を選び直すため再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRecoveryUnverified" xml:space="preserve">
     <value>復元データの保存後にファイルを正常に読み込めることを確認できませんでした。復元元は保持しています。再試行してください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryCreate" xml:space="preserve">
     <value>ワークスペースを再作成</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureBusy" xml:space="preserve">
     <value>ファイルが使用中です</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureCorrupt" xml:space="preserve">
     <value>データファイルが破損しているか、形式が無効です</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureUnknown" xml:space="preserve">
     <value>原因不明</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureMainRecoveryRequired" xml:space="preserve">
     <value>メインワークスペースのデータを読み込めません。先にメインワークスペースを開いて復元または再作成し、もう一度お試しください。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailable" xml:space="preserve">
     <value>現在のワークスペースのデータとバックアップはすべて破損しています。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryFallback" xml:space="preserve">
     <value>ワークスペース {0} に戻る</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailableMessage" xml:space="preserve">
     <value>ワークスペース {0} のデータとバックアップを復元できません。
 
 「ワークスペースを再作成」を選ぶと、ワークスペース {0} のメモ、タスク、設定を空の状態から開始します。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceBackupReadFailedMessage" xml:space="preserve">
     <value>ワークスペース {0} の固定バックアップを現在読み取れません。
 {1}
 
 ファイルへのアクセスの問題を解決して再試行するか、「ワークスペースを再作成」を選んでメモ、タスク、設定を空の状態から開始できます。</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>ノートとToDo</value></data>
-  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>ワークスペースは現在1つだけです。</value></data>
-  <data name="WorkspaceCreate" xml:space="preserve"><value>新規</value></data>
+  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>ノートとToDo</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>ワークスペースは現在1つだけです。</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceCreate" xml:space="preserve"><value>新規</value><comment>reviewed=false</comment></data>
   <data name="TopBarHideShortcut" xml:space="preserve">
     <value>非表示</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarRunScript" xml:space="preserve">
     <value>スクリプトを実行</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="TipTopBarRunScript" xml:space="preserve"><value>「編集」で PowerShell スクリプトを入力して保存し、「スクリプトを実行」を選ぶと実行できます。同じワークスペースの用紙で共有されます。通常は設定の PowerShell を使い、1 行目に !pwsh または !ps5 だけを書くとバージョンを指定できます。</value></data>
+  <data name="TipTopBarRunScript" xml:space="preserve"><value>「編集」で PowerShell スクリプトを入力して保存し、「スクリプトを実行」を選ぶと実行できます。同じワークスペースの用紙で共有されます。通常は設定の PowerShell を使い、1 行目に !pwsh または !ps5 だけを書くとバージョンを指定できます。</value><comment>reviewed=false</comment></data>
   <data name="TopBarEditScript" xml:space="preserve">
     <value>スクリプトを編集</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarScriptSave" xml:space="preserve">
     <value>保存</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsStoppedTitle" xml:space="preserve">
     <value>ワークスペースを切り替えました</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsStoppedMessage" xml:space="preserve">
     <value>前のワークスペースのスクリプトプロセスを終了しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSessionsClosedMessage" xml:space="preserve">
     <value>前のワークスペースの常駐 PowerShell セッションを終了しました。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsAndSessionsStoppedMessage" xml:space="preserve">
     <value>前のワークスペースのスクリプトプロセスと常駐 PowerShell セッションを終了しました。</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuExport" xml:space="preserve"><value>エクスポート</value></data>
-  <data name="MenuExportCurrent" xml:space="preserve"><value>現在の用紙</value></data>
-  <data name="MenuExportAllNotes" xml:space="preserve"><value>すべてのノート</value></data>
-  <data name="MenuExportAllTodos" xml:space="preserve"><value>すべてのタスク</value></data>
-  <data name="MenuExportAllPapers" xml:space="preserve"><value>すべてのノートとToDo</value></data>
-  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>ToDoへドラッグして関連付け</value></data>
-  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>ウィンドウへドラッグして関連付け</value></data>
-  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>ワークスペースとデータ</value></data>
-  <data name="SettingsDataProcessing" xml:space="preserve"><value>データ処理</value></data>
-  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>紙片、カプセル、メニューの外枠線のみを隠します。大きさは変わらず、高コントラスト表示では枠線を維持します。</value></data>
-  <data name="TipScriptCapsule" xml:space="preserve"><value>ノートの先頭行に !p などを記入し、2行目から PowerShell を記述します。折りたたんだカプセルをクリックすると実行できます。下の設定は上部バーのスクリプト実行にも適用されます。</value></data>
+  <data name="MenuExport" xml:space="preserve"><value>エクスポート</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportCurrent" xml:space="preserve"><value>現在の用紙</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllNotes" xml:space="preserve"><value>すべてのノート</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllTodos" xml:space="preserve"><value>すべてのタスク</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllPapers" xml:space="preserve"><value>すべてのノートとToDo</value><comment>reviewed=false</comment></data>
+  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>ToDoへドラッグして関連付け</value><comment>reviewed=false</comment></data>
+  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>ウィンドウへドラッグして関連付け</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>ワークスペースとデータ</value><comment>reviewed=false</comment></data>
+  <data name="SettingsDataProcessing" xml:space="preserve"><value>データ処理</value><comment>reviewed=false</comment></data>
+  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>紙片、カプセル、メニューの外枠線のみを隠します。大きさは変わらず、高コントラスト表示では枠線を維持します。</value><comment>reviewed=false</comment></data>
+  <data name="TipScriptCapsule" xml:space="preserve"><value>ノートの先頭行に !p などを記入し、2行目から PowerShell を記述します。折りたたんだカプセルをクリックすると実行できます。下の設定は上部バーのスクリプト実行にも適用されます。</value><comment>reviewed=false</comment></data>
   <data name="WorkspaceSwitchGroup" xml:space="preserve">
     <value>切り替え</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveGroup" xml:space="preserve">
     <value>移動先</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCreateSlotsOccupied" xml:space="preserve">
     <value>新しいワークスペースに使える空き番号がありません。番号 {0} には内容を確認できないデータがあり、元のファイルは保持されています。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCreateNew" xml:space="preserve">
     <value>新しいワークスペースを作成</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveFailed" xml:space="preserve">
     <value>移動できませんでした</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveRollbackFailed" xml:space="preserve">
     <value>元のワークスペースの紙は保持されていますが、移動先のコピーを取り消せませんでした。</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCancelBinding" xml:space="preserve">
     <value>連携を解除</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingTarget" xml:space="preserve">
     <value>連携先を開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingNote" xml:space="preserve">
     <value>連携先のノートを開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingTodo" xml:space="preserve">
     <value>連携先のタスクを開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingProgram" xml:space="preserve">
     <value>連携先のアプリを開く</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingOpenFailureTitle" xml:space="preserve">
     <value>連携先のアプリを開けません</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingProgramUnavailable" xml:space="preserve">
     <value>アプリの場所を取得できませんでした。起動中のウィンドウにもう一度連携してください。</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsCustomFont" xml:space="preserve">
     <value>カスタムフォント</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipCustomFont" xml:space="preserve">
     <value>`.ttf` または `.otf` のフォントファイルを `papertodo.ttf`（または `.otf`）に改名し、`PaperTodo.exe` と同じフォルダーに配置して PaperTodo を再起動すると、画面と本文の既定フォントを置き換えます。</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsDataBackup" xml:space="preserve">
     <value>データバックアップ</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsAutoGradientBackup" xml:space="preserve">
     <value>自動段階バックアップ</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipAutoGradientBackup" xml:space="preserve">
     <value>有効にすると、すべてのワークスペースのテキストと設定を `PaperTodo-backups` フォルダーに自動保存します。約10分、6時間、3日、1か月の4つの期間を目安に、最大4個の履歴アーカイブを保持します。画像とプラグインデータは含まれません。PCの移行や完全バックアップには、アプリのフォルダー全体をコピーしてください。</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipPluginBodyTypes" xml:space="preserve">
     <value>ノートは既定で内蔵 Markdown エディターを使用します。独自の画面を提供するプラグインをインストールした後、ノートを右クリックして「本文の種類」を選ぶと、そのノートを時計などのプラグインパネルに切り替えられます。元のノート内容は保持され、いつでも Markdown に戻せます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsUiLanguage" xml:space="preserve">
+    <value>表示言語</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipSettingsUiLanguage" xml:space="preserve">
+    <value>表示言語を選択します。PaperTodo の再起動後に反映されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageSystem" xml:space="preserve">
+    <value>システムに従う</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageZhHans" xml:space="preserve">
+    <value>简体中文</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageJapanese" xml:space="preserve">
+    <value>日本語</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageKorean" xml:space="preserve">
+    <value>한국어</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>テンキー数字を区別</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>オンでは数字列とテンキーを別々に登録できます。オフでは保存値を書き換えず両方で反応します。端のクイック起動シーケンスには影響しません。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
+    <value>テンキーショートカットの競合</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictMessage" xml:space="preserve">
+    <value>既存の数字列/テンキー割り当てが競合しているか、混合応答に必要な組み合わせを他のアプリが使用しているため切り替えできません。既存の割り当ては変更されません。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAdvancedShortcuts" xml:space="preserve">
+    <value>高度なショートカット</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusInactiveGroup" xml:space="preserve">
+    <value>非アクティブ</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingGroup" xml:space="preserve">
+    <value>静置</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsDockedCapsuleBehavior" xml:space="preserve">
+    <value>端のカプセル</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingOpacity" xml:space="preserve">
+    <value>カプセルを自動で半透明に</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsFocusRestingOpacity" xml:space="preserve">
+    <value>通常カプセルと端のカプセルの静置時だけ半透明にし、ホバー・アクティブ化・ドラッグで不透明に戻します。マスターカプセルは既定では対象外で、下の項目から含められます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingIncludeMaster" xml:space="preserve">
+    <value>マスターカプセルにも適用</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingAlways" xml:space="preserve">
+    <value>操作中も透明を維持</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsInteractionLock" xml:space="preserve">
+    <value>操作ロック</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsLockAllPapers" xml:space="preserve">
+    <value>すべての紙をロック</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsLockAllPapers" xml:space="preserve">
+    <value>通常およびプラグインの紙をすべてロックします。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllowLockIconUnlock" xml:space="preserve">
+    <value>ロックアイコンで解除を許可</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllowLockIconUnlock" xml:space="preserve">
+    <value>オフの場合、ロックは表示のみで解除にはショートカットが必要です。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsUnlockAllPapers" xml:space="preserve">
+    <value>すべての紙のロックを解除</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsShortcutTransparency" xml:space="preserve">
+    <value>ショートカット透明度</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsShortcutOpacityLevel" xml:space="preserve">
+    <value>透明度</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllPapersTransparent" xml:space="preserve">
+    <value>すべての紙の透明を切替</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllPapersTransparent" xml:space="preserve">
+    <value>一部だけ透明な場合はすべて透明にし、全て透明な場合のみ再度押すと解除します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllCapsulesTransparent" xml:space="preserve">
+    <value>すべてのカプセルの透明を切替</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllCapsulesTransparent" xml:space="preserve">
+    <value>明示的な透明度はアイドル透明度より優先され、全カプセルに適用されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsCurrentPaperTransparent" xml:space="preserve">
+    <value>フォーカス中の紙の透明を切替</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsCurrentPaperTransparent" xml:space="preserve">
+    <value>ショートカット実行時にフォーカス中の通常またはプラグインの紙だけに作用します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>非アクティブ時に上部ボタンを隠す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>紙が非アクティブな間は上部の操作ボタンを隠し、ホバーまたは再アクティブ化で表示します。レイアウト幅は保持します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsHideInactiveTitleBar" xml:space="preserve">
+    <value>非アクティブ時にタイトルバーを隠す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsHideInactiveTitleBar" xml:space="preserve">
+    <value>フローティング紙が非アクティブになるとタイトルバー領域をフェードアウトし、完全に隠れた領域は背後のウィンドウをクリックできます。ウィンドウサイズ、本文と下端の位置は変わらず、再アクティブ化で復元します。最大化・スナップ時はタイトルバーを表示します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>端に固定したカプセルの非最前面を許可</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>有効にすると端のカプセルとマスターカプセルは最前面を維持せず、展開した紙は個別設定に従います。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusOpacity" xml:space="preserve">
+    <value>非アクティブ・静止時の透明度</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityIncludeMaster" xml:space="preserve">
+    <value>マスターカプセルにも適用</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityAlways" xml:space="preserve">
+    <value>操作中も透明を維持</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsMcpCopyAiSkill" xml:space="preserve">
+    <value>AI Skill をコピー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsShowTodoBottomBar" xml:space="preserve">
+    <value>ToDo の下部バーを表示</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShowTodoBottomBar" xml:space="preserve">
+    <value>ToDo の下部にクイック追加バーを表示します。ドラッグ中は削除領域に変わります。オフにするとバーを隠し、ドラッグによる削除も無効になります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>完了したToDoを下へ移動</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>完了時は完了グループの末尾へ、未完了に戻すと未完了グループの末尾へ移動します。完了項目の自動削除中は無効になりますが、設定値は保持されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>リマインダー音を鳴らす</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>有効にするとリマインダー時に音を鳴らします。アプリと同じフォルダーの有効な papertodo.wav が、選択した Windows システム音より優先されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsTodoReminderSound" xml:space="preserve">
+    <value>リマインダー音</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsTodoReminderSound" xml:space="preserve">
+    <value>Windows のシステム音を選びます。アプリと同じフォルダーに読み取り可能な papertodo.wav があれば優先し、無効または再生失敗時はこの音へ戻ります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundAsterisk" xml:space="preserve">
+    <value>通知</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundBeep" xml:space="preserve">
+    <value>ビープ</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundExclamation" xml:space="preserve">
+    <value>警告</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundHand" xml:space="preserve">
+    <value>重大な警告</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundQuestion" xml:space="preserve">
+    <value>質問</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoCollapseFold" xml:space="preserve">
+    <value>ToDo を折りたたむ</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoExpandFold" xml:space="preserve">
+    <value>ToDo を展開</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteTruncatedTitle" xml:space="preserve">
+    <value>貼り付け内容を切り詰めました</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteItemLimitMessage" xml:space="preserve">
+    <value>先頭の {0} 件だけを挿入し、残りは挿入しませんでした。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteTextLimitMessage" xml:space="preserve">
+    <value>ToDo は最大 {0} 文字です。超えた部分は挿入しませんでした。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="NoteInputLimitTitle" xml:space="preserve">
+    <value>ノートの上限に達しました</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="NoteInputLimitMessage" xml:space="preserve">
+    <value>ノートは最大 {0} 文字です。続けて入力するには一部の内容を削除してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsWindows" xml:space="preserve">
+    <value>ウィンドウ</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsCapturePapers" xml:space="preserve">
+    <value>付箋</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsCaptureCapsules" xml:space="preserve">
+    <value>カプセル</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsHideFromCapture" xml:space="preserve">
+    <value>スクリーンショット・録画から隠す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipHideFromCapture" xml:space="preserve">
+    <value>選んだ項目は自分の画面ではいつもどおり表示・操作でき、スクリーンショットや録画、画面共有では非表示になります。Windows 10 20H1 より前のバージョンでは、ウィンドウの位置に空白が残ることがあります。一部のウィンドウやキャプチャツールでは機能しない場合があります。プライバシー保護の目的では使用しないでください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageRestartMessage" xml:space="preserve">
+    <value>表示言語は PaperTodo の再起動後に反映されます。今すぐ再起動しますか？</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonRestartLater" xml:space="preserve">
+    <value>後で</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsImages" xml:space="preserve">
+    <value>画像</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsMarkdown" xml:space="preserve">
+    <value>Markdown</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperLinks" xml:space="preserve">
+    <value>紙片リンク</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackground" xml:space="preserve">
+    <value>紙面背景</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipPaperBackground" xml:space="preserve">
+    <value>画像を papertodo.png、papertodo.jpg、または papertodo.jpeg という名前で PaperTodo.exe と同じフォルダーに置き、再起動すると ToDo とノートの背景として使用できます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundNotEnabled" xml:space="preserve">
+    <value>未有効</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundLoadFailed" xml:space="preserve">
+    <value>背景画像を読み込めません。画像ファイルを確認してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundBlend" xml:space="preserve">
+    <value>背景色のブレンドを有効化</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipPaperBackgroundBlend" xml:space="preserve">
+    <value>オンにすると背景画像を現在の紙面配色と混合し、オフにすると元画像を表示します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundStretch" xml:space="preserve">
+    <value>ストレッチ</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundPosition" xml:space="preserve">
+    <value>位置</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundCenter" xml:space="preserve">
+    <value>中央</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomLeft" xml:space="preserve">
+    <value>左下</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomCenter" xml:space="preserve">
+    <value>下中央</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomRight" xml:space="preserve">
+    <value>右下</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SkinNativeRestartMessage" xml:space="preserve">
+    <value>ネイティブ素材は PaperTodo の再起動後に反映されます。今すぐ再起動しますか？</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsMaterialTransparency" xml:space="preserve">
+    <value>展開した紙片の素材透明度</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyVeryLow" xml:space="preserve">
+    <value>最低</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyLow" xml:space="preserve">
+    <value>低め</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyMedium" xml:space="preserve">
+    <value>中</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyHigh" xml:space="preserve">
+    <value>高め</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyVeryHigh" xml:space="preserve">
+    <value>最高</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsHideSurfaceOutline" xml:space="preserve">
+    <value>外枠を隠す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>編集</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceConfirmSwitch" xml:space="preserve">
+    <value>切り替えを確認</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceEditName" xml:space="preserve">
+    <value>名前を編集</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceEditNameAccessible" xml:space="preserve">
+    <value>ワークスペース名を編集</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceSaveName" xml:space="preserve">
+    <value>名前を保存</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceDeleteTitle" xml:space="preserve">
+    <value>ワークスペースを削除</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceDeleteMessage" xml:space="preserve">
+    <value>この作業領域のメモ、画像、プラグインデータを完全に削除しますか？</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsEdgeBrowsing" xml:space="preserve">
+    <value>エッジ閲覧</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsEdgePreviewPreferDownward" xml:space="preserve">
+    <value>閲覧時は下方向への展開を優先</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipEdgePreviewPreferDownward" xml:space="preserve">
+    <value>初期設定はオフです。有効にすると、エッジカプセルを下方向に閲覧する際、カードが収まる場合はマウス位置を保って下に展開し、収まらない場合は従来の配置を使います。オフでは前のカードが空けた上側の空間を優先します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperBackgroundBlend" xml:space="preserve">
+    <value>紙面カラーと混合する</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsExcludePapersFromCapture" xml:space="preserve">
+    <value>撮影から付箋を除外</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsExcludeCapsulesFromCapture" xml:space="preserve">
+    <value>撮影からカプセルを除外</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsSidebarGeneral" xml:space="preserve">
+    <value>一般</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceOpenSettings" xml:space="preserve">
+    <value>ワークスペース設定を開く</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceSwitchToFormat" xml:space="preserve">
+    <value>{0}に切替</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>はい</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>いいえ</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceCreateTitle" xml:space="preserve">
+    <value>ワークスペースを作成</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceRestartMessage" xml:space="preserve">
+    <value>ワークスペース設定を切り替えました。再起動しない場合、一部の視覚効果が最適に表示されない可能性があります。今すぐ再起動しますか？</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleOutlineDescription" xml:space="preserve">
+    <value>アクティブな画面端のカプセルに半透明の細い外枠を追加します。フォーカス時の色やカプセルの形状は変わりません。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
+    <value>紙片の外観を設定します。現在のセッションでレイヤードウィンドウを使用している場合、ネイティブ素材に切り替えるには PaperTodo の再起動が必要なことがあります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
+    <value>展開した紙片と設定ウィンドウのネイティブ素材の透明度を調整します。カプセルとメニューはどの段階でも軽量な不透明背景のままで、背後は透けません。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExternalExtensionDescription" xml:space="preserve">
+    <value>ノートを外部で開くときの拡張子です。先頭のドットを含めて最大 32 文字です。空欄にすると .md に戻ります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCompactMasterCapsuleDescription" xml:space="preserve">
+    <value>メインカプセルに矢印のみを表示し、現在のキューのカプセル数を非表示にします。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiTitleLengthDescription" xml:space="preserve">
+    <value>タイトルの上限を全角文字数で指定します。半角 2 文字を全角 1 文字として数えます。上限を下げても超過分が非表示になるだけで、保存済みのタイトルは変わりません。名前を変更するときは現在の上限が適用されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleTitleLimitDescription" xml:space="preserve">
+    <value>0 で文字数の制限を解除し、-1 でタイトルの文字を非表示にします。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
+    <value>左右の端ごとに、2～3 個の修飾キーと数字の 1 を組み合わせて設定します。修飾キーを変えると、その側の 1～9 がまとめて更新されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
+    <value>Ctrl+Alt+K のように修飾キーと通常のキーを組み合わせます。空欄にすると割り当てが解除されます。有効・無効は別に設定します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutEnabledDescription" xml:space="preserve">
+    <value>このショートカット、または画面端の一連のショートカットを有効または無効にします。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRecording" xml:space="preserve">
+    <value>API でショートカットを変更する前に、ショートカットの記録を終了してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutDraft" xml:space="preserve">
+    <value>先にショートカットエディターの変更を適用するか破棄してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidValue" xml:space="preserve">
+    <value>list_settings または get_setting が返す型、範囲、選択肢に従ってください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiDisableSwitcherFirst" xml:space="preserve">
+    <value>先に window.hide_from_switcher を無効にしてください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiStartupFailed" xml:space="preserve">
+    <value>Windows のスタートアップ設定を更新できませんでした。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidShortcut" xml:space="preserve">
+    <value>ショートカットのキーの組み合わせが無効です。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidEdgeGesture" xml:space="preserve">
+    <value>画面端のショートカットには、2～3 個の修飾キーと数字の 1 を組み合わせてください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiNumpadRequired" xml:space="preserve">
+    <value>これらの数字のショートカットには distinguish_numpad を有効にする必要があります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRegistrationFailed" xml:space="preserve">
+    <value>ショートカット {0} を登録できませんでした。理由：{1}。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCommitBusy" xml:space="preserve">
+    <value>別の設定を保存中です。しばらくしてからもう一度お試しください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReadOnly" xml:space="preserve">
+    <value>この設定は読み取り専用です。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReloadBusy" xml:space="preserve">
+    <value>PaperTodo がデータを再読み込みまたは結合しています。完了後にもう一度お試しください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiSaveFailed" xml:space="preserve">
+    <value>PaperTodo は設定を保存できなかったため、元の値に戻しました。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiUnknownSetting" xml:space="preserve">
+    <value>公開設定の ID が不明です。先に list_settings を呼び出してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExiting" xml:space="preserve">
+    <value>PaperTodo は終了処理中です。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAuthorSignature" xml:space="preserve">
+    <value>Designed by trigger</value>
+    <comment>reviewed=false</comment>
   </data>
 </root>

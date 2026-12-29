@@ -53,7 +53,7 @@ public sealed partial class AppController
         IReadOnlySet<string>? options, double? minimum, double? maximum, double? step, string id)
     {
         static PaperSettingsException Invalid() => PaperSettingsService.Error(
-            "invalid_setting_value", "Use the type, range and options returned by list_settings/get_setting.");
+            "invalid_setting_value", Strings.Get("SettingsApiInvalidValue"));
         switch (kind)
         {
             case "boolean":
@@ -98,7 +98,7 @@ public sealed partial class AppController
         var previousPaperSkin = State.PaperSkin;
         var previousMicaBackdropType = State.MicaBackdropType;
         if (id == "window.hide_from_taskbar" && value is false && State.HidePapersFromWindowSwitcher)
-            throw PaperSettingsService.Error("setting_dependency", "Disable window.hide_from_switcher first.");
+            throw PaperSettingsService.Error("setting_dependency", Strings.Get("SettingsApiDisableSwitcherFirst"));
         if (id == "shortcuts.distinguish_numpad")
             return BeginPublicShortcutChange(null, null, (bool)(object)value!);
 
@@ -378,7 +378,7 @@ public sealed partial class AppController
             () =>
             {
                 if (!SystemSettingsHelper.ToggleStartup(value.GetBoolean()))
-                    throw PaperSettingsService.Error("setting_apply_failed", "Could not update the Windows startup registration.");
+                    throw PaperSettingsService.Error("setting_apply_failed", Strings.Get("SettingsApiStartupFailed"));
             }, () => { }, () => { RebuildTrayMenu(); RefreshSettingsForChange("general.startup"); });
         startup.Commit = () => true;
         return startup;
