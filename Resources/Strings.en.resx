@@ -1523,56 +1523,132 @@ Line spacing applies while editing and browsing.</value>
     <value>Disabled</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>Press a shortcut or choose two or three modifiers. Digits 1–9 and 0 are included.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>Press a shortcut or choose modifiers and a key.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>Key</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>Clear</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>This shortcut conflicts with “{0}”.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>Click a key combination to record it again. Enabled shortcuts work in other apps too.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>When showing papers again after hiding all with a shortcut, linked papers that were already hidden stay hidden.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>Preview left capsule</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>Preview right capsule</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>Preview immediately without taking focus. Tap again to close, or hold and release to dismiss.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>Type right away</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>Hold launch key to preview</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>Tap a capsule launch shortcut to open the paper. Hold it to preview and release to close.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>Digit source</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>Options</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>Action</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>Either</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>Number row</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>Numpad</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>Reset</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>General</value>
+    <value>Global shortcuts</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>Quick-launch edge capsules</value>
+    <value>Edge capsules</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>Modifiers + digits 1–9 open the Nth capsule in a side queue.
-Master capsule is not counted.</value>
+    <value>Digits 1–9 select the first nine capsules and 0 selects the tenth. The master capsule is excluded.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>Register or unregister this side’s full 1–9 set immediately.</value>
+    <value>Enable or disable this entire sequence.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>Press and release 2–3 modifiers (Ctrl / Alt / Shift / Win) to finish recording.
-Digits 1–9 are fixed; left and right queues cannot share the same modifiers.</value>
+    <value>Press and release two or three modifiers (Ctrl, Alt, Shift, Win). Separate digit sources can share the same combination.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>Left queue</value>
+    <value>Open left capsule</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>Right queue</value>
+    <value>Open right capsule</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>Prefer this monitor’s left queue 1–9, then the opposite side and neighbors.
-Default modifiers: Ctrl+Shift.</value>
+    <value>Look on the left of the current display first, then on the opposite side and nearby displays.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>Prefer this monitor’s right queue 1–9, then the opposite side and neighbors.
-Default modifiers: Ctrl+Alt.</value>
+    <value>Look on the right of the current display first, then on the opposite side and nearby displays.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>Digits are fixed to 1–9; only the modifiers can change.</value>
+    <value>Digits 1–0 are fixed. Only modifiers can be changed.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>Open queue shortcuts at mouse</value>
+    <value>Open paper at cursor</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
@@ -1585,7 +1661,7 @@ When off, open at the docked edge or remembered position.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>Shortcut</value>
+    <value>Key combination</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
@@ -1649,7 +1725,7 @@ When off, open at the docked edge or remembered position.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
-    <value>Exit</value>
+    <value>Exit app</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>Local MCP interface</value><comment>reviewed=false</comment></data>
@@ -2545,7 +2621,7 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <comment>reviewed=false</comment>
   </data>
   <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
-    <value>When enabled, number-row and numpad digits can be registered separately. When disabled, either key triggers the stored binding without rewriting it. Edge quick-launch sequences are unchanged.</value>
+    <value>When enabled, number-row and numpad digits can be registered separately. When disabled, either key triggers the stored binding without rewriting it. This setting does not affect the keyboard selected for each edge capsule shortcut.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
@@ -2993,7 +3069,7 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
-    <value>One sequence per edge: a 2-3 modifier chord plus 1. Changing its modifiers updates keys 1-9 together.</value>
+    <value>Use 2–3 modifiers plus 1 to set the whole sequence (1–9 and 0). Choose the keyboard with .digits for this sequence.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">

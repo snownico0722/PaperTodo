@@ -537,6 +537,8 @@ internal static partial class WindowNative
     /// </summary>
     internal static bool IsAsyncKeyDown(short state) => (state & KeyDownMask) != 0;
 
+    internal static bool IsVirtualKeyDown(int key) => IsAsyncKeyDown(GetAsyncKeyState(key));
+
     public static void ClearCurrentThreadInputActivation(IntPtr externalForegroundWindow)
     {
         _ = SetFocus(IntPtr.Zero);

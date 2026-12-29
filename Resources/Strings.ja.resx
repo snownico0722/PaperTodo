@@ -1523,56 +1523,132 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>無効</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>ショートカットを押すか修飾キーを 2～3 個選びます。1～9 と 0 は自動で追加されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>ショートカットを押すか修飾キーと主キーを選びます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>主キー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>クリア</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>「{0}」と競合しています。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>キーの組み合わせをクリックすると再設定できます。有効なショートカットは他のアプリでも使えます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>ショートカットですべて非表示にしてから再表示しても、元々非表示だった関連ペーパーは非表示のままです。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>左のカプセルをプレビュー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>右のカプセルをプレビュー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>フォーカスを移さずにすぐプレビューします。もう一度押すか、長押ししてから離すと閉じます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>作成後すぐ入力</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>起動キー長押しでプレビュー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>起動ショートカットを短く押すと開きます。長押しするとプレビューし、離すと閉じます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>数字キー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>オプション</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>操作</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>区別しない</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>メインキー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>テンキー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>戻す</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>一般</value>
+    <value>グローバルショートカット</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>サイドカプセルをすばやく起動</value>
+    <value>端のカプセル</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>修飾キー + 数字 1～9 でサイドキューの N 番目のカプセルを開きます。
-マスターカプセルは番号に含みません。</value>
+    <value>1～9 は先頭から 9 個、0 は 10 個目を選びます。マスターカプセルは数えません。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>切り替えると、同じ側の 1～9 をすぐに登録または解除します。</value>
+    <value>この行のショートカットをまとめて切り替えます。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>修飾キー（Ctrl / Alt / Shift / Win）を 2～3 個同時に押して離すと記録完了です。
-数字 1～9 は固定。左右で同じ修飾キーは使えません。</value>
+    <value>修飾キー（Ctrl、Alt、Shift、Win）を 2～3 個同時に押して離します。数字キーの範囲が異なれば同じ組み合わせを使えます。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>左側キュー</value>
+    <value>左のカプセルを開く</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>右側キュー</value>
+    <value>右のカプセルを開く</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>このモニターの左キュー 1～9 を優先し、対側・隣接モニターの順で探します。
-既定の修飾キー：Ctrl+Shift。</value>
+    <value>現在の画面の左側を優先し、次に反対側と隣の画面を探します。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>このモニターの右キュー 1～9 を優先し、対側・隣接モニターの順で探します。
-既定の修飾キー：Ctrl+Alt。</value>
+    <value>現在の画面の右側を優先し、次に反対側と隣の画面を探します。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>数字は 1～9 固定。変更できるのは修飾キーだけです。</value>
+    <value>数字 1～0 は固定です。修飾キーのみ変更できます。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>キューのショートカットをマウス位置で開く</value>
+    <value>マウスの位置で開く</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
@@ -1585,7 +1661,7 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>ショートカット</value>
+    <value>キーの組み合わせ</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
@@ -2545,7 +2621,7 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <comment>reviewed=false</comment>
   </data>
   <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
-    <value>オンでは数字列とテンキーを別々に登録できます。オフでは保存値を書き換えず両方で反応します。端のクイック起動シーケンスには影響しません。</value>
+    <value>オンでは数字列とテンキーを別々に登録できます。オフでは保存値を書き換えず両方で反応します。画面端のカプセルのショートカットで選んだ数字キーには影響しません。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
@@ -2993,7 +3069,7 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
-    <value>左右の端ごとに、2～3 個の修飾キーと数字の 1 を組み合わせて設定します。修飾キーを変えると、その側の 1～9 がまとめて更新されます。</value>
+    <value>2～3 個の修飾キーと数字の 1 で、1～9 と 0 のショートカットをまとめて設定します。この組で使うキーボードは .digits で選べます。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">

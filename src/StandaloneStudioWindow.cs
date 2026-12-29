@@ -277,14 +277,18 @@ internal sealed class StandaloneStudioWindow : Window
         DisposePresentation();
         _editor.ConfigureImageSource(StandaloneStudioImages.OwnerId,
             _document.IsMarkdown ? _images : null, preserveFileDocumentText: true);
+        // Configure the mode before creating a semantic document: Off must not
+        // parse a whole file just to discard its first snapshot immediately.
+        var renderMode = _document.IsMarkdown ? _settings.MarkdownRenderMode : MarkdownRenderModes.Off;
+        _editor.SetPreviewMode(false);
+        _editor.SetMarkdownRenderMode(renderMode);
         if (_document.IsMarkdown)
         {
-            _semantics = new MarkdownSemanticDocument(_editor.Document);
+            _semantics = new MarkdownSemanticDocument(
+                _editor.Document, _editor.MarkdownRenderMode != MarkdownRenderModes.Off);
             _editor.SetSemanticDocument(_semantics);
             _presentation = new MarkdownSemanticPresentation(_editor, _semantics);
         }
-        _editor.SetPreviewMode(false);
-        _editor.SetMarkdownRenderMode(_document.IsMarkdown ? _settings.MarkdownRenderMode : MarkdownRenderModes.Off);
         for (var index = 2; index < _markdownTools.Children.Count; index++)
             _markdownTools.Children[index].Visibility = _document.IsMarkdown ? Visibility.Visible : Visibility.Collapsed;
     }

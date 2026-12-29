@@ -11,8 +11,40 @@ public sealed partial class AppController
     {
         foreach (var command in GlobalShortcutCatalog.Definitions.Where(d => !d.IsEdgeCapsule || d.EdgeOrdinal == 1))
         {
-            var id = command.IsEdgeCapsule
-                ? (command.Group == GlobalShortcutGroup.EdgeLeft ? "edge_left" : "edge_right") : command.Id;
+            var id = command.Group switch
+            {
+                GlobalShortcutGroup.EdgeLeft => "edge_left",
+                GlobalShortcutGroup.EdgeRight => "edge_right",
+                GlobalShortcutGroup.PreviewLeft => "preview_left",
+                GlobalShortcutGroup.PreviewRight => "preview_right",
+                _ => command.Id
+            };
+            if (command.IsEdgeCapsule)
+            {
+                var options = Enum.GetNames<EdgeDigitSource>();
+                yield return new PaperSettingDefinition
+                {
+                    Metadata = new PaperSettingSnapshot
+                    {
+                        Id = $"shortcuts.{id}.digits", Category = "shortcuts",
+                        Title = Strings.Get(command.LabelKey) + " · " + Strings.Get("ShortcutDigitSource"),
+                        Type = "string", Options = Array.AsReadOnly(options), Writable = true,
+                        Value = JsonSerializer.SerializeToElement(nameof(EdgeDigitSource.Both))
+                    },
+                    Read = () => JsonSerializer.SerializeToElement(
+                        GlobalShortcutCatalog.DigitSource(State.GlobalHotkeys, command.Group).ToString()),
+                    Unavailable = PublicShortcutUnavailable,
+                    Validate = value => ValidatePublicSetting(value, "string", options.ToHashSet(), null, null, null, ""),
+                    Begin = value =>
+                    {
+                        var bindings = GlobalShortcutCatalog.NormalizeBindings(State.GlobalHotkeys);
+                        ShortcutGesture.TryParse(bindings[command.Id], out var first);
+                        GlobalShortcutCatalog.SetEdgeSequence(bindings, command.Group, first.Modifiers,
+                            Enum.Parse<EdgeDigitSource>(value.GetString()!));
+                        return BeginPublicShortcutChange(bindings, null, null);
+                    }
+                };
+            }
             var description = command.IsEdgeCapsule
                 ? Strings.Get("SettingsApiEdgeGestureDescription")
                 : Strings.Get("SettingsApiShortcutGestureDescription");
@@ -31,9 +63,15 @@ public sealed partial class AppController
                     if (value.ValueKind != JsonValueKind.String || value.GetString()!.Length > 80 ||
                         !ShortcutGesture.TryParse(value.GetString(), out var gesture))
                         throw PaperSettingsService.Error("invalid_setting_value", Strings.Get("SettingsApiInvalidShortcut"));
-                    if (command.IsEdgeCapsule && (!ShortcutGesture.HasEdgePrefixModifiers(gesture.Modifiers) ||
-                        !ShortcutGesture.IsEdgeOrdinalKey(gesture.Key, 1)))
-                        throw PaperSettingsService.Error("invalid_setting_value", Strings.Get("SettingsApiInvalidEdgeGesture"));
+                    if (command.IsEdgeCapsule && !(command.IsPreview && gesture.Key == Key.None))
+                    {
+                        if (!ShortcutGesture.HasEdgePrefixModifiers(gesture.Modifiers) ||
+                            !ShortcutGesture.IsEdgeOrdinalKey(gesture.Key, 1))
+                            throw PaperSettingsService.Error("invalid_setting_value", Strings.Get("SettingsApiInvalidEdgeGesture"));
+                        // .digits owns the keyboard choice, including for the service's no-op comparison.
+                        gesture = ShortcutGesture.ForEdgeOrdinal(gesture.Modifiers, 1,
+                            GlobalShortcutCatalog.DigitSource(State.GlobalHotkeys, command.Group));
+                    }
                     return JsonSerializer.SerializeToElement(gesture.ToStorageString());
                 },
                 Begin = value =>
@@ -43,8 +81,8 @@ public sealed partial class AppController
                     if (command.IsEdgeCapsule)
                     {
                         ShortcutGesture.TryParse(gestureText, out var gesture);
-                        foreach (var member in GlobalShortcutCatalog.DefinitionsInGroup(command.Group))
-                            bindings[member.Id] = ShortcutGesture.ForEdgeOrdinal(gesture.Modifiers, member.EdgeOrdinal).ToStorageString();
+                        GlobalShortcutCatalog.SetEdgeSequence(bindings, command.Group, gesture.Modifiers,
+                            GlobalShortcutCatalog.DigitSource(bindings, command.Group));
                     }
                     else bindings[command.Id] = gestureText;
                     return BeginPublicShortcutChange(bindings, null, null);
@@ -95,8 +133,6 @@ public sealed partial class AppController
         var bindings = newBindings ?? oldBindings;
         var enabled = newEnabled ?? oldEnabled;
         var mode = newMode ?? oldMode;
-        if (!mode && NumpadEquivalentConflictIds(bindings, enabled).Count > 0)
-            throw PaperSettingsService.Error("shortcut_conflict", Strings.Get("SettingsApiNumpadRequired"));
         var active = GlobalShortcutCatalog.ExecutableIds.Where(id => enabled.GetValueOrDefault(id)).ToArray();
         var oldActive = GlobalShortcutCatalog.ExecutableIds.Where(id => oldEnabled.GetValueOrDefault(id)).ToArray();
         var applied = false;
@@ -105,7 +141,8 @@ public sealed partial class AppController
             {
                 if (newMode.HasValue) SuspendPluginShortcutRegistrations();
                 if (!EnsureGlobalHotkeyManager().TryApply(bindings, active, mode, out var failed, out var failure))
-                    throw PaperSettingsService.Error("shortcut_conflict", Strings.Format("SettingsApiShortcutRegistrationFailed", failed, failure));
+                    throw PaperSettingsService.Error("shortcut_conflict",
+                        Strings.Format("SettingsApiShortcutRegistrationFailed", failed ?? string.Empty, failure));
                 applied = true;
                 State.GlobalHotkeys = new Dictionary<string, string>(bindings, StringComparer.Ordinal);
                 State.GlobalHotkeyEnabled = new Dictionary<string, bool>(enabled, StringComparer.Ordinal);
@@ -125,6 +162,7 @@ public sealed partial class AppController
                 foreach (var command in GlobalShortcutCatalog.Definitions.Where(d => d.Group == GlobalShortcutGroup.Labs))
                     if (oldEnabled.GetValueOrDefault(command.Id) != enabled.GetValueOrDefault(command.Id))
                         HandleExperimentalShortcutFeatureChanged(command, enabled.GetValueOrDefault(command.Id));
+                CancelEdgeShortcut();
                 ResetShortcutDraftToSavedState();
                 ClearShortcutApplyFailure();
                 RefreshPluginShortcuts();

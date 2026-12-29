@@ -117,7 +117,7 @@ public sealed partial class MarkdownTextBox : TextEditor
     public int CaretIndex
     {
         get => CaretOffset;
-        set => CaretOffset = Math.Clamp(value, 0, Text.Length);
+        set => CaretOffset = Math.Clamp(value, 0, Document.TextLength);
     }
 
     public Brush? CaretBrush
@@ -187,11 +187,17 @@ public sealed partial class MarkdownTextBox : TextEditor
         RefreshVisualStyle();
     }
 
+    internal event Action? MarkdownRenderModeChanged;
+
     public void SetMarkdownRenderMode(string mode)
     {
-        _markdownRenderMode = MarkdownRenderModes.IsValid(mode)
-            ? mode
-            : MarkdownRenderModes.Basic;
+        var next = MarkdownRenderModes.IsValid(mode) ? mode : MarkdownRenderModes.Basic;
+        if (next != _markdownRenderMode)
+        {
+            _markdownRenderMode = next;
+            UpdateSemanticMode();
+            MarkdownRenderModeChanged?.Invoke();
+        }
         RefreshVisualStyle();
     }
 
@@ -553,7 +559,7 @@ public sealed partial class MarkdownTextBox : TextEditor
                 return false;
             }
 
-            charIndex = Math.Clamp(Document.GetOffset(position.Value.Location), 0, Text.Length);
+            charIndex = Math.Clamp(Document.GetOffset(position.Value.Location), 0, Document.TextLength);
             return true;
         }
         catch
@@ -872,7 +878,7 @@ public sealed partial class MarkdownTextBox : TextEditor
         {
             var newLine = NewLineTextFor(line);
             // The trailing delimiter is structural and is excluded by CurrentTextLengthLimit().
-            if (MaxLength > 0 && Text.Length > MaxLength)
+            if (MaxLength > 0 && Document.TextLength > MaxLength)
             {
                 return caretOffset;
             }
@@ -887,7 +893,7 @@ public sealed partial class MarkdownTextBox : TextEditor
             TryGetImageReferenceForLine(line, out _, out _))
         {
             var newLine = NewLineTextFor(line.PreviousLine);
-            if (MaxLength <= 0 || Text.Length + newLine.Length <= CurrentTextLengthLimit())
+            if (MaxLength <= 0 || Document.TextLength + newLine.Length <= CurrentTextLengthLimit())
             {
                 Document.Insert(caretOffset, newLine);
             }
@@ -1417,6 +1423,18 @@ public sealed partial class MarkdownTextBox : TextEditor
         return true;
     }
 
+    // Both checks run on every edit. Reject ordinary long lines before copying them.
+    // Keep leading whitespace for the actual script/image parsers.
+    internal string GetMarkerLine(DocumentLine line, string prefix)
+    {
+        int start = line.Offset, end = line.EndOffset;
+        while (start < end && char.IsWhiteSpace(Document.GetCharAt(start))) start++;
+        if (end - start < prefix.Length) return string.Empty;
+        for (var i = 0; i < prefix.Length; i++)
+            if (Document.GetCharAt(start + i) != prefix[i]) return string.Empty;
+        return Document.GetText(line);
+    }
+
     private bool EnsureTrailingImageAnchorLine()
     {
         if (Document == null || Document.TextLength <= 0 || _isEnsuringImageAnchorLine || _preserveFileDocumentText)
@@ -1425,7 +1443,7 @@ public sealed partial class MarkdownTextBox : TextEditor
         }
 
         var lastLine = Document.GetLineByOffset(Document.TextLength);
-        if (!TryParseImageReference(Document.GetText(lastLine), out _))
+        if (!TryParseImageReference(GetMarkerLine(lastLine, "!["), out _))
         {
             return false;
         }
@@ -1455,8 +1473,14 @@ public sealed partial class MarkdownTextBox : TextEditor
         return parsed;
     }
 
-    private static bool HasInternalImageReference(string? text)
+    internal static bool HasInternalImageReference(string? text)
     {
+        // Every internal reference has this literal prefix. A hit is not proof:
+        // retain the original parser and its code-fence exclusions.
+        if (string.IsNullOrEmpty(text) ||
+            !text.Contains(MarkdownImageReferences.UriPrefix, StringComparison.Ordinal))
+            return false;
+
         foreach (var _ in MarkdownImageReferences.Enumerate(text))
         {
             return true;

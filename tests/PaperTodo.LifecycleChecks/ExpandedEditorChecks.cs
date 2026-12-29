@@ -38,6 +38,8 @@ internal static class ExpandedEditorChecks
         var note = Path.Combine(root, "Note.MD");
         const string original = "- first\n- second";
         File.WriteAllText(note, original, new UTF8Encoding(false));
+        var initialRenderMode = settings.MarkdownRenderMode;
+        settings.MarkdownRenderMode = MarkdownRenderModes.Off;
         var window = new StandaloneStudioWindow(settings, recovery);
         window.Show();
         var launch = StartupCommand.Parse(["--studio", "--standalone", "--file", note]);
@@ -46,6 +48,20 @@ internal static class ExpandedEditorChecks
         window.Initialize(launch.FilePath);
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Check(window.Editor.Text == original && !window.Document.IsDirty, "Opening changed file text");
+        var semanticField = typeof(StandaloneStudioWindow).GetField("_semantics", Private)!;
+        var semantics = (MarkdownSemanticDocument)semanticField.GetValue(window)!;
+        Check(window.Editor.MarkdownRenderMode == MarkdownRenderModes.Off && !semantics.HasCurrentSnapshot,
+            "Opening a standalone Markdown file in Off built an unnecessary semantic snapshot");
+        var refreshAppearance = typeof(StandaloneStudioWindow).GetMethod("RefreshAppearance", Private)!;
+        foreach (var mode in new[] { MarkdownRenderModes.Basic, MarkdownRenderModes.Full, MarkdownRenderModes.Off, initialRenderMode })
+        {
+            settings.MarkdownRenderMode = mode;
+            refreshAppearance.Invoke(window, null);
+            Check(ReferenceEquals(semanticField.GetValue(window), semantics) &&
+                semantics.HasCurrentSnapshot == (mode != MarkdownRenderModes.Off) &&
+                window.Editor.Text == original && !window.Document.IsDirty,
+                "Standalone Studio mode switch retained an unwanted snapshot, replaced the semantic owner or changed source");
+        }
         window.Editor.CaretOffset = window.Editor.Text.Length;
         window.Editor.Select(window.Editor.Text.Length, 0);
         window.Editor.TextArea.Focus();
@@ -97,6 +113,8 @@ internal static class ExpandedEditorChecks
         drop.Invoke(window, [droppedImage, dropPoint]);
         Check(window.Editor.Text.StartsWith("![", StringComparison.Ordinal) && window.Editor.Text.EndsWith(changed, StringComparison.Ordinal),
             "Image drop used the old caret or replaced the existing selection");
+        Check(window.Editor.IsImageReferenceLineForSemanticPresentation(window.Editor.Document.GetLineByNumber(1)),
+            "The Markdown image marker fast path missed a standalone file-path reference");
         window.Editor.Undo();
         Check(window.Editor.Text == changed, "Image drop did not undo as one edit");
 
@@ -162,6 +180,29 @@ internal static class ExpandedEditorChecks
         Check((bool)save.Invoke(window, null)!, "Saving after canceled close failed");
         window.Close();
         Check(!recovery.HasSnapshot, "Normal close retained a stale recovery scene");
+
+        // The file's final image is adjacent to EOF, not a paper-note structural anchor.
+        // Its relative path must still resolve to actual image data in the rendered window.
+        const string tailText = "Title\r\n![tail](image.png)";
+        var tailPath = Path.Combine(root, "tail-image.md");
+        File.WriteAllText(tailPath, tailText, new UTF8Encoding(false));
+        settings.MarkdownRenderMode = MarkdownRenderModes.Full;
+        var tailWindow = new StandaloneStudioWindow(settings,
+            new StandaloneStudioRecovery(Path.Combine(root, "tail-recovery")));
+        tailWindow.Show();
+        tailWindow.Initialize(tailPath);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var imageLine = tailWindow.Editor.Document.GetLineByNumber(2);
+        object?[] imageArgs = [imageLine, null, null];
+        Check(tailWindow.Editor.Text == tailText && !tailWindow.Document.IsDirty &&
+            (bool)typeof(MarkdownTextBox).GetMethod("TryGetImageReferenceForLine", Private)!.Invoke(tailWindow.Editor, imageArgs)! &&
+            imageArgs[2] is NoteImageAsset asset && asset.Id == imagePath,
+            "Opening a file with a final relative image added an anchor or lost its image data");
+        Check((bool)save.Invoke(tailWindow, null)! &&
+            File.ReadAllBytes(tailPath).SequenceEqual(new UTF8Encoding(false).GetBytes(tailText)),
+            "Saving a trailing-image file changed the original source or line endings");
+        tailWindow.Close();
+        settings.MarkdownRenderMode = initialRenderMode;
 
         // Saving source must retain imported bytes even when Markdown currently treats
         // their references as code (including an unfinished fence) or as an ordinary link.

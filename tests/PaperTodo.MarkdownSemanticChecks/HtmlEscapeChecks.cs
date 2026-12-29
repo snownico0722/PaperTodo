@@ -26,6 +26,16 @@ internal static class HtmlEscapeChecks
             Equal("x", source.Substring(strong.Start, strong.Length), "nested bold content");
         });
 
+        Check("Separate multiline HTML containers preserve intervening formatting", () =>
+        {
+            const string source = "x <b>one\n<i>two</i></b> <u>keep</u> <i>three\nfour</i>";
+            var snapshot = MarkdownSemanticSnapshot.Parse(source);
+            var keep = SingleSpan(snapshot, MarkdownSemanticSpanKind.HtmlUnderline);
+            Equal("keep", source.Substring(keep.Start, keep.Length), "outside underline survives");
+            Equal(1, snapshot.Spans.Count(span => span.Kind == MarkdownSemanticSpanKind.HtmlContainer),
+                "nested multiline HTML removed without merging gaps");
+        });
+
         Check("Crossed HTML stays plain", () =>
         {
             var snapshot = MarkdownSemanticSnapshot.Parse("<b><i>x</b></i>");
