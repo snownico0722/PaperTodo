@@ -17,12 +17,15 @@
 为避免覆盖现有数据，程序已停止启动。
 
 错误信息：{1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ResourceTextVersion" xml:space="preserve">
     <value>3.1</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppStartupFailureTitle" xml:space="preserve">
     <value>PaperTodo - 启动失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppUnhandledExceptionMessage" xml:space="preserve">
     <value>程序发生未处理错误，已写入崩溃日志 PaperTodo.crash.log。
@@ -30,12 +33,15 @@
 请重启程序。近期改动依赖自动保存与 data.backup.json。
 
 错误信息：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppUnhandledExceptionTitle" xml:space="preserve">
     <value>PaperTodo - 异常退出</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureTitle" xml:space="preserve">
     <value>PaperTodo - .NET 运行环境组件加载失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureMessage" xml:space="preserve">
     <value>.NET 运行环境组件加载失败，程序将完全退出。已写入崩溃日志 PaperTodo.crash.log。
@@ -43,1774 +49,2330 @@
 请手动重新打开 PaperTodo。若反复出现，请重启电脑，或修复 / 重装 .NET Desktop Runtime。
 
 错误信息：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppendAreaToolTip" xml:space="preserve">
     <value>点击添加内容；拖到这里删除</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CapsuleNote" xml:space="preserve">
     <value>笔记</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CapsuleTodo" xml:space="preserve">
     <value>待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CapsuleTodoCount" xml:space="preserve">
     <value>{0}项</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CommonCancel" xml:space="preserve">
     <value>取消</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CommonOk" xml:space="preserve">
     <value>确定</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DeletePaperBody" xml:space="preserve">
     <value>删除后将永久移除，不能从托盘恢复。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DeletePaperQuestion" xml:space="preserve">
     <value>删除这张纸？</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DeletePaperTitle" xml:space="preserve">
     <value>删除纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DragSortToolTip" xml:space="preserve">
     <value>拖动排序</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="EmptyNotePaper" xml:space="preserve">
     <value>空笔记纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="EmptyTodoPaper" xml:space="preserve">
     <value>空待办纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MarkdownDefaultLinkLabel" xml:space="preserve">
     <value>链接</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipDragPaperToTodo" xml:space="preserve">
     <value>拖到待办项上关联纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipDragPaperToAssociation" xml:space="preserve">
     <value>拖到待办项或其他窗口建立关联</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AssociationDropTodo" xml:space="preserve">
     <value>松开以关联到待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipOpenLinkedPaper" xml:space="preserve">
     <value>打开关联纸片：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipRunLinkedScriptCapsule" xml:space="preserve">
     <value>运行关联脚本：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MarkdownRenderBasic" xml:space="preserve">
     <value>基础</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MarkdownRenderFull" xml:space="preserve">
     <value>完全渲染</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MarkdownRenderOff" xml:space="preserve">
     <value>关闭</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="FullscreenTopmostModeAvoid" xml:space="preserve">
     <value>避让</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="FullscreenTopmostModeStayOnTop" xml:space="preserve">
     <value>保持置顶</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MarkdownPreviewFailure" xml:space="preserve">
     <value>*预览失败，已保留原文。错误信息：{0}*</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="OpenMarkdownFailureMessage" xml:space="preserve">
     <value>无法调用默认 {0} 编辑器：
 {1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="OpenMarkdownFailureTitle" xml:space="preserve">
     <value>外部打开失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ScriptCapsuleEmptyMessage" xml:space="preserve">
     <value>脚本胶囊没有可运行内容。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ScriptCapsuleEditMenu" xml:space="preserve">
     <value>编辑脚本胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ScriptCapsuleExitFailureMessage" xml:space="preserve">
     <value>脚本运行失败（退出码 {0}）。
 {1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ScriptCapsuleFailureTitle" xml:space="preserve">
     <value>脚本运行失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ScriptCapsuleNoOutput" xml:space="preserve">
     <value>没有输出。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ScriptCapsuleStartFailureMessage" xml:space="preserve">
     <value>无法启动 PowerShell。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ScriptCapsulePowerShell7NotFound" xml:space="preserve">
     <value>未找到 PowerShell 7（pwsh.exe）。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuBold" xml:space="preserve">
     <value>加粗</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCodeBlock" xml:space="preserve">
     <value>代码块</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCollapseToCapsule" xml:space="preserve">
     <value>折叠为胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuDelete" xml:space="preserve">
     <value>删除</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuDeleteItem" xml:space="preserve">
     <value>删除这一项</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuFormat" xml:space="preserve">
     <value>格式</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuHeading" xml:space="preserve">
     <value>标题</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuHide" xml:space="preserve">
     <value>隐藏</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuInsertLink" xml:space="preserve">
     <value>插入链接</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuInsertImage" xml:space="preserve">
     <value>插入图片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCopyImage" xml:space="preserve">
     <value>复制图片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuDeleteImage" xml:space="preserve">
     <value>删除图片引用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageMissing" xml:space="preserve">
     <value>图片不可用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageCorrupted" xml:space="preserve">
     <value>图片已损坏</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageFileDialogFilter" xml:space="preserve">
     <value>图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff;*.webp|所有文件|*.*</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportFailureTitle" xml:space="preserve">
     <value>图片插入失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportFailureMessage" xml:space="preserve">
     <value>无法插入图片：
 {0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NotePasteRejectedTitle" xml:space="preserve">
     <value>无法粘贴</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NotePasteRejectedMessage" xml:space="preserve">
     <value>粘贴内容超过单次 30000 字符、单行 6000 字符或笔记 100000 字符上限，未插入任何内容。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>图片数据文件无法加载。为避免覆盖现有图片，当前已停止写入图片数据。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreFailureDetails" xml:space="preserve">
     <value>{0}&#xA;工作区 {1}&#xA;失败操作 {2}&#xA;文件 {3}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreNativeErrorCode" xml:space="preserve">
     <value>LMDB 错误码 {0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreMissing" xml:space="preserve">
     <value>缺少此工作区原有的图片库。请找回对应文件后重启 PaperTodo。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreProtectionUnverified" xml:space="preserve">
     <value>无法确认现有数据是否仍引用旧图片，暂时无法创建新图片库。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreUnloaded" xml:space="preserve">
     <value>图片库文件在工作区加载后出现。请重新打开此工作区以读取图片索引。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreAccessDenied" xml:space="preserve">
     <value>Windows 拒绝访问图片库。请检查图片库文件或所在目录的权限。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
     <value>图片库文件被占用。请关闭占用它的程序，然后重新打开此工作区或重启 PaperTodo。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>图片库的格式、结构或索引异常。请保留当前文件。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
     <value>无法加载图片库所需的原生组件。请检查 PaperTodo 程序包是否完整。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreFailureUnknown" xml:space="preserve">
     <value>无法完成图片库操作。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
     <value>无法读取引用的图片 {0}。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreOperationCheck" xml:space="preserve">
     <value>检查图片库文件</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreOperationOpen" xml:space="preserve">
     <value>打开图片库</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreOperationCreate" xml:space="preserve">
     <value>创建图片库</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreOperationReadIndex" xml:space="preserve">
     <value>读取或验证图片索引</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreOperationProtect" xml:space="preserve">
     <value>检查旧图片引用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreOperationReadImage" xml:space="preserve">
     <value>读取原图片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageStoreOperationWrite" xml:space="preserve">
     <value>写入图片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>无法确定要绑定的笔记。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportFileMissing" xml:space="preserve">
     <value>图片文件不存在。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportUnsupported" xml:space="preserve">
     <value>未找到可插入的图片，或图片格式不受支持。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportUnsupportedFiles" xml:space="preserve">
     <value>不支持以下图片文件：{0}。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportUnknownFile" xml:space="preserve">
     <value>未命名文件</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportAdditionalFiles" xml:space="preserve">
     <value>，另有 {0} 个文件</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportDimensionsTooLarge" xml:space="preserve">
     <value>图片尺寸超过上限，宽和高均不能超过 {0} 像素。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportTooLargeCompressionDisabled" xml:space="preserve">
     <value>图片超过 {0} MB；当前已关闭自动压缩，请启用后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportCompressionUnsafe" xml:space="preserve">
     <value>无法在保留图片内容的情况下安全压缩，已取消导入。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportCompressionFailed" xml:space="preserve">
     <value>图片压缩失败，已取消导入。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportCompressionNotSmaller" xml:space="preserve">
     <value>压缩后的文件没有变小，已取消导入。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportCompressedTooLarge" xml:space="preserve">
     <value>图片压缩后仍超过 {0} MB，已取消导入。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportTooLarge" xml:space="preserve">
     <value>单张图片最多可保存 {0} MB。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportSourceTooLarge" xml:space="preserve">
     <value>源图片文件过大，读取前的大小上限为 {0} MB。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ExternalMarkdownImageExportFailed" xml:space="preserve">
     <value>无法导出笔记中的图片，已取消打开外部编辑器。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageImportTotalTooLarge" xml:space="preserve">
     <value>图片总容量已达到上限（{0} MB）。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuOpenLinkedPaper" xml:space="preserve">
     <value>打开关联纸片：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuEditLinkedScriptCapsule" xml:space="preserve">
     <value>编辑关联脚本：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuUnlinkPaper" xml:space="preserve">
     <value>取消关联纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuItalic" xml:space="preserve">
     <value>斜体</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuList" xml:space="preserve">
     <value>列表</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuNew" xml:space="preserve">
     <value>新建</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuQuick" xml:space="preserve">
     <value>快捷</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuNewNotePaper" xml:space="preserve">
     <value>＋ 笔记纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuNewTodoPaper" xml:space="preserve">
     <value>＋ 待办纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuQuote" xml:space="preserve">
     <value>引用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuRenameTitle" xml:space="preserve">
     <value>重命名标题</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuRestoreWindow" xml:space="preserve">
     <value>展开为纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuStrikethrough" xml:space="preserve">
     <value>删除线</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCopy" xml:space="preserve">
     <value>复制</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuPaste" xml:space="preserve">
     <value>粘贴</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuSelectAll" xml:space="preserve">
     <value>全选</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuText" xml:space="preserve">
     <value>文本</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuThisPaper" xml:space="preserve">
     <value>这张纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuTodo" xml:space="preserve">
     <value>待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuTodoItem" xml:space="preserve">
     <value>事项</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PaperKindNote" xml:space="preserve">
     <value>笔记</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PaperKindTodo" xml:space="preserve">
     <value>待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PaperLabelFormat" xml:space="preserve">
     <value>{0} {1} · {2}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PaperLimitMessage" xml:space="preserve">
     <value>纸片已达到 200 张上限。
 请删除不再需要的纸片后再新建。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PaperLimitTitle" xml:space="preserve">
     <value>纸片数量已满</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="Pin" xml:space="preserve">
     <value>置顶</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SaveFailureIgnore" xml:space="preserve">
     <value>忽略本次</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ExitSaveFailureMessage" xml:space="preserve">
     <value>PaperTodo 保存失败，即将退出。本次未保存的修改可能丢失。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SaveFailureMessage" xml:space="preserve">
     <value>保存数据失败：
 {0}
 请检查磁盘空间或权限。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SaveFailureTitle" xml:space="preserve">
     <value>保存失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="StateLoadFailed" xml:space="preserve">
     <value>数据加载失败，文件可能被其他程序占用或内容已损坏。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="StartupFailureMessage" xml:space="preserve">
     <value>开机自启动配置失败，可能权限不足或被安全软件拦截。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="StartupFailureTitle" xml:space="preserve">
     <value>设置自启动失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsColorScheme" xml:space="preserve">
     <value>配色方案</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="SettingsFontGroup" xml:space="preserve"><value>字体设置</value></data>
+  <data name="SettingsFontGroup" xml:space="preserve"><value>字体设置</value><comment>reviewed=true</comment></data>
   <data name="SettingsUiFont" xml:space="preserve">
     <value>字体</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="UiFontDefault" xml:space="preserve">
     <value>语言默认</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="UiFontYaHei" xml:space="preserve">
     <value>雅黑</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="UiFontDengXian" xml:space="preserve">
     <value>等线</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsTextRenderingProfile" xml:space="preserve">
     <value>文字渲染</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TextRenderingStandard" xml:space="preserve">
     <value>标准</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TextRenderingSoft" xml:space="preserve">
     <value>柔和</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TextRenderingSharp" xml:space="preserve">
     <value>锐利</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ColorSchemeWarm" xml:space="preserve">
     <value>暖纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ColorSchemeInk" xml:space="preserve">
     <value>墨</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ColorSchemeForest" xml:space="preserve">
     <value>林</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ColorSchemeRose" xml:space="preserve">
     <value>霞</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ThemeDark" xml:space="preserve">
     <value>深色</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ThemeLight" xml:space="preserve">
     <value>浅色</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ThemeSystem" xml:space="preserve">
     <value>跟随系统</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipCollapseToCapsule" xml:space="preserve">
     <value>折叠为胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipHideThisPaper" xml:space="preserve">
     <value>隐藏这张纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipEditTitle" xml:space="preserve">
     <value>点击修改标题</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipOpenMarkdownEditor" xml:space="preserve">
     <value>用{0}编辑器打开</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipResetTextZoom" xml:space="preserve">
     <value>点击恢复为 100%</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipNewNotePaper" xml:space="preserve">
     <value>新建笔记纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipNewTodoPaper" xml:space="preserve">
     <value>新建待办纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayCapsuleMode" xml:space="preserve">
     <value>胶囊模式</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayDeepCapsuleMode" xml:space="preserve">
     <value>胶囊贴边模式</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsMaxTitleLength" xml:space="preserve">
     <value>标题字数上限</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsCapsuleCollapseAll" xml:space="preserve">
     <value>显示主胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>展开时保留边缘胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>记住展开位置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>再次点击胶囊收回纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
     <value>悬停时隐藏关闭按钮</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CapsuleCollapseAllLabel" xml:space="preserve">
     <value>收起</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CapsuleCollapseAllExpandedTip" xml:space="preserve">
     <value>收起当前胶囊队列</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CapsuleCollapseAllCollapsedTip" xml:space="preserve">
     <value>展开当前胶囊队列</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="CapsuleCollapseAllCountFormat" xml:space="preserve">
     <value>{0} 个</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>退出</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayHideAll" xml:space="preserve">
     <value>隐藏全部纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayMarkdownRenderMode" xml:space="preserve">
     <value>Markdown 显示</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsFullscreenTopmostMode" xml:space="preserve">
     <value>避让全屏窗口</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsTodoVisualSize" xml:space="preserve">
     <value>待办大小</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoVisualSizeSmall" xml:space="preserve">
     <value>小</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoVisualSizeMedium" xml:space="preserve">
     <value>中</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoVisualSizeLarge" xml:space="preserve">
     <value>大</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoVisualSizeExtraLarge" xml:space="preserve">
     <value>特大</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayInlineConfirmDelete" xml:space="preserve">
     <value>⚠ 删除</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayInlineConfirmAction" xml:space="preserve">
     <value>确认</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayNewNote" xml:space="preserve">
     <value>新建笔记纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayNewTodo" xml:space="preserve">
     <value>新建待办纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayPapers" xml:space="preserve">
     <value>纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayShowAll" xml:space="preserve">
     <value>显示全部纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TraySettings" xml:space="preserve">
     <value>设置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsExternalMarkdownExtension" xml:space="preserve">
     <value>外部打开文件类型</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsQuickActions" xml:space="preserve">
     <value>快捷操作</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsDisplay" xml:space="preserve">
     <value>显示</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsExternalOpen" xml:space="preserve">
     <value>外部打开</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsScriptCapsule" xml:space="preserve">
     <value>脚本胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsTopBarButtons" xml:space="preserve">
     <value>顶栏按钮</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsBehavior" xml:space="preserve">
     <value>基础行为</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsAdvancedMode" xml:space="preserve">
     <value>高级模式</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsRestorePageDefaults" xml:space="preserve">
     <value>恢复默认</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipAdvancedSettingsMode" xml:space="preserve">
     <value>开启后显示高级设置。
 关闭后只隐藏对应项，不会改动已选配置。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsCapsule" xml:space="preserve">
     <value>胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsTodoPaper" xml:space="preserve">
     <value>待办与笔记</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>关联脚本直接运行</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsGeneral" xml:space="preserve">
     <value>通用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipThemeMode" xml:space="preserve">
     <value>浅色、深色，或跟随 Windows 系统主题。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipColorScheme" xml:space="preserve">
     <value>切换纸片配色：背景、强调色与弱化文字。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipUiFont" xml:space="preserve">
     <value>「默认」会按界面语言自动匹配系统字体，界面与笔记正文可能使用不同字体。选择「微软雅黑」或「等线」后，界面、托盘、胶囊、待办与笔记会统一使用所选字体。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipTextRenderingProfile" xml:space="preserve">
     <value>标准：使用 Windows 默认的文字显示方式，兼容性最好。
 柔和：文字边缘更平滑，但在某些缩放比例下可能稍显模糊。
 锐利：文字轮廓更清楚，部分字体的字宽和间距可能略有变化。
 这三种模式只影响显示效果，不会修改文字内容。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsCustomFontEnhancedBold" xml:space="preserve">
     <value>自定义字体增强加粗</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipCustomFontEnhancedBold" xml:space="preserve">
     <value>搭配自定义字体使用。将独立的粗体文件命名为 `papertodo_bold.ttf`（或 `.otf`）一并放入程序文件夹并开启此项，加粗文字会直接使用该粗体字形。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipMarkdownRender" xml:space="preserve">
     <value>基础渲染：保留 Markdown 语法标记，但会把这些符号淡化，同时显示列表圆点、分割线等简单排版效果。
 完全渲染：标题、列表、引用和代码块会更接近最终排版效果，大部分语法标记会自动隐藏。编辑时，光标所在的内容块会重新显示相关标记，方便修改。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsMarkdownEditAnimation" xml:space="preserve">
     <value>Markdown 编辑动画</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipMarkdownEditAnimation" xml:space="preserve">
     <value>编辑 Markdown 时，需要重新显示的语法标记会以淡入动画出现，让编辑状态的切换更加自然。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipFullscreenTopmostMode" xml:space="preserve">
     <value>检测到视频、游戏等全屏时，未固定的纸片与边缘胶囊可暂时避让。
 通过图钉手动置顶的纸片会保持置顶。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipTodoVisualSize" xml:space="preserve">
     <value>调整待办文字、行高与间距。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipEnableTodoPaperLinks" xml:space="preserve">
     <value>把任意纸片拖到待办项上建立关联，再从该项打开纸片。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipShowLinkedPaperName" xml:space="preserve">
     <value>在待办项后显示已关联纸片的标题。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>开启后，会为待办后面的关联标题留出更多显示空间，减少文字被截断的情况。单行约 5 个汉字，多行约 10 个汉字。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>已关联到待办的纸片不再出现在胶囊列表，避免重复入口。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>关联到脚本胶囊时：左键运行，右键打开编辑。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipAutoClearCompletedTodos" xml:space="preserve">
     <value>勾选完成后立即从当前纸片移除；可用撤销恢复。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipAutoCompressLargeImages" xml:space="preserve">
     <value>超过 8 MB，或任一边超过 2048 像素时，尝试缩到最长边 2048 并重编码。
 压缩不安全、失败、仍超 8 MB 或没有变小则取消导入。
 关闭时不压缩，超过 8 MB 直接拒绝。
 无论开关，任一边超过 4096 像素都拒绝。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipNewTodoButton" xml:space="preserve">
     <value>在纸片顶栏显示「新建待办」。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipNewNoteButton" xml:space="preserve">
     <value>在纸片顶栏显示「新建笔记」。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipExternalOpenButton" xml:space="preserve">
     <value>顶栏显示外部打开：把当前笔记写入临时文件，交给系统默认程序。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipExternalExtension" xml:space="preserve">
     <value>外部打开时使用的后缀，例如 .md、.txt。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipCapsuleMode" xml:space="preserve">
     <value>允许纸片折成小胶囊，少占桌面；贴边等功能需先开此项。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipDeepCapsuleMode" xml:space="preserve">
     <value>胶囊停靠屏幕边缘并排成队列，悬停时滑出。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>从边缘胶囊展开纸片后仍保留该入口；关闭则打开期间暂时隐藏。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>从边缘展开时，恢复上次位置与大小；无记忆或不可用时仍按边缘展开。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>纸片已展开时，再点同一胶囊会收回；关联纸片不显示为胶囊时，再点关联入口会隐藏。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipCapsuleCollapseAll" xml:space="preserve">
     <value>队列顶部显示主胶囊，一键收起或展开当前队列。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
     <value>开启后，普通边缘胶囊在悬停或激活时不显示关闭按钮，也不保留关闭区域；需要隐藏时可在右键菜单中选择「隐藏」。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipMaxTitleLength" xml:space="preserve">
     <value>设置纸片标题最多显示的字数。中文和全角字符记作 1 字，英文、数字等半角字符记作 0.5 字。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipStartup" xml:space="preserve">
     <value>开机时自动启动 PaperTodo。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsEnableToolTips" xml:space="preserve">
     <value>开启悬停提示</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>从任务栏隐藏图标</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>展开的纸片不出现在任务栏。
 仍可用托盘、桌面纸片与胶囊访问。
 开启「从窗口切换中隐藏」时会一并启用。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>从窗口切换中隐藏纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>开启后，展开的纸片不会出现在 Alt+Tab、任务视图和任务栏中，但仍可以通过托盘、桌面上的纸片和胶囊访问。
 需要注意：开启后，纸片会出现在所有虚拟桌面上，同时无法使用实验室中的「当前桌面唤醒」功能。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipEnableToolTips" xml:space="preserve">
     <value>指针停在按钮或可操作区时显示简短说明。
 设置页的说明图标始终可用。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsEnableAnimations" xml:space="preserve">
     <value>开启过渡动画</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipEnableAnimations" xml:space="preserve">
     <value>常见操作使用过渡动画；关闭后响应更直接。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsFastAnimations" xml:space="preserve">
     <value>开启快速动画</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipFastAnimations" xml:space="preserve">
     <value>将界面动画时长缩短至约 60%，保留过渡效果但让操作响应更快。关闭“开启过渡动画”时此设置不生效。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsCapsuleOutlineEnhancement" xml:space="preserve">
     <value>开启胶囊描边增强</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipCapsuleOutlineEnhancement" xml:space="preserve">
     <value>开启后，边缘胶囊激活时额外增加一圈半透明细描边，使其在相近颜色的桌面背景上更容易辨认。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipPersistentPowerShellProcess" xml:space="preserve">
     <value>!pf / !powerf 使用常驻进程，启动更快，但变量与状态可能跨脚本保留。
 关闭后结束该进程。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipPreferPowerShell7" xml:space="preserve">
     <value>运行脚本时优先使用 PowerShell 7（pwsh.exe）。如果电脑没有安装，则自动使用 Windows 自带的 PowerShell。
 在脚本中通过 !pwsh 或 !ps5 指定具体版本。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipHideScriptRunWindow" xml:space="preserve">
     <value>开启后，运行脚本时不会显示 PowerShell 窗口。
 使用 !p 或 !power 时，会等待脚本运行结束，并捕获执行错误；使用 !pf 或 !powerf 时，则会将脚本交给常驻进程运行。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsEnableTodoPaperLinks" xml:space="preserve">
     <value>启用待办关联纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsAutoClearCompletedTodos" xml:space="preserve">
     <value>完成后自动清除待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsAutoCompressLargeImages" xml:space="preserve">
     <value>自动压缩过大图片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsPersistentPowerShellProcess" xml:space="preserve">
     <value>常驻 PowerShell 进程</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsPreferPowerShell7" xml:space="preserve">
     <value>优先使用 PowerShell 7</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsHideScriptRunWindow" xml:space="preserve">
     <value>隐藏脚本窗口</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsShowTopBarNewTodoButton" xml:space="preserve">
     <value>显示新建待办按钮</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsShowTopBarNewNoteButton" xml:space="preserve">
     <value>显示新建笔记按钮</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsShowTopBarExternalOpenButton" xml:space="preserve">
     <value>显示外部打开按钮</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsShowLinkedPaperName" xml:space="preserve">
     <value>显示关联纸片标题</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>关联标题显示更多文字</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>隐藏关联纸片胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsResetNoteZoom" xml:space="preserve">
     <value>恢复笔记缩放</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsRestoreAllCapsules" xml:space="preserve">
     <value>展开所有胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayStartup" xml:space="preserve">
     <value>开机自启动</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayThemeMode" xml:space="preserve">
     <value>主题模式</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="Unpin" xml:space="preserve">
     <value>取消置顶</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsShortcuts" xml:space="preserve">
     <value>快捷键</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsVisual" xml:space="preserve">
     <value>视觉与文字</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsLabs" xml:space="preserve">
     <value>实验室</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsLabsIntro" xml:space="preserve">
     <value>这些功能仍在试验，行为和选项可能随版本调整。每项功能独立启用；关闭后会立即停止对应运行状态。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsFocusBehavior" xml:space="preserve">
     <value>失焦与静置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>边缘预览悬停</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>启用悬停预览</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>控制边缘胶囊是否可通过悬停展开预览。关闭后会立即收起当前预览，但不影响点击、拖动或胶囊本身。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>启用鼠标意图预测</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>开启后，会根据鼠标移动的速度和方向判断你是否想预览胶囊，减少快速路过时的误展开。
 预览打开后，鼠标短暂经过队列内的空白区域时，会判断是否继续保留预览；没有明确目标时，通常在 0.2～0.8 秒后收起。离开整个队列则立即收起。
 关闭后不再判断鼠标移动意图：首次悬停立即展开，切换胶囊前等待约 50 毫秒，经过空白区域时固定保留约 1 秒。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>悬停灵敏度</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>调整胶囊悬停预览对鼠标移动的反应，共有五档。
 灵敏度越低，鼠标越需要明确地靠近目标才会展开，预览在空白区域也会保留得更久；灵敏度越高，预览越容易展开，没有明确目标时也会更快收起。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryLow" xml:space="preserve">
     <value>极低</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityLow" xml:space="preserve">
     <value>低</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityMedium" xml:space="preserve">
     <value>中</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityHigh" xml:space="preserve">
     <value>高</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryHigh" xml:space="preserve">
     <value>极高</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowCoordination" xml:space="preserve">
     <value>窗口联动系统</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>失去焦点时自动收起纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>纸片失去焦点后自动收起为胶囊。拖拽、标题编辑、菜单或下拉栏打开时不会触发。需要启用胶囊模式。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsPaperOpacity" xml:space="preserve">
     <value>纸片透明度</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEnableInactivePaperOpacity" xml:space="preserve">
     <value>失焦自动半透明</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsInactivePaperOpacity" xml:space="preserve">
     <value>展开的纸片在失去焦点后会自动变得半透明，减少对桌面内容的遮挡。
 再次点击或激活这张纸片时，会恢复原来的不透明度。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsInactivePaperOpacityLevel" xml:space="preserve">
     <value>失焦后的不透明度</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsCapsuleOpacity" xml:space="preserve">
     <value>胶囊透明度</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEnableRestingCapsuleOpacity" xml:space="preserve">
     <value>静止时自动半透明</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsRestingCapsuleOpacity" xml:space="preserve">
     <value>仅影响普通胶囊和贴边胶囊的静止状态；悬停、激活或拖动时恢复为不透明，主胶囊不受影响。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsRestingCapsuleOpacityLevel" xml:space="preserve">
     <value>静止时不透明度</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEnableCapsuleMagnetism" xml:space="preserve">
     <value>启用边缘磁吸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsCapsuleMagnetism" xml:space="preserve">
     <value>拖动普通胶囊时，会显示可以吸附的位置。将胶囊拖到屏幕边缘或其他软件窗口附近松开，即可自动吸附。
 如果同时开启了窗口绑定，从吸附在窗口上的胶囊展开纸片后，纸片也会继续跟随该窗口。
 此功能只对没有加入贴边队列的普通胶囊生效。再次拖动胶囊、吸附目标失效或关闭功能时，会自动解除吸附。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsCapsuleMagnetEdgeModeNotice" xml:space="preserve">
     <value>当前已开启贴边胶囊模式，折叠后的纸片会直接加入侧边队列，普通胶囊磁吸暂时无法使用。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsMagnetScreenEdges" xml:space="preserve">
     <value>屏幕边缘</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsMagnetWindowEdges" xml:space="preserve">
     <value>窗口边缘</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsMagnetDistance" xml:space="preserve">
     <value>触发距离</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsMagnetDistanceValueFormat" xml:space="preserve">
     <value>约 {0} 像素</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsCapsuleMagnetDetach" xml:space="preserve">
     <value>解除磁吸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEnableWindowTethering" xml:space="preserve">
     <value>启用窗口绑定</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsWindowTethering" xml:space="preserve">
     <value>把顶栏关联图标拖到其他软件窗口即可绑定；折叠与展开保留绑定。程序退出后绑定仍保留，可右键关联图标重新打开。目标窗口最小化或隐藏时纸片暂时隐藏；此时手动显示纸片会解除绑定。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherPreferredEdge" xml:space="preserve">
     <value>绑定位置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherEdgeAuto" xml:space="preserve">
     <value>自动</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherEdgeLeft" xml:space="preserve">
     <value>左</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherEdgeRight" xml:space="preserve">
     <value>右</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherEdgeTop" xml:space="preserve">
     <value>上</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherEdgeBottom" xml:space="preserve">
     <value>下</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherGap" xml:space="preserve">
     <value>与目标的间距</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherGapValueFormat" xml:space="preserve">
     <value>约 {0} 像素</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsWindowTetherDetach" xml:space="preserve">
     <value>解除窗口绑定</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipDragPaperToWindow" xml:space="preserve">
     <value>拖动到其他软件窗口以绑定</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipWindowBindingActiveFormat" xml:space="preserve">
     <value>已绑定到「{0}」；拖动可改绑，双击取消绑定，右键打开目标或取消绑定</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WindowBindingDragHint" xml:space="preserve">
     <value>拖到要绑定的软件窗口</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WindowBindingDropTargetFormat" xml:space="preserve">
     <value>松开以绑定到「{0}」</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsTodoReminders" xml:space="preserve">
     <value>待办提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsEnableTodoReminders" xml:space="preserve">
     <value>启用待办提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsTodoReminders" xml:space="preserve">
     <value>可通过待办旁边的提醒按钮，或者右键菜单设置提醒时间。
 设置后，待办旁会显示倒计时。点击倒计时可以修改或取消提醒；到达指定时间，会通过系统通知提醒。
 关闭待办提醒功能会停止计时并隐藏提醒入口，但已经设置的提醒时间会继续保留。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsTodoReminderShowButton" xml:space="preserve">
     <value>显示行内提醒按钮</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsTodoReminderShowButton" xml:space="preserve">
     <value>关闭后隐藏铃铛按钮，仍可从待办右键菜单创建提醒；已设置的倒计时继续显示，并可点击修改或取消。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsTodoReminderQuickMinutes" xml:space="preserve">
     <value>默认快速提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderMinutesValueFormat" xml:space="preserve">
     <value>{0} 分钟</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderSetForFormat" xml:space="preserve">
     <value>提醒：{0}；点击可修改或取消</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderSet" xml:space="preserve">
     <value>设置提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderMenuHeader" xml:space="preserve">
     <value>提醒时间</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderMenuUnavailable" xml:space="preserve">
     <value>当前不可设置提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderInMinutesFormat" xml:space="preserve">
     <value>{0} 分钟后</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderDefaultSuffix" xml:space="preserve">
     <value>（默认）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderPresetAtFormat" xml:space="preserve">
     <value>{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderCustom" xml:space="preserve">
     <value>自定义时间…</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderClear" xml:space="preserve">
     <value>清除提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderCustomTitle" xml:space="preserve">
     <value>自定义待办提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderCustomHint" xml:space="preserve">
     <value>直接输入日期和时间；长按加减按钮可快速调整。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderDate" xml:space="preserve">
     <value>日期</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderTime" xml:space="preserve">
     <value>时间</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderToday" xml:space="preserve">
     <value>今天</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderTomorrow" xml:space="preserve">
     <value>明天</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderInvalidDate" xml:space="preserve">
     <value>请输入有效日期，例如 2026-08-01。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderInvalidTime" xml:space="preserve">
     <value>请输入有效时间，例如 09:30。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderSelectionFormat" xml:space="preserve">
     <value>{0} · {1:00}:{2:00}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderFutureRequired" xml:space="preserve">
     <value>请选择一个晚于当前时间的提醒。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderInvalidLocalTime" xml:space="preserve">
     <value>该本地时间因夏令时切换而不存在，请选择其他时间。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderBalloonTitle" xml:space="preserve">
     <value>待办提醒</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderBalloonSingleFormat" xml:space="preserve">
     <value>{0} · {1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderBalloonMultipleFormat" xml:space="preserve">
     <value>{0} 个待办到期，首项：{1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderUnnamed" xml:space="preserve">
     <value>（未命名待办）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderCountdownNow" xml:space="preserve">
     <value>现在</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderCountdownMinutesFormat" xml:space="preserve">
     <value>{0}分</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderCountdownHoursFormat" xml:space="preserve">
     <value>{0}小时</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoReminderCountdownDaysFormat" xml:space="preserve">
     <value>{0}天</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsPassiveMode" xml:space="preserve">
     <value>快捷键置底</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsCurrentPaperPassive" xml:space="preserve">
     <value>当前纸片：置底并穿透点击</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsCurrentPaperPassive" xml:space="preserve">
     <value>按快捷键后，最近激活的纸片会穿透鼠标点击并置于其他窗口之后；再次按下即可恢复。关闭此开关也会立即恢复。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsAllSurfacesPassive" xml:space="preserve">
     <value>全部纸片与胶囊：置底并穿透点击</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsAllSurfacesPassive" xml:space="preserve">
     <value>按快捷键后，所有纸片、普通胶囊、贴边胶囊和主胶囊都会穿透鼠标点击并置底；再次按下即可恢复。拖拽胶囊期间不会切换。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LabsShortcut" xml:space="preserve">
     <value>快捷键</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TrayRestoreInteraction" xml:space="preserve">
     <value>恢复纸片与胶囊交互</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsOverallFontScale" xml:space="preserve">
     <value>整体字体大小</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipOverallFontScale" xml:space="preserve">
     <value>整体文字 80%–120%，步进 5%。
 单个笔记的百分比缩放会继续叠加。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsImageReferenceText" xml:space="preserve">
     <value>图片标记显示</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipImageReferenceText" xml:space="preserve">
     <value>控制笔记中图片对应的 Markdown 语法标记如何显示。
 「仅编辑时」：编辑时显示图片标记，浏览时隐藏。
 「始终隐藏」：即使正在编辑，也不显示图片标记，但这部分文字仍然可以被选中。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageReferenceTextAlways" xml:space="preserve">
     <value>始终显示</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageReferenceTextEditing" xml:space="preserve">
     <value>仅编辑时</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ImageReferenceTextHidden" xml:space="preserve">
     <value>始终隐藏</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>字号</value></data>
-  <data name="SettingsLineSpacing" xml:space="preserve"><value>行距</value></data>
-  <data name="SettingsItemSpacing" xml:space="preserve"><value>条目间距</value></data>
+  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>字号</value><comment>reviewed=true</comment></data>
+  <data name="SettingsLineSpacing" xml:space="preserve"><value>行距</value><comment>reviewed=true</comment></data>
+  <data name="SettingsItemSpacing" xml:space="preserve"><value>条目间距</value><comment>reviewed=true</comment></data>
   <data name="SettingsTextBold" xml:space="preserve">
     <value>加粗</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsNoteBodyText" xml:space="preserve">
     <value>笔记正文</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipNoteBodyTextStyle" xml:space="preserve">
     <value>在整体字号上再设小 / 中 / 大，并可加粗。
 单个笔记的百分比缩放会继续叠加。
 行距同时用于编辑和浏览。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsTodoBodyText" xml:space="preserve">
     <value>待办正文</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipTodoBodyTextStyle" xml:space="preserve">
     <value>字号与加粗控制待办文字。条目间距调整相邻待办之间的留白，长待办内部的行距保持原样。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsTitleText" xml:space="preserve">
     <value>标题文字</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipTitleTextStyle" xml:space="preserve">
     <value>纸片顶栏标题：小 / 中 / 大，并可加粗。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsCapsuleText" xml:space="preserve">
     <value>胶囊文字</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipCapsuleTextStyle" xml:space="preserve">
     <value>普通、贴边、拖动与主胶囊文字：统一小 / 中 / 大与加粗。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>边缘胶囊标题字数</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>设置贴边胶囊在静止时最多显示多少个标题字符。
 可以选择无限制，或者设置为 0～20；设为 0 时只显示图标，不显示标题文字。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsCompactMasterCapsule" xml:space="preserve">
     <value>主胶囊缩短</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipCompactMasterCapsule" xml:space="preserve">
     <value>开启后主胶囊仅显示箭头，不显示当前队列的胶囊数量。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsAllCharacters" xml:space="preserve">
     <value>无限制</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEnabledHeader" xml:space="preserve">
     <value>启用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEnableTip" xml:space="preserve">
     <value>切换后立即注册或注销此全局快捷键。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>未启用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
     <value>常用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
     <value>快速启动侧边胶囊</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
     <value>修饰键 + 数字 1–9 打开侧边队列第 N 个胶囊。
 主胶囊不计入序号。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
     <value>切换后立即注册或注销本侧 1–9 整组快捷键。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
     <value>同时按下并松开 2～3 个修饰键（Ctrl / Alt / Shift / Win）完成录入。
 数字 1–9 固定；左右队列不能用相同修饰键。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
     <value>左侧队列</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
     <value>右侧队列</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
     <value>优先本显示器左侧队列 1–9，再对侧与邻屏。
 默认修饰键：Ctrl+Shift。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
     <value>优先本显示器右侧队列 1–9，再对侧与邻屏。
 默认修饰键：Ctrl+Alt。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
     <value>1–9</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
     <value>数字固定 1–9，只能改前面的修饰键。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>快捷键打开到鼠标位置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>开启后，队列快捷键展开纸片时放到当前鼠标位置。
 关闭时仍按贴边或记住的展开位置打开。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutCommandHeader" xml:space="preserve">
     <value>命令</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
     <value>快捷键</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>状态</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutRecording" xml:space="preserve">
     <value>按下组合键</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutUnassigned" xml:space="preserve">
     <value>未设置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutRestoreDefault" xml:space="preserve">
     <value>恢复默认</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutRestoreAll" xml:space="preserve">
     <value>恢复默认</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusUnassigned" xml:space="preserve">
     <value>未设置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusRegistered" xml:space="preserve">
     <value>已注册</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusDuplicate" xml:space="preserve">
     <value>应用内重复</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusSystemOccupied" xml:space="preserve">
     <value>系统占用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusRegistrationFailed" xml:space="preserve">
     <value>注册失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutShowAll" xml:space="preserve">
     <value>显示全部</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutHideAll" xml:space="preserve">
     <value>隐藏全部</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutToggleVisibility" xml:space="preserve">
     <value>切换显隐</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutNewTodo" xml:space="preserve">
     <value>新建待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutNewNote" xml:space="preserve">
     <value>新建笔记</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>退出</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="LabsMcp" xml:space="preserve"><value>MCP 本地接口</value></data>
-  <data name="LabsMcpEnable" xml:space="preserve"><value>启用 MCP 连接</value></data>
+  <data name="LabsMcp" xml:space="preserve"><value>MCP 本地接口</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpEnable" xml:space="preserve"><value>启用 MCP 连接</value><comment>reviewed=true</comment></data>
   <data name="TipLabsMcpEnable" xml:space="preserve"><value>开启后，本机支持 MCP 的 AI 工具可以连接 PaperTodo，并读取纸片中的内容。
-修改或删除内容需要另外开启下方的对应权限。关闭 MCP 后，连接会立即停止。</value></data>
-  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>允许新增和追加内容</value></data>
+修改或删除内容需要另外开启下方的对应权限。关闭 MCP 后，连接会立即停止。</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>允许新增和追加内容</value><comment>reviewed=true</comment></data>
   <data name="TipLabsMcpBlankWrites" xml:space="preserve"><value>允许连接的 AI 新建纸片、添加待办、填写空白内容，以及在现有笔记末尾追加文字。
-这项权限不会允许 AI 替换或覆盖已经写好的内容。</value></data>
-  <data name="LabsMcpFullWrites" xml:space="preserve"><value>允许修改已有内容</value></data>
+这项权限不会允许 AI 替换或覆盖已经写好的内容。</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpFullWrites" xml:space="preserve"><value>允许修改已有内容</value><comment>reviewed=true</comment></data>
   <data name="TipLabsMcpFullWrites" xml:space="preserve"><value>允许连接的 AI 修改已有待办、替换笔记内容，以及调整待办的完成状态和提醒时间。
-开启后也会自动包含新增纸片、添加待办和追加内容的权限。</value></data>
-  <data name="LabsMcpDeletes" xml:space="preserve"><value>允许删除内容</value></data>
+开启后也会自动包含新增纸片、添加待办和追加内容的权限。</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpDeletes" xml:space="preserve"><value>允许删除内容</value><comment>reviewed=true</comment></data>
   <data name="TipLabsMcpDeletes" xml:space="preserve"><value>开启后，连接的 AI 可以直接删除纸片或待办，不再每次弹出确认窗口。
-删除操作无法自动撤销。请只在信任所使用的 AI 工具时开启。</value></data>
-  <data name="LabsMcpStatusReady" xml:space="preserve"><value>本地 MCP 接口已就绪</value></data>
-  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>本地 MCP 接口已关闭</value></data>
-  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>复制 Codex 配置</value></data>
-  <data name="LabsMcpCopyJson" xml:space="preserve"><value>复制 JSON 配置</value></data>
-  <data name="LabsMcpCopied" xml:space="preserve"><value>已复制</value></data>
-  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>复制失败</value></data>
+删除操作无法自动撤销。请只在信任所使用的 AI 工具时开启。</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpStatusReady" xml:space="preserve"><value>本地 MCP 接口已就绪</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>本地 MCP 接口已关闭</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>复制 Codex 配置</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpCopyJson" xml:space="preserve"><value>复制 JSON 配置</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpCopied" xml:space="preserve"><value>已复制</value><comment>reviewed=true</comment></data>
+  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>复制失败</value><comment>reviewed=true</comment></data>
   <data name="SettingsPlugins" xml:space="preserve">
     <value>插件</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsCurrentProtocolFormat" xml:space="preserve">
     <value>当前插件协议：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsDescriptorVersionFormat" xml:space="preserve">
     <value>{0} · 插件 v{1} · 协议 {2} · 状态数据 {3}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsPageTitle" xml:space="preserve">
     <value>正文插件</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsIntro" xml:space="preserve">
     <value>插件拥有与当前用户相同的权限，请仅安装可信来源的插件。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsMoreSettings" xml:space="preserve">
     <value>更多设置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsSettingsUnavailable" xml:space="preserve">
     <value>设置不可用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsLessSettings" xml:space="preserve">
     <value>收起设置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsProtocolTooltipFormat" xml:space="preserve">
     <value>插件协议 {0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsOpenFolder" xml:space="preserve">
     <value>打开目录</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsRestartTooltip" xml:space="preserve">
     <value>重启 PaperTodo 并重新扫描插件</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="PluginsRestartTitle" xml:space="preserve">
+  <data name="CommonRestartTitle" xml:space="preserve">
     <value>重启 PaperTodo</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsRestartMessage" xml:space="preserve">
     <value>重启后将重新扫描并加载正文插件。是否立即重启？</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="PluginsRestartNow" xml:space="preserve">
+  <data name="CommonRestartNow" xml:space="preserve">
     <value>立即重启</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsLoadedCountFormat" xml:space="preserve">
     <value>{0}个</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsLoadProblems" xml:space="preserve">
     <value>加载问题</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsNative" xml:space="preserve">
     <value>原生</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsWeb" xml:space="preserve">
     <value>Web</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsBuiltIn" xml:space="preserve">
     <value>内置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsWebLoading" xml:space="preserve">
     <value>正在加载 Web 插件…</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsWebNavigationFailed" xml:space="preserve">
     <value>Web 插件页面加载失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsWebProcessFailedFormat" xml:space="preserve">
     <value>Web 插件进程异常：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsMissingProviderFormat" xml:space="preserve">
     <value>找不到正文插件：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsDisabledProviderFormat" xml:space="preserve">
     <value>{0}（已禁用）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PaperBodyMenu" xml:space="preserve">
     <value>正文类型</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="BodyProviderMarkdown" xml:space="preserve">
     <value>Markdown 笔记</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="BodyProviderMarkdownDescription" xml:space="preserve">
     <value>PaperTodo 内置 Markdown 编辑、预览与图片正文。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginBodyDisabledTitle" xml:space="preserve">
     <value>正文插件已关闭</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginBodyDisabledMessageFormat" xml:space="preserve">
     <value>“{0}”已禁用。可在设置 → 插件中重新启用。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginBodyFailureTitle" xml:space="preserve">
     <value>正文插件无法运行</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginBodyFailureMessageFormat" xml:space="preserve">
     <value>{0}
 
 {1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginBodyRetry" xml:space="preserve">
     <value>重试</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginBodyUseMarkdown" xml:space="preserve">
     <value>切回 Markdown</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuSelectedTodoCount" xml:space="preserve">
     <value>已选择 {0} 项</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCopySelectedTodos" xml:space="preserve">
     <value>复制所选项目</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCompleteSelectedTodos" xml:space="preserve">
     <value>全部完成</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuUncompleteSelectedTodos" xml:space="preserve">
     <value>全部取消完成</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuDeleteSelectedTodos" xml:space="preserve">
     <value>删除所选 {0} 项</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoDragSelectedCount" xml:space="preserve">
     <value>已选择 {0} 项</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TodoMultiSelectToolTip" xml:space="preserve">
     <value>按住并上下拖动，选择多个待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuOpenLinkedPath" xml:space="preserve">
     <value>打开关联路径：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuOpenLinkedPathLocation" xml:space="preserve">
     <value>打开所在位置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuUnlinkPath" xml:space="preserve">
     <value>取消关联路径</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipOpenLinkedPath" xml:space="preserve">
     <value>打开关联路径：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ToolTipLinkedPathMissing" xml:space="preserve">
     <value>关联路径已失效：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LinkedPathSingleDropMessage" xml:space="preserve">
     <value>一条待办一次只能关联一个文件或文件夹。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LinkedPathDropFailureTitle" xml:space="preserve">
     <value>无法关联路径</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LinkedPathDropFailureMessage" xml:space="preserve">
     <value>无法关联该文件或文件夹：&#xA;{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LinkedPathOpenFailureTitle" xml:space="preserve">
     <value>无法打开关联路径</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LinkedPathOpenFailureMessage" xml:space="preserve">
     <value>无法打开关联的文件或文件夹：
 {0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="LinkedPathMissingMessage" xml:space="preserve">
     <value>关联的文件或文件夹已移动或删除：&#xA;{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>关联文件只显示扩展名</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>开启后，关联的文件只显示扩展名，例如 .pdf、.png，不再显示完整文件名。
 文件夹和没有扩展名的文件仍会显示名称。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsDeepCapsuleGap" xml:space="preserve">
     <value>边缘胶囊间距</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipDeepCapsuleGap" xml:space="preserve">
     <value>调整同一边缘队列中胶囊之间的上下间距。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DeepCapsuleGapNarrow" xml:space="preserve">
     <value>较窄</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DeepCapsuleGapStandard" xml:space="preserve">
     <value>标准</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DeepCapsuleGapWide" xml:space="preserve">
     <value>较宽</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AdvancedFeatureBadgeTip" xml:space="preserve">
     <value>高级模式中显示的增强功能</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsStatusIssue" xml:space="preserve">
     <value>插件有问题</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsStatusStopped" xml:space="preserve">
     <value>插件已启用，当前未运行</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsStatusDisabled" xml:space="preserve">
     <value>插件已禁用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginsStatusRunning" xml:space="preserve">
     <value>插件运行中</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
     <value>保留关联纸片的隐藏状态</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginInstanceLimitTitle" xml:space="preserve">
     <value>插件实例已达上限</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="PluginInstanceLimitMessage" xml:space="preserve">
     <value>“{0}”最多允许存在 {1} 张纸片。请先删除已有实例后再创建。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NotePasteImageTextOnlyTitle" xml:space="preserve">
     <value>部分图片已作为文字粘贴</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NotePasteImageTextOnlyMessage" xml:space="preserve">
     <value>无法导入的图片已保留为文字。其余内容已正常粘贴。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NoteClipboardIncompleteTitle" xml:space="preserve">
     <value>操作已取消</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NoteClipboardIncompleteMessage" xml:space="preserve">
     <value>所选图片未能完整写入剪贴板，原文已保留。请缩小选区后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NoteCopyTextOnlyTitle" xml:space="preserve">
     <value>仅复制了文字</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="NoteCopyTextOnlyMessage" xml:space="preserve">
     <value>选中的图片内容过大，本次仅复制了文字。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="ColorSchemeMica" xml:space="preserve">
     <value>云母</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipColorSchemeMica" xml:space="preserve">
     <value>使用 Windows 11 22H2 及以上的原生 DWM Mica，背景由系统合成，不读取或模拟壁纸。用于展开的纸片和设置窗口；胶囊、折叠动画和半透明状态保留实色绘制。关闭系统透明效果、开启高对比度或原生接口不可用时回退实色。首次从其他皮肤切换后需退出并重新打开 PaperTodo。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MicaRestartRequired" xml:space="preserve">
     <value>已保存云母选择。请从托盘退出并重新打开 PaperTodo，以启用原生 Mica；当前窗口先使用实色，编辑内容和撤销记录不会因换肤被重建。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MicaUnsupported" xml:space="preserve">
     <value>原生 Mica 需要 Windows 11 22H2（22621）及以上。当前系统使用云母配色的实色背景。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MicaScope" xml:space="preserve">
     <value>原生 Mica 用于展开的纸片和设置窗口。胶囊、折叠动画及半透明状态使用实色背景；系统也可能按透明效果和节能策略回退。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsMicaBackdrop" xml:space="preserve">
     <value>材质效果</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipMicaBackdrop" xml:space="preserve">
     <value>选择标准云母、标准亚克力或透色亚克力。标准亚克力保留柔和磨砂效果；透色亚克力使用更轻的底色，让背后的颜色更明显。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MicaBackdropMica" xml:space="preserve">
     <value>标准云母</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MicaBackdropAcrylic" xml:space="preserve">
     <value>标准亚克力</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MicaBackdropClearAcrylic" xml:space="preserve">
     <value>透色亚克力</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsMicaAlwaysActive" xml:space="preserve">
     <value>材质始终显示激活效果</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipMicaAlwaysActive" xml:space="preserve">
     <value>勾选后，展开纸片和设置窗口失去焦点时仍保持激活时的材质外观。</value>
+    <comment>reviewed=true</comment>
   </data>
 
   <data name="ColorSchemeNeutral" xml:space="preserve">
     <value>素灰</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SettingsPaperSkin" xml:space="preserve">
     <value>皮肤（实验）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipPaperSkin" xml:space="preserve">
     <value>皮肤控制材质，配色控制颜色。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SkinPaper" xml:space="preserve">
     <value>默认纸片</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SkinTracingPaper" xml:space="preserve">
     <value>半透明描图纸</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SkinAero" xml:space="preserve">
     <value>Aero 玻璃</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SkinPixel" xml:space="preserve">
     <value>像素风</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipSkinTracingPaper" xml:space="preserve">
     <value>乳白底色和轻微纤维纹理，背景颜色隐约透入；正文保持清晰。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipSkinAero" xml:space="preserve">
     <value>淡蓝透明玻璃与斜向反光，不采样桌面。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipSkinPixel" xml:space="preserve">
     <value>复古任务面板：紧凑阶梯角、单层外框、像素对齐图标和方形按钮。中文正文仍使用普通字体。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SkinRestartRequired" xml:space="preserve">
     <value>重启 PaperTodo 后启用原生背景。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="SkinNativeUnsupported" xml:space="preserve">
     <value>原生背景需要 Windows 11 22H2 或更新版本。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuPaperActions" xml:space="preserve">
     <value>纸片操作</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCustomizeTopBar" xml:space="preserve">
     <value>自定义顶栏</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuReorderTopBar" xml:space="preserve">
     <value>调整按钮顺序</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuTopBarMoveLeft" xml:space="preserve">
     <value>向左移动</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuTopBarMoveRight" xml:space="preserve">
     <value>向右移动</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="MenuAssociationTarget" xml:space="preserve"><value>关联目标</value></data>
+  <data name="MenuAssociationTarget" xml:space="preserve"><value>关联目标</value><comment>reviewed=true</comment></data>
   <data name="MenuTopBarAssociationDrag" xml:space="preserve">
     <value>拖到待办或窗口以关联</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuTopBarPluginActions" xml:space="preserve">
     <value>插件操作</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarSettingsTitle" xml:space="preserve">
     <value>顶栏快捷操作</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipTopBarShortcutSettings" xml:space="preserve">
     <value>可以拖动快捷操作调整顺序，也可以拖过分割线，将它们放到顶栏或扩展菜单中。
 勾选「隐藏」后，对应操作会从顶栏和纸片菜单中隐藏。
 如果顶栏空间不足，会暂时统一收进扩展菜单。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarShownHeading" xml:space="preserve">
     <value>显示在顶栏</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarMenuHeading" xml:space="preserve">
     <value>显示在扩展菜单</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarEmptyDropArea" xml:space="preserve">
     <value>拖动快捷项到这里</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarAssociation" xml:space="preserve">
     <value>关联拖拽</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarExternalEditor" xml:space="preserve">
     <value>外部编辑</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictTitle" xml:space="preserve">
     <value>发现数据冲突</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictPath" xml:space="preserve">
     <value>路径：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictMemoryHeader" xml:space="preserve">
     <value>当前数据</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictExternalHeader" xml:space="preserve">
     <value>导入数据</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictKeepMemory" xml:space="preserve">
     <value>保留当前</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictKeepExternal" xml:space="preserve">
     <value>保留导入</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictValueMissing" xml:space="preserve">
     <value>（无此项）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictMemoryOnlyTooltip" xml:space="preserve">
     <value>这项内容只存在于 PaperTodo 当前的数据中，导入文件里没有。
 选择「保留当前」会保留这项内容；选择「保留导入」则会将它从当前数据中删除。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadConflictExternalOnlyTooltip" xml:space="preserve">
     <value>这项内容只存在于导入文件中，PaperTodo 当前的数据里没有。
 选择「保留导入」会将它加入当前数据；选择「保留当前」则不会导入这项内容。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadPaperConflictTitle" xml:space="preserve">
     <value>纸片内容有冲突</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadPaperConflictHeader" xml:space="preserve">
     <value>纸片编号：{0} · 类型：{1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadPaperConflictField" xml:space="preserve">
     <value>冲突项：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllMemory" xml:space="preserve">
     <value>全部保留当前</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllExternal" xml:space="preserve">
     <value>全部保留导入</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="DataReloadPaperConflictWholePaper" xml:space="preserve">
     <value>（整张纸片）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSettingsTitle" xml:space="preserve">
     <value>工作区</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceTopBarNamePicker" xml:space="preserve">
     <value>按名称切换</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TipWorkspaceTopBarNamePicker" xml:space="preserve">
     <value>开启后，点击顶栏工作区按钮会展开名称列表供选择；关闭后，点击按钮会循环切换工作区。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSettingsDescription" xml:space="preserve">
     <value>开启后，可以创建多个相互独立的工作区。每个工作区分别保存纸片、图片、布局和插件数据，也可以通过纸片顶栏或设置页面切换。关闭工作区不会删除已有数据，重新开启后仍可继续使用。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceEnabled" xml:space="preserve">
     <value>启用工作区</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceCount" xml:space="preserve">
     <value>工作区数量（包含主工作区）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceCountHint" xml:space="preserve">
     <value>最多 5 个。减少数量或关闭功能只停止使用对应工作区，不删除其文件。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSelectLabel" xml:space="preserve">
     <value>当前工作区</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceMainSlotLabel" xml:space="preserve">
     <value>主工作区（1）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSlotLabel" xml:space="preserve">
     <value>工作区{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceCurrent" xml:space="preserve">
     <value>当前工作区：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFollowMain" xml:space="preserve">
     <value>跟随主设置</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFollowHint" xml:space="preserve">
     <value>开启后，这个工作区会使用主工作区的软件设置，但纸片、图片、布局和插件数据仍然独立保存。关闭跟随后，会恢复这个工作区之前使用的独立设置。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceMainHint" xml:space="preserve">
     <value>这是主工作区。跟随主工作区的其他工作区，会在进入时采用这里的软件设置。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceNext" xml:space="preserve">
     <value>切换下一个工作区</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceCycleTooltip" xml:space="preserve">
     <value>工作区 {0}
 点击切换到工作区 {1}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceTrayCycle" xml:space="preserve">
     <value>切换工作区（当前 {0} / {1}）</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSettingsReadOnly" xml:space="preserve">
     <value>当前软件设置跟随主工作区。请在主工作区修改，或先关闭本工作区的“设置跟随主工作区”。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspacePluginSettingsHint" xml:space="preserve">
     <value>插件启用状态跟随主工作区；插件自己的配置和业务数据仍属于本工作区。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSwitching" xml:space="preserve">
     <value>正在切换工作区，请在切换完成后操作。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSwitchFailed" xml:space="preserve">
     <value>工作区切换未完成</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSaveFailed" xml:space="preserve">
     <value>无法保存工作区，已停止切换。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceImagesMissing" xml:space="preserve">
     <value>该工作区引用了图片，但对应图片数据库不存在。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceImagesUnavailable" xml:space="preserve">
     <value>无法读取工作区图片数据库：{0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceStartupFallback" xml:space="preserve">
     <value>上次使用的工作区无法打开，已进入主工作区。原文件未被替换。
 {0}</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>合并数据时遇到冲突</value></data>
-  <data name="DataMergeConflictAsk" xml:space="preserve"><value>冲突时询问（默认）</value></data>
-  <data name="DataMergeConflictExternal" xml:space="preserve"><value>导入数据优先</value></data>
-  <data name="DataMergeConflictInternal" xml:space="preserve"><value>当前数据优先</value></data>
+  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>合并数据时遇到冲突</value><comment>reviewed=true</comment></data>
+  <data name="DataMergeConflictAsk" xml:space="preserve"><value>冲突时询问（默认）</value><comment>reviewed=true</comment></data>
+  <data name="DataMergeConflictExternal" xml:space="preserve"><value>导入数据优先</value><comment>reviewed=true</comment></data>
+  <data name="DataMergeConflictInternal" xml:space="preserve"><value>当前数据优先</value><comment>reviewed=true</comment></data>
   <data name="TipDataMergeConflicts" xml:space="preserve"><value>合并数据时，两份数据中没有冲突的修改都会保留。同一项内容发生冲突时，按照选择的方式决定保留哪一份。
 「当前数据」指 PaperTodo 目前保存的内容，「导入数据」指这次从外部文件读取的内容。
-如果缺少原始版本，仍会询问如何处理。</value></data>
-  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>（空）</value></data>
+如果缺少原始版本，仍会询问如何处理。</value><comment>reviewed=true</comment></data>
+  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>（空）</value><comment>reviewed=true</comment></data>
   <data name="NoteHtmlSaved" xml:space="preserve"><value>已保存到：{0}
-原笔记仍保留。</value></data>
-  <data name="NoteExportCurrent" xml:space="preserve"><value>导出当前笔记</value></data>
-  <data name="NoteExportAll" xml:space="preserve"><value>导出全部笔记与待办</value></data>
-  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown 文档</value></data>
-  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML 网页</value></data>
-  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown 压缩包</value></data>
-  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML 压缩包</value></data>
-  <data name="NoteExportMissingImageText" xml:space="preserve"><value>图片缺失</value></data>
-  <data name="NoteExportSummary" xml:space="preserve"><value>已导出 {0}/{1} 张纸片。&#xA;缺失图片：{2} 张（涉及 {3} 张纸片）。&#xA;保存到：{4}</value></data>
-  <data name="NoteExportFailedNotes" xml:space="preserve"><value>导出失败的纸片：&#xA;{0}</value></data>
-  <data name="NoteExportFailure" xml:space="preserve"><value>导出失败：{0}</value></data>
-  <data name="NoteExportNoNotes" xml:space="preserve"><value>此范围内没有可导出的纸片。</value></data>
-  <data name="NoteExportCancelling" xml:space="preserve"><value>正在取消导出…</value></data>
-  <data name="NoteExportProgress" xml:space="preserve"><value>正在导出 {0}/{1} 张纸片</value></data>
-  <data name="TodoExportCurrent" xml:space="preserve"><value>导出当前待办</value></data>
-  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>胶囊自由队列</value></data>
+原笔记仍保留。</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportCurrent" xml:space="preserve"><value>导出当前笔记</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportAll" xml:space="preserve"><value>导出全部笔记与待办</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown 文档</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML 网页</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown 压缩包</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML 压缩包</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportMissingImageText" xml:space="preserve"><value>图片缺失</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportSummary" xml:space="preserve"><value>已导出 {0}/{1} 张纸片。&#xA;缺失图片：{2} 张（涉及 {3} 张纸片）。&#xA;保存到：{4}</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportFailedNotes" xml:space="preserve"><value>导出失败的纸片：&#xA;{0}</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportFailure" xml:space="preserve"><value>导出失败：{0}</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportNoNotes" xml:space="preserve"><value>此范围内没有可导出的纸片。</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportCancelling" xml:space="preserve"><value>正在取消导出…</value><comment>reviewed=true</comment></data>
+  <data name="NoteExportProgress" xml:space="preserve"><value>正在导出 {0}/{1} 张纸片</value><comment>reviewed=true</comment></data>
+  <data name="TodoExportCurrent" xml:space="preserve"><value>导出当前待办</value><comment>reviewed=true</comment></data>
+  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>胶囊自由队列</value><comment>reviewed=true</comment></data>
   <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>开启后，可以将单个胶囊拖离原队列，让它形成新的独立队列。
-按住 Ctrl 拖动，或者直接拖动队列的主胶囊，可以整体移动一组胶囊。</value></data>
+按住 Ctrl 拖动，或者直接拖动队列的主胶囊，可以整体移动一组胶囊。</value><comment>reviewed=true</comment></data>
   <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
     <value>工作区恢复完成</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
     <value>工作区 {0} · {1} · 快照时间 {2}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
     <value>固定备份</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
     <value>临时快照</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
     <value>历史备份</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
     <value>无法读取</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
     <value>工作区 {0} 恢复写回失败。&#xA;文件 {1}&#xA;{2}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
     <value>工作区 {0} 的恢复数据已写回，但重新读取或验证失败。&#xA;文件 {1}&#xA;{2}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>恢复工作区</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="HistoryRecoveryMessage" xml:space="preserve">
     <value>工作区 {0} 当前数据无法读取。
@@ -1818,233 +2380,970 @@
 
 恢复后将回到该时间的状态，此后的修改将丢失。仅恢复此工作区的便签、待办和设置，不包含图片或插件数据。
 选择“重建工作区”将让工作区 {0} 的便签、待办和设置从空白开始。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="HistoryRecoveryRestore" xml:space="preserve">
     <value>尝试从备份恢复</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureRetry" xml:space="preserve">
     <value>重试</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureExit" xml:space="preserve">
     <value>退出软件</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureHistoryChoiceRequired" xml:space="preserve">
     <value>有可用的历史备份，请打开此工作区选择恢复或重建。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureAccessDenied" xml:space="preserve">
     <value>没有权限访问工作区文件。请检查文件夹权限后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureMissing" xml:space="preserve">
     <value>找不到所需的工作区文件或文件夹。请确认文件未被移动或删除后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureInvalidData" xml:space="preserve">
     <value>工作区数据格式无效，无法完成切换。请检查数据文件后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureBusy" xml:space="preserve">
     <value>工作区文件正在被占用。请关闭正在访问它的程序后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureDiskFull" xml:space="preserve">
     <value>磁盘空间不足，无法保存工作区数据。请释放空间后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureIo" xml:space="preserve">
     <value>无法读写工作区文件。请检查磁盘或存储设备后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureUnknown" xml:space="preserve">
     <value>暂时无法完成工作区切换。请重试；如果仍然失败，请退出软件后重新打开。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailurePrimaryChanged" xml:space="preserve">
     <value>恢复期间，数据文件被其他操作更新。为避免覆盖新内容，已停止恢复。请重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureRecoveryChanged" xml:space="preserve">
     <value>用于恢复的文件已经发生变化。请重试以重新选择恢复来源。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureRecoveryUnverified" xml:space="preserve">
     <value>恢复写入后未能确认文件可正常读取，恢复来源仍保留。请重试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="HistoryRecoveryCreate" xml:space="preserve">
     <value>重建工作区</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppStartupFailureBusy" xml:space="preserve">
     <value>文件被占用</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppStartupFailureCorrupt" xml:space="preserve">
     <value>数据文件损坏或格式无效</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="AppStartupFailureUnknown" xml:space="preserve">
     <value>原因未知</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceFailureMainRecoveryRequired" xml:space="preserve">
     <value>主工作区数据无法读取。请先切换至主工作区，完成恢复或重建后再试。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailable" xml:space="preserve">
     <value>当前工作区数据和备份均已损坏。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoveryFallback" xml:space="preserve">
     <value>回退到工作区 {0}</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailableMessage" xml:space="preserve">
     <value>工作区 {0} 的数据和备份均无法恢复。
 
 选择“重建工作区”将让工作区 {0} 的便签、待办和设置从空白开始。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceBackupReadFailedMessage" xml:space="preserve">
     <value>工作区 {0} 的固定备份暂时无法读取。
 {1}
 
 可以解除占用或访问问题后重试。选择“重建工作区”将让工作区 {0} 的便签、待办和设置从空白开始。</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>笔记与待办</value></data>
-  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>当前只有一个工作区。</value></data>
-  <data name="WorkspaceCreate" xml:space="preserve"><value>新建</value></data>
+  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>笔记与待办</value><comment>reviewed=true</comment></data>
+  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>当前只有一个工作区。</value><comment>reviewed=true</comment></data>
+  <data name="WorkspaceCreate" xml:space="preserve"><value>新建</value><comment>reviewed=true</comment></data>
   <data name="TopBarHideShortcut" xml:space="preserve">
     <value>隐藏</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarRunScript" xml:space="preserve">
     <value>运行脚本</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="TipTopBarRunScript" xml:space="preserve"><value>在「编辑」中填写并保存 PowerShell 脚本，点击「运行脚本」即可执行。当前工作区的纸片共用此脚本。默认使用设置中的 PowerShell 版本，也可在首行单独写 !pwsh 或 !ps5 指定版本。</value></data>
+  <data name="TipTopBarRunScript" xml:space="preserve"><value>在「编辑」中填写并保存 PowerShell 脚本，点击「运行脚本」即可执行。当前工作区的纸片共用此脚本。默认使用设置中的 PowerShell 版本，也可在首行单独写 !pwsh 或 !ps5 指定版本。</value><comment>reviewed=true</comment></data>
   <data name="TopBarEditScript" xml:space="preserve">
     <value>编辑脚本</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="TopBarScriptSave" xml:space="preserve">
     <value>保存</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceScriptsStoppedTitle" xml:space="preserve">
     <value>工作区已切换</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceScriptsStoppedMessage" xml:space="preserve">
     <value>上一工作区的脚本进程已结束。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceSessionsClosedMessage" xml:space="preserve">
     <value>上一工作区的常驻 PowerShell 会话已关闭。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceScriptsAndSessionsStoppedMessage" xml:space="preserve">
     <value>上一工作区的脚本进程已结束，常驻 PowerShell 会话已关闭。</value>
+    <comment>reviewed=true</comment>
   </data>
-  <data name="MenuExport" xml:space="preserve"><value>导出</value></data>
-  <data name="MenuExportCurrent" xml:space="preserve"><value>当前</value></data>
-  <data name="MenuExportAllNotes" xml:space="preserve"><value>全部笔记</value></data>
-  <data name="MenuExportAllTodos" xml:space="preserve"><value>全部待办</value></data>
-  <data name="MenuExportAllPapers" xml:space="preserve"><value>全部笔记与待办</value></data>
-  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>拖到待办以关联</value></data>
-  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>拖到窗口以关联</value></data>
-  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>工作区与数据</value></data>
-  <data name="SettingsDataProcessing" xml:space="preserve"><value>数据处理</value></data>
-  <data name="EditorOpen" xml:space="preserve"><value>在工作台中打开</value></data>
-  <data name="EditorReturn" xml:space="preserve"><value>返回纸片</value></data>
-  <data name="EditorSidebarShow" xml:space="preserve"><value>显示纸片列表</value></data>
-  <data name="EditorSidebarHide" xml:space="preserve"><value>收起纸片列表</value></data>
-  <data name="EditorMinimize" xml:space="preserve"><value>最小化</value></data>
-  <data name="EditorMaximizeRestore" xml:space="preserve"><value>最大化 / 还原</value></data>
-  <data name="EditorUndo" xml:space="preserve"><value>撤销</value></data>
-  <data name="EditorRedo" xml:space="preserve"><value>重做</value></data>
-  <data name="EditorHeading" xml:space="preserve"><value>标题</value></data>
-  <data name="EditorBold" xml:space="preserve"><value>加粗</value></data>
-  <data name="EditorItalic" xml:space="preserve"><value>斜体</value></data>
-  <data name="EditorStrike" xml:space="preserve"><value>删除线</value></data>
-  <data name="EditorBullets" xml:space="preserve"><value>无序列表</value></data>
-  <data name="EditorNumbers" xml:space="preserve"><value>有序列表</value></data>
-  <data name="EditorQuote" xml:space="preserve"><value>引用</value></data>
-  <data name="EditorCode" xml:space="preserve"><value>代码块</value></data>
-  <data name="EditorLink" xml:space="preserve"><value>插入链接</value></data>
-  <data name="EditorImage" xml:space="preserve"><value>插入图片</value></data>
-  <data name="EditorAllPapers" xml:space="preserve"><value>所有纸片</value></data>
-  <data name="EditorTodo" xml:space="preserve"><value>待办</value></data>
-  <data name="EditorNote" xml:space="preserve"><value>笔记</value></data>
-  <data name="EditorPaper" xml:space="preserve"><value>纸片</value></data>
-  <data name="EditorStatistics" xml:space="preserve">
-    <value>文字统计</value>
-  </data>
-  <data name="EditorStatisticsDocument" xml:space="preserve">
-    <value>全文</value>
-  </data>
-  <data name="EditorStatisticsSelection" xml:space="preserve">
-    <value>选中</value>
-  </data>
-  <data name="EditorStatisticsLines" xml:space="preserve">
-    <value>行数</value>
-  </data>
-  <data name="EditorStatisticsBody" xml:space="preserve">
-    <value>正文字数</value>
-  </data>
-  <data name="EditorStatisticsSource" xml:space="preserve">
-    <value>原文字符数</value>
-  </data>
-  <data name="EditorCharacterCount" xml:space="preserve"><value>{0:N0} 字</value></data>
-  <data name="EditorSelectionCount" xml:space="preserve"><value>{0:N0} 字 · 选中 {1:N0} 字</value></data>
-  <data name="EditorImageExport" xml:space="preserve"><value>导出图片</value></data>
-  <data name="EditorImageExportSave" xml:space="preserve"><value>保存图片</value></data>
-  <data name="EditorImageExportPreparing" xml:space="preserve"><value>正在排版…</value></data>
-  <data name="EditorImageExportPreview" xml:space="preserve"><value>整篇长图预览</value></data>
-  <data name="EditorImageExportSize" xml:space="preserve"><value>{0} × {1} 像素</value></data>
-  <data name="EditorImageExportMissing" xml:space="preserve"><value>有 {0} 张图片无法读取，已在对应位置标注。</value></data>
-  <data name="EditorImageExportJpeg" xml:space="preserve"><value>JPG</value></data>
-  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve"><value>JPG 长图最高支持 65535 像素高度。请改选 PNG 导出。</value></data>
-  <data name="EditorImageExportSwitchFormat" xml:space="preserve"><value>切换图片格式</value></data>
-  <data name="EditorImageExportEstimatedSize" xml:space="preserve"><value>体积：约{0}m</value></data>
-  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve"><value>体积：小于1m</value></data>
-  <data name="EditorImageExportPng" xml:space="preserve"><value>PNG</value></data>
-  <data name="EditorImageExportSaving" xml:space="preserve"><value>正在保存…</value></data>
-  <data name="EditorImageExportSaved" xml:space="preserve"><value>图片已保存</value></data>
-  <data name="StudioTitle" xml:space="preserve"><value>工作台</value></data>
-  <data name="EditorClose" xml:space="preserve"><value>关闭工作台</value></data>
-  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>隐藏纸片、胶囊和菜单边缘的细描边，不改变大小；高对比度模式仍保留轮廓。</value></data>
-  <data name="TipScriptCapsule" xml:space="preserve"><value>在笔记第一行写 !p 等指令，从第二行写 PowerShell；折叠后点击胶囊即可运行。下方设置也适用于顶栏「运行脚本」。</value></data>
+  <data name="MenuExport" xml:space="preserve"><value>导出</value><comment>reviewed=true</comment></data>
+  <data name="MenuExportCurrent" xml:space="preserve"><value>当前</value><comment>reviewed=true</comment></data>
+  <data name="MenuExportAllNotes" xml:space="preserve"><value>全部笔记</value><comment>reviewed=true</comment></data>
+  <data name="MenuExportAllTodos" xml:space="preserve"><value>全部待办</value><comment>reviewed=true</comment></data>
+  <data name="MenuExportAllPapers" xml:space="preserve"><value>全部笔记与待办</value><comment>reviewed=true</comment></data>
+  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>拖到待办以关联</value><comment>reviewed=true</comment></data>
+  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>拖到窗口以关联</value><comment>reviewed=true</comment></data>
+  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>工作区与数据</value><comment>reviewed=true</comment></data>
+  <data name="SettingsDataProcessing" xml:space="preserve"><value>数据处理</value><comment>reviewed=true</comment></data>
+  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>隐藏纸片、胶囊和菜单边缘的细描边，不改变大小；高对比度模式仍保留轮廓。</value><comment>reviewed=true</comment></data>
+  <data name="TipScriptCapsule" xml:space="preserve"><value>在笔记第一行写 !p 等指令，从第二行写 PowerShell；折叠后点击胶囊即可运行。下方设置也适用于顶栏「运行脚本」。</value><comment>reviewed=true</comment></data>
   <data name="WorkspaceSwitchGroup" xml:space="preserve">
     <value>切换</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceMoveGroup" xml:space="preserve">
     <value>移动到</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceCreateSlotsOccupied" xml:space="preserve">
     <value>没有空闲编号可新建工作区。编号 {0} 仍有无法确认的数据，已保留原文件。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceCreateNew" xml:space="preserve">
     <value>创建新工作区</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceMoveFailed" xml:space="preserve">
     <value>移动失败</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WorkspaceMoveRollbackFailed" xml:space="preserve">
     <value>原工作区中的纸片已保留，但未能撤回目标工作区中的副本。</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuCancelBinding" xml:space="preserve">
     <value>取消绑定</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuOpenBindingTarget" xml:space="preserve">
     <value>打开绑定目标</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuOpenBindingNote" xml:space="preserve">
     <value>打开目标笔记</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuOpenBindingTodo" xml:space="preserve">
     <value>打开目标待办</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="MenuOpenBindingProgram" xml:space="preserve">
     <value>打开目标程序</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WindowBindingOpenFailureTitle" xml:space="preserve">
     <value>无法打开目标程序</value>
+    <comment>reviewed=true</comment>
   </data>
   <data name="WindowBindingProgramUnavailable" xml:space="preserve">
     <value>未能读取目标程序的位置，请重新绑定正在运行的程序。</value>
+    <comment>reviewed=true</comment>
   </data>
 <data name="SettingsCustomFont" xml:space="preserve">
     <value>自定义字体</value>
+    <comment>reviewed=true</comment>
   </data>
 <data name="TipCustomFont" xml:space="preserve">
     <value>将 `.ttf` 或 `.otf` 字体文件改名为 `papertodo.ttf`（或 `.otf`），放入 `PaperTodo.exe` 所在文件夹并重启软件，即可替换界面与正文的默认字体。</value>
+    <comment>reviewed=true</comment>
   </data>
 <data name="SettingsDataBackup" xml:space="preserve">
     <value>数据备份</value>
+    <comment>reviewed=true</comment>
   </data>
 <data name="SettingsAutoGradientBackup" xml:space="preserve">
     <value>自动梯度备份</value>
+    <comment>reviewed=true</comment>
   </data>
 <data name="TipAutoGradientBackup" xml:space="preserve">
     <value>开启后，程序会自动将各工作区的文字与设置打包存入 `PaperTodo-backups` 文件夹，按约 10 分钟、6 小时、3 天和 1 个月四个时间跨度最多保留 4 份历史包。历史包不含笔记图片与插件数据；换电脑或做完整备份时，仍建议直接复制整个程序文件夹。</value>
+    <comment>reviewed=true</comment>
   </data>
 <data name="TipPluginBodyTypes" xml:space="preserve">
     <value>笔记纸默认使用内置 Markdown 编辑器。安装支持自定义界面的插件后，右键笔记纸选择「正文类型」，即可把这张纸切换成时钟等插件面板。原有笔记内容会安全保留，随时可切回 Markdown。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsUiLanguage" xml:space="preserve">
+    <value>界面语言</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipSettingsUiLanguage" xml:space="preserve">
+    <value>选择界面语言；重启 PaperTodo 后生效。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="UiLanguageSystem" xml:space="preserve">
+    <value>跟随系统</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="UiLanguageZhHans" xml:space="preserve">
+    <value>简体中文</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="UiLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="UiLanguageJapanese" xml:space="preserve">
+    <value>日本語</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="UiLanguageKorean" xml:space="preserve">
+    <value>한국어</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>区分小键盘数字键</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>开启后数字键与小键盘数字键可分别注册；关闭后两者混合响应，但不会修改已保存的快捷键。快速启动侧边胶囊不受影响。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
+    <value>小键盘快捷键冲突</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictMessage" xml:space="preserve">
+    <value>无法切换小键盘模式：现有快捷键存在数字键/小键盘冲突，或混合响应所需的组合已被其他程序占用。现有快捷键不会被修改。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsAdvancedShortcuts" xml:space="preserve">
+    <value>高级快捷键</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsFocusInactiveGroup" xml:space="preserve">
+    <value>失焦</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsFocusRestingGroup" xml:space="preserve">
+    <value>静置</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsDockedCapsuleBehavior" xml:space="preserve">
+    <value>贴边胶囊</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsFocusRestingOpacity" xml:space="preserve">
+    <value>胶囊自动半透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsFocusRestingOpacity" xml:space="preserve">
+    <value>仅影响普通胶囊和贴边胶囊的静置状态；悬停、激活或拖动时恢复为不透明。默认不影响主胶囊，可在下方选择同时应用。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsFocusRestingIncludeMaster" xml:space="preserve">
+    <value>主胶囊也透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsFocusRestingAlways" xml:space="preserve">
+    <value>激活时也保持透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsInteractionLock" xml:space="preserve">
+    <value>交互锁定</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsLockAllPapers" xml:space="preserve">
+    <value>锁定桌面纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsLockAllPapers" xml:space="preserve">
+    <value>锁定桌面上的普通与插件纸片，编辑器仍可正常编辑。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsAllowLockIconUnlock" xml:space="preserve">
+    <value>允许点击锁头解锁</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsAllowLockIconUnlock" xml:space="preserve">
+    <value>关闭后锁头仅作提示，只能通过快捷键解锁。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsUnlockAllPapers" xml:space="preserve">
+    <value>解锁桌面纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsShortcutTransparency" xml:space="preserve">
+    <value>快捷透明度</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsShortcutOpacityLevel" xml:space="preserve">
+    <value>透明度值</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsAllPapersTransparent" xml:space="preserve">
+    <value>切换全部纸片透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsAllPapersTransparent" xml:space="preserve">
+    <value>部分透明时会先统一设为透明；全部已透明时再次按下才取消。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsAllCapsulesTransparent" xml:space="preserve">
+    <value>切换全部胶囊透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsAllCapsulesTransparent" xml:space="preserve">
+    <value>显式透明优先于空闲半透明，并统一作用于全部胶囊。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsCurrentPaperTransparent" xml:space="preserve">
+    <value>切换当前焦点纸片透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsCurrentPaperTransparent" xml:space="preserve">
+    <value>只作用于快捷键触发时拥有焦点的普通或插件纸片。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>失焦隐藏顶栏按钮</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>纸片失去焦点时隐藏顶栏操作按钮；悬停或重新激活时显示，并保留原布局空间。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsHideInactiveTitleBar" xml:space="preserve">
+    <value>失焦隐藏标题栏</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsHideInactiveTitleBar" xml:space="preserve">
+    <value>浮动纸片失焦时淡出标题栏区域，完全隐藏后可点击到后面的窗口；窗口尺寸、正文与底边位置不动，重新激活时恢复。最大化和 Snap 状态保持完整标题栏。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>允许贴边胶囊非置顶</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>开启后贴边胶囊和主胶囊不再保持置顶；展开纸片仍按自身置顶设置。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsFocusOpacity" xml:space="preserve">
+    <value>失焦与静止透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityIncludeMaster" xml:space="preserve">
+    <value>覆盖主胶囊</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityAlways" xml:space="preserve">
+    <value>无论是否激活都透明</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsMcpCopyAiSkill" xml:space="preserve">
+    <value>复制 AI Skill</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsShowTodoBottomBar" xml:space="preserve">
+    <value>显示待办底栏</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipShowTodoBottomBar" xml:space="preserve">
+    <value>显示底部快速新建区域；拖动待办时这里会变成删除区。关闭后同时隐藏底栏并禁用拖入删除。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>已完成待办自动置底</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>完成待办时移到已完成区域末尾；取消完成时移到未完成区域末尾。开启“自动清除已完成待办”时暂时禁用，但会保留此设置。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>允许提醒声音</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>开启后提醒触发时播放声音。程序目录中的有效 papertodo.wav 会优先于所选 Windows 系统声音。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="LabsTodoReminderSound" xml:space="preserve">
+    <value>提醒声音</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipLabsTodoReminderSound" xml:space="preserve">
+    <value>选择 Windows 系统声音。若程序目录存在可读取的 papertodo.wav，则自动优先使用；文件无效或播放失败时回退到这里的选择。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoReminderSoundAsterisk" xml:space="preserve">
+    <value>提示音</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoReminderSoundBeep" xml:space="preserve">
+    <value>蜂鸣</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoReminderSoundExclamation" xml:space="preserve">
+    <value>感叹</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoReminderSoundHand" xml:space="preserve">
+    <value>严重警告</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoReminderSoundQuestion" xml:space="preserve">
+    <value>询问</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoCollapseFold" xml:space="preserve">
+    <value>收起待办</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoExpandFold" xml:space="preserve">
+    <value>展开待办</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoPasteTruncatedTitle" xml:space="preserve">
+    <value>粘贴内容已截断</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoPasteItemLimitMessage" xml:space="preserve">
+    <value>本次最多插入前 {0} 条待办，其余未插入。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TodoPasteTextLimitMessage" xml:space="preserve">
+    <value>待办最多支持 {0} 个字符，超出部分未插入。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="NoteInputLimitTitle" xml:space="preserve">
+    <value>笔记已达上限</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="NoteInputLimitMessage" xml:space="preserve">
+    <value>笔记最多支持 {0} 个字符。请删除部分内容后再继续输入。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsWindows" xml:space="preserve">
+    <value>窗口</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsCapturePapers" xml:space="preserve">
+    <value>纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsCaptureCapsules" xml:space="preserve">
+    <value>胶囊</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsHideFromCapture" xml:space="preserve">
+    <value>在截图和录屏中隐藏</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipHideFromCapture" xml:space="preserve">
+    <value>勾选后，对应内容在你的屏幕上照常显示和使用，但会从截图、录屏和屏幕共享中隐藏。Windows 10 20H1 之前的版本可能会在窗口位置留下空白。部分窗口或捕获工具可能不支持此功能，请勿将它用作隐私保障。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="UiLanguageRestartMessage" xml:space="preserve">
+    <value>界面语言将在重启 PaperTodo 后生效。要现在立即重启吗？</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="CommonRestartLater" xml:space="preserve">
+    <value>稍后</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsImages" xml:space="preserve">
+    <value>图片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsMarkdown" xml:space="preserve">
+    <value>Markdown</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsPaperLinks" xml:space="preserve">
+    <value>纸片关联</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsPaperBackground" xml:space="preserve">
+    <value>纸片背景</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipPaperBackground" xml:space="preserve">
+    <value>将图片命名为 papertodo.png、papertodo.jpg 或 papertodo.jpeg，放到 PaperTodo.exe 所在文件夹，重启后即可作为待办纸和笔记纸的背景。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="PaperBackgroundNotEnabled" xml:space="preserve">
+    <value>未启用</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="PaperBackgroundLoadFailed" xml:space="preserve">
+    <value>背景图片加载失败，请检查图片文件。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsPaperBackgroundBlend" xml:space="preserve">
+    <value>启用背景色混合</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipPaperBackgroundBlend" xml:space="preserve">
+    <value>开启后，背景图与当前纸片配色混合；关闭后显示原图。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsPaperBackgroundStretch" xml:space="preserve">
+    <value>拉伸</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsPaperBackgroundPosition" xml:space="preserve">
+    <value>位置</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="PaperBackgroundCenter" xml:space="preserve">
+    <value>居中</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="PaperBackgroundBottomLeft" xml:space="preserve">
+    <value>左下</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="PaperBackgroundBottomCenter" xml:space="preserve">
+    <value>正下</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="PaperBackgroundBottomRight" xml:space="preserve">
+    <value>右下</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SkinNativeRestartMessage" xml:space="preserve">
+    <value>原生材质将在重启 PaperTodo 后生效。要现在立即重启吗？</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsMaterialTransparency" xml:space="preserve">
+    <value>展开纸片材质透明度</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MaterialTransparencyVeryLow" xml:space="preserve">
+    <value>最低</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MaterialTransparencyLow" xml:space="preserve">
+    <value>较低</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MaterialTransparencyMedium" xml:space="preserve">
+    <value>中</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MaterialTransparencyHigh" xml:space="preserve">
+    <value>较高</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MaterialTransparencyVeryHigh" xml:space="preserve">
+    <value>最高</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsHideSurfaceOutline" xml:space="preserve">
+    <value>隐藏外轮廓</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>编辑</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceConfirmSwitch" xml:space="preserve">
+    <value>确认切换</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceEditName" xml:space="preserve">
+    <value>编辑名称</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceEditNameAccessible" xml:space="preserve">
+    <value>编辑工作区名称</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceSaveName" xml:space="preserve">
+    <value>保存名称</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceDeleteTitle" xml:space="preserve">
+    <value>删除工作区</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceDeleteMessage" xml:space="preserve">
+    <value>将永久删除此工作区的纸片、图片和插件数据。确定删除吗？</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsEdgeBrowsing" xml:space="preserve">
+    <value>边缘浏览</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsEdgePreviewPreferDownward" xml:space="preserve">
+    <value>浏览时优先向下展开</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipEdgePreviewPreferDownward" xml:space="preserve">
+    <value>默认关闭。开启后，向下浏览边缘胶囊时，如果当前卡片下方空间足够，就保持鼠标处的位置并向下展开；空间不足时仍使用原有补位。关闭时优先利用上一张卡片释放的上方空位。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiPaperBackgroundBlend" xml:space="preserve">
+    <value>启用和配色混合</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsExcludePapersFromCapture" xml:space="preserve">
+    <value>截图排除：纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsExcludeCapsulesFromCapture" xml:space="preserve">
+    <value>截图排除：胶囊</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsSidebarGeneral" xml:space="preserve">
+    <value>常规</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceOpenSettings" xml:space="preserve">
+    <value>打开工作区设置</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceSwitchToFormat" xml:space="preserve">
+    <value>切换到工作区{0}</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>是</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>否</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceCreateTitle" xml:space="preserve">
+    <value>新建工作区</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="WorkspaceRestartMessage" xml:space="preserve">
+    <value>工作区设置已切换。如果不重启，部分视觉效果可能并非最佳。是否立即重启？</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiCapsuleOutlineDescription" xml:space="preserve">
+    <value>为激活的边缘胶囊加一圈半透明细边框，不改变焦点颜色和胶囊尺寸。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
+    <value>设置纸片的外观样式。若当前会话使用分层窗口，切换到原生材质可能需要重启 PaperTodo。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
+    <value>调整展开的纸片和设置窗口的原生材质透明度。胶囊和菜单仍使用轻量的不透明背景，任何档位都不会让背景透出来。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiExternalExtensionDescription" xml:space="preserve">
+    <value>外部打开笔记时使用的文件扩展名，含开头的点在内最多 32 个字符。留空恢复为 .md。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiCompactMasterCapsuleDescription" xml:space="preserve">
+    <value>主胶囊只显示箭头，隐藏当前队列的胶囊数量。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiTitleLengthDescription" xml:space="preserve">
+    <value>标题字数上限按全角字符计算，两个半角字符计作一个全角字符。调低上限只会隐藏超出的文字，不会修改已保存的标题。重命名时按当前上限计算。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiCapsuleTitleLimitDescription" xml:space="preserve">
+    <value>设为 0 时不限字数，设为 -1 时隐藏标题文字。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
+    <value>每侧设置一组快捷键，使用 2 至 3 个修饰键加数字 1。修改修饰键后，该侧数字 1–9 的快捷键会一起更新。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
+    <value>组合修饰键和按键，例如 Ctrl+Alt+K。留空可解除绑定，是否启用需另行设置。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutEnabledDescription" xml:space="preserve">
+    <value>启用或禁用此快捷键或这一侧的整组快捷键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutRecording" xml:space="preserve">
+    <value>请先结束快捷键录制，再通过 API 修改快捷键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutDraft" xml:space="preserve">
+    <value>请先应用或放弃快捷键编辑器中尚未保存的更改。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiInvalidValue" xml:space="preserve">
+    <value>请使用 list_settings 或 get_setting 返回的类型、取值范围和选项。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiDisableSwitcherFirst" xml:space="preserve">
+    <value>请先关闭 window.hide_from_switcher。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiStartupFailed" xml:space="preserve">
+    <value>无法更新 Windows 开机启动设置。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiInvalidShortcut" xml:space="preserve">
+    <value>快捷键组合无效。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiInvalidEdgeGesture" xml:space="preserve">
+    <value>请使用 2 至 3 个修饰键加数字 1 设置侧边快捷键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiNumpadRequired" xml:space="preserve">
+    <value>这些数字快捷键要求启用 distinguish_numpad。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutRegistrationFailed" xml:space="preserve">
+    <value>无法注册快捷键 {0}。失败原因：{1}。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiCommitBusy" xml:space="preserve">
+    <value>正在保存其他设置，请稍后再试。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiReadOnly" xml:space="preserve">
+    <value>此设置为只读。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiReloadBusy" xml:space="preserve">
+    <value>PaperTodo 正在重新加载或合并数据，请完成后再试。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiSaveFailed" xml:space="preserve">
+    <value>PaperTodo 无法保存此设置，已恢复原值。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiUnknownSetting" xml:space="preserve">
+    <value>未知的公开设置 ID。请先调用 list_settings。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiExiting" xml:space="preserve">
+    <value>PaperTodo 正在退出。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsAuthorSignature" xml:space="preserve">
+    <value>Designed by trigger</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorOpen" xml:space="preserve">
+    <value>在工作台中打开</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorReturn" xml:space="preserve">
+    <value>返回纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorSidebarShow" xml:space="preserve">
+    <value>显示纸片列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorSidebarHide" xml:space="preserve">
+    <value>收起纸片列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorMinimize" xml:space="preserve">
+    <value>最小化</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorMaximizeRestore" xml:space="preserve">
+    <value>最大化 / 还原</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorUndo" xml:space="preserve">
+    <value>撤销</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorRedo" xml:space="preserve">
+    <value>重做</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorHeading" xml:space="preserve">
+    <value>标题</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorBold" xml:space="preserve">
+    <value>加粗</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorItalic" xml:space="preserve">
+    <value>斜体</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStrike" xml:space="preserve">
+    <value>删除线</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorBullets" xml:space="preserve">
+    <value>无序列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorNumbers" xml:space="preserve">
+    <value>有序列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorQuote" xml:space="preserve">
+    <value>引用</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorCode" xml:space="preserve">
+    <value>代码块</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorLink" xml:space="preserve">
+    <value>插入链接</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImage" xml:space="preserve">
+    <value>插入图片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorAllPapers" xml:space="preserve">
+    <value>所有纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorTodo" xml:space="preserve">
+    <value>待办</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorNote" xml:space="preserve">
+    <value>笔记</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorPaper" xml:space="preserve">
+    <value>纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatistics" xml:space="preserve">
+    <value>文字统计</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsDocument" xml:space="preserve">
+    <value>全文</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsSelection" xml:space="preserve">
+    <value>选中</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsLines" xml:space="preserve">
+    <value>行数</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsBody" xml:space="preserve">
+    <value>正文字数</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsSource" xml:space="preserve">
+    <value>原文字符数</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorCharacterCount" xml:space="preserve">
+    <value>{0:N0} 字</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorSelectionCount" xml:space="preserve">
+    <value>{0:N0} 字 · 选中 {1:N0} 字</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExport" xml:space="preserve">
+    <value>导出图片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSave" xml:space="preserve">
+    <value>保存图片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportPreparing" xml:space="preserve">
+    <value>正在排版…</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportPreview" xml:space="preserve">
+    <value>整篇长图预览</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSize" xml:space="preserve">
+    <value>{0} × {1} 像素</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportMissing" xml:space="preserve">
+    <value>有 {0} 张图片无法读取，已在对应位置标注。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportJpeg" xml:space="preserve">
+    <value>JPG</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve">
+    <value>JPG 长图最高支持 65535 像素高度。请改选 PNG 导出。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSwitchFormat" xml:space="preserve">
+    <value>切换图片格式</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSize" xml:space="preserve">
+    <value>体积：约{0}m</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve">
+    <value>体积：小于1m</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportPng" xml:space="preserve">
+    <value>PNG</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSaving" xml:space="preserve">
+    <value>正在保存…</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSaved" xml:space="preserve">
+    <value>图片已保存</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="StudioTitle" xml:space="preserve">
+    <value>工作台</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorClose" xml:space="preserve">
+    <value>关闭工作台</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportMemoryLimit" xml:space="preserve">
+    <value>本次导出的图片解码内存将超过 1 GiB，已停止导出。请减少图片或缩小图片后重试。</value>
+    <comment>reviewed=true</comment>
   </data>
 </root>

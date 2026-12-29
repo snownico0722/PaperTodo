@@ -230,8 +230,7 @@ public sealed partial class AppController
                 var hint = CreateSettingsHintGlyph("TipTopBarRunScript", new Thickness(3, 0, 0, 0));
                 Grid.SetColumn(hint, 3);
                 row.Children.Add(hint);
-                var edit = SettingsTextButton(SettingsSidebarLocalized(
-                    "编辑", "Edit", "編集", "편집"));
+                var edit = SettingsTextButton(Strings.Get("CommonEdit"));
                 edit.ToolTip = Strings.Get("TopBarEditScript");
                 System.Windows.Automation.AutomationProperties.SetName(edit,
                     Strings.Get("TopBarEditScript"));

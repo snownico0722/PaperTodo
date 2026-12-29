@@ -17,21 +17,27 @@
 기존 데이터를 덮어쓰지 않도록 시작을 중단했습니다.
 
 오류 정보: {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ResourceTextVersion" xml:space="preserve">
     <value>3.1</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureTitle" xml:space="preserve">
     <value>PaperTodo - 시작 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppUnhandledExceptionMessage" xml:space="preserve">
     <value>처리되지 않은 오류가 발생했습니다. 크래시 로그를 PaperTodo.crash.log에 기록했습니다.&#x0A;&#x0A;앱을 다시 시작해 주세요. 최근 변경은 자동 저장과 data.backup.json에 의존합니다.&#x0A;&#x0A;오류: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppUnhandledExceptionTitle" xml:space="preserve">
     <value>PaperTodo - 비정상 종료</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureTitle" xml:space="preserve">
     <value>PaperTodo - .NET 런타임 구성 요소 로드 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureMessage" xml:space="preserve">
     <value>.NET 런타임 구성 요소를 로드할 수 없어 앱을 완전히 종료합니다. 크래시 로그를 PaperTodo.crash.log에 기록했습니다.
@@ -39,1702 +45,2240 @@
 PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 시작하거나 .NET Desktop Runtime을 복구/다시 설치하세요.
 
 오류: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppendAreaToolTip" xml:space="preserve">
     <value>클릭해 내용을 추가하고, 여기로 끌어 삭제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleNote" xml:space="preserve">
     <value>메모</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleTodo" xml:space="preserve">
     <value>할 일</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleTodoCount" xml:space="preserve">
     <value>{0}개</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CommonCancel" xml:space="preserve">
     <value>취소</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CommonOk" xml:space="preserve">
     <value>확인</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperBody" xml:space="preserve">
     <value>삭제하면 영구적으로 제거되며 트레이에서 복원할 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperQuestion" xml:space="preserve">
     <value>이 종이를 삭제할까요?</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperTitle" xml:space="preserve">
     <value>종이 삭제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DragSortToolTip" xml:space="preserve">
     <value>끌어서 정렬</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EmptyNotePaper" xml:space="preserve">
     <value>빈 메모 종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EmptyTodoPaper" xml:space="preserve">
     <value>빈 할 일 종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownDefaultLinkLabel" xml:space="preserve">
     <value>링크</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToTodo" xml:space="preserve">
     <value>할 일 항목 위로 끌어 종이 연결</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToAssociation" xml:space="preserve">
     <value>할 일 항목이나 다른 창으로 끌어 종이 연결</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AssociationDropTodo" xml:space="preserve">
     <value>놓아서 이 할 일에 연결</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipOpenLinkedPaper" xml:space="preserve">
     <value>연결된 종이 열기: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipRunLinkedScriptCapsule" xml:space="preserve">
     <value>연결된 스크립트 실행: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderBasic" xml:space="preserve">
     <value>기본</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderFull" xml:space="preserve">
     <value>전체 렌더링</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderOff" xml:space="preserve">
     <value>끄기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeAvoid" xml:space="preserve">
     <value>피하기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeStayOnTop" xml:space="preserve">
     <value>위에 유지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownPreviewFailure" xml:space="preserve">
     <value>*미리 보기에 실패했습니다. 원문은 유지되었습니다. 오류: {0}*</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="OpenMarkdownFailureMessage" xml:space="preserve">
     <value>기본 {0} 편집기를 열 수 없습니다:&#x0A;{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="OpenMarkdownFailureTitle" xml:space="preserve">
     <value>외부 열기 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleEmptyMessage" xml:space="preserve">
     <value>이 스크립트 캡슐에는 실행할 내용이 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleEditMenu" xml:space="preserve">
     <value>스크립트 캡슐 편집</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleExitFailureMessage" xml:space="preserve">
     <value>스크립트가 종료 코드 {0}로 실패했습니다.&#x0A;{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleFailureTitle" xml:space="preserve">
     <value>스크립트 실행 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleNoOutput" xml:space="preserve">
     <value>출력이 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleStartFailureMessage" xml:space="preserve">
     <value>PowerShell을 시작할 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsulePowerShell7NotFound" xml:space="preserve">
     <value>PowerShell 7(pwsh.exe)을 찾을 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuBold" xml:space="preserve">
     <value>굵게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCodeBlock" xml:space="preserve">
     <value>코드 블록</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCollapseToCapsule" xml:space="preserve">
     <value>캡슐로 접기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDelete" xml:space="preserve">
     <value>삭제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDeleteItem" xml:space="preserve">
     <value>이 항목 삭제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuFormat" xml:space="preserve">
     <value>서식</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuHeading" xml:space="preserve">
     <value>제목</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuHide" xml:space="preserve">
     <value>숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuInsertLink" xml:space="preserve">
     <value>링크 삽입</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuInsertImage" xml:space="preserve">
     <value>이미지 삽입</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCopyImage" xml:space="preserve">
     <value>이미지 복사</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDeleteImage" xml:space="preserve">
     <value>이미지 참조 삭제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageMissing" xml:space="preserve">
     <value>이미지를 사용할 수 없습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageCorrupted" xml:space="preserve">
     <value>이미지가 손상되었습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageFileDialogFilter" xml:space="preserve">
     <value>이미지 파일|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff;*.webp|모든 파일|*.*</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFailureTitle" xml:space="preserve">
     <value>이미지 삽입 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFailureMessage" xml:space="preserve">
     <value>이미지를 삽입할 수 없습니다:&#x0A;{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteRejectedTitle" xml:space="preserve">
     <value>붙여넣을 수 없음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteRejectedMessage" xml:space="preserve">
     <value>붙여넣기 내용이 30,000자, 한 줄 6,000자 또는 메모 전체 100,000자 제한을 초과하여 아무 내용도 삽입하지 않았습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>이미지 데이터 파일을 불러올 수 없습니다. 기존 이미지가 덮어써지지 않도록 이미지 데이터 쓰기를 중지했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreFailureDetails" xml:space="preserve">
     <value>{0}&#xA;작업 공간 {1}&#xA;실패한 작업 {2}&#xA;파일 {3}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreNativeErrorCode" xml:space="preserve">
     <value>LMDB 오류 코드 {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreMissing" xml:space="preserve">
     <value>이 작업 공간의 기존 이미지 데이터베이스가 없습니다. 해당 파일을 복원한 후 PaperTodo를 다시 시작하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreProtectionUnverified" xml:space="preserve">
     <value>기존 데이터가 이전 이미지를 참조하는지 확인하지 못해 새 이미지 데이터베이스 생성을 일시 중지했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreUnloaded" xml:space="preserve">
     <value>작업 공간을 연 뒤 이미지 데이터베이스가 발견되었습니다. 이미지 색인을 읽으려면 작업 공간을 다시 여세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreAccessDenied" xml:space="preserve">
     <value>Windows에서 이미지 데이터베이스에 대한 액세스를 거부했습니다. 파일 또는 폴더의 권한을 확인하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
     <value>이미지 데이터베이스를 사용 중인 프로그램을 닫은 다음 이 작업 공간을 다시 열거나 PaperTodo를 다시 시작하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>이미지 데이터베이스의 형식, 구조 또는 색인에 문제가 있습니다. 현재 파일을 보관하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
     <value>이미지 데이터베이스에 필요한 네이티브 구성 요소를 불러오지 못했습니다. PaperTodo 패키지가 완전한지 확인하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreFailureUnknown" xml:space="preserve">
     <value>이미지 데이터베이스 작업을 완료하지 못했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
     <value>참조된 이미지 {0}을(를) 읽을 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationCheck" xml:space="preserve">
     <value>이미지 데이터베이스 파일 확인</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationOpen" xml:space="preserve">
     <value>이미지 데이터베이스 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationCreate" xml:space="preserve">
     <value>이미지 데이터베이스 생성</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationReadIndex" xml:space="preserve">
     <value>이미지 색인 읽기 또는 검증</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationProtect" xml:space="preserve">
     <value>기존 이미지 참조 확인</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationReadImage" xml:space="preserve">
     <value>원본 이미지 읽기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationWrite" xml:space="preserve">
     <value>이미지 쓰기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>이미지를 연결할 메모를 확인할 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFileMissing" xml:space="preserve">
     <value>이미지 파일이 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnsupported" xml:space="preserve">
     <value>삽입할 수 있는 이미지를 찾지 못했거나 이미지 형식이 지원되지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnsupportedFiles" xml:space="preserve">
     <value>다음 이미지 파일은 지원되지 않습니다: {0}.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnknownFile" xml:space="preserve">
     <value>이름 없는 파일</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportAdditionalFiles" xml:space="preserve">
     <value> 외 {0}개 파일</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportDimensionsTooLarge" xml:space="preserve">
     <value>이미지 크기가 제한을 초과했습니다. 너비와 높이는 각각 {0}픽셀 이하여야 합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTooLargeCompressionDisabled" xml:space="preserve">
     <value>이미지가 {0}MB를 초과했습니다. 자동 압축이 꺼져 있으므로 켠 뒤 다시 시도해 주세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionUnsafe" xml:space="preserve">
     <value>이미지 내용을 유지하면서 안전하게 압축할 수 없어 가져오기를 취소했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionFailed" xml:space="preserve">
     <value>이미지 압축에 실패하여 가져오기를 취소했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionNotSmaller" xml:space="preserve">
     <value>압축 후 파일이 더 작아지지 않아 가져오기를 취소했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressedTooLarge" xml:space="preserve">
     <value>압축 후에도 이미지가 {0}MB를 초과하여 가져오기를 취소했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTooLarge" xml:space="preserve">
     <value>이미지 한 장은 최대 {0}MB까지 저장할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportSourceTooLarge" xml:space="preserve">
     <value>원본 이미지 파일이 너무 큽니다. 읽기 전 크기 제한은 {0}MB입니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ExternalMarkdownImageExportFailed" xml:space="preserve">
     <value>노트 이미지를 내보낼 수 없어 외부 편집기 열기를 취소했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTotalTooLarge" xml:space="preserve">
     <value>이미지 저장 용량 한도({0}MB)에 도달했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenLinkedPaper" xml:space="preserve">
     <value>연결된 종이 열기: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuEditLinkedScriptCapsule" xml:space="preserve">
     <value>연결된 스크립트 편집: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuUnlinkPaper" xml:space="preserve">
     <value>종이 연결 해제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuItalic" xml:space="preserve">
     <value>기울임</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuList" xml:space="preserve">
     <value>목록</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNew" xml:space="preserve">
     <value>새로 만들기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuQuick" xml:space="preserve">
     <value>빠른 작업</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNewNotePaper" xml:space="preserve">
     <value>＋ 메모 종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNewTodoPaper" xml:space="preserve">
     <value>＋ 할 일 종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuQuote" xml:space="preserve">
     <value>인용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuRenameTitle" xml:space="preserve">
     <value>제목 이름 바꾸기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuRestoreWindow" xml:space="preserve">
     <value>종이로 펼치기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuStrikethrough" xml:space="preserve">
     <value>취소선</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCopy" xml:space="preserve">
     <value>복사</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuPaste" xml:space="preserve">
     <value>붙여넣기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuSelectAll" xml:space="preserve">
     <value>모두 선택</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuText" xml:space="preserve">
     <value>텍스트</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuThisPaper" xml:space="preserve">
     <value>이 종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTodo" xml:space="preserve">
     <value>할 일</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTodoItem" xml:space="preserve">
     <value>항목</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperKindNote" xml:space="preserve">
     <value>메모</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperKindTodo" xml:space="preserve">
     <value>할 일</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLabelFormat" xml:space="preserve">
     <value>{0} {1} · {2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLimitMessage" xml:space="preserve">
     <value>종이 수가 최대 200장에 도달했습니다.&#x0A;더 이상 필요 없는 종이를 삭제한 뒤 새로 만들어 주세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLimitTitle" xml:space="preserve">
     <value>종이 수가 가득 찼습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="Pin" xml:space="preserve">
     <value>항상 위에 고정</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureIgnore" xml:space="preserve">
     <value>이번에는 무시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ExitSaveFailureMessage" xml:space="preserve">
     <value>PaperTodo가 저장에 실패하여 종료됩니다. 저장되지 않은 변경 사항은 손실될 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureMessage" xml:space="preserve">
     <value>데이터 저장에 실패했습니다:&#x0A;{0}&#x0A;디스크 공간 또는 권한을 확인해 주세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureTitle" xml:space="preserve">
     <value>저장 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StateLoadFailed" xml:space="preserve">
     <value>데이터를 불러오지 못했습니다. 파일이 사용 중이거나 손상되었을 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StartupFailureMessage" xml:space="preserve">
     <value>자동 시작 설정에 실패했습니다. 권한이 부족하거나 보안 소프트웨어가 차단 중일 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StartupFailureTitle" xml:space="preserve">
     <value>자동 시작 설정 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeDark" xml:space="preserve">
     <value>어두운 모드</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsColorScheme" xml:space="preserve">
     <value>색 구성</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsFontGroup" xml:space="preserve"><value>글꼴 설정</value></data>
+  <data name="SettingsFontGroup" xml:space="preserve"><value>글꼴 설정</value><comment>reviewed=false</comment></data>
   <data name="SettingsUiFont" xml:space="preserve">
     <value>글꼴</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontDefault" xml:space="preserve">
     <value>언어 기본값</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontYaHei" xml:space="preserve">
     <value>YaHei</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontDengXian" xml:space="preserve">
     <value>DengXian</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTextRenderingProfile" xml:space="preserve">
     <value>텍스트 렌더링</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingStandard" xml:space="preserve">
     <value>표준</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingSoft" xml:space="preserve">
     <value>부드럽게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingSharp" xml:space="preserve">
     <value>선명하게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeWarm" xml:space="preserve">
     <value>종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeInk" xml:space="preserve">
     <value>먹</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeForest" xml:space="preserve">
     <value>숲</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeRose" xml:space="preserve">
     <value>노을</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeLight" xml:space="preserve">
     <value>밝은 모드</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeSystem" xml:space="preserve">
     <value>시스템 따름</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipCollapseToCapsule" xml:space="preserve">
     <value>캡슐로 접기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipHideThisPaper" xml:space="preserve">
     <value>이 종이 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipEditTitle" xml:space="preserve">
     <value>클릭하여 제목 편집</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipOpenMarkdownEditor" xml:space="preserve">
     <value>{0} 편집기로 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipResetTextZoom" xml:space="preserve">
     <value>클릭하여 100%로 복원</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipNewNotePaper" xml:space="preserve">
     <value>새 메모 종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipNewTodoPaper" xml:space="preserve">
     <value>새 할 일 종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayCapsuleMode" xml:space="preserve">
     <value>캡슐 모드</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayDeepCapsuleMode" xml:space="preserve">
     <value>캡슐 가장자리 모드</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMaxTitleLength" xml:space="preserve">
     <value>제목 글자 수 제한</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleCollapseAll" xml:space="preserve">
     <value>메인 캡슐 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>펼친 동안 가장자리 캡슐 유지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>펼침 위치 기억</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>캡슐 재클릭으로 접기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
     <value>닫기 버튼 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllLabel" xml:space="preserve">
     <value>접기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllExpandedTip" xml:space="preserve">
     <value>현재 캡슐 줄 접기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllCollapsedTip" xml:space="preserve">
     <value>현재 캡슐 줄 펼치기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllCountFormat" xml:space="preserve">
     <value>{0}개</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>종료</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayHideAll" xml:space="preserve">
     <value>모든 종이 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayMarkdownRenderMode" xml:space="preserve">
     <value>Markdown 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsFullscreenTopmostMode" xml:space="preserve">
     <value>전체 화면 양보</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoVisualSize" xml:space="preserve">
     <value>할 일 크기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeSmall" xml:space="preserve">
     <value>작게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeMedium" xml:space="preserve">
     <value>중간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeLarge" xml:space="preserve">
     <value>크게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeExtraLarge" xml:space="preserve">
     <value>특대</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayInlineConfirmDelete" xml:space="preserve">
     <value>⚠ 삭제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayInlineConfirmAction" xml:space="preserve">
     <value>확인</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayNewNote" xml:space="preserve">
     <value>메모 종이 만들기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayNewTodo" xml:space="preserve">
     <value>할 일 종이 만들기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayPapers" xml:space="preserve">
     <value>종이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayShowAll" xml:space="preserve">
     <value>모든 종이 보이기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TraySettings" xml:space="preserve">
     <value>설정</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsExternalMarkdownExtension" xml:space="preserve">
     <value>외부 열기 파일 형식</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsQuickActions" xml:space="preserve">
     <value>빠른 작업</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDisplay" xml:space="preserve">
     <value>표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsExternalOpen" xml:space="preserve">
     <value>외부 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsScriptCapsule" xml:space="preserve">
     <value>스크립트 캡슐</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTopBarButtons" xml:space="preserve">
     <value>상단 바 버튼</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsBehavior" xml:space="preserve">
     <value>기본 동작</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAdvancedMode" xml:space="preserve">
     <value>고급 모드</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRestorePageDefaults" xml:space="preserve">
     <value>기본값 복원</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAdvancedSettingsMode" xml:space="preserve">
     <value>켜면 고급 설정을 표시합니다.
 꺼도 항목만 숨기며, 이미 선택한 값은 바뀌지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsule" xml:space="preserve">
     <value>캡슐</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoPaper" xml:space="preserve">
     <value>할 일 및 메모</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>연결 스크립트 바로 실행</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsGeneral" xml:space="preserve">
     <value>일반</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipThemeMode" xml:space="preserve">
     <value>라이트, 다크 또는 Windows 시스템 테마 따르기.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipColorScheme" xml:space="preserve">
     <value>종이 배색: 배경, 강조색, 약한 글자색.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipUiFont" xml:space="preserve">
     <value>‘기본값’은 인터페이스 언어에 맞춰 시스템 글꼴을 선택하므로 인터페이스와 노트 본문에 서로 다른 글꼴이 사용될 수 있습니다. ‘Microsoft YaHei’ 또는 ‘DengXian’을 선택하면 인터페이스, 트레이, 캡슐, 할 일 및 노트에 같은 글꼴을 적용합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTextRenderingProfile" xml:space="preserve">
     <value>표준은 호환성이 가장 좋은 Windows 기본 글꼴 표시 방식입니다. 부드럽게는 글자 가장자리를 매끄럽게 하지만 일부 배율에서 약간 흐리게 보일 수 있습니다. 선명하게는 윤곽을 또렷하게 하지만 일부 글꼴의 너비나 간격이 조금 달라질 수 있습니다. 모두 표시 방식만 바꾸며 내용은 바꾸지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCustomFontEnhancedBold" xml:space="preserve">
     <value>사용자 글꼴 굵게 강화</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCustomFontEnhancedBold" xml:space="preserve">
     <value>사용자 지정 글꼴과 함께 사용합니다. 별도의 굵은 글꼴 파일을 `papertodo_bold.ttf`(또는 `.otf`)로 이름 지정해 앱 폴더에 넣고 이 옵션을 켜면 굵은 텍스트에 해당 글꼴을 직접 사용합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMarkdownRender" xml:space="preserve">
     <value>기본 렌더링은 Markdown 문법 기호를 연하게 남기면서 목록 기호와 구분선 같은 간단한 서식을 표시합니다. 완전 렌더링은 제목, 목록, 인용문, 코드 블록을 최종 형태에 가깝게 보여주고 대부분의 기호를 숨깁니다. 편집 중에는 커서가 있는 블록의 기호가 다시 나타납니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMarkdownEditAnimation" xml:space="preserve">
     <value>Markdown 편집 애니메이션</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMarkdownEditAnimation" xml:space="preserve">
     <value>Markdown을 편집할 때 다시 나타나는 문법 기호가 서서히 표시되어 편집 상태가 자연스럽게 전환됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipFullscreenTopmostMode" xml:space="preserve">
     <value>동영상이나 게임 등의 전체 화면이 감지되면 고정하지 않은 종이와 가장자리 캡슐을 잠시 뒤로 보낼 수 있습니다.
 핀으로 고정한 종이는 맨 위에 유지됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTodoVisualSize" xml:space="preserve">
     <value>할 일 글자, 행 높이, 간격.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableTodoPaperLinks" xml:space="preserve">
     <value>아무 종이나 할 일 항목으로 드래그해 연결한 뒤, 해당 항목에서 종이를 엽니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowLinkedPaperName" xml:space="preserve">
     <value>할 일 항목 뒤에 연결된 종이 제목을 표시합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>켜면 할 일 뒤에 표시하는 연결 제목에 더 넓은 공간을 확보해 잘리는 글자를 줄입니다. 한 줄에는 전각 약 5자, 여러 줄에는 약 10자가 표시됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>할 일에 연결된 종이는 캡슐 목록에 나오지 않아 중복 입구를 피합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>연결이 스크립트 캡슐이면: 왼쪽 클릭 실행, 오른쪽 클릭 편집.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNewTodoButton" xml:space="preserve">
     <value>종이 상단 바에 「새 할 일」을 표시합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNewNoteButton" xml:space="preserve">
     <value>종이 상단 바에 「새 메모」를 표시합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipExternalOpenButton" xml:space="preserve">
     <value>상단 바 외부 열기: 노트를 임시 파일로 쓴 뒤 기본 앱에 넘깁니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipExternalExtension" xml:space="preserve">
     <value>외부 열기용 확장자. 예: .md, .txt.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleMode" xml:space="preserve">
     <value>종이를 작은 캡슐로 접어 데스크톱 공간을 줄입니다. 가장자리 기능은 먼저 이 항목을 켜야 합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleMode" xml:space="preserve">
     <value>캡슐을 화면 가장자리에 붙여 줄로 두고, 마우스를 올리면 슬라이드됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>가장자리 캡슐에서 펼친 뒤에도 입구를 남깁니다. 끄면 열려 있는 동안만 숨깁니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>가장자리에서 열 때 마지막 위치와 크기를 복원합니다. 쓸 수 없으면 가장자리 맞춤으로 엽니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>펼쳐진 종이는 같은 캡슐을 다시 클릭하면 접힙니다. 연결된 종이를 캡슐로 표시하지 않는 경우 연결 항목을 다시 클릭하면 숨깁니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleCollapseAll" xml:space="preserve">
     <value>줄 맨 위에 메인 캡슐을 두어 현재 줄을 한 번에 접거나 펼칩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
     <value>켜면 일반 가장자리 캡슐은 마우스 오버나 활성 상태에서 닫기 버튼과 그 영역을 표시하지 않습니다. 숨기려면 오른쪽 클릭 메뉴에서 '숨김'을 선택하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMaxTitleLength" xml:space="preserve">
     <value>메모 제목에 표시할 최대 글자 수를 설정합니다. 중국어와 전각 문자는 1자로, 영문자·숫자 등 반각 문자는 0.5자로 계산합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipStartup" xml:space="preserve">
     <value>Windows 시작 시 PaperTodo를 자동 실행합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableToolTips" xml:space="preserve">
     <value>호버 도움말 켜기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>작업 표시줄에서 아이콘 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>펼친 종이가 작업 표시줄에 나타나지 않습니다.
 트레이, 데스크톱 종이, 캡슐로는 계속 열 수 있습니다.
 「창 전환에서 숨기기」를 켜면 함께 켜집니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>창 전환에서 종이 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>펼친 메모는 Alt+Tab, 작업 보기, 작업 표시줄에 나타나지 않지만 트레이, 바탕 화면의 메모와 캡슐을 통해 접근할 수 있습니다. 대신 모든 가상 데스크톱에 표시되며 실험실의 '현재 데스크톱에서 깨우기' 기능은 사용할 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableToolTips" xml:space="preserve">
     <value>버튼이나 조작 영역에 포인터를 올리면 짧은 설명을 표시합니다.
 설정 설명 아이콘은 항상 사용할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableAnimations" xml:space="preserve">
     <value>전환 애니메이션 켜기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableAnimations" xml:space="preserve">
     <value>자주 쓰는 작업에 전환 애니메이션을 적용합니다. 끄면 반응이 더 직접적입니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsFastAnimations" xml:space="preserve">
     <value>빠른 애니메이션 켜기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipFastAnimations" xml:space="preserve">
     <value>화면 애니메이션 시간을 기본의 약 60%로 줄여 전환 효과는 유지하면서 더 빠르게 반응합니다. “애니메이션 효과 사용”이 꺼져 있으면 적용되지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleOutlineEnhancement" xml:space="preserve">
     <value>캡슐 테두리 강화 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleOutlineEnhancement" xml:space="preserve">
     <value>켜면 화면 가장자리의 활성 캡슐에 얇고 반투명한 바깥 테두리를 추가하여 비슷한 색상의 바탕 화면에서도 쉽게 구별할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPersistentPowerShellProcess" xml:space="preserve">
     <value>!pf / !powerf는 상주 프로세스를 사용해 더 빠르게 시작하지만, 변수와 상태가 스크립트 사이에 남을 수 있습니다.
 끄면 해당 프로세스를 종료합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPreferPowerShell7" xml:space="preserve">
     <value>스크립트를 실행할 때 PowerShell 7(pwsh.exe)을 우선 사용합니다. 설치되어 있지 않으면 Windows 기본 PowerShell을 사용합니다. 스크립트에서 !pwsh 또는 !ps5로 특정 버전을 지정할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideScriptRunWindow" xml:space="preserve">
     <value>켜면 스크립트를 실행할 때 PowerShell 창이 나타나지 않습니다. !p 또는 !power는 종료까지 기다리고 오류를 수집하며 !pf 또는 !powerf는 상주 프로세스에 실행을 맡깁니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAutoClearCompletedTodos" xml:space="preserve">
     <value>완료로 체크하면 현재 종이에서 바로 제거합니다. 실행 취소로 되돌릴 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAutoCompressLargeImages" xml:space="preserve">
     <value>8MB 초과, 또는 한 변이 2048픽셀 초과면 긴 변 2048에 맞춰 축소 후 다시 인코딩을 시도합니다.
 안전하게 압축할 수 없거나, 실패하거나, 여전히 8MB 초과이거나, 파일이 작아지지 않으면 가져오기를 취소합니다.
 끄면 압축하지 않으며 8MB 초과는 즉시 거부합니다.
 설정과 관계없이 한 변이 4096픽셀을 넘으면 거부합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableTodoPaperLinks" xml:space="preserve">
     <value>할 일-종이 연결 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAutoClearCompletedTodos" xml:space="preserve">
     <value>완료한 할 일 자동 정리</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAutoCompressLargeImages" xml:space="preserve">
     <value>큰 이미지 자동 압축</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPersistentPowerShellProcess" xml:space="preserve">
     <value>PowerShell 프로세스 상주</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPreferPowerShell7" xml:space="preserve">
     <value>PowerShell 7 우선 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideScriptRunWindow" xml:space="preserve">
     <value>스크립트 창 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarNewTodoButton" xml:space="preserve">
     <value>새 할 일 버튼 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarNewNoteButton" xml:space="preserve">
     <value>새 메모 버튼 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarExternalOpenButton" xml:space="preserve">
     <value>외부 열기 버튼 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowLinkedPaperName" xml:space="preserve">
     <value>연결된 종이 제목 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>연결된 제목 더 길게 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>연결된 종이 캡슐 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsResetNoteZoom" xml:space="preserve">
     <value>노트 확대/축소 복원</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRestoreAllCapsules" xml:space="preserve">
     <value>모든 캡슐 펼치기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayStartup" xml:space="preserve">
     <value>Windows 시작 시 자동 실행</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayThemeMode" xml:space="preserve">
     <value>테마 모드</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="Unpin" xml:space="preserve">
     <value>고정 해제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShortcuts" xml:space="preserve">
     <value>단축키</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsVisual" xml:space="preserve">
     <value>화면·텍스트</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsLabs" xml:space="preserve">
     <value>실험실</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsLabsIntro" xml:space="preserve">
     <value>이 기능들은 실험 중이며 동작이나 옵션이 이후 변경될 수 있습니다. 각 기능은 독립적으로 켜며, 끄는 즉시 관련 실행 상태를 중지합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsFocusBehavior" xml:space="preserve">
     <value>포커스 및 유휴 동작</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>가장자리 미리보기 호버 의도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>호버 미리보기 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>가장자리 캡슐을 호버했을 때 미리보기를 펼칠지 제어합니다. 끄면 현재 미리보기를 즉시 닫지만 클릭, 드래그 또는 캡슐 자체 동작에는 영향을 주지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>포인터 의도 예측 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>켜면 마우스 이동 속도와 방향을 바탕으로 미리 보기 의도를 판단해 스쳐 지나갈 때 잘못 열리는 것을 줄입니다. 열린 뒤에는 캡슐 사이의 빈 공간을 지날 때 다음 목표가 있는지 판단하고, 목표가 없으면 보통 0.2~0.8초 후 닫습니다. 대기열 밖으로 나가면 즉시 닫습니다. 끄면 첫 마우스 오버에 바로 열리고 전환 시 약 50ms 기다리며 빈 공간에서는 약 1초 유지합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>마우스 오버 민감도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>마우스 움직임에 대한 캡슐 미리 보기의 반응을 5단계로 조절합니다. 낮을수록 목표 캡슐에 분명하게 접근해야 열리고 빈 공간에서도 오래 유지됩니다. 높을수록 쉽게 열리지만 뚜렷한 목표가 없으면 더 빨리 닫힙니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryLow" xml:space="preserve">
     <value>매우 낮음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityLow" xml:space="preserve">
     <value>낮음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityMedium" xml:space="preserve">
     <value>중간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityHigh" xml:space="preserve">
     <value>높음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryHigh" xml:space="preserve">
     <value>매우 높음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowCoordination" xml:space="preserve">
     <value>창 연동 시스템</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>포커스를 잃으면 메모 자동 접기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>포커스를 잃은 메모를 캡슐로 접습니다. 드래그, 제목 편집, 메뉴 또는 드롭다운이 열린 동안에는 실행되지 않습니다. 캡슐 모드가 필요합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsPaperOpacity" xml:space="preserve">
     <value>메모 투명도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableInactivePaperOpacity" xml:space="preserve">
     <value>포커스 해제 시 반투명</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsInactivePaperOpacity" xml:space="preserve">
     <value>펼친 메모는 포커스를 잃으면 자동으로 반투명해져 바탕 화면을 덜 가립니다. 다시 클릭하거나 활성화하면 원래 불투명도로 돌아옵니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsInactivePaperOpacityLevel" xml:space="preserve">
     <value>비활성 불투명도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleOpacity" xml:space="preserve">
     <value>캡슐 투명도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableRestingCapsuleOpacity" xml:space="preserve">
     <value>대기 중 캡슐 반투명 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsRestingCapsuleOpacity" xml:space="preserve">
     <value>일반 및 가장자리 캡슐이 대기 중일 때만 적용됩니다. 가리키거나 활성화하거나 드래그하면 불투명하게 돌아오며, 메인 캡슐은 바뀌지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsRestingCapsuleOpacityLevel" xml:space="preserve">
     <value>대기 중 불투명도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableCapsuleMagnetism" xml:space="preserve">
     <value>일반 캡슐 자석 맞춤 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCapsuleMagnetism" xml:space="preserve">
     <value>일반 캡슐을 드래그하면 붙일 수 있는 위치가 표시됩니다. 화면 가장자리나 다른 앱 창 근처에서 놓으면 자동으로 붙습니다. 창 연결도 켠 경우 해당 캡슐을 펼친 메모 역시 연결된 창을 따라갑니다. 가장자리 대기열에 없는 일반 캡슐에만 적용되며 다시 드래그하거나 대상이 사라지거나 기능을 끄면 연결이 해제됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleMagnetEdgeModeNotice" xml:space="preserve">
     <value>가장자리 캡슐 모드가 켜져 있어 접힌 메모가 바로 가장자리 대기열에 들어갑니다. 일반 캡슐의 자석 맞춤 기능은 현재 사용할 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetScreenEdges" xml:space="preserve">
     <value>화면 가장자리</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetWindowEdges" xml:space="preserve">
     <value>창 가장자리</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetDistance" xml:space="preserve">
     <value>반응 거리</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetDistanceValueFormat" xml:space="preserve">
     <value>약 {0}px</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleMagnetDetach" xml:space="preserve">
     <value>캡슐 흡착 해제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableWindowTethering" xml:space="preserve">
     <value>창 바인딩 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsWindowTethering" xml:space="preserve">
     <value>상단 연결 아이콘을 다른 앱 창으로 드래그하면 연결됩니다. 접기와 펼치기 또는 앱 종료 후에도 연결을 유지하며, 아이콘을 오른쪽 클릭해 앱을 다시 열 수 있습니다. 실행 중인 대상 창을 최소화하거나 숨기면 메모도 임시로 숨겨지고, 이때 메모를 수동으로 표시하면 연결이 해제됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherPreferredEdge" xml:space="preserve">
     <value>바인딩 위치</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeAuto" xml:space="preserve">
     <value>자동</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeLeft" xml:space="preserve">
     <value>왼쪽</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeRight" xml:space="preserve">
     <value>오른쪽</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeTop" xml:space="preserve">
     <value>위</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeBottom" xml:space="preserve">
     <value>아래</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherGap" xml:space="preserve">
     <value>대상과의 간격</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherGapValueFormat" xml:space="preserve">
     <value>약 {0}px</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherDetach" xml:space="preserve">
     <value>창 바인딩 해제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToWindow" xml:space="preserve">
     <value>다른 앱 창으로 드래그해 바인딩</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipWindowBindingActiveFormat" xml:space="preserve">
     <value>“{0}”에 연결됨. 드래그로 변경, 두 번 클릭으로 해제, 오른쪽 클릭으로 대상 열기 또는 해제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingDragHint" xml:space="preserve">
     <value>바인딩할 앱 창으로 드래그</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingDropTargetFormat" xml:space="preserve">
     <value>놓으면 “{0}”에 바인딩</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminders" xml:space="preserve">
     <value>할 일 알림</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableTodoReminders" xml:space="preserve">
     <value>할 일 알림 사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsTodoReminders" xml:space="preserve">
     <value>할 일 옆의 알림 버튼이나 오른쪽 클릭 메뉴에서 알림 시간을 설정할 수 있습니다. 설정 후 표시되는 카운트다운을 클릭하면 수정하거나 취소할 수 있으며 시간이 되면 시스템 알림이 뜹니다. 할 일 알림 기능을 꺼도 저장된 알림 시간은 유지됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminderShowButton" xml:space="preserve">
     <value>행 안에 알림 버튼 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsTodoReminderShowButton" xml:space="preserve">
     <value>끄면 종 모양 버튼을 숨기고 새 알림은 할 일의 오른쪽 클릭 메뉴에서 만듭니다. 설정된 카운트다운은 계속 표시되며 클릭하여 변경하거나 취소할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminderQuickMinutes" xml:space="preserve">
     <value>기본 빠른 알림</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMinutesValueFormat" xml:space="preserve">
     <value>{0}분</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSetForFormat" xml:space="preserve">
     <value>알림: {0}. 클릭하여 변경하거나 지우기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSet" xml:space="preserve">
     <value>알림 설정</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMenuHeader" xml:space="preserve">
     <value>알림 시간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMenuUnavailable" xml:space="preserve">
     <value>지금은 알림을 설정할 수 없습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInMinutesFormat" xml:space="preserve">
     <value>{0}분 후</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderDefaultSuffix" xml:space="preserve">
     <value>(기본)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderPresetAtFormat" xml:space="preserve">
     <value>{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustom" xml:space="preserve">
     <value>사용자 지정 시간…</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderClear" xml:space="preserve">
     <value>알림 지우기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustomTitle" xml:space="preserve">
     <value>할 일 알림 사용자 지정</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustomHint" xml:space="preserve">
     <value>날짜와 시간을 입력하고 +/− 버튼을 길게 눌러 빠르게 조정하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderDate" xml:space="preserve">
     <value>날짜</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderTime" xml:space="preserve">
     <value>시간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderToday" xml:space="preserve">
     <value>오늘</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderTomorrow" xml:space="preserve">
     <value>내일</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidDate" xml:space="preserve">
     <value>2026-08-01과 같은 올바른 날짜를 입력하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidTime" xml:space="preserve">
     <value>09:30과 같은 올바른 시간을 입력하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSelectionFormat" xml:space="preserve">
     <value>{0} · {1:00}:{2:00}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderFutureRequired" xml:space="preserve">
     <value>현재 시간보다 늦은 알림을 선택하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidLocalTime" xml:space="preserve">
     <value>일광 절약 시간 전환으로 존재하지 않는 현지 시간입니다. 다른 시간을 선택하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonTitle" xml:space="preserve">
     <value>할 일 알림</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonSingleFormat" xml:space="preserve">
     <value>{0} · {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonMultipleFormat" xml:space="preserve">
     <value>할 일 {0}개가 알림 시간입니다. 첫 항목: {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderUnnamed" xml:space="preserve">
     <value>(이름 없는 할 일)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownNow" xml:space="preserve">
     <value>지금</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownMinutesFormat" xml:space="preserve">
     <value>{0}분</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownHoursFormat" xml:space="preserve">
     <value>{0}시간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownDaysFormat" xml:space="preserve">
     <value>{0}일</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsPassiveMode" xml:space="preserve">
     <value>단축키로 뒤로 보내기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCurrentPaperPassive" xml:space="preserve">
     <value>현재 메모를 클릭 통과 상태로 뒤로 보내기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCurrentPaperPassive" xml:space="preserve">
     <value>단축키를 누르면 마지막으로 활성화한 메모가 다른 창 뒤로 이동하고 클릭이 통과합니다. 다시 누르면 복원되며, 이 스위치를 꺼도 즉시 복원됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsAllSurfacesPassive" xml:space="preserve">
     <value>모든 메모와 캡슐을 클릭 통과 상태로 뒤로 보내기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsAllSurfacesPassive" xml:space="preserve">
     <value>모든 메모, 일반 캡슐, 가장자리 캡슐 및 메인 캡슐에 적용됩니다. 다시 누르면 복원됩니다. 캡슐을 드래그하는 동안에는 전환되지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsShortcut" xml:space="preserve">
     <value>단축키</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayRestoreInteraction" xml:space="preserve">
     <value>메모 및 캡슐 상호 작용 복원</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOverallFontScale" xml:space="preserve">
     <value>전체 글꼴 크기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipOverallFontScale" xml:space="preserve">
     <value>전체 글자를 80%~120% 범위에서 5%씩 조절합니다.
 노트별 백분율 확대/축소는 여기에 추가로 적용됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsImageReferenceText" xml:space="preserve">
     <value>이미지 마크업 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipImageReferenceText" xml:space="preserve">
     <value>메모의 이미지에 대응하는 Markdown 기호를 어떻게 표시할지 선택합니다. '편집할 때만'은 편집 중에 표시하고 볼 때는 숨깁니다. '항상 숨김'은 편집 중에도 보이지 않지만 해당 문자는 선택할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextAlways" xml:space="preserve">
     <value>항상 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextEditing" xml:space="preserve">
     <value>편집할 때만</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextHidden" xml:space="preserve">
     <value>항상 숨김</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>글자 크기</value></data>
-  <data name="SettingsLineSpacing" xml:space="preserve"><value>줄 간격</value></data>
-  <data name="SettingsItemSpacing" xml:space="preserve"><value>항목 간격</value></data>
+  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>글자 크기</value><comment>reviewed=false</comment></data>
+  <data name="SettingsLineSpacing" xml:space="preserve"><value>줄 간격</value><comment>reviewed=false</comment></data>
+  <data name="SettingsItemSpacing" xml:space="preserve"><value>항목 간격</value><comment>reviewed=false</comment></data>
   <data name="SettingsTextBold" xml:space="preserve">
     <value>굵게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsNoteBodyText" xml:space="preserve">
     <value>노트 본문</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNoteBodyTextStyle" xml:space="preserve">
     <value>전체 크기에 소/중/대를 얹고 굵게를 켤 수 있습니다.
 노트별 백분율 확대/축소는 계속 추가됩니다.
 줄 간격은 편집할 때와 읽을 때 모두 적용됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoBodyText" xml:space="preserve">
     <value>할 일 본문</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTodoBodyTextStyle" xml:space="preserve">
     <value>할 일의 글자 크기와 굵기를 설정합니다. 항목 간격은 서로 다른 할 일 사이의 여백을 조절합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTitleText" xml:space="preserve">
     <value>제목 글자</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTitleTextStyle" xml:space="preserve">
     <value>종이 상단 제목: 소/중/대, 굵게 가능.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleText" xml:space="preserve">
     <value>캡슐 글자</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleTextStyle" xml:space="preserve">
     <value>일반, 가장자리, 드래그, 마스터 캡슐 글자: 동일한 소/중/대와 굵게.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>가장자리 캡슐 제목 길이</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>가장자리에 고정된 캡슐이 가만히 있을 때 표시할 제목 글자 수를 설정합니다. 무제한 또는 0~20을 선택할 수 있으며 0이면 아이콘만 표시합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCompactMasterCapsule" xml:space="preserve">
     <value>메인 캡슐 축소</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCompactMasterCapsule" xml:space="preserve">
     <value>켜면 메인 캡슐에 화살표만 표시하고 현재 대기열의 캡슐 수는 숨깁니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAllCharacters" xml:space="preserve">
     <value>무제한</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEnabledHeader" xml:space="preserve">
     <value>사용</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEnableTip" xml:space="preserve">
     <value>전환 즉시 이 전역 단축키를 등록하거나 해제합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>사용 안 함</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
     <value>일반</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
     <value>가장자리 캡슐 빠른 실행</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
     <value>수정 키 + 숫자 1~9로 가장자리 큐의 N번째 캡슐을 엽니다.
 마스터 캡슐은 번호에 포함되지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
     <value>전환 즉시 같은 쪽 1~9 전체를 등록하거나 해제합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
     <value>수정 키(Ctrl / Alt / Shift / Win) 2~3개를 함께 눌렀다가 놓으면 기록이 완료됩니다.
 숫자 1~9는 고정이며 좌우 큐는 같은 수정 키를 쓸 수 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
     <value>왼쪽 큐</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
     <value>오른쪽 큐</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
     <value>이 모니터 왼쪽 큐 1~9를 우선 찾고, 반대쪽·인접 모니터 순으로 검색합니다.
 기본 수정 키: Ctrl+Shift.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
     <value>이 모니터 오른쪽 큐 1~9를 우선 찾고, 반대쪽·인접 모니터 순으로 검색합니다.
 기본 수정 키: Ctrl+Alt.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
     <value>1–9</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
     <value>숫자는 1~9로 고정되며, 수정 키만 바꿀 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>큐 바로 가기를 마우스 위치에 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>켜면 가장자리 큐 바로 가기로 종이를 마우스 위치에 펼칩니다.
 끄면 붙인 가장자리 또는 기억한 위치에서 엽니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutCommandHeader" xml:space="preserve">
     <value>명령</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
     <value>바로 가기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>상태</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRecording" xml:space="preserve">
     <value>조합 키 입력</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutUnassigned" xml:space="preserve">
     <value>설정 안 함</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRestoreDefault" xml:space="preserve">
     <value>기본값 복원</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRestoreAll" xml:space="preserve">
     <value>기본값 복원</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusUnassigned" xml:space="preserve">
     <value>설정 안 함</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusRegistered" xml:space="preserve">
     <value>등록됨</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusDuplicate" xml:space="preserve">
     <value>앱 내부 중복</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusSystemOccupied" xml:space="preserve">
     <value>시스템에서 사용 중</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusRegistrationFailed" xml:space="preserve">
     <value>등록 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutShowAll" xml:space="preserve">
     <value>모두 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutHideAll" xml:space="preserve">
     <value>모두 숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutToggleVisibility" xml:space="preserve">
     <value>표시 전환</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNewTodo" xml:space="preserve">
     <value>할 일 만들기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNewNote" xml:space="preserve">
     <value>메모 만들기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>종료</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="LabsMcp" xml:space="preserve"><value>로컬 MCP 인터페이스</value></data>
-  <data name="LabsMcpEnable" xml:space="preserve"><value>MCP 연결 사용</value></data>
-  <data name="TipLabsMcpEnable" xml:space="preserve"><value>켜면 이 컴퓨터의 MCP 지원 AI 도구가 PaperTodo에 연결해 메모 내용을 읽을 수 있습니다. 수정이나 삭제는 아래에서 별도 권한을 켜야 합니다. MCP를 끄면 연결이 즉시 중단됩니다.</value></data>
-  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>새 콘텐츠 생성 및 추가 허용</value></data>
-  <data name="TipLabsMcpBlankWrites" xml:space="preserve"><value>연결된 AI가 메모를 만들고 할 일을 추가하고 빈 내용을 채우거나 기존 메모 끝에 글을 덧붙일 수 있습니다. 이미 작성된 내용을 바꾸거나 덮어쓸 수는 없습니다.</value></data>
-  <data name="LabsMcpFullWrites" xml:space="preserve"><value>기존 콘텐츠 수정 허용</value></data>
-  <data name="TipLabsMcpFullWrites" xml:space="preserve"><value>연결된 AI가 기존 할 일을 수정하고 메모 내용을 교체하며 할 일의 완료 상태와 알림 시간을 바꿀 수 있습니다. 메모 만들기, 할 일 추가, 내용 덧붙이기 권한도 포함됩니다.</value></data>
-  <data name="LabsMcpDeletes" xml:space="preserve"><value>콘텐츠 삭제 허용</value></data>
-  <data name="TipLabsMcpDeletes" xml:space="preserve"><value>켜면 연결된 AI가 매번 확인하지 않고 메모나 할 일을 바로 삭제할 수 있습니다. 삭제는 자동으로 되돌릴 수 없으므로 신뢰하는 AI 도구에만 허용하세요.</value></data>
-  <data name="LabsMcpStatusReady" xml:space="preserve"><value>로컬 MCP 인터페이스 준비됨</value></data>
-  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>로컬 MCP 인터페이스 꺼짐</value></data>
-  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>Codex 설정 복사</value></data>
-  <data name="LabsMcpCopyJson" xml:space="preserve"><value>JSON 설정 복사</value></data>
-  <data name="LabsMcpCopied" xml:space="preserve"><value>복사됨</value></data>
-  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>복사 실패</value></data>
+  <data name="LabsMcp" xml:space="preserve"><value>로컬 MCP 인터페이스</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpEnable" xml:space="preserve"><value>MCP 연결 사용</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpEnable" xml:space="preserve"><value>켜면 이 컴퓨터의 MCP 지원 AI 도구가 PaperTodo에 연결해 메모 내용을 읽을 수 있습니다. 수정이나 삭제는 아래에서 별도 권한을 켜야 합니다. MCP를 끄면 연결이 즉시 중단됩니다.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>새 콘텐츠 생성 및 추가 허용</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpBlankWrites" xml:space="preserve"><value>연결된 AI가 메모를 만들고 할 일을 추가하고 빈 내용을 채우거나 기존 메모 끝에 글을 덧붙일 수 있습니다. 이미 작성된 내용을 바꾸거나 덮어쓸 수는 없습니다.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpFullWrites" xml:space="preserve"><value>기존 콘텐츠 수정 허용</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpFullWrites" xml:space="preserve"><value>연결된 AI가 기존 할 일을 수정하고 메모 내용을 교체하며 할 일의 완료 상태와 알림 시간을 바꿀 수 있습니다. 메모 만들기, 할 일 추가, 내용 덧붙이기 권한도 포함됩니다.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpDeletes" xml:space="preserve"><value>콘텐츠 삭제 허용</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpDeletes" xml:space="preserve"><value>켜면 연결된 AI가 매번 확인하지 않고 메모나 할 일을 바로 삭제할 수 있습니다. 삭제는 자동으로 되돌릴 수 없으므로 신뢰하는 AI 도구에만 허용하세요.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpStatusReady" xml:space="preserve"><value>로컬 MCP 인터페이스 준비됨</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>로컬 MCP 인터페이스 꺼짐</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>Codex 설정 복사</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyJson" xml:space="preserve"><value>JSON 설정 복사</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopied" xml:space="preserve"><value>복사됨</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>복사 실패</value><comment>reviewed=false</comment></data>
   <data name="SettingsPlugins" xml:space="preserve">
     <value>플러그인</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsCurrentProtocolFormat" xml:space="preserve">
     <value>현재 플러그인 프로토콜: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsDescriptorVersionFormat" xml:space="preserve">
     <value>{0} · 플러그인 v{1} · 프로토콜 {2} · 상태 {3}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsPageTitle" xml:space="preserve">
     <value>본문 플러그인</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsIntro" xml:space="preserve">
     <value>플러그인은 현재 사용자와 같은 권한으로 실행됩니다. 신뢰할 수 있는 출처의 플러그인만 설치하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsMoreSettings" xml:space="preserve">
     <value>추가 설정</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsSettingsUnavailable" xml:space="preserve">
     <value>설정을 사용할 수 없음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLessSettings" xml:space="preserve">
     <value>설정 접기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsProtocolTooltipFormat" xml:space="preserve">
     <value>플러그인 프로토콜 {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsOpenFolder" xml:space="preserve">
     <value>폴더 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsRestartTooltip" xml:space="preserve">
     <value>PaperTodo를 다시 시작하고 플러그인 다시 검색</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="PluginsRestartTitle" xml:space="preserve">
+  <data name="CommonRestartTitle" xml:space="preserve">
     <value>PaperTodo 다시 시작</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsRestartMessage" xml:space="preserve">
     <value>다시 시작하여 본문 플러그인을 다시 검색하고 불러올까요?</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="PluginsRestartNow" xml:space="preserve">
+  <data name="CommonRestartNow" xml:space="preserve">
     <value>지금 다시 시작</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLoadedCountFormat" xml:space="preserve">
     <value>{0}개</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLoadProblems" xml:space="preserve">
     <value>로드 문제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsNative" xml:space="preserve">
     <value>네이티브</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWeb" xml:space="preserve">
     <value>Web</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsBuiltIn" xml:space="preserve">
     <value>기본 제공</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebLoading" xml:space="preserve">
     <value>Web 플러그인 로드 중…</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebNavigationFailed" xml:space="preserve">
     <value>Web 플러그인 페이지를 불러오지 못했습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebProcessFailedFormat" xml:space="preserve">
     <value>Web 플러그인 프로세스 오류: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsMissingProviderFormat" xml:space="preserve">
     <value>본문 플러그인을 찾을 수 없음: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsDisabledProviderFormat" xml:space="preserve">
     <value>{0} (사용 안 함)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperBodyMenu" xml:space="preserve">
     <value>본문 유형</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="BodyProviderMarkdown" xml:space="preserve">
     <value>Markdown 노트</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="BodyProviderMarkdownDescription" xml:space="preserve">
     <value>PaperTodo 기본 Markdown 편집, 미리 보기 및 이미지 본문입니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyDisabledTitle" xml:space="preserve">
     <value>본문 플러그인이 꺼져 있습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyDisabledMessageFormat" xml:space="preserve">
     <value>{0} 플러그인이 비활성화되어 있습니다. 설정 → 플러그인에서 다시 활성화할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyFailureTitle" xml:space="preserve">
     <value>본문 플러그인을 실행할 수 없습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyFailureMessageFormat" xml:space="preserve">
     <value>{0}
 
 {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyRetry" xml:space="preserve">
     <value>다시 시도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyUseMarkdown" xml:space="preserve">
     <value>Markdown 사용</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuSelectedTodoCount" xml:space="preserve"><value>{0}개 항목 선택됨</value></data>
-  <data name="MenuCopySelectedTodos" xml:space="preserve"><value>선택 항목 복사</value></data>
-  <data name="MenuCompleteSelectedTodos" xml:space="preserve"><value>모두 완료</value></data>
-  <data name="MenuUncompleteSelectedTodos" xml:space="preserve"><value>모두 미완료로 표시</value></data>
-  <data name="MenuDeleteSelectedTodos" xml:space="preserve"><value>선택한 {0}개 항목 삭제</value></data>
-  <data name="TodoDragSelectedCount" xml:space="preserve"><value>{0}개 항목 선택됨</value></data>
-  <data name="TodoMultiSelectToolTip" xml:space="preserve"><value>위아래로 드래그하여 여러 할 일 선택</value></data>
-  <data name="MenuOpenLinkedPath" xml:space="preserve"><value>연결된 경로 열기: {0}</value></data>
-  <data name="MenuOpenLinkedPathLocation" xml:space="preserve"><value>포함된 위치 열기</value></data>
-  <data name="MenuUnlinkPath" xml:space="preserve"><value>경로 연결 해제</value></data>
-  <data name="ToolTipOpenLinkedPath" xml:space="preserve"><value>연결된 경로 열기: {0}</value></data>
-  <data name="ToolTipLinkedPathMissing" xml:space="preserve"><value>연결된 경로를 사용할 수 없음: {0}</value></data>
-  <data name="LinkedPathSingleDropMessage" xml:space="preserve"><value>한 할 일에는 파일 또는 폴더 하나만 연결할 수 있습니다.</value></data>
-  <data name="LinkedPathDropFailureTitle" xml:space="preserve"><value>경로를 연결할 수 없음</value></data>
-  <data name="LinkedPathDropFailureMessage" xml:space="preserve"><value>이 파일 또는 폴더를 연결할 수 없습니다:&#xA;{0}</value></data>
-  <data name="LinkedPathOpenFailureTitle" xml:space="preserve"><value>연결된 경로를 열 수 없음</value></data>
+  <data name="MenuSelectedTodoCount" xml:space="preserve"><value>{0}개 항목 선택됨</value><comment>reviewed=false</comment></data>
+  <data name="MenuCopySelectedTodos" xml:space="preserve"><value>선택 항목 복사</value><comment>reviewed=false</comment></data>
+  <data name="MenuCompleteSelectedTodos" xml:space="preserve"><value>모두 완료</value><comment>reviewed=false</comment></data>
+  <data name="MenuUncompleteSelectedTodos" xml:space="preserve"><value>모두 미완료로 표시</value><comment>reviewed=false</comment></data>
+  <data name="MenuDeleteSelectedTodos" xml:space="preserve"><value>선택한 {0}개 항목 삭제</value><comment>reviewed=false</comment></data>
+  <data name="TodoDragSelectedCount" xml:space="preserve"><value>{0}개 항목 선택됨</value><comment>reviewed=false</comment></data>
+  <data name="TodoMultiSelectToolTip" xml:space="preserve"><value>위아래로 드래그하여 여러 할 일 선택</value><comment>reviewed=false</comment></data>
+  <data name="MenuOpenLinkedPath" xml:space="preserve"><value>연결된 경로 열기: {0}</value><comment>reviewed=false</comment></data>
+  <data name="MenuOpenLinkedPathLocation" xml:space="preserve"><value>포함된 위치 열기</value><comment>reviewed=false</comment></data>
+  <data name="MenuUnlinkPath" xml:space="preserve"><value>경로 연결 해제</value><comment>reviewed=false</comment></data>
+  <data name="ToolTipOpenLinkedPath" xml:space="preserve"><value>연결된 경로 열기: {0}</value><comment>reviewed=false</comment></data>
+  <data name="ToolTipLinkedPathMissing" xml:space="preserve"><value>연결된 경로를 사용할 수 없음: {0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathSingleDropMessage" xml:space="preserve"><value>한 할 일에는 파일 또는 폴더 하나만 연결할 수 있습니다.</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathDropFailureTitle" xml:space="preserve"><value>경로를 연결할 수 없음</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathDropFailureMessage" xml:space="preserve"><value>이 파일 또는 폴더를 연결할 수 없습니다:&#xA;{0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathOpenFailureTitle" xml:space="preserve"><value>연결된 경로를 열 수 없음</value><comment>reviewed=false</comment></data>
   <data name="LinkedPathOpenFailureMessage" xml:space="preserve"><value>연결된 파일 또는 폴더를 열 수 없습니다:
-{0}</value></data>
-  <data name="LinkedPathMissingMessage" xml:space="preserve"><value>연결된 파일 또는 폴더가 이동되었거나 삭제되었습니다:&#xA;{0}</value></data>
+{0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathMissingMessage" xml:space="preserve"><value>연결된 파일 또는 폴더가 이동되었거나 삭제되었습니다:&#xA;{0}</value><comment>reviewed=false</comment></data>
   <data name="SettingsShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>연결된 파일의 확장자만 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>켜면 연결된 파일은 전체 파일 이름 대신 .pdf, .png 같은 확장자만 표시합니다. 폴더와 확장자가 없는 파일은 계속 이름을 표시합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDeepCapsuleGap" xml:space="preserve">
     <value>가장자리 캡슐 간격</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleGap" xml:space="preserve">
     <value>같은 가장자리 대기열에 있는 캡슐 사이의 세로 간격을 조정합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapNarrow" xml:space="preserve">
     <value>좁게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapStandard" xml:space="preserve">
     <value>표준</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapWide" xml:space="preserve">
     <value>넓게</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AdvancedFeatureBadgeTip" xml:space="preserve">
     <value>고급 모드에서 표시되는 향상 기능</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusIssue" xml:space="preserve">
     <value>플러그인에 문제가 있음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusStopped" xml:space="preserve">
     <value>플러그인 사용 중, 현재 실행되지 않음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusDisabled" xml:space="preserve">
     <value>플러그인 사용 안 함</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusRunning" xml:space="preserve">
     <value>플러그인 실행 중</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
     <value>연결된 종이의 숨김 상태 유지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginInstanceLimitTitle" xml:space="preserve">
     <value>플러그인 인스턴스 한도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginInstanceLimitMessage" xml:space="preserve">
     <value>“{0}”은(는) 최대 {1}개의 Paper 인스턴스만 허용합니다. 기존 인스턴스를 삭제한 뒤 다시 만드세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteImageTextOnlyTitle" xml:space="preserve">
     <value>일부 이미지를 텍스트로 붙여넣었습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteImageTextOnlyMessage" xml:space="preserve">
     <value>가져올 수 없는 이미지는 텍스트로 남겼습니다. 나머지 내용은 붙여넣었습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteClipboardIncompleteTitle" xml:space="preserve">
     <value>작업이 취소되었습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteClipboardIncompleteMessage" xml:space="preserve">
     <value>선택한 이미지를 모두 복사할 수 없어 원본 내용을 그대로 두었습니다. 선택 범위를 줄여 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteCopyTextOnlyTitle" xml:space="preserve">
     <value>텍스트만 복사됨</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteCopyTextOnlyMessage" xml:space="preserve">
     <value>선택한 이미지 내용이 너무 커서 이번에는 텍스트만 복사했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeMica" xml:space="preserve">
     <value>마이카</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipColorSchemeMica" xml:space="preserve">
     <value>Windows 11 22H2 이상의 네이티브 DWM Mica를 사용합니다. 배경 화면을 읽거나 모방하지 않고 Windows가 배경을 합성합니다. 펼친 메모와 설정 창에 적용되며, 캡슐, 접기 애니메이션 및 반투명 상태에서는 단색 렌더링을 유지합니다. 투명 효과가 꺼져 있거나 고대비가 켜져 있거나 네이티브 API를 사용할 수 없으면 단색으로 표시됩니다. 다른 스킨에서 처음 전환한 후에는 PaperTodo를 종료하고 다시 여세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaRestartRequired" xml:space="preserve">
     <value>마이카 선택을 저장했습니다. 트레이에서 PaperTodo를 종료하고 다시 열면 네이티브 Mica가 활성화됩니다. 현재 창은 단색으로 표시됩니다. 스킨 변경으로 편집기나 실행 취소 기록을 다시 만들지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaUnsupported" xml:space="preserve">
     <value>네이티브 Mica는 Windows 11 22H2(빌드 22621) 이상이 필요합니다. 이 시스템에서는 마이카 배색의 단색 배경을 사용합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaScope" xml:space="preserve">
     <value>네이티브 Mica는 펼친 메모와 설정 창에 적용됩니다. 캡슐, 접기 애니메이션 및 반투명 상태에서는 단색 배경을 사용합니다. Windows의 투명 효과 및 절전 설정에 따라서도 단색으로 표시될 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMicaBackdrop" xml:space="preserve">
     <value>배경 효과</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMicaBackdrop" xml:space="preserve">
     <value>표준 운모, 표준 아크릴, 투명 아크릴 중에서 선택합니다. 표준 아크릴은 부드러운 반투명 유리 효과를, 투명 아크릴은 옅은 색상을 사용해 배경색이 더 잘 비치는 효과를 제공합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropMica" xml:space="preserve">
     <value>표준 운모</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropAcrylic" xml:space="preserve">
     <value>표준 아크릴</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropClearAcrylic" xml:space="preserve">
     <value>투명 아크릴</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMicaAlwaysActive" xml:space="preserve">
     <value>항상 활성 상태의 재질 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMicaAlwaysActive" xml:space="preserve">
     <value>펼친 페이퍼와 설정 창이 포커스를 잃어도 활성 상태의 재질 모양을 유지합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
 
   <data name="ColorSchemeNeutral" xml:space="preserve">
     <value>중성</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPaperSkin" xml:space="preserve">
     <value>스킨 (실험)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPaperSkin" xml:space="preserve">
     <value>스킨은 재질을, 색상표는 색상을 바꿉니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinPaper" xml:space="preserve">
     <value>기본 메모</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinTracingPaper" xml:space="preserve">
     <value>반투명 트레이싱지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinAero" xml:space="preserve">
     <value>Aero 유리</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinPixel" xml:space="preserve">
     <value>픽셀</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinTracingPaper" xml:space="preserve">
     <value>유백색 바탕과 미세한 섬유 무늬 사이로 배경색이 은은하게 비치며 글자는 선명하게 유지됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinAero" xml:space="preserve">
     <value>연한 파란색 투명 유리와 사선 반사입니다. 바탕 화면을 캡처하지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinPixel" xml:space="preserve">
     <value>레트로 퀘스트 패널 스타일로 작은 계단형 모서리, 단일 테두리, 픽셀 정렬 아이콘과 사각 컨트롤을 사용합니다. 본문 글꼴은 유지됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinRestartRequired" xml:space="preserve">
     <value>기본 배경을 사용하려면 PaperTodo를 다시 시작하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinNativeUnsupported" xml:space="preserve">
     <value>기본 배경은 Windows 11 22H2 이상이 필요합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuPaperActions" xml:space="preserve">
     <value>메모 메뉴</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCustomizeTopBar" xml:space="preserve">
     <value>상단 바 사용자 지정</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuReorderTopBar" xml:space="preserve">
     <value>버튼 순서 변경</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarMoveLeft" xml:space="preserve">
     <value>왼쪽으로 이동</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarMoveRight" xml:space="preserve">
     <value>오른쪽으로 이동</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuAssociationTarget" xml:space="preserve"><value>연결 대상</value></data>
+  <data name="MenuAssociationTarget" xml:space="preserve"><value>연결 대상</value><comment>reviewed=false</comment></data>
   <data name="MenuTopBarAssociationDrag" xml:space="preserve">
     <value>할 일 또는 창으로 끌어서 연결</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarPluginActions" xml:space="preserve">
     <value>플러그인 작업</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarSettingsTitle" xml:space="preserve">
     <value>상단 바 빠른 작업</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTopBarShortcutSettings" xml:space="preserve">
     <value>단축 동작을 드래그해 순서를 바꾸거나 구분선을 넘어 상단 표시줄과 확장 메뉴 사이로 이동할 수 있습니다. '숨김'을 선택하면 해당 동작이 상단 표시줄과 메모 메뉴에서 숨겨집니다. 상단 공간이 부족하면 단축 동작들이 임시로 확장 메뉴에 모입니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarShownHeading" xml:space="preserve">
     <value>상단 바에 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarMenuHeading" xml:space="preserve">
     <value>확장 메뉴에 표시</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarEmptyDropArea" xml:space="preserve">
     <value>항목을 여기로 끌기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarAssociation" xml:space="preserve">
     <value>연결 드래그</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarExternalEditor" xml:space="preserve">
     <value>외부 편집기로 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictTitle" xml:space="preserve">
     <value>데이터 충돌 발견</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictPath" xml:space="preserve">
     <value>경로: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictMemoryHeader" xml:space="preserve">
     <value>현재 데이터</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictExternalHeader" xml:space="preserve">
     <value>가져온 데이터</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictKeepMemory" xml:space="preserve">
     <value>현재 값 유지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictKeepExternal" xml:space="preserve">
     <value>가져온 데이터 유지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictValueMissing" xml:space="preserve">
     <value>(항목 없음)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictMemoryOnlyTooltip" xml:space="preserve">
     <value>이 항목은 PaperTodo의 현재 데이터에만 있고 가져온 파일에는 없습니다. '현재 데이터 유지'를 선택하면 남고 '가져온 데이터 유지'를 선택하면 현재 데이터에서 삭제됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictExternalOnlyTooltip" xml:space="preserve">
     <value>이 항목은 가져온 파일에만 있고 PaperTodo의 현재 데이터에는 없습니다. '가져온 데이터 유지'를 선택하면 추가되고 '현재 데이터 유지'를 선택하면 가져오지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictTitle" xml:space="preserve">
     <value>메모 내용 충돌</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictHeader" xml:space="preserve">
     <value>메모 번호: {0} · 유형: {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictField" xml:space="preserve">
     <value>충돌 항목: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllMemory" xml:space="preserve">
     <value>전체 현재 값 유지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllExternal" xml:space="preserve">
     <value>가져온 데이터 모두 유지</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictWholePaper" xml:space="preserve">
     <value>(메모 전체)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsTitle" xml:space="preserve">
     <value>작업 공간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceTopBarNamePicker" xml:space="preserve">
     <value>이름으로 선택</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipWorkspaceTopBarNamePicker" xml:space="preserve">
     <value>켜면 상단 작업 공간 버튼을 눌러 이름 목록에서 선택할 수 있습니다. 끄면 버튼을 누를 때마다 다음 작업 공간으로 전환합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsDescription" xml:space="preserve">
     <value>켜면 서로 독립적인 작업 공간을 여러 개 만들 수 있습니다. 메모, 이미지, 배치, 플러그인 데이터는 작업 공간별로 저장하며 메모 상단 표시줄이나 설정에서 전환할 수 있습니다. 작업 공간을 꺼도 기존 데이터는 삭제되지 않으며 다시 켜서 사용할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceEnabled" xml:space="preserve">
     <value>작업 공간 활성화</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCount" xml:space="preserve">
     <value>작업 공간 수 (기본 포함)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCountHint" xml:space="preserve">
     <value>최대 5개입니다. 수를 줄이거나 비활성화해도 파일은 삭제되지 않습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSelectLabel" xml:space="preserve">
     <value>현재 작업 공간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMainSlotLabel" xml:space="preserve">
     <value>기본 작업 공간 (1)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSlotLabel" xml:space="preserve">
     <value>작업 공간 {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCurrent" xml:space="preserve">
     <value>현재 작업 공간: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFollowMain" xml:space="preserve">
     <value>기본 설정 따르기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFollowHint" xml:space="preserve">
     <value>켜면 이 작업 공간은 기본 작업 공간의 앱 설정을 사용하지만 메모, 이미지, 배치, 플러그인 데이터는 독립적으로 보관됩니다. 끄면 이 작업 공간에서 이전에 사용하던 개별 설정으로 돌아갑니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMainHint" xml:space="preserve">
     <value>기본 작업 공간입니다. 이 설정을 따르는 작업 공간은 진입 시 이 소프트웨어 설정을 사용합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceNext" xml:space="preserve">
     <value>다음 작업 공간</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCycleTooltip" xml:space="preserve">
     <value>작업 공간 {0}
 클릭하여 {1}(으)로 전환</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceTrayCycle" xml:space="preserve">
     <value>작업 공간 전환 (현재 {0} / {1})</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsReadOnly" xml:space="preserve">
     <value>현재 소프트웨어 설정은 기본 작업 공간을 따릅니다. 기본 작업 공간에서 변경하거나 설정 따르기를 먼저 해제하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspacePluginSettingsHint" xml:space="preserve">
     <value>플러그인 활성화 상태는 기본 작업 공간을 따르지만, 전용 설정과 데이터는 현재 작업 공간에 유지됩니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSwitching" xml:space="preserve">
     <value>작업 공간을 전환 중입니다. 완료 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSwitchFailed" xml:space="preserve">
     <value>작업 공간 전환이 완료되지 않았습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSaveFailed" xml:space="preserve">
     <value>작업 공간을 저장할 수 없어 전환을 중단했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceImagesMissing" xml:space="preserve">
     <value>이미지 참조가 있지만 해당 이미지 데이터베이스가 없습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceImagesUnavailable" xml:space="preserve">
     <value>작업 공간 이미지 데이터베이스를 읽을 수 없습니다: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceStartupFallback" xml:space="preserve">
     <value>마지막 작업 공간을 열 수 없어 기본 작업 공간을 열었습니다. 원래 파일은 교체하지 않았습니다.
 {0}</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>데이터 병합 시 충돌</value></data>
-  <data name="DataMergeConflictAsk" xml:space="preserve"><value>충돌 시 확인(기본값)</value></data>
-  <data name="DataMergeConflictExternal" xml:space="preserve"><value>가져온 데이터 우선</value></data>
-  <data name="DataMergeConflictInternal" xml:space="preserve"><value>현재 데이터 우선</value></data>
-  <data name="TipDataMergeConflicts" xml:space="preserve"><value>데이터를 병합하면 충돌하지 않는 변경 사항은 양쪽 모두 보존합니다. 같은 항목에서 충돌하면 선택한 방식에 따라 어느 쪽을 남길지 결정합니다. '현재 데이터'는 PaperTodo에 저장된 내용, '가져온 데이터'는 이번 외부 파일의 내용입니다. 비교할 원본 버전이 없으면 처리 방법을 다시 묻습니다.</value></data>
-  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>(비어 있음)</value></data>
+  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>데이터 병합 시 충돌</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictAsk" xml:space="preserve"><value>충돌 시 확인(기본값)</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictExternal" xml:space="preserve"><value>가져온 데이터 우선</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictInternal" xml:space="preserve"><value>현재 데이터 우선</value><comment>reviewed=false</comment></data>
+  <data name="TipDataMergeConflicts" xml:space="preserve"><value>데이터를 병합하면 충돌하지 않는 변경 사항은 양쪽 모두 보존합니다. 같은 항목에서 충돌하면 선택한 방식에 따라 어느 쪽을 남길지 결정합니다. '현재 데이터'는 PaperTodo에 저장된 내용, '가져온 데이터'는 이번 외부 파일의 내용입니다. 비교할 원본 버전이 없으면 처리 방법을 다시 묻습니다.</value><comment>reviewed=false</comment></data>
+  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>(비어 있음)</value><comment>reviewed=false</comment></data>
   <data name="NoteHtmlSaved" xml:space="preserve"><value>저장 위치: {0}
-원본 노트는 유지됩니다.</value></data>
-  <data name="NoteExportCurrent" xml:space="preserve"><value>현재 노트 내보내기</value></data>
-  <data name="NoteExportAll" xml:space="preserve"><value>모든 노트 및 할 일 내보내기</value></data>
-  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown 문서</value></data>
-  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML 문서</value></data>
-  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown ZIP</value></data>
-  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML ZIP</value></data>
-  <data name="NoteExportMissingImageText" xml:space="preserve"><value>이미지 없음</value></data>
-  <data name="NoteExportSummary" xml:space="preserve"><value>메모/할 일 {0}/{1}개를 내보냈습니다.&#xA;누락된 이미지: {2}개 (항목 {3}개).&#xA;저장 위치: {4}</value></data>
-  <data name="NoteExportFailedNotes" xml:space="preserve"><value>내보내기에 실패한 항목:&#xA;{0}</value></data>
-  <data name="NoteExportFailure" xml:space="preserve"><value>내보내기 실패: {0}</value></data>
-  <data name="NoteExportNoNotes" xml:space="preserve"><value>선택한 범위에 내보낼 종이가 없습니다.</value></data>
-  <data name="NoteExportCancelling" xml:space="preserve"><value>내보내기를 취소하는 중…</value></data>
-  <data name="NoteExportProgress" xml:space="preserve"><value>내보내는 중 {0}/{1}개</value></data>
-  <data name="TodoExportCurrent" xml:space="preserve"><value>현재 할 일 내보내기</value></data>
-  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>캡슐 자유 대기열</value></data>
-  <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>켜면 캡슐 하나를 원래 대기열에서 멀리 끌어 독립적인 대기열로 만들 수 있습니다. Ctrl을 누른 채 드래그하거나 대기열의 메인 캡슐을 끌면 그룹 전체를 이동할 수 있습니다.</value></data>
+원본 노트는 유지됩니다.</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportCurrent" xml:space="preserve"><value>현재 노트 내보내기</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportAll" xml:space="preserve"><value>모든 노트 및 할 일 내보내기</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown 문서</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML 문서</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown ZIP</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML ZIP</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMissingImageText" xml:space="preserve"><value>이미지 없음</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportSummary" xml:space="preserve"><value>메모/할 일 {0}/{1}개를 내보냈습니다.&#xA;누락된 이미지: {2}개 (항목 {3}개).&#xA;저장 위치: {4}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportFailedNotes" xml:space="preserve"><value>내보내기에 실패한 항목:&#xA;{0}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportFailure" xml:space="preserve"><value>내보내기 실패: {0}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportNoNotes" xml:space="preserve"><value>선택한 범위에 내보낼 종이가 없습니다.</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportCancelling" xml:space="preserve"><value>내보내기를 취소하는 중…</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportProgress" xml:space="preserve"><value>내보내는 중 {0}/{1}개</value><comment>reviewed=false</comment></data>
+  <data name="TodoExportCurrent" xml:space="preserve"><value>현재 할 일 내보내기</value><comment>reviewed=false</comment></data>
+  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>캡슐 자유 대기열</value><comment>reviewed=false</comment></data>
+  <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>켜면 캡슐 하나를 원래 대기열에서 멀리 끌어 독립적인 대기열로 만들 수 있습니다. Ctrl을 누른 채 드래그하거나 대기열의 메인 캡슐을 끌면 그룹 전체를 이동할 수 있습니다.</value><comment>reviewed=false</comment></data>
   <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
     <value>작업 공간 복구 완료</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
     <value>작업 공간 {0} · {1} · 스냅숏 시간 {2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
     <value>고정 백업</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
     <value>임시 스냅숏</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
     <value>이전 백업</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
     <value>확인할 수 없음</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
     <value>작업 공간 {0}의 복구 데이터를 기록하지 못했습니다.&#xA;파일 {1}&#xA;{2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
     <value>작업 공간 {0}의 복구 데이터를 기록했지만 다시 읽거나 확인하는 데 실패했습니다.&#xA;파일 {1}&#xA;{2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>작업 공간 복원</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryMessage" xml:space="preserve">
     <value>작업 공간 {0}의 데이터를 읽을 수 없습니다.
@@ -1742,233 +2286,970 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
 
 복원하면 해당 시점 이후의 변경 사항이 사라집니다. 이 작업 공간의 메모, 할 일, 설정만 복원하며 이미지와 플러그인 데이터는 포함하지 않습니다.
 “작업 공간 다시 만들기”을 선택하면 작업 공간 {0}의 메모, 할 일, 설정을 빈 상태에서 시작합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryRestore" xml:space="preserve">
     <value>백업에서 복원 시도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRetry" xml:space="preserve">
     <value>다시 시도</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureExit" xml:space="preserve">
     <value>PaperTodo 종료</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureHistoryChoiceRequired" xml:space="preserve">
     <value>사용 가능한 이전 백업이 있습니다. 이 작업 공간을 열어 복원 또는 다시 만들기를 선택하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureAccessDenied" xml:space="preserve">
     <value>작업 공간 파일에 접근할 권한이 없습니다. 폴더 권한을 확인한 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureMissing" xml:space="preserve">
     <value>필요한 작업 공간 파일이나 폴더를 찾을 수 없습니다. 이동하거나 삭제하지 않았는지 확인한 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureInvalidData" xml:space="preserve">
     <value>작업 공간 데이터 형식이 올바르지 않아 전환하지 못했습니다. 데이터 파일을 확인한 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureBusy" xml:space="preserve">
     <value>작업 공간 파일이 사용 중입니다. 해당 파일에 접근 중인 프로그램을 닫고 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureDiskFull" xml:space="preserve">
     <value>디스크 공간이 부족하여 작업 공간 데이터를 저장할 수 없습니다. 공간을 확보한 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureIo" xml:space="preserve">
     <value>작업 공간 파일을 읽거나 쓸 수 없습니다. 디스크나 저장 장치를 확인한 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureUnknown" xml:space="preserve">
     <value>작업 공간 전환을 완료하지 못했습니다. 다시 시도해도 실패하면 PaperTodo를 종료한 후 다시 여세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailurePrimaryChanged" xml:space="preserve">
     <value>복원 중 다른 작업으로 데이터 파일이 변경되었습니다. 새 내용을 덮어쓰지 않도록 복원을 중단했습니다. 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRecoveryChanged" xml:space="preserve">
     <value>복원에 사용되는 파일이 변경되었습니다. 복원 원본을 다시 선택할 수 있도록 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRecoveryUnverified" xml:space="preserve">
     <value>복원 데이터를 저장한 후 파일을 정상적으로 읽을 수 있는지 확인하지 못했습니다. 복원 원본은 보관되어 있습니다. 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryCreate" xml:space="preserve">
     <value>작업 공간 다시 만들기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureBusy" xml:space="preserve">
     <value>파일이 사용 중입니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureCorrupt" xml:space="preserve">
     <value>데이터 파일이 손상되었거나 형식이 올바르지 않습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureUnknown" xml:space="preserve">
     <value>원인 불명</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureMainRecoveryRequired" xml:space="preserve">
     <value>기본 작업 공간의 데이터를 읽을 수 없습니다. 먼저 기본 작업 공간을 열어 복원하거나 다시 만든 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailable" xml:space="preserve">
     <value>현재 작업 공간의 데이터와 백업이 모두 손상되었습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryFallback" xml:space="preserve">
     <value>작업 공간 {0}(으)로 돌아가기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailableMessage" xml:space="preserve">
     <value>작업 공간 {0}의 데이터와 백업을 복원할 수 없습니다.
 
 “작업 공간 다시 만들기”을 선택하면 작업 공간 {0}의 메모, 할 일, 설정을 빈 상태에서 시작합니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceBackupReadFailedMessage" xml:space="preserve">
     <value>작업 공간 {0}의 고정 백업을 현재 읽을 수 없습니다.
 {1}
 
 파일 접근 문제를 해결한 후 다시 시도하거나, “작업 공간 다시 만들기”을 선택하여 메모, 할 일, 설정을 빈 상태에서 시작할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>노트 및 할 일</value></data>
-  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>현재 작업 공간이 하나뿐입니다.</value></data>
-  <data name="WorkspaceCreate" xml:space="preserve"><value>새로 만들기</value></data>
+  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>노트 및 할 일</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>현재 작업 공간이 하나뿐입니다.</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceCreate" xml:space="preserve"><value>새로 만들기</value><comment>reviewed=false</comment></data>
   <data name="TopBarHideShortcut" xml:space="preserve">
     <value>숨기기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarRunScript" xml:space="preserve">
     <value>스크립트 실행</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="TipTopBarRunScript" xml:space="preserve"><value>편집에서 PowerShell 스크립트를 입력하고 저장한 뒤 스크립트 실행을 누르세요. 현재 작업 공간의 모든 종이가 이 스크립트를 공유합니다. 기본값은 설정에 지정된 PowerShell이며 첫 줄에 !pwsh 또는 !ps5만 적어 버전을 지정할 수 있습니다.</value></data>
+  <data name="TipTopBarRunScript" xml:space="preserve"><value>편집에서 PowerShell 스크립트를 입력하고 저장한 뒤 스크립트 실행을 누르세요. 현재 작업 공간의 모든 종이가 이 스크립트를 공유합니다. 기본값은 설정에 지정된 PowerShell이며 첫 줄에 !pwsh 또는 !ps5만 적어 버전을 지정할 수 있습니다.</value><comment>reviewed=false</comment></data>
   <data name="TopBarEditScript" xml:space="preserve">
     <value>스크립트 편집</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarScriptSave" xml:space="preserve">
     <value>저장</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsStoppedTitle" xml:space="preserve">
     <value>작업 공간 전환 완료</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsStoppedMessage" xml:space="preserve">
     <value>이전 작업 공간의 스크립트 프로세스가 종료되었습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSessionsClosedMessage" xml:space="preserve">
     <value>이전 작업 공간의 상주 PowerShell 세션이 종료되었습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsAndSessionsStoppedMessage" xml:space="preserve">
     <value>이전 작업 공간의 스크립트 프로세스와 상주 PowerShell 세션이 종료되었습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuExport" xml:space="preserve"><value>내보내기</value></data>
-  <data name="MenuExportCurrent" xml:space="preserve"><value>현재 항목</value></data>
-  <data name="MenuExportAllNotes" xml:space="preserve"><value>모든 노트</value></data>
-  <data name="MenuExportAllTodos" xml:space="preserve"><value>모든 할 일</value></data>
-  <data name="MenuExportAllPapers" xml:space="preserve"><value>모든 노트 및 할 일</value></data>
-  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>할 일로 끌어서 연결</value></data>
-  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>창으로 끌어서 연결</value></data>
-  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>작업 공간·데이터</value></data>
-  <data name="SettingsDataProcessing" xml:space="preserve"><value>데이터 처리</value></data>
-  <data name="EditorOpen" xml:space="preserve"><value>스튜디오에서 열기</value></data>
-  <data name="EditorReturn" xml:space="preserve"><value>종이로 돌아가기</value></data>
-  <data name="EditorSidebarShow" xml:space="preserve"><value>종이 목록 표시</value></data>
-  <data name="EditorSidebarHide" xml:space="preserve"><value>종이 목록 닫기</value></data>
-  <data name="EditorMinimize" xml:space="preserve"><value>최소화</value></data>
-  <data name="EditorMaximizeRestore" xml:space="preserve"><value>최대화 / 복원</value></data>
-  <data name="EditorUndo" xml:space="preserve"><value>실행 취소</value></data>
-  <data name="EditorRedo" xml:space="preserve"><value>다시 실행</value></data>
-  <data name="EditorHeading" xml:space="preserve"><value>제목</value></data>
-  <data name="EditorBold" xml:space="preserve"><value>굵게</value></data>
-  <data name="EditorItalic" xml:space="preserve"><value>기울임꼴</value></data>
-  <data name="EditorStrike" xml:space="preserve"><value>취소선</value></data>
-  <data name="EditorBullets" xml:space="preserve"><value>글머리 기호 목록</value></data>
-  <data name="EditorNumbers" xml:space="preserve"><value>번호 목록</value></data>
-  <data name="EditorQuote" xml:space="preserve"><value>인용</value></data>
-  <data name="EditorCode" xml:space="preserve"><value>코드 블록</value></data>
-  <data name="EditorLink" xml:space="preserve"><value>링크 삽입</value></data>
-  <data name="EditorImage" xml:space="preserve"><value>이미지 삽입</value></data>
-  <data name="EditorAllPapers" xml:space="preserve"><value>모든 종이</value></data>
-  <data name="EditorTodo" xml:space="preserve"><value>할 일</value></data>
-  <data name="EditorNote" xml:space="preserve"><value>메모</value></data>
-  <data name="EditorPaper" xml:space="preserve"><value>종이</value></data>
-  <data name="EditorStatistics" xml:space="preserve">
-    <value>텍스트 통계</value>
-  </data>
-  <data name="EditorStatisticsDocument" xml:space="preserve">
-    <value>전체</value>
-  </data>
-  <data name="EditorStatisticsSelection" xml:space="preserve">
-    <value>선택 영역</value>
-  </data>
-  <data name="EditorStatisticsLines" xml:space="preserve">
-    <value>줄 수</value>
-  </data>
-  <data name="EditorStatisticsBody" xml:space="preserve">
-    <value>본문 글자 수</value>
-  </data>
-  <data name="EditorStatisticsSource" xml:space="preserve">
-    <value>원문 글자 수</value>
-  </data>
-  <data name="EditorCharacterCount" xml:space="preserve"><value>{0:N0}자</value></data>
-  <data name="EditorSelectionCount" xml:space="preserve"><value>{0:N0}자 · 선택 {1:N0}자</value></data>
-  <data name="EditorImageExport" xml:space="preserve"><value>이미지로 내보내기</value></data>
-  <data name="EditorImageExportSave" xml:space="preserve"><value>이미지 저장</value></data>
-  <data name="EditorImageExportPreparing" xml:space="preserve"><value>레이아웃 준비 중…</value></data>
-  <data name="EditorImageExportPreview" xml:space="preserve"><value>전체 노트 미리 보기</value></data>
-  <data name="EditorImageExportSize" xml:space="preserve"><value>{0} × {1} 픽셀</value></data>
-  <data name="EditorImageExportMissing" xml:space="preserve"><value>이미지 {0}개를 불러오지 못했습니다. 해당 위치에 표시했습니다.</value></data>
-  <data name="EditorImageExportJpeg" xml:space="preserve"><value>JPG</value></data>
-  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve"><value>JPG 이미지의 최대 높이는 65535픽셀입니다. 더 긴 이미지는 PNG를 선택하세요.</value></data>
-  <data name="EditorImageExportSwitchFormat" xml:space="preserve"><value>이미지 형식 전환</value></data>
-  <data name="EditorImageExportEstimatedSize" xml:space="preserve"><value>크기: 약 {0}MB</value></data>
-  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve"><value>크기: 1MB 미만</value></data>
-  <data name="EditorImageExportPng" xml:space="preserve"><value>PNG</value></data>
-  <data name="EditorImageExportSaving" xml:space="preserve"><value>저장 중…</value></data>
-  <data name="EditorImageExportSaved" xml:space="preserve"><value>이미지를 저장했습니다</value></data>
-  <data name="StudioTitle" xml:space="preserve"><value>스튜디오</value></data>
-  <data name="EditorClose" xml:space="preserve"><value>스튜디오 닫기</value></data>
-  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>메모, 캡슐, 메뉴의 바깥 테두리만 숨깁니다. 크기는 변하지 않으며 고대비 모드에서는 테두리를 유지합니다.</value></data>
-  <data name="TipScriptCapsule" xml:space="preserve"><value>메모 첫 줄에 !p 등의 명령을 쓰고 다음 줄부터 PowerShell을 작성하세요. 접힌 캡슐을 클릭해 실행할 수 있습니다. 아래 설정은 상단 바의 스크립트 실행에도 적용됩니다.</value></data>
+  <data name="MenuExport" xml:space="preserve"><value>내보내기</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportCurrent" xml:space="preserve"><value>현재 항목</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllNotes" xml:space="preserve"><value>모든 노트</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllTodos" xml:space="preserve"><value>모든 할 일</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllPapers" xml:space="preserve"><value>모든 노트 및 할 일</value><comment>reviewed=false</comment></data>
+  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>할 일로 끌어서 연결</value><comment>reviewed=false</comment></data>
+  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>창으로 끌어서 연결</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>작업 공간·데이터</value><comment>reviewed=false</comment></data>
+  <data name="SettingsDataProcessing" xml:space="preserve"><value>데이터 처리</value><comment>reviewed=false</comment></data>
+  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>메모, 캡슐, 메뉴의 바깥 테두리만 숨깁니다. 크기는 변하지 않으며 고대비 모드에서는 테두리를 유지합니다.</value><comment>reviewed=false</comment></data>
+  <data name="TipScriptCapsule" xml:space="preserve"><value>메모 첫 줄에 !p 등의 명령을 쓰고 다음 줄부터 PowerShell을 작성하세요. 접힌 캡슐을 클릭해 실행할 수 있습니다. 아래 설정은 상단 바의 스크립트 실행에도 적용됩니다.</value><comment>reviewed=false</comment></data>
   <data name="WorkspaceSwitchGroup" xml:space="preserve">
     <value>전환</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveGroup" xml:space="preserve">
     <value>이동 대상</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCreateSlotsOccupied" xml:space="preserve">
     <value>새 작업 공간에 사용할 수 있는 빈 번호가 없습니다. 번호 {0}에 확인할 수 없는 데이터가 있어 원본 파일을 보존했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCreateNew" xml:space="preserve">
     <value>새 작업 공간 만들기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveFailed" xml:space="preserve">
     <value>이동 실패</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveRollbackFailed" xml:space="preserve">
     <value>원래 작업 공간의 메모는 유지되었지만 대상 작업 공간의 복사본을 제거하지 못했습니다.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCancelBinding" xml:space="preserve">
     <value>연결 해제</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingTarget" xml:space="preserve">
     <value>연결 대상 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingNote" xml:space="preserve">
     <value>대상 노트 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingTodo" xml:space="preserve">
     <value>대상 할 일 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingProgram" xml:space="preserve">
     <value>대상 앱 열기</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingOpenFailureTitle" xml:space="preserve">
     <value>대상 앱을 열 수 없습니다</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingProgramUnavailable" xml:space="preserve">
     <value>앱 위치를 확인하지 못했습니다. 실행 중인 창에 다시 연결하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsCustomFont" xml:space="preserve">
     <value>사용자 지정 글꼴</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipCustomFont" xml:space="preserve">
     <value>`.ttf` 또는 `.otf` 글꼴 파일의 이름을 `papertodo.ttf`(또는 `.otf`)로 바꾸고 `PaperTodo.exe`가 있는 폴더에 넣은 다음 PaperTodo를 다시 시작하면 화면과 본문의 기본 글꼴이 바뀝니다.</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsDataBackup" xml:space="preserve">
     <value>데이터 백업</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsAutoGradientBackup" xml:space="preserve">
     <value>자동 단계별 백업</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipAutoGradientBackup" xml:space="preserve">
     <value>켜면 모든 작업 공간의 텍스트와 설정을 `PaperTodo-backups` 폴더에 자동으로 묶어 저장합니다. 약 10분, 6시간, 3일, 1개월 간격에 해당하는 최대 4개의 기록 보관 파일을 유지합니다. 노트 이미지와 플러그인 데이터는 포함되지 않습니다. PC를 옮기거나 전체 백업을 하려면 앱 폴더 전체를 복사하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipPluginBodyTypes" xml:space="preserve">
     <value>노트는 기본적으로 내장 Markdown 편집기를 사용합니다. 사용자 지정 화면을 제공하는 플러그인을 설치한 뒤 노트를 마우스 오른쪽 버튼으로 클릭하고 ‘본문 유형’을 선택하면 해당 노트를 시계 등의 플러그인 패널로 전환할 수 있습니다. 기존 노트 내용은 보존되며 언제든 Markdown으로 돌아갈 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsUiLanguage" xml:space="preserve">
+    <value>인터페이스 언어</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipSettingsUiLanguage" xml:space="preserve">
+    <value>인터페이스 언어를 선택합니다. PaperTodo를 다시 시작하면 적용됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageSystem" xml:space="preserve">
+    <value>시스템 설정 따름</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageZhHans" xml:space="preserve">
+    <value>简体中文</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageJapanese" xml:space="preserve">
+    <value>日本語</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageKorean" xml:space="preserve">
+    <value>한국어</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>숫자 키패드 숫자 구분</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>켜면 숫자열과 숫자 키패드를 따로 등록할 수 있습니다. 끄면 저장된 값을 바꾸지 않고 둘 다 반응합니다. 가장자리 빠른 실행 시퀀스에는 영향을 주지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
+    <value>숫자 키패드 단축키 충돌</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictMessage" xml:space="preserve">
+    <value>기존 숫자열/숫자 키패드 바인딩이 충돌하거나 혼합 응답에 필요한 조합을 다른 앱이 사용 중이라 모드를 변경할 수 없습니다. 기존 바인딩은 변경되지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAdvancedShortcuts" xml:space="preserve">
+    <value>고급 바로 가기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusInactiveGroup" xml:space="preserve">
+    <value>비활성</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingGroup" xml:space="preserve">
+    <value>유휴</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsDockedCapsuleBehavior" xml:space="preserve">
+    <value>가장자리 캡슐</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingOpacity" xml:space="preserve">
+    <value>캡슐 자동 반투명</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsFocusRestingOpacity" xml:space="preserve">
+    <value>일반 캡슐과 가장자리 캡슐의 유휴 상태에만 적용되며, 호버·활성화·드래그 시 불투명하게 돌아옵니다. 마스터 캡슐은 기본적으로 제외되며 아래에서 포함할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingIncludeMaster" xml:space="preserve">
+    <value>마스터 캡슐도 투명</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingAlways" xml:space="preserve">
+    <value>활성 상태에서도 투명 유지</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsInteractionLock" xml:space="preserve">
+    <value>상호 작용 잠금</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsLockAllPapers" xml:space="preserve">
+    <value>바탕화면 메모 잠금</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsLockAllPapers" xml:space="preserve">
+    <value>바탕화면의 일반 및 플러그인 메모를 잠급니다. 편집기에서는 계속 편집할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllowLockIconUnlock" xml:space="preserve">
+    <value>잠금 아이콘으로 해제 허용</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllowLockIconUnlock" xml:space="preserve">
+    <value>끄면 잠금은 표시만 하며 단축키로만 해제할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsUnlockAllPapers" xml:space="preserve">
+    <value>바탕화면 메모 잠금 해제</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsShortcutTransparency" xml:space="preserve">
+    <value>단축키 투명도</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsShortcutOpacityLevel" xml:space="preserve">
+    <value>투명도 값</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllPapersTransparent" xml:space="preserve">
+    <value>모든 메모 투명 전환</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllPapersTransparent" xml:space="preserve">
+    <value>일부만 투명하면 모두 투명하게 만들고, 모두 투명할 때 다시 눌러 해제합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllCapsulesTransparent" xml:space="preserve">
+    <value>모든 캡슐 투명 전환</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllCapsulesTransparent" xml:space="preserve">
+    <value>명시적 투명도는 유휴 투명도보다 우선하며 모든 캡슐에 적용됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsCurrentPaperTransparent" xml:space="preserve">
+    <value>현재 포커스 메모 투명 전환</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsCurrentPaperTransparent" xml:space="preserve">
+    <value>단축키 실행 시 포커스된 일반 또는 플러그인 메모에만 적용됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>비활성 상단 버튼 숨기기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>메모가 비활성일 때 상단 작업 버튼을 숨기고, 마우스를 올리거나 다시 활성화하면 표시합니다. 레이아웃 공간은 유지합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsHideInactiveTitleBar" xml:space="preserve">
+    <value>비활성 제목 표시줄 숨기기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsHideInactiveTitleBar" xml:space="preserve">
+    <value>플로팅 메모가 비활성화되면 제목 표시줄 영역이 서서히 사라지며, 완전히 숨겨진 영역에서는 뒤쪽 창을 클릭할 수 있습니다. 창 크기와 본문 및 아래쪽 위치는 유지되며 다시 활성화하면 복원됩니다. 최대화 및 스냅 상태에서는 전체 제목 표시줄을 유지합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>가장자리 캡슐 비고정 허용</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>켜면 가장자리 및 마스터 캡슐이 항상 위를 유지하지 않으며 펼친 메모는 자체 설정을 따릅니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusOpacity" xml:space="preserve">
+    <value>비활성·정지 투명도</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityIncludeMaster" xml:space="preserve">
+    <value>마스터 캡슐에도 적용</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityAlways" xml:space="preserve">
+    <value>활성 상태에서도 투명 유지</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsMcpCopyAiSkill" xml:space="preserve">
+    <value>AI Skill 복사</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsShowTodoBottomBar" xml:space="preserve">
+    <value>할 일 하단 바 표시</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShowTodoBottomBar" xml:space="preserve">
+    <value>할 일 하단에 빠른 추가 바를 표시합니다. 드래그 중에는 삭제 영역으로 바뀝니다. 끄면 하단 바가 숨겨지고 드래그 삭제도 비활성화됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>완료된 할 일을 아래로 이동</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>완료하면 완료 그룹의 끝으로, 완료를 취소하면 미완료 그룹의 끝으로 이동합니다. 완료 항목 자동 삭제가 켜져 있으면 잠시 비활성화되지만 설정은 유지됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>미리 알림 소리 허용</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>켜면 미리 알림이 울릴 때 소리를 재생합니다. 프로그램 폴더의 유효한 papertodo.wav가 선택한 Windows 시스템 소리보다 우선합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsTodoReminderSound" xml:space="preserve">
+    <value>미리 알림 소리</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsTodoReminderSound" xml:space="preserve">
+    <value>Windows 시스템 소리를 선택합니다. 프로그램 폴더에 읽을 수 있는 papertodo.wav가 있으면 우선 사용하며, 유효하지 않거나 재생에 실패하면 이 선택으로 돌아갑니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundAsterisk" xml:space="preserve">
+    <value>알림</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundBeep" xml:space="preserve">
+    <value>비프</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundExclamation" xml:space="preserve">
+    <value>경고</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundHand" xml:space="preserve">
+    <value>심각한 경고</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundQuestion" xml:space="preserve">
+    <value>질문</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoCollapseFold" xml:space="preserve">
+    <value>할 일 접기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoExpandFold" xml:space="preserve">
+    <value>할 일 펼치기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteTruncatedTitle" xml:space="preserve">
+    <value>붙여넣기 내용이 잘렸습니다</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteItemLimitMessage" xml:space="preserve">
+    <value>앞의 {0}개 할 일만 삽입했고 나머지는 삽입하지 않았습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteTextLimitMessage" xml:space="preserve">
+    <value>할 일은 최대 {0}자까지 지원하며 초과한 텍스트는 삽입하지 않았습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="NoteInputLimitTitle" xml:space="preserve">
+    <value>메모 한도에 도달했습니다</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="NoteInputLimitMessage" xml:space="preserve">
+    <value>메모는 최대 {0}자까지 입력할 수 있습니다. 계속 입력하려면 일부 내용을 삭제해 주세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsWindows" xml:space="preserve">
+    <value>창</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsCapturePapers" xml:space="preserve">
+    <value>메모</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsCaptureCapsules" xml:space="preserve">
+    <value>캡슐</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsHideFromCapture" xml:space="preserve">
+    <value>스크린샷·녹화에서 숨기기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipHideFromCapture" xml:space="preserve">
+    <value>선택한 항목은 내 화면에서 평소처럼 보고 사용할 수 있으며, 스크린샷과 녹화, 화면 공유에서는 숨겨집니다. Windows 10 20H1 이전 버전에서는 창이 있던 자리가 빈칸으로 남을 수 있습니다. 일부 창이나 캡처 도구에서는 작동하지 않을 수 있으므로 개인정보 보호 수단으로 사용하지 마세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageRestartMessage" xml:space="preserve">
+    <value>인터페이스 언어는 PaperTodo를 다시 시작한 후 적용됩니다. 지금 다시 시작할까요?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonRestartLater" xml:space="preserve">
+    <value>나중에</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsImages" xml:space="preserve">
+    <value>이미지</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsMarkdown" xml:space="preserve">
+    <value>Markdown</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperLinks" xml:space="preserve">
+    <value>종이 연결</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackground" xml:space="preserve">
+    <value>종이 배경</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipPaperBackground" xml:space="preserve">
+    <value>이미지 이름을 papertodo.png, papertodo.jpg 또는 papertodo.jpeg로 지정해 PaperTodo.exe와 같은 폴더에 넣고 다시 시작하면 할 일과 노트의 배경으로 사용할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundNotEnabled" xml:space="preserve">
+    <value>사용 안 함</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundLoadFailed" xml:space="preserve">
+    <value>배경 이미지를 불러오지 못했습니다. 이미지 파일을 확인하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundBlend" xml:space="preserve">
+    <value>배경색 혼합 사용</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipPaperBackgroundBlend" xml:space="preserve">
+    <value>켜면 배경 이미지가 현재 종이 색상과 혼합되고, 끄면 원본 이미지가 표시됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundStretch" xml:space="preserve">
+    <value>늘이기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundPosition" xml:space="preserve">
+    <value>위치</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundCenter" xml:space="preserve">
+    <value>가운데</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomLeft" xml:space="preserve">
+    <value>왼쪽 아래</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomCenter" xml:space="preserve">
+    <value>아래 가운데</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomRight" xml:space="preserve">
+    <value>오른쪽 아래</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SkinNativeRestartMessage" xml:space="preserve">
+    <value>네이티브 재질은 PaperTodo를 다시 시작한 후 적용됩니다. 지금 다시 시작할까요?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsMaterialTransparency" xml:space="preserve">
+    <value>펼친 메모의 재질 투명도</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyVeryLow" xml:space="preserve">
+    <value>매우 낮음</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyLow" xml:space="preserve">
+    <value>낮음</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyMedium" xml:space="preserve">
+    <value>중간</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyHigh" xml:space="preserve">
+    <value>높음</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyVeryHigh" xml:space="preserve">
+    <value>매우 높음</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsHideSurfaceOutline" xml:space="preserve">
+    <value>외곽선 숨기기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>편집</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceConfirmSwitch" xml:space="preserve">
+    <value>전환 확인</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceEditName" xml:space="preserve">
+    <value>이름 편집</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceEditNameAccessible" xml:space="preserve">
+    <value>작업 공간 이름 편집</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceSaveName" xml:space="preserve">
+    <value>이름 저장</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceDeleteTitle" xml:space="preserve">
+    <value>작업 공간 삭제</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceDeleteMessage" xml:space="preserve">
+    <value>이 작업 공간의 메모, 이미지 및 플러그인 데이터를 영구 삭제하시겠습니까?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsEdgeBrowsing" xml:space="preserve">
+    <value>가장자리 탐색</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsEdgePreviewPreferDownward" xml:space="preserve">
+    <value>탐색 중 아래로 펼치기 우선</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipEdgePreviewPreferDownward" xml:space="preserve">
+    <value>기본값은 꺼짐입니다. 켜면 가장자리 캡슐을 아래로 탐색할 때 공간이 충분하면 마우스 위치를 유지하며 아래로 펼치고, 부족하면 기존 배치를 사용합니다. 끄면 이전 카드가 비운 위쪽 공간을 우선 사용합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperBackgroundBlend" xml:space="preserve">
+    <value>종이 색상과 혼합</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsExcludePapersFromCapture" xml:space="preserve">
+    <value>캡처에서 메모 제외</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsExcludeCapsulesFromCapture" xml:space="preserve">
+    <value>캡처에서 캡슐 제외</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsSidebarGeneral" xml:space="preserve">
+    <value>일반</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceOpenSettings" xml:space="preserve">
+    <value>작업 공간 설정 열기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceSwitchToFormat" xml:space="preserve">
+    <value>{0}로 전환</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>예</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>아니요</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceCreateTitle" xml:space="preserve">
+    <value>작업 공간 만들기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceRestartMessage" xml:space="preserve">
+    <value>작업 공간 설정이 변경되었습니다. 다시 시작하지 않으면 일부 시각 효과가 최적으로 표시되지 않을 수 있습니다. 지금 다시 시작할까요?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleOutlineDescription" xml:space="preserve">
+    <value>활성화된 가장자리 캡슐에 얇고 반투명한 외곽선을 추가합니다. 포커스 색상이나 캡슐 모양은 바뀌지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
+    <value>메모의 표면 스타일을 설정합니다. 현재 세션에서 레이어드 창을 사용 중이라면 네이티브 재질을 적용하려면 PaperTodo를 다시 시작해야 할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
+    <value>펼친 메모와 설정 창의 네이티브 재질 투명도를 조절합니다. 캡슐과 메뉴는 모든 단계에서 가벼운 불투명 배경을 유지하며 뒤쪽 화면이 비치지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExternalExtensionDescription" xml:space="preserve">
+    <value>노트를 외부에서 열 때 사용할 파일 확장자입니다. 앞의 마침표를 포함해 최대 32자이며 비워 두면 .md로 돌아갑니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCompactMasterCapsuleDescription" xml:space="preserve">
+    <value>메인 캡슐에 화살표만 표시하고 현재 대기열의 캡슐 수를 숨깁니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiTitleLengthDescription" xml:space="preserve">
+    <value>제목 길이 제한은 전각 문자 기준이며 반각 문자 두 개를 전각 문자 하나로 셉니다. 제한을 낮추면 초과한 부분만 숨겨지고 저장된 제목은 바뀌지 않습니다. 이름을 변경할 때는 현재 제한이 적용됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleTitleLimitDescription" xml:space="preserve">
+    <value>0은 글자 수 제한을 해제하고 -1은 제목 텍스트를 숨깁니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
+    <value>양쪽 가장자리마다 보조 키 2~3개와 숫자 1을 조합해 설정합니다. 보조 키를 변경하면 해당 쪽의 숫자 1~9 단축키가 함께 바뀝니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
+    <value>Ctrl+Alt+K처럼 보조 키와 일반 키를 조합합니다. 비워 두면 할당이 해제됩니다. 사용 여부는 별도로 설정합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutEnabledDescription" xml:space="preserve">
+    <value>이 단축키 또는 해당 가장자리의 단축키 그룹을 켜거나 끕니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRecording" xml:space="preserve">
+    <value>API로 단축키를 변경하기 전에 단축키 기록을 종료하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutDraft" xml:space="preserve">
+    <value>먼저 단축키 편집기의 변경 사항을 적용하거나 취소하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidValue" xml:space="preserve">
+    <value>list_settings 또는 get_setting에서 반환한 형식, 범위 및 옵션을 사용하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiDisableSwitcherFirst" xml:space="preserve">
+    <value>먼저 window.hide_from_switcher를 끄세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiStartupFailed" xml:space="preserve">
+    <value>Windows 시작 프로그램 설정을 업데이트하지 못했습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidShortcut" xml:space="preserve">
+    <value>단축키 조합이 올바르지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidEdgeGesture" xml:space="preserve">
+    <value>가장자리 단축키에는 보조 키 2~3개와 숫자 1을 조합하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiNumpadRequired" xml:space="preserve">
+    <value>이 숫자 단축키를 사용하려면 distinguish_numpad를 켜야 합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRegistrationFailed" xml:space="preserve">
+    <value>단축키 {0}을(를) 등록할 수 없습니다. 사유: {1}.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCommitBusy" xml:space="preserve">
+    <value>다른 설정을 저장하고 있습니다. 잠시 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReadOnly" xml:space="preserve">
+    <value>이 설정은 읽기 전용입니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReloadBusy" xml:space="preserve">
+    <value>PaperTodo에서 데이터를 다시 불러오거나 병합하는 중입니다. 완료된 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiSaveFailed" xml:space="preserve">
+    <value>PaperTodo에서 설정을 저장하지 못해 이전 값으로 복원했습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiUnknownSetting" xml:space="preserve">
+    <value>알 수 없는 공개 설정 ID입니다. 먼저 list_settings를 호출하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExiting" xml:space="preserve">
+    <value>PaperTodo를 종료하는 중입니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAuthorSignature" xml:space="preserve">
+    <value>Designed by trigger</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorOpen" xml:space="preserve">
+    <value>스튜디오에서 열기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorReturn" xml:space="preserve">
+    <value>종이로 돌아가기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarShow" xml:space="preserve">
+    <value>종이 목록 표시</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarHide" xml:space="preserve">
+    <value>종이 목록 닫기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMinimize" xml:space="preserve">
+    <value>최소화</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMaximizeRestore" xml:space="preserve">
+    <value>최대화 / 복원</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorUndo" xml:space="preserve">
+    <value>실행 취소</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorRedo" xml:space="preserve">
+    <value>다시 실행</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorHeading" xml:space="preserve">
+    <value>제목</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBold" xml:space="preserve">
+    <value>굵게</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorItalic" xml:space="preserve">
+    <value>기울임꼴</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStrike" xml:space="preserve">
+    <value>취소선</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBullets" xml:space="preserve">
+    <value>글머리 기호 목록</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNumbers" xml:space="preserve">
+    <value>번호 목록</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorQuote" xml:space="preserve">
+    <value>인용</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCode" xml:space="preserve">
+    <value>코드 블록</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorLink" xml:space="preserve">
+    <value>링크 삽입</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImage" xml:space="preserve">
+    <value>이미지 삽입</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorAllPapers" xml:space="preserve">
+    <value>모든 종이</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorTodo" xml:space="preserve">
+    <value>할 일</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNote" xml:space="preserve">
+    <value>메모</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorPaper" xml:space="preserve">
+    <value>종이</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatistics" xml:space="preserve">
+    <value>텍스트 통계</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsDocument" xml:space="preserve">
+    <value>전체</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSelection" xml:space="preserve">
+    <value>선택 영역</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsLines" xml:space="preserve">
+    <value>줄 수</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsBody" xml:space="preserve">
+    <value>본문 글자 수</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSource" xml:space="preserve">
+    <value>원문 글자 수</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCharacterCount" xml:space="preserve">
+    <value>{0:N0}자</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSelectionCount" xml:space="preserve">
+    <value>{0:N0}자 · 선택 {1:N0}자</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExport" xml:space="preserve">
+    <value>이미지로 내보내기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSave" xml:space="preserve">
+    <value>이미지 저장</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreparing" xml:space="preserve">
+    <value>레이아웃 준비 중…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreview" xml:space="preserve">
+    <value>전체 노트 미리 보기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSize" xml:space="preserve">
+    <value>{0} × {1} 픽셀</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMissing" xml:space="preserve">
+    <value>이미지 {0}개를 불러오지 못했습니다. 해당 위치에 표시했습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpeg" xml:space="preserve">
+    <value>JPG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve">
+    <value>JPG 이미지의 최대 높이는 65535픽셀입니다. 더 긴 이미지는 PNG를 선택하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSwitchFormat" xml:space="preserve">
+    <value>이미지 형식 전환</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSize" xml:space="preserve">
+    <value>크기: 약 {0}MB</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve">
+    <value>크기: 1MB 미만</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPng" xml:space="preserve">
+    <value>PNG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaving" xml:space="preserve">
+    <value>저장 중…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaved" xml:space="preserve">
+    <value>이미지를 저장했습니다</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTitle" xml:space="preserve">
+    <value>스튜디오</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorClose" xml:space="preserve">
+    <value>스튜디오 닫기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMemoryLimit" xml:space="preserve">
+    <value>내보내기 이미지의 디코딩 메모리가 1 GiB를 초과하여 중단했습니다. 이미지를 줄이거나 축소한 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
   </data>
 </root>
