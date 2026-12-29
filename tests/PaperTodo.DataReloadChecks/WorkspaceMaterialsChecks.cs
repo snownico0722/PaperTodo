@@ -118,8 +118,9 @@ internal static partial class Program
             "image GC missed live, saved or archived material content");
         using var missingImages = new NoteImageStore(Path.Combine(s.DirectoryPath, "missing-material-images.lmdb"));
         missingImages.Load();
-        missingImages.ProtectPersistedImageReferences(s.Memory, new HashSet<string>(), hasPersistedDocument: true);
-        Require(missingImages.IsWriteDisabled, "a missing database with material images was treated as a fresh workspace");
+        missingImages.ProtectPersistedImageReferences(s.Memory, new HashSet<string>());
+        Require(missingImages.IsWriteDisabled && !File.Exists(missingImages.FilePath),
+            "a missing database with material images was treated as a fresh workspace");
         var invalidArchive = J(File.ReadAllText(archivePath));
         invalidArchive["papers"]!.AsArray().Single(p => p!["workspaceMaterials"] != null)!["workspaceMaterials"]!["items"]!["material:image"] = null;
         File.WriteAllText(archivePath, invalidArchive.ToJsonString());
