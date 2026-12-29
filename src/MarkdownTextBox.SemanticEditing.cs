@@ -113,7 +113,7 @@ public sealed partial class MarkdownTextBox
             // Only Markdig can *accept* a continuation. Never publish this as a document snapshot.
             if (_semanticDocument is { HasCurrentSnapshot: false } &&
                 CaretOffset == Document.TextLength && line.EndOffset == CaretOffset &&
-                Document.TextLength is >= MarkdownSemanticDocument.FullParseThresholdChars and <= 100_000 &&
+                Document.TextLength >= MarkdownSemanticDocument.FullParseThresholdChars && Document.TextLength <= 100_000 &&
                 IsIsolatedDashTail(line) &&
                 MarkdownListEditing.TryBuildContinuationPlan(text, 0, MarkdownSemanticSnapshot.Parse(text), out plan))
                 return true;

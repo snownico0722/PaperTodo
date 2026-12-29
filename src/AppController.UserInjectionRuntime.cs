@@ -98,11 +98,7 @@ public sealed partial class AppController
                 InjectionParameters.TodoMetricRowMinHeight.HasOverride,
             _ => false
         };
-        return overridden ? SettingsSidebarLocalized(
-            "由全局 user.json 覆盖。请在 Good Lock 中移除覆盖并应用；这里保留原设置。",
-            "Overridden by global user.json. Remove the override in Good Lock and apply it; the original setting is retained here.",
-            "全体の user.json で上書きされています。Good Lock で上書きを削除して適用してください。元の設定は保持されます。",
-            "전역 user.json이 덮어쓰고 있습니다. Good Lock에서 재정의를 제거하고 적용하세요. 기존 설정은 유지됩니다.") : null;
+        return overridden ? Strings.Get("SettingsUserInjectionOverride") : null;
     }
 
     private static UIElement WithInjectionAvailability(string id, UIElement editor)
