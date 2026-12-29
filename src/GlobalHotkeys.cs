@@ -218,7 +218,7 @@ internal static class GlobalShortcutCatalog
         var alias = Find(id) is { IsEdgeCapsule: true } definition
             ? DigitSource(bindings, definition.Group) == EdgeDigitSource.Both
             : !distinguishNumpadDigits;
-        return gesture.RegistrationGestures(alias && gesture.IsDigitKey);
+        return gesture.RegistrationGestures(alias);
     }
 
     public static IReadOnlyCollection<string> ExecutableIds { get; } =
@@ -305,11 +305,6 @@ internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
         return new ShortcutGesture((source == EdgeDigitSource.Numpad ? Key.NumPad0 : Key.D0) + ordinal % 10, modifiers);
     }
 
-    public static bool HasExactlyTwoModifiers(ModifierKeys modifiers)
-    {
-        return CountSupportedModifiers(modifiers) == 2;
-    }
-
     public static bool HasEdgePrefixModifiers(ModifierKeys modifiers)
     {
         var count = CountSupportedModifiers(modifiers);
@@ -341,24 +336,6 @@ internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
             (key == Key.D0 + ordinal % 10 || key == Key.NumPad0 + ordinal % 10);
     }
 
-    public static bool IsAnyEdgeOrdinalKey(Key key)
-    {
-        return key is (>= Key.D0 and <= Key.D9) or (>= Key.NumPad0 and <= Key.NumPad9);
-    }
-
-    public bool IsDigitKey =>
-        Key is (>= Key.D0 and <= Key.D9) or (>= Key.NumPad0 and <= Key.NumPad9);
-
-    public ShortcutGesture NormalizeNumpadDigit()
-    {
-        if (Key is >= Key.NumPad0 and <= Key.NumPad9)
-        {
-            var ordinal = (int)Key - (int)Key.NumPad0;
-            return new ShortcutGesture((Key)((int)Key.D0 + ordinal), Modifiers);
-        }
-        return this;
-    }
-
     public IEnumerable<ShortcutGesture> RegistrationGestures(bool includeDigitAlias)
     {
         yield return this;
@@ -387,12 +364,6 @@ internal readonly record struct ShortcutGesture(Key Key, ModifierKeys Modifiers)
         }
 
         return string.Join('+', ModifierParts());
-    }
-
-    public string ToEdgeSequenceDisplayString()
-    {
-        var prefix = ToEdgePrefixDisplayString();
-        return string.IsNullOrEmpty(prefix) ? "" : $"{prefix}+1–0";
     }
 
     public static bool TryParse(string? text, out ShortcutGesture gesture)

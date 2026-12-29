@@ -153,7 +153,8 @@ public sealed partial class AppController
                 }
 
                 reservedCommandIds.Add(commandId);
-                registrationsByCommand[commandId] = RegistrationGesturesForPlugin(gesture).ToArray();
+                registrationsByCommand[commandId] = GlobalShortcutCatalog.RegistrationGesturesFor(
+                    desiredBindings, commandId, gesture, State.DistinguishNumpadShortcutDigits).ToArray();
 
                 var canExecute = PluginShortcutActions.IsCustomAction(setting.ShortcutAction)
                     ? AllowsPluginGlobalChrome(descriptor.Id) && HasActivePluginShortcutRuntime(descriptor.Id)
@@ -309,12 +310,6 @@ public sealed partial class AppController
                 bindings, commandId, gesture, State.DistinguishNumpadShortcutDigits));
         }
         return result;
-    }
-
-    private IEnumerable<ShortcutGesture> RegistrationGesturesForPlugin(ShortcutGesture gesture)
-    {
-        var includeDigitAlias = !State.DistinguishNumpadShortcutDigits && gesture.IsDigitKey;
-        return gesture.RegistrationGestures(includeDigitAlias);
     }
 
     private bool HasActivePluginShortcutRuntime(string providerId)
