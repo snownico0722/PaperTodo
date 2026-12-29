@@ -173,12 +173,19 @@ internal static partial class WorkbenchChecks
             File.ReadAllText(store.FilePath) == sourceBeforeMove &&
             File.ReadAllText(destinationStore.FilePath) == destinationBeforeMove,
             "Moving a materials note changed its source or wrote a second destination owner");
+        // A visible title-bar action is deliberately absent from the paper menu.
+        // Put Workspace in the menu through its real preference before inspecting this route.
+        controller.SetTopBarShortcutHidden(PaperTopBarShortcuts.Workspace, false);
+        controller.MoveTopBarShortcut(PaperTopBarShortcuts.Workspace, pinned: false, destinationIndex: 0);
+        ownerWindow.UpdateLayout();
         var workspaceMenu = ownerWindow.CreateWorkbenchBodyMenu().Items.OfType<MenuItem>().Single(item =>
             System.Windows.Automation.AutomationProperties.GetAutomationId(item) == "PaperWorkspace");
         Assert(!workspaceMenu.Items.OfType<MenuItem>().Any(item =>
                 System.Windows.Automation.AutomationProperties.GetAutomationId(item).StartsWith("MoveToWorkspace")) &&
             workspaceMenu.Items.OfType<MenuItem>().Any(item => item.IsEnabled &&
                 System.Windows.Automation.AutomationProperties.GetAutomationId(item) == "SwitchWorkspace2") &&
+            workspaceMenu.Items.OfType<MenuItem>().Any(item => item.IsEnabled &&
+                System.Windows.Automation.AutomationProperties.GetAutomationId(item) == "CreateWorkspace") &&
             workspaceMenu.Items.OfType<MenuItem>().Any(item => !item.IsEnabled &&
                 Equals(item.Header, Strings.Get("WorkspaceMaterialsMoveUnavailable"))),
             "Materials note menu offered an unsupported move or lost workspace switching and its explanation");
