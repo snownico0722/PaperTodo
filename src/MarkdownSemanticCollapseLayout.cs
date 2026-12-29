@@ -95,18 +95,14 @@ internal static class MarkdownSemanticCollapseLayout
     /// 排序后保持 cell 独立——不合并相邻 cell，因为合并会丢掉开/闭归属，使
     /// CollapsedSyntaxElement 无法把闭 cell 选区右边界正确停到 cell 起点。
     /// </summary>
-    internal static IReadOnlyList<MarkdownCollapseRun> Resolve(
-        MarkdownCollapseCandidate[] candidates,
+    internal static List<MarkdownCollapseRun> Resolve(
+        IReadOnlyList<MarkdownCollapseCandidate> candidates,
         MarkdownCaretReveal caret)
     {
-        if (candidates.Length == 0)
+        var runs = new List<MarkdownCollapseRun>(candidates.Count * 2);
+        for (var i = 0; i < candidates.Count; i++)
         {
-            return Array.Empty<MarkdownCollapseRun>();
-        }
-
-        var runs = new List<MarkdownCollapseRun>(candidates.Length * 2);
-        foreach (var candidate in candidates)
-        {
+            var candidate = candidates[i];
             if (RevealedAt(candidate, caret))
             {
                 continue;
@@ -121,11 +117,6 @@ internal static class MarkdownSemanticCollapseLayout
             {
                 runs.Add(new MarkdownCollapseRun(candidate.Cell2Start, candidate.Cell2End, IsClosingEdge: true));
             }
-        }
-
-        if (runs.Count == 0)
-        {
-            return Array.Empty<MarkdownCollapseRun>();
         }
 
         runs.Sort(static (a, b) => a.Start.CompareTo(b.Start));
@@ -540,12 +531,12 @@ internal sealed class MarkdownCollapseTable
     private readonly MarkdownSemanticSnapshot _snapshot;
     private readonly string _source;
     private readonly int[] _lineStarts;
-    private readonly MarkdownCollapseCandidate[] _candidates;
+    private readonly List<MarkdownCollapseCandidate> _candidates;
 
     // 与 _candidates 对齐的 origin（候选恰由其中一个派生，另一个为 default）。局部 rebase 需要
     // 按 origin.Start 对既有候选分流（前缀原样 / 窗口丢弃 / 后缀平移）并重建 origin 索引。
-    private readonly MarkdownSemanticSpan[] _spanOrigins;
-    private readonly MarkdownSemanticLink[] _linkOrigins;
+    private readonly List<MarkdownSemanticSpan> _spanOrigins;
+    private readonly List<MarkdownSemanticLink> _linkOrigins;
     private readonly Dictionary<MarkdownSemanticSpan, int> _spanIndex;
     private readonly Dictionary<MarkdownSemanticLink, int> _linkIndex;
     private readonly List<MarkdownCollapseRun> _runs;
@@ -554,12 +545,9 @@ internal sealed class MarkdownCollapseTable
         MarkdownSemanticSnapshot snapshot,
         string source,
         int[] lineStarts,
-        MarkdownCollapseCandidate[] candidates,
-        MarkdownSemanticSpan[] spanOrigins,
-        MarkdownSemanticLink[] linkOrigins,
-        Dictionary<MarkdownSemanticSpan, int> spanIndex,
-        Dictionary<MarkdownSemanticLink, int> linkIndex,
-        IReadOnlyList<MarkdownCollapseRun> initialRuns,
+        List<MarkdownCollapseCandidate> candidates,
+        List<MarkdownSemanticSpan> spanOrigins,
+        List<MarkdownSemanticLink> linkOrigins,
         MarkdownCaretReveal caret)
     {
         _snapshot = snapshot;
@@ -568,9 +556,10 @@ internal sealed class MarkdownCollapseTable
         _candidates = candidates;
         _spanOrigins = spanOrigins;
         _linkOrigins = linkOrigins;
-        _spanIndex = spanIndex;
-        _linkIndex = linkIndex;
-        _runs = new List<MarkdownCollapseRun>(initialRuns);
+        // These lists belong to this table. A rebase constructs fresh lists and leaves
+        // the previous table intact, so there is no need to copy the buffers again.
+        (_spanIndex, _linkIndex) = BuildOriginIndices(candidates, spanOrigins, linkOrigins);
+        _runs = MarkdownSemanticCollapseLayout.Resolve(candidates, caret);
         Caret = caret;
     }
 
@@ -598,8 +587,14 @@ internal sealed class MarkdownCollapseTable
             List<MarkdownSemanticSpan> spanOrigins,
             List<MarkdownSemanticLink> linkOrigins)
     {
-        var spanIndex = new Dictionary<MarkdownSemanticSpan, int>(candidates.Count);
-        var linkIndex = new Dictionary<MarkdownSemanticLink, int>(candidates.Count);
+        // A candidate has exactly one origin. Do not reserve two full dictionaries.
+        var spanCount = 0;
+        foreach (var origin in spanOrigins)
+        {
+            if (origin.Length > 0) spanCount++;
+        }
+        var spanIndex = new Dictionary<MarkdownSemanticSpan, int>(spanCount);
+        var linkIndex = new Dictionary<MarkdownSemanticLink, int>(candidates.Count - spanCount);
         for (var index = 0; index < candidates.Count; index++)
         {
             if (spanOrigins[index].Length > 0)
@@ -629,23 +624,8 @@ internal sealed class MarkdownCollapseTable
             snapshot, text, lineStarts, candidates, spanOrigins, linkOrigins,
             0, snapshot.Spans.Count, 0, snapshot.Links.Count);
 
-        var (spanIndex, linkIndex) = BuildOriginIndices(candidates, spanOrigins, linkOrigins);
-
-        var array = candidates.Count == 0
-            ? Array.Empty<MarkdownCollapseCandidate>()
-            : candidates.ToArray();
-        var initial = MarkdownSemanticCollapseLayout.Resolve(array, caret);
         return new MarkdownCollapseTable(
-            snapshot,
-            text,
-            lineStarts,
-            array,
-            spanOrigins.ToArray(),
-            linkOrigins.ToArray(),
-            spanIndex,
-            linkIndex,
-            initial,
-            caret);
+            snapshot, text, lineStarts, candidates, spanOrigins, linkOrigins, caret);
     }
 
     /// <summary>
@@ -675,13 +655,13 @@ internal sealed class MarkdownCollapseTable
         }
 
         var delta = newEnd - oldEnd;
-        var candidates = new List<MarkdownCollapseCandidate>(_candidates.Length + 8);
-        var spanOrigins = new List<MarkdownSemanticSpan>(_candidates.Length + 8);
-        var linkOrigins = new List<MarkdownSemanticLink>(_candidates.Length + 8);
+        var candidates = new List<MarkdownCollapseCandidate>(_candidates.Count + 8);
+        var spanOrigins = new List<MarkdownSemanticSpan>(_candidates.Count + 8);
+        var linkOrigins = new List<MarkdownSemanticLink>(_candidates.Count + 8);
 
         // 前缀（Start<OldStart）原样；窗口（[OldStart,OldEnd)）被局部解析替换，丢弃；
         // 后缀（Start>=OldEnd）整体平移 delta。分流只读 origin.Start（恒等于 candidate.Start）。
-        for (var index = 0; index < _candidates.Length; index++)
+        for (var index = 0; index < _candidates.Count; index++)
         {
             var originIsSpan = _spanOrigins[index].Length > 0;
             var originStart = originIsSpan ? _spanOrigins[index].Start : _linkOrigins[index].Start;
@@ -718,24 +698,8 @@ internal sealed class MarkdownCollapseTable
             newSnapshot, newSource, newLineStarts, candidates, spanOrigins, linkOrigins,
             spanFrom, spanTo, linkFrom, linkTo);
 
-        // origin → 候选索引（与 Build 同法）。
-        var (spanIndex, linkIndex) = BuildOriginIndices(candidates, spanOrigins, linkOrigins);
-
-        var array = candidates.Count == 0
-            ? Array.Empty<MarkdownCollapseCandidate>()
-            : candidates.ToArray();
-        var initial = MarkdownSemanticCollapseLayout.Resolve(array, reveal);
         return new MarkdownCollapseTable(
-            newSnapshot,
-            newSource,
-            newLineStarts,
-            array,
-            spanOrigins.ToArray(),
-            linkOrigins.ToArray(),
-            spanIndex,
-            linkIndex,
-            initial,
-            reveal);
+            newSnapshot, newSource, newLineStarts, candidates, spanOrigins, linkOrigins, reveal);
     }
 
     /// <summary>后缀候选整体平移 delta：各偏移 +delta，空 cell（CellEnd==CellStart）保持 0；LineZero 按新行表重算。</summary>
@@ -954,7 +918,7 @@ internal sealed class MarkdownCollapseTable
     /// <summary>该光标下某行已显灵的真实引用 `&gt;` 单元数；容器归属只取 Markdig snapshot。</summary>
     private int QuoteCellCount(MarkdownCaretReveal caret, int line)
     {
-        if (!caret.Active || line < 0 || line >= _lineStarts.Length)
+        if (!caret.Active || line < 0 || line >= _lineStarts.Length || !_snapshot.GetLine(line).IsQuoted)
         {
             return 0;
         }
