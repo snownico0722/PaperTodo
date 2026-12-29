@@ -11,6 +11,20 @@ public static class UiLanguages
     public const string English = "en-US";
     public const string Japanese = "ja-JP";
     public const string Korean = "ko-KR";
+    public const string Custom = "custom";
+
+    internal static IEnumerable<(string Id, string LabelKey)> Options
+    {
+        get
+        {
+            yield return (System, "UiLanguageSystem");
+            yield return (ChineseSimplified, "UiLanguageZhHans");
+            yield return (English, "UiLanguageEnglish");
+            yield return (Japanese, "UiLanguageJapanese");
+            yield return (Korean, "UiLanguageKorean");
+            if (Strings.HasCustomLanguage) yield return (Custom, "UiLanguageCustom");
+        }
+    }
 
 #if PAPERTODO_DEFAULT_ENGLISH
     public const string Default = English;
@@ -37,10 +51,14 @@ public static class UiLanguages
     public static CultureInfo EffectiveUiCulture { get; private set; } =
         ResolveCulture(StartupPreference, SystemUiCulture);
 
+    // A custom file supplies text only. Keep the system cultures for dates, fonts and plugins.
+    internal static bool IsCustomActive { get; private set; } = StartupPreference == Custom;
+
     // A workspace switch has already ended the previous UI/session generation. Ordinary
     // setting edits retain their restart contract; only this full lifecycle boundary changes it.
     internal static void ApplyWorkspacePreference(string preference)
     {
+        IsCustomActive = Normalize(preference) == Custom;
         EffectiveCulture = ResolveCulture(preference, SystemCulture);
         EffectiveUiCulture = ResolveCulture(preference, SystemUiCulture);
         CultureInfo.DefaultThreadCurrentCulture = EffectiveCulture;
@@ -51,6 +69,7 @@ public static class UiLanguages
 
     public static string Normalize(string? language)
     {
+        if (language == Custom) return Strings.HasCustomLanguage ? Custom : English;
         return language is ChineseSimplified or English or Japanese or Korean
             ? language
             : System;
@@ -172,7 +191,7 @@ public static class UiLanguages
     public static bool TryGetCulture(string? language, out CultureInfo culture)
     {
         var normalized = Normalize(language);
-        if (normalized == System)
+        if (normalized is System or Custom)
         {
             culture = null!;
             return false;
@@ -185,7 +204,7 @@ public static class UiLanguages
     private static CultureInfo ResolveCulture(string? language, CultureInfo systemCulture)
     {
         var normalized = Normalize(language);
-        return normalized == System
+        return normalized is System or Custom
             ? systemCulture
             : CultureInfo.GetCultureInfo(normalized);
     }

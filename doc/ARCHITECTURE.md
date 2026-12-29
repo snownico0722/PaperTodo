@@ -578,7 +578,7 @@ Debug 包可显式启用内存诊断：`EdgeDiagnosticObservation` 观察既有�
 ## 8. 仓库结构
 
 - `src/`：主程序 C# 源码。
-- `Resources/`：中文默认资源及 en/ja/ko 本地化 `.resx`。
+- `Resources/` 的 `Strings.resx` 是中文原文，en、ja、ko 各有一份对应的 `Strings.<语言>.resx`。`Strings` 在进程内只读取一次程序目录中的可选 `Strings.resx`，仅接受已知键的纯文本。设置界面与 API 共享 `UiLanguages` 的可用选项。选择 `custom` 后，缺失或无效的词条回退到英文，系统区域设置仍负责排版、日期、数字及插件语言。文件整体不可用时，已保存的 `custom` 按英文处理。
 - `PaperTodo.Plugin.Abstractions/`：插件 ABI / host contract。
 - `plugins/`：可直接加载的插件产物；`plugins/data/` 保存宿主管理的插件状态。
 - `plugin-samples/`：插件源码、示例和构建说明。

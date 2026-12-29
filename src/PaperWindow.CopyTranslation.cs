@@ -115,7 +115,7 @@ public sealed partial class PaperWindow
                 window.InsertCopyTranslationMenuItem(
                     menu,
                     Strings.Get("MenuCopySelectedTodos"),
-                    CopyTranslationStrings.Get("MenuCopyAsMarkdown"),
+                    Strings.Get("MenuCopyAsMarkdown"),
                     (_, _) => window.TryCopySelectedTodoItemsAsMarkdown());
             }
             return;
@@ -128,7 +128,7 @@ public sealed partial class PaperWindow
             window.InsertCopyTranslationMenuItem(
                 menu,
                 Strings.Get("MenuCopy"),
-                CopyTranslationStrings.Get("MenuCopyAsPlainText"),
+                Strings.Get("MenuCopyAsPlainText"),
                 (_, _) => noteBox.TryCopySelectionAsPlainText());
         }
     }

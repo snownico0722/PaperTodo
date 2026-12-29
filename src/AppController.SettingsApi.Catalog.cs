@@ -12,7 +12,7 @@ public sealed partial class AppController
             value => State.UiLanguage = value,
             SettingEffects.None,
             title: Strings.Get("SettingsUiLanguage"),
-            options: [UiLanguages.System, UiLanguages.ChineseSimplified, UiLanguages.English, UiLanguages.Japanese, UiLanguages.Korean],
+            options: UiLanguages.Options.Select(option => option.Id).ToArray(),
             requiresRestart: true);
         yield return DefineSetting<string>("general.data_merge_conflicts",
             () => DataMergeConflictPolicies.Normalize(State.DataMergeConflictPolicy),
@@ -29,7 +29,7 @@ public sealed partial class AppController
             () => State.TelemetryEnabled,
             value => State.TelemetryEnabled = value,
             SettingEffects.Telemetry,
-            title: TelemetryStrings.Get("HelpImprove"));
+            title: Strings.Get("HelpImprove"));
         yield return DefineSetting<bool>("general.tooltips",
             () => State.EnableToolTips,
             value => State.EnableToolTips = value,

@@ -507,6 +507,15 @@ Right-click the tray icon and choose **Settings**. The sidebar lists **General**
 
 See [4.1 Rendering Levels and Editing](#41-rendering-levels-and-editing) for Markdown differences. **Basic** retains source markers; choose **Full Render** to keep the formatted layout while editing and click task checkboxes directly.
 
+#### Using a custom language
+
+1. Exit PaperTodo from the tray. Name the language file `Strings.resx` and place it next to `PaperTodo.exe`.
+2. Start PaperTodo, open **Settings → General → Interface language**, select **Custom**, and restart when prompted. Restart again after editing the file.
+
+To make a language pack, copy the [Chinese source file](../Resources/Strings.resx) and translate the text inside each `<value>`. Keep the keys and placeholders such as `{0}` and `{1:00}`. You can reorder placeholders. To try just a few translations, remove the entire `<data>` element for each untranslated entry. Missing or blank entries and entries with invalid placeholders use English. Dates, numbers and plugin languages follow your system settings.
+
+**Custom** appears only when the file contains at least one usable translation. If you selected it and the file is later removed or unreadable, PaperTodo uses English on the next start.
+
 ### 8.2 Visual Appearance, Backgrounds, and Fonts
 
 Open **Style & Text** to adjust these options.
