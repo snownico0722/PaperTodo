@@ -147,6 +147,7 @@ public sealed partial class AppController
                 storageAccepted = true;
                 NotifyVerifiedWorkspaceRecoveries();
             }
+            RetireWorkbenchContentHistory();
             pending = pending with { Next = PrepareAcceptedWorkspaceReload(pending.Next) };
             _paperSurfaceRestoreGeneration++;
             _startupShellPrewarmGeneration++;

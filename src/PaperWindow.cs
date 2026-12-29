@@ -854,6 +854,7 @@ public sealed partial class PaperWindow : Window
         _isClosingForReal = true;
         try
         {
+            _controller.RetireWorkbenchContentHistory(_paper.Id);
             BeginPaperWindowClose();
             if (IsClosed) return;
             CloseExpandedDeepCapsuleSlotHostForReal();
@@ -2418,7 +2419,7 @@ public sealed partial class PaperWindow : Window
 
         _runScriptButton = IconButton("", Strings.Get("TopBarRunScript"));
         _runScriptButton.Content = CreateTopBarRunScriptIcon(_runScriptButton);
-        _runScriptButton.Click += (_, _) => _controller.RunTopBarScript(this);
+        _runScriptButton.Click += (_, _) => _controller.RunTopBarScript(InteractionWindow);
         actionButtons.Children.Add(_runScriptButton);
 
         var windowBindingButton = IconButton(
@@ -2858,7 +2859,7 @@ public sealed partial class PaperWindow : Window
 
     private void DeletePaperFromPaperMenu()
     {
-        if (PaperNoticeDialog.ShowDeleteConfirmation(this))
+        if (PaperNoticeDialog.ShowDeleteConfirmation(InteractionWindow))
         {
             _controller.DeletePaper(_paper);
         }

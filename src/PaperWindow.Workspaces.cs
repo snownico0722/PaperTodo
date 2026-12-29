@@ -137,7 +137,9 @@ public sealed partial class PaperWindow
         await Dispatcher.Yield(DispatcherPriority.Background);
         if (IsClosed || _controller.IsWorkspaceSwitching || !_controller.WorkspaceOptions.Enabled ||
             _controller.WorkspaceOptions.SlotNumbers.Count != 1) return;
-        var owner = IsVisible && PresentationSource.FromVisual(this) != null ? this : null;
+        var interactionWindow = InteractionWindow;
+        var owner = interactionWindow.IsVisible && PresentationSource.FromVisual(interactionWindow) != null
+            ? interactionWindow : null;
         if (PaperNoticeDialog.ShowChoice(owner, Strings.Get("WorkspaceSettingsTitle"),
                 Strings.Get("WorkspaceSingleMessage"), Strings.Get("CommonCancel"),
                 Strings.Get("WorkspaceCreate")))
@@ -151,8 +153,13 @@ public sealed partial class PaperWindow
         choices.Items.Add(MenuHeader(Strings.Get("WorkspaceSwitchGroup")));
         PopulateWorkspaceChoices(choices, ownerMenu, movePaper: false);
         choices.Items.Add(MenuSeparator());
-        choices.Items.Add(MenuHeader(Strings.Get("WorkspaceMoveGroup")));
-        PopulateWorkspaceChoices(choices, ownerMenu, movePaper: true);
+        if (_paper.WorkspaceMaterials != null)
+            choices.Items.Add(MenuHeader(Strings.Get("WorkspaceMaterialsMoveUnavailable")));
+        else
+        {
+            choices.Items.Add(MenuHeader(Strings.Get("WorkspaceMoveGroup")));
+            PopulateWorkspaceChoices(choices, ownerMenu, movePaper: true);
+        }
         choices.Items.Add(MenuSeparator());
         var create = MenuItem(Strings.Get("WorkspaceCreateNew"), async (_, _) =>
         {
