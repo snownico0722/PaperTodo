@@ -237,7 +237,7 @@ internal sealed partial class MarkdownSemanticPresentation
         var line = document.GetLineByNumber(lineZero + 1);
         return MarkdownSemanticReveal.HasRevealOnLine(
             snapshot,
-            document.GetText(line),
+            snapshot.GetLine(lineZero).IsQuoted ? document.GetText(line) : string.Empty,
             line.Offset,
             lineZero,
             _caretReveal);

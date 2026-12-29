@@ -149,7 +149,7 @@ internal static class TodoContextMenuChecks
             opened = await Open(editors["mouse"], "shift-f10");
             Require(selected.SetEquals(["mouse", "keyboard"]), "keyboard first-open lost the selected group");
             Item(opened, Strings.Get("MenuCopySelectedTodos"));
-            var translated = Item(opened, CopyTranslationStrings.Get("MenuCopyAsMarkdown"));
+            var translated = Item(opened, Strings.Get("MenuCopyAsMarkdown"));
             Require(opened.Items.OfType<MenuItem>().Count(item => Header(item) == Header(translated)) == 1,
                 "translated copy was duplicated during lazy construction");
             Require(opened.Items.OfType<MenuItem>().Count(item => Header(item) == "Fixture plugin action") == 1,

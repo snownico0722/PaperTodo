@@ -150,6 +150,7 @@ internal static class WorkspaceFieldScopes
             nameof(AppState.FullscreenTopmostMode), nameof(AppState.UsePersistentPowerShellProcess),
             nameof(AppState.PreferPowerShell7), nameof(AppState.HideScriptRunWindow), nameof(AppState.DeepCapsuleTitleMeasureCharacterLimit),
             nameof(AppState.GlobalHotkeys), nameof(AppState.GlobalHotkeyEnabled), nameof(AppState.DisabledPluginIds),
+            nameof(AppState.FocusNewNoteFromShortcut), nameof(AppState.HoldEdgeShortcutToPreview),
             nameof(AppState.DistinguishNumpadShortcutDigits), nameof(AppState.PreserveLinkedPaperHiddenStateInVisibilityShortcuts), nameof(AppState.OpenEdgeCapsuleShortcutAtCursor),
             nameof(AppState.RememberDeepCapsuleExpandedPosition));
         Add(WorkspaceStateFieldScope.LocalContent,

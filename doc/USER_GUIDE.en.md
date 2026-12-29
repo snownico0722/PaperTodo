@@ -47,7 +47,7 @@ This manual is for everyday users of PaperTodo. Start with [1. Quick Start](#1-q
 - [7. Keyboard Shortcuts](#7-keyboard-shortcuts)
   - [7.1 Built-in Paper Shortcuts](#71-built-in-paper-shortcuts)
   - [7.2 Global Shortcuts](#72-global-shortcuts)
-  - [7.3 Edge Capsule Quick Launch (1~9)](#73-edge-capsule-quick-launch-19)
+  - [7.3 Edge Capsule Launch and Preview (1~0)](#73-edge-capsule-launch-and-preview-10)
 - [8. Settings Reference](#8-settings-reference)
   - [8.1 General, Todo, and Note Settings](#81-general-todo-and-note-settings)
   - [8.2 Visual Appearance, Backgrounds, and Fonts](#82-visual-appearance-backgrounds-and-fonts)
@@ -473,9 +473,12 @@ Record combinations in "Settings → Shortcuts" to trigger actions while other a
 
 The last three groups are configured in "Settings → Labs" (with **Advanced** enabled). Combine <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, <kbd>Shift</kbd>, or <kbd>Win</kbd> with a regular key; choose another combination if a conflict is reported.
 
-### 7.3 Edge Capsule Quick Launch (1~9)
+### 7.3 Edge Capsule Launch and Preview (1~0)
 
-Enable **Quick-launch edge capsules** in "Settings → Shortcuts" to open the 1st–9th capsule in a side queue by number (excluding the master capsule). Defaults are <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>1~9</kbd> on the left and <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1~9</kbd> on the right. **Distinguish numpad digits** applies only to ordinary global shortcuts and does not change the `1~9` edge-capsule sequences.
+Under **Settings → Shortcuts → Edge capsules**, choose **Number row**, **Numpad** or **Either** separately for opening and previewing on each side. Digits 1–9 select the first nine capsules and 0 selects the tenth, excluding the master capsule. Launch defaults to `Ctrl+Shift` on the left and `Ctrl+Alt` on the right. Enable the rows you need. The same modifiers can be used on separate keyboards.
+
+- **Open** expands the paper. With **Hold launch key to preview**, tap to open or hold to preview until release.
+- **Preview** immediately shows the paper without moving focus. Tap again to dismiss, or hold and release to close.
 
 ---
 
@@ -494,6 +497,15 @@ Right-click the tray icon and choose **Settings**. The sidebar lists **General**
 - The left column of **Notes & Todos** covers the three Markdown rendering levels, Full Render editing animation, and the file extension for external editing. **Advanced** adds large-image compression and script-capsule settings.
 
 See [4.1 Rendering Levels and Editing](#41-rendering-levels-and-editing) for Markdown differences. **Basic** retains source markers; choose **Full Render** to keep the formatted layout while editing and click task checkboxes directly.
+
+#### Using a custom language
+
+1. Exit PaperTodo from the tray. Name the language file `Strings.resx` and place it next to `PaperTodo.exe`.
+2. Start PaperTodo, open **Settings → General → Interface language**, select **Custom**, and restart when prompted. Restart again after editing the file.
+
+To make a language pack, copy the [Chinese source file](../Resources/Strings.resx) and translate the text inside each `<value>`. Keep the keys and placeholders such as `{0}` and `{1:00}`. You can reorder placeholders. To try just a few translations, remove the entire `<data>` element for each untranslated entry. Missing or blank entries and entries with invalid placeholders use English. Dates, numbers and plugin languages follow your system settings.
+
+**Custom** appears only when the file contains at least one usable translation. If you selected it and the file is later removed or unreadable, PaperTodo uses English on the next start.
 
 ### 8.2 Visual Appearance, Backgrounds, and Fonts
 
@@ -525,7 +537,7 @@ The same image applies to notes and todos. After replacing the file, toggle blen
 
 ### 8.3 Shortcut Settings
 
-Click a command's shortcut field and press a key combination; the page checks for conflicts automatically. Clicking **Restore defaults** at the bottom also resets **Distinguish numpad digits** and **Open queue shortcuts at mouse**. Configure plugin shortcuts on the **Plugins** page according to each plugin's instructions.
+Click a shortcut to record it, or pick the keys with your mouse and confirm. Conflicts leave the previous binding in place. Enable **Type right away** to type immediately after creating a note with its global shortcut. **Reset** restores the shortcut, switch and options in that row. For example, resetting **New Note** also turns **Type right away** back on. **Restore defaults** at the bottom right resets the page. **Distinguish numpad digits** does not affect the edge capsule rows. Configure plugin shortcuts on the **Plugins** page.
 
 ### 8.4 Installing and Configuring Plugins
 

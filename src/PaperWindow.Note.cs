@@ -90,6 +90,26 @@ public sealed partial class PaperWindow
     }
 
 
+    internal void FocusNewNoteFromShortcut()
+    {
+        if (_noteBox is not { } box || !ShowActivated) return;
+        var presenter = _notePresenterGeneration;
+        var deferred = _noteDeferredWorkGeneration;
+
+        // Loaded reapplies the taskbar styles and can clear focus, putting the editor
+        // back in read-only preview. Enter edit mode after that work, before typing.
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (!IsCurrentNoteDeferredWork(presenter, deferred, box) || !IsVisible || _paper.IsCollapsed ||
+                _advancedInteractionLocked || IsExperimentalPassive || box.IsKeyboardFocusWithin ||
+                _controller.FullscreenAvoidanceWindowFor(this) != IntPtr.Zero)
+                return;
+
+            if (TryActivateAfterCapsuleInteraction() && IsCurrentNoteDeferredWork(presenter, deferred, box))
+                _markdownBodySession?.FocusEditor?.Invoke();
+        }, System.Windows.Threading.DispatcherPriority.Input);
+    }
+
     private void ExitNoteEditor()
     {
         if (_paper.Type != PaperTypes.Note || _noteBox == null)
@@ -112,7 +132,7 @@ public sealed partial class PaperWindow
         var presenterGeneration = BeginNotePresenterSession();
         var host = new Grid();
 
-        _noteBox = new MarkdownTextBox
+        var box = new MarkdownTextBox
         {
             MaxLength = NoteTextMaxLength,
             Text = _paper.Content ?? "",
@@ -133,9 +153,9 @@ public sealed partial class PaperWindow
             Margin = NoteTypography.ContentPadding,
             FocusVisualStyle = null
         };
-        var box = _noteBox;
-        box.ImageContextMenuFactory = CreateContextMenu;
         box.SetMarkdownRenderMode(_controller.State.MarkdownRenderMode);
+        _noteBox = box;
+        box.ImageContextMenuFactory = CreateContextMenu;
         box.SetImageReferenceTextMode(_controller.State.ImageReferenceTextMode);
         box.SetMarkdownEditAnimationEnabled(_controller.State.MarkdownEditAnimationEnabled);
         box.SetTextZoom(CurrentTextZoom());
@@ -235,7 +255,7 @@ public sealed partial class PaperWindow
                 // 点回正文且落点在快照范围内时恢复选区,避免“选中→失焦→点回”后选区被清空。
                 previewSelectionStart = box.SelectionStart;
                 previewSelectionLength = box.SelectionLength;
-                previewSelectionSnapshotLength = box.Text.Length;
+                previewSelectionSnapshotLength = box.Document.TextLength;
             }
             box.ClearImageSelection();
             box.SelectionLength = 0;
@@ -277,6 +297,11 @@ public sealed partial class PaperWindow
         }
 
         _showNotePreview = ShowPreview;
+        RequireMarkdownBodySession().FocusEditor = () =>
+        {
+            ShowEditor(focus: false);
+            box.TextArea.Focus();
+        };
 
         void ShowEditor(bool focus = true)
         {
@@ -367,13 +392,13 @@ public sealed partial class PaperWindow
             else if (hasPreviewPosition)
             {
                 box.ClearImageSelection();
-                var targetOffset = Math.Clamp(caretIndex, 0, box.Text.Length);
+                var targetOffset = Math.Clamp(caretIndex, 0, box.Document.TextLength);
                 var snapshotEnd = previewSelectionStart + previewSelectionLength;
                 var clickInSnapshotSelection =
                     fromMouseClick &&
                     previewSelectionLength > 0 &&
-                    previewSelectionSnapshotLength == box.Text.Length &&
-                    snapshotEnd <= box.Text.Length &&
+                    previewSelectionSnapshotLength == box.Document.TextLength &&
+                    snapshotEnd <= box.Document.TextLength &&
                     targetOffset >= previewSelectionStart &&
                     targetOffset <= snapshotEnd;
                 if (clickInSnapshotSelection)
@@ -1157,7 +1182,7 @@ public sealed partial class PaperWindow
 
     private static bool IsScriptCapsuleDocument(MarkdownTextBox box) =>
         box.Document.TextLength > 0 &&
-        ScriptExecutionService.IsMarker(box.Document.GetText(box.Document.GetLineByNumber(1)));
+        ScriptExecutionService.IsMarker(box.GetMarkerLine(box.Document.GetLineByNumber(1), "!"));
 
     private void ShowScriptCapsuleFailure(string message)
     {

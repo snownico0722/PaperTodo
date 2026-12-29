@@ -27,7 +27,7 @@ public sealed partial class PaperWindow
         _edgeCapsuleHost?.IsPreviewPointerCaptureActive == true;
 
     internal bool CanEnterEdgeCapsulePreview =>
-        _controller.State.ExperimentalEdgeCapsuleHoverPreview &&
+        (_controller.State.ExperimentalEdgeCapsuleHoverPreview || _controller.IsShortcutPreview(this)) &&
         _windowLifecycle == PaperWindowLifecycleState.Alive &&
         _paper.IsVisible &&
         !IsExperimentalPassive &&

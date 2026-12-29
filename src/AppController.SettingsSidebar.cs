@@ -528,8 +528,7 @@ public sealed partial class AppController
 
     private string SettingsPageLabel(SettingsPage page) => page switch
     {
-        SettingsPage.General => SettingsSidebarLocalized(
-            "常规", "General", "一般", "일반"),
+        SettingsPage.General => Strings.Get("SettingsSidebarGeneral"),
         SettingsPage.Workspaces => Strings.Get("WorkspaceDataSettingsTitle"),
         SettingsPage.NotesAndTodos => Strings.Get("SettingsNotesAndTodos"),
         SettingsPage.Visual => Strings.Get("SettingsVisual"),
@@ -538,21 +537,6 @@ public sealed partial class AppController
         SettingsPage.Labs => Strings.Get("SettingsLabs"),
         _ => Strings.Get("TraySettings")
     };
-
-    private static string SettingsSidebarLocalized(
-        string chinese,
-        string english,
-        string japanese,
-        string korean)
-    {
-        return UiLanguages.EffectiveUiCulture.TwoLetterISOLanguageName switch
-        {
-            "en" => english,
-            "ja" => japanese,
-            "ko" => korean,
-            _ => chinese
-        };
-    }
 
     private void ApplySettingsSidebarFrame(Window window)
     {

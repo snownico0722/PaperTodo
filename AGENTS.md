@@ -145,9 +145,14 @@ Architecture / Decisions 按「项目知识入口」中的 Edge 影响范围路�
 - 多行粘贴待办形成一次用户操作时，只形成一次撤销快照。
 - `PaperItem.LinkedPaperId` 是跨纸片关系，不要只在单个 UI 路径里清理。
 - 内置 Note 编辑/浏览共享一个 `MarkdownTextBox`；不要拆成两套独立文本 surface（见 D-019）。`MarkdownTextBox` 长度上限属于 WPF 布局/渲染保护，不要无依据删除。
-- 用户可见文本同步中文、英文、日文、韩文资源；`ResourceTextVersion` 只是人工检查标记，不参与运行时逻辑。
 - 主题变化要主动刷新动态生成控件、托盘菜单、AvalonEdit 背景/文本/光标/覆盖层；不要假设所有动态 UI 都会自动响应资源变化。
 - `EnableToolTips` 只控制普通操作提示，不关闭设置页说明图标和扩展说明。
+
+### 界面文案与校对
+
+- 主程序新增或修改界面文案（含提示、无障碍名称、设置 API 的标题、说明和提示信息）时，在 `Resources/Strings.resx` 和对应的 `Strings.<语言>.resx`（当前为 `en`、`ja`、`ko`）中同步中文原文和所有译文。每种语言只维护这一份文件。普通文案用 `Strings.Get`，含变量的整句用 `Strings.Format` 和 `{0}` 等占位符，允许不同语言调整语序。禁止在 C# 或 XAML 写死可翻译文案、按语言分支选文案或另建补充翻译表。
+- 每个语言文件的每个 `<data>` 都要有独立的 `<comment>reviewed=true</comment>` 或 `<comment>reviewed=false</comment>`。中文原文默认 `true`，新增或机器修改的译文默认 `false`。只有得到人工校对确认才可将相应译文标为 `true`，不能从其他语言或词条继承。标记仅供维护，不写入 `<value>`，不参与运行时取词或界面显示。
+- 批量翻译时保护已校对译文。中文原文变更时保留该键已有人工译文供复核，仅将该键尚未重新确认的译文标回 `false`。不要批量重置无关标记，也不要仅因 `false` 就重译。提交前核对各语言键集合、占位符编号和校对标记。`ResourceTextVersion` 仍只作人工检查，不参与运行时逻辑。
 
 ## 用户态更新日志
 

@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -100,12 +101,60 @@ public sealed partial class MarkdownTextBox
         out MarkdownListContinuationPlan plan)
     {
         plan = default;
+        // Avoid parsing on plain Enter in Off. Only reject lines that cannot
+        // contain a Markdown list marker; the shared semantic parser owns the rest.
+        if (MarkdownRenderMode == MarkdownRenderModes.Off)
+        {
+            var content = text.AsSpan().TrimStart();
+            if (content.IsEmpty || content[0] is not ('-' or '+' or '*' or '>' or >= '0' and <= '9'))
+                return false;
+
+            // No other paragraph can supply the list prefix in a proven flat tail.
+            // Only Markdig can *accept* a continuation. Never publish this as a document snapshot.
+            if (_semanticDocument is { HasCurrentSnapshot: false } &&
+                CaretOffset == Document.TextLength && line.EndOffset == CaretOffset &&
+                Document.TextLength is >= MarkdownSemanticDocument.FullParseThresholdChars and <= 100_000 &&
+                IsIsolatedDashTail(line) &&
+                MarkdownListEditing.TryBuildContinuationPlan(text, 0, MarkdownSemanticSnapshot.Parse(text), out plan))
+                return true;
+        }
         return TryGetCurrentSemanticSnapshot(out var snapshot) &&
             MarkdownListEditing.TryBuildContinuationPlan(
                 text,
                 line.Offset,
                 snapshot,
                 out plan);
+    }
+
+    private static readonly SearchValues<char> OffListContextMarks =
+        SearchValues.Create("`~<>\\\t\0");
+
+    // Check every item back to a real blank row or BOF.
+    private bool IsIsolatedDashTail(DocumentLine line)
+    {
+        for (var row = line; row is { Length: > 0 }; row = row.PreviousLine)
+        {
+            int start = row.Offset;
+            if (row.Length is < 3 or > 512 || Document.GetCharAt(start) != '-' ||
+                Document.GetCharAt(start + 1) != ' ' || !char.IsLetterOrDigit(Document.GetCharAt(start + 2)))
+                return false;
+
+            int end = row.EndOffset;
+            for (int i = start + 3; i < end; i++)
+            {
+                char c = Document.GetCharAt(i);
+                if (c != ' ' && !char.IsLetterOrDigit(c)) return false;
+            }
+        }
+
+        // Blank lines don't rule out an earlier fence or HTML block. Search one
+        // chunk at a time without materializing Document.Text or retaining a buffer.
+        using var reader = Document.CreateReader();
+        var buffer = new char[512];
+        int count;
+        while ((count = reader.Read(buffer, 0, buffer.Length)) > 0)
+            if (buffer.AsSpan(0, count).ContainsAny(OffListContextMarks)) return false;
+        return true;
     }
 
     /// <summary>
@@ -260,6 +309,8 @@ public sealed partial class MarkdownTextBox
         return true;
     }
 
+    internal event Action<bool>? NoteBackspaceInput;
+
     internal bool TryHandleSemanticBackspace()
     {
         if (_isPreviewMode ||
@@ -286,7 +337,15 @@ public sealed partial class MarkdownTextBox
             return false;
         }
 
-        EditingCommands.Backspace.Execute(null, TextArea);
+        NoteBackspaceInput?.Invoke(true);
+        try
+        {
+            EditingCommands.Backspace.Execute(null, TextArea);
+        }
+        finally
+        {
+            NoteBackspaceInput?.Invoke(false);
+        }
         return true;
     }
 

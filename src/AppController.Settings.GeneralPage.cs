@@ -96,7 +96,7 @@ public sealed partial class AppController
             options.Add(WrapWithHint(
                 SettingsToggle(Strings.Get("SettingsHideEdgeCapsuleCloseButtonOnHover"),
                     State.HideEdgeCapsuleCloseButtonOnHover, ToggleHideEdgeCapsuleCloseButtonOnHover),
-                BuildSettingsHintTooltip(HideEdgeCapsuleCloseButtonOnHoverTip())));
+                "TipHideEdgeCapsuleCloseButtonOnHover"));
             options.Add(CompactSettingsField(Strings.Get("SettingsDeepCapsuleTitleMeasureLimit"),
                 CreateDeepCapsuleTitleMeasureLimitStepper(), editorWidth: 132,
                 tipKey: "TipDeepCapsuleTitleMeasureLimit", topMargin: 8));
@@ -153,7 +153,7 @@ public sealed partial class AppController
             CreateAnonymousUsageStatisticsSettingsRow));
 
         leftColumn.Children.Add(SettingsSectionLabel(
-            SettingsSidebarLocalized("窗口", "Windows", "ウィンドウ", "창")));
+            Strings.Get("SettingsWindows")));
         leftColumn.Children.Add(CompactSettingsField(
             Strings.Get("SettingsFullscreenTopmostMode"),
             CreateFullscreenTopmostModeSegmentSelector(),
@@ -198,12 +198,12 @@ public sealed partial class AppController
             VerticalAlignment = VerticalAlignment.Center
         };
         var paper = SettingsToggle(
-            SettingsSidebarLocalized("纸片", "Papers", "付箋", "메모"),
+            Strings.Get("SettingsCapturePapers"),
             State.HidePapersInCapture,
             ToggleHidePapersInCapture);
         paper.Margin = new Thickness(0);
         var capsule = SettingsToggle(
-            SettingsSidebarLocalized("胶囊", "Capsules", "カプセル", "캡슐"),
+            Strings.Get("SettingsCaptureCapsules"),
             State.HideCapsulesInCapture,
             ToggleHideCapsulesInCapture);
         capsule.Margin = new Thickness(9, 0, 0, 0);
@@ -212,16 +212,11 @@ public sealed partial class AppController
 
         return WrapWithHint(
             (FrameworkElement)CompactSettingsField(
-                SettingsSidebarLocalized("在截图和录屏中隐藏", "Hide from capture",
-                    "スクリーンショット・録画から隠す", "스크린샷·녹화에서 숨기기"),
+                Strings.Get("SettingsHideFromCapture"),
                 toggles,
                 editorWidth: double.NaN,
                 topMargin: 5),
-            BuildSettingsHintTooltip(SettingsSidebarLocalized(
-                "勾选后，对应内容在你的屏幕上照常显示和使用，但会从截图、录屏和屏幕共享中隐藏。Windows 10 20H1 之前的版本可能会在窗口位置留下空白。部分窗口或捕获工具可能不支持此功能，请勿将它用作隐私保障。",
-                "Selected items stay visible on your screen and you can use them as usual. They are hidden from screenshots, recordings, and screen sharing. On Windows versions before Windows 10 20H1, a blank area may appear where the window was. Some windows or capture tools may not support this feature. Don’t rely on it for privacy.",
-                "選んだ項目は自分の画面ではいつもどおり表示・操作でき、スクリーンショットや録画、画面共有では非表示になります。Windows 10 20H1 より前のバージョンでは、ウィンドウの位置に空白が残ることがあります。一部のウィンドウやキャプチャツールでは機能しない場合があります。プライバシー保護の目的では使用しないでください。",
-                "선택한 항목은 내 화면에서 평소처럼 보고 사용할 수 있으며, 스크린샷과 녹화, 화면 공유에서는 숨겨집니다. Windows 10 20H1 이전 버전에서는 창이 있던 자리가 빈칸으로 남을 수 있습니다. 일부 창이나 캡처 도구에서는 작동하지 않을 수 있으므로 개인정보 보호 수단으로 사용하지 마세요.")));
+            "TipHideFromCapture");
     }
 
     private void ToggleHidePapersInCapture() =>
@@ -243,22 +238,10 @@ public sealed partial class AppController
         if (_settingsWindow == null ||
             !PaperNoticeDialog.ShowChoice(
                 _settingsWindow,
-                SettingsSidebarLocalized(
-                    "重启 PaperTodo",
-                    "Restart PaperTodo",
-                    "PaperTodo を再起動",
-                    "PaperTodo 다시 시작"),
-                SettingsSidebarLocalized(
-                    "界面语言将在重启 PaperTodo 后生效。要现在立即重启吗？",
-                    "The interface language will take effect after restarting PaperTodo. Restart now?",
-                    "表示言語は PaperTodo の再起動後に反映されます。今すぐ再起動しますか？",
-                    "인터페이스 언어는 PaperTodo를 다시 시작한 후 적용됩니다. 지금 다시 시작할까요?"),
-                SettingsSidebarLocalized("稍后", "Later", "後で", "나중에"),
-                SettingsSidebarLocalized(
-                    "立即重启",
-                    "Restart now",
-                    "今すぐ再起動",
-                    "지금 다시 시작")))
+                Strings.Get("CommonRestartTitle"),
+                Strings.Get("UiLanguageRestartMessage"),
+                Strings.Get("CommonRestartLater"),
+                Strings.Get("CommonRestartNow")))
         {
             return;
         }
@@ -281,26 +264,13 @@ public sealed partial class AppController
     private UIElement CreateUiLanguageSelector()
     {
         return CreateSettingsSelect(
-            [
-                (UiLanguages.System, Strings.Get("UiLanguageSystem")),
-                (UiLanguages.ChineseSimplified, Strings.Get("UiLanguageZhHans")),
-                (UiLanguages.English, Strings.Get("UiLanguageEnglish")),
-                (UiLanguages.Japanese, Strings.Get("UiLanguageJapanese")),
-                (UiLanguages.Korean, Strings.Get("UiLanguageKorean"))
-            ],
+            UiLanguages.Options.Select(option => (option.Id, Strings.Get(option.LabelKey))).ToArray(),
             UiLanguages.Normalize(State.UiLanguage),
             SetUiLanguage);
     }
 
     private void ToggleEdgeCapsulePreviewPreferDownward() =>
         SetSettingFromUi("edge.preview_prefer_downward", !State.EdgeCapsulePreviewPreferDownward);
-
-    private string HideEdgeCapsuleCloseButtonOnHoverTip() =>
-        SettingsSidebarLocalized(
-            "开启后，普通边缘胶囊在悬停或激活时不显示关闭按钮，也不保留关闭区域；需要隐藏时可在右键菜单中选择「隐藏」。",
-            "When enabled, ordinary edge capsules show neither the close button nor its reserved area while hovered or active. To hide one, choose Hide in its context menu.",
-            "有効にすると、通常の端のカプセルはホバー中やアクティブ時に閉じるボタンもその領域も表示しません。隠すには右クリックメニューから「非表示」を選びます。",
-            "켜면 일반 가장자리 캡슐은 마우스 오버나 활성 상태에서 닫기 버튼과 그 영역을 표시하지 않습니다. 숨기려면 오른쪽 클릭 메뉴에서 '숨김'을 선택하세요.");
 
     private void RestoreSettingsSidebarGeneralDefaults()
     {
@@ -349,10 +319,10 @@ public sealed partial class AppController
     private UIElement CreateAnonymousUsageStatisticsSettingsRow() =>
         WrapWithHint(
             SettingsToggle(
-                TelemetryStrings.Get("HelpImprove"),
+                Strings.Get("HelpImprove"),
                 State.TelemetryEnabled,
                 ToggleAnonymousUsageStatistics),
-            BuildSettingsHintTooltip(TelemetryStrings.Get("Description")));
+            BuildSettingsHintTooltip(Strings.Get("Description")));
 
     private void ToggleAnonymousUsageStatistics() =>
         SetSettingFromUi("privacy.anonymous_usage", !State.TelemetryEnabled);

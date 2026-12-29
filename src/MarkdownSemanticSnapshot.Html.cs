@@ -405,18 +405,28 @@ internal sealed partial class MarkdownSemanticSnapshot
             return;
         }
 
-        foreach (var container in multilineHtml)
-        {
-            spans.RemoveAll(span =>
-                IsHtmlSemanticKind(span.Kind) &&
-                span.Start >= container.Start &&
-                span.End <= container.End);
+        // For any start, the furthest end among containers beginning at or before
+        // it determines containment. Merging adjacent intervals would change this test.
+        Array.Sort(multilineHtml, static (a, b) => a.Start.CompareTo(b.Start));
+        var maxEnds = new int[multilineHtml.Length];
+        for (var i = 0; i < multilineHtml.Length; i++)
+            maxEnds[i] = Math.Max(i == 0 ? 0 : maxEnds[i - 1], multilineHtml[i].End);
 
-            links.RemoveAll(link =>
-                link.Start >= container.Start &&
-                link.End <= container.End &&
-                IsHtmlOpeningAt(source, link.Start));
+        bool IsContained(int start, int end)
+        {
+            var low = 0;
+            var high = multilineHtml.Length;
+            while (low < high)
+            {
+                var mid = low + (high - low) / 2;
+                if (multilineHtml[mid].Start <= start) low = mid + 1;
+                else high = mid;
+            }
+            return low > 0 && maxEnds[low - 1] >= end;
         }
+
+        spans.RemoveAll(span => IsHtmlSemanticKind(span.Kind) && IsContained(span.Start, span.End));
+        links.RemoveAll(link => IsContained(link.Start, link.End) && IsHtmlOpeningAt(source, link.Start));
     }
 
     private static bool ContainsLineBreak(

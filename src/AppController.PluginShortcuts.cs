@@ -75,6 +75,14 @@ public sealed partial class AppController
         }
     }
 
+    private void RetryConflictingPluginShortcuts()
+    {
+        // Conflicting bindings were excluded from the broker's reservations.
+        // Reconsider them after a built-in edit that may have freed their keys.
+        if (_pluginShortcutStatuses.ContainsValue(ShortcutUiStatus.Duplicate))
+            RefreshPluginShortcuts();
+    }
+
     internal void RefreshPluginShortcuts(
         IReadOnlyDictionary<string, string>? bindingOverrides = null,
         string? excludedCommandId = null)
@@ -145,7 +153,8 @@ public sealed partial class AppController
                 }
 
                 reservedCommandIds.Add(commandId);
-                registrationsByCommand[commandId] = RegistrationGesturesForPlugin(gesture).ToArray();
+                registrationsByCommand[commandId] = GlobalShortcutCatalog.RegistrationGesturesFor(
+                    desiredBindings, commandId, gesture, State.DistinguishNumpadShortcutDigits).ToArray();
 
                 var canExecute = PluginShortcutActions.IsCustomAction(setting.ShortcutAction)
                     ? AllowsPluginGlobalChrome(descriptor.Id) && HasActivePluginShortcutRuntime(descriptor.Id)
@@ -239,6 +248,7 @@ public sealed partial class AppController
             };
         }
 
+        var activeBindings = manager.ActiveBindings;
         foreach (var registration in _pluginShortcutRegistrations.Values)
         {
             if (_pluginShortcutStatuses.ContainsKey(registration.CommandId))
@@ -249,7 +259,7 @@ public sealed partial class AppController
             var binding = desiredBindings.GetValueOrDefault(registration.CommandId) ?? "";
             _pluginShortcutStatuses[registration.CommandId] = string.IsNullOrWhiteSpace(binding)
                 ? ShortcutUiStatus.Unassigned
-                : manager.ActiveBindings.ContainsKey(registration.CommandId)
+                : activeBindings.ContainsKey(registration.CommandId)
                     ? ShortcutUiStatus.Registered
                     : ShortcutUiStatus.Disabled;
         }
@@ -288,6 +298,7 @@ public sealed partial class AppController
         foreach (var commandId in GlobalShortcutCatalog.ExecutableIds)
         {
             if (!enabled.GetValueOrDefault(commandId) ||
+                GlobalShortcutCatalog.IsOptionalZero(bindings, commandId) ||
                 !bindings.TryGetValue(commandId, out var binding) ||
                 !ShortcutGesture.TryParse(binding, out var gesture) ||
                 gesture.Key == Key.None)
@@ -295,23 +306,10 @@ public sealed partial class AppController
                 continue;
             }
 
-            var definition = GlobalShortcutCatalog.Find(commandId);
-            var includeDigitAlias =
-                !State.DistinguishNumpadShortcutDigits &&
-                definition?.IsEdgeCapsule != true &&
-                gesture.IsDigitKey;
-            foreach (var registrationGesture in gesture.RegistrationGestures(includeDigitAlias))
-            {
-                result.Add(registrationGesture);
-            }
+            result.UnionWith(GlobalShortcutCatalog.RegistrationGesturesFor(
+                bindings, commandId, gesture, State.DistinguishNumpadShortcutDigits));
         }
         return result;
-    }
-
-    private IEnumerable<ShortcutGesture> RegistrationGesturesForPlugin(ShortcutGesture gesture)
-    {
-        var includeDigitAlias = !State.DistinguishNumpadShortcutDigits && gesture.IsDigitKey;
-        return gesture.RegistrationGestures(includeDigitAlias);
     }
 
     private bool HasActivePluginShortcutRuntime(string providerId)
@@ -577,13 +575,13 @@ public sealed partial class AppController
         }
     }
 
-    private void OnPluginHotkeyInvoked(string commandId)
+    private void OnPluginHotkeyInvoked(string commandId, ShortcutGesture gesture, long pressedAt)
     {
         if (IsExiting)
         {
             return;
         }
-        if (TryRecordRegisteredPluginHotkey(commandId))
+        if (TryRecordRegisteredGlobalHotkey(gesture))
         {
             return;
         }
@@ -597,43 +595,6 @@ public sealed partial class AppController
             if (AllowsPluginGlobalChrome(registration.ProviderId))
                 ExecutePluginShortcut(registration);
         }, DispatcherPriority.Input);
-    }
-
-    private bool TryRecordRegisteredPluginHotkey(string commandId)
-    {
-        if (!SupportsShortcutRecording(_settingsPage) ||
-            _shortcutRecordingCommandId is not { Length: > 0 } recordingCommandId)
-        {
-            return false;
-        }
-
-        if (_pluginHotkeys is not { } hotkeys ||
-            !hotkeys.ActiveBindings.TryGetValue(commandId, out var binding) ||
-            string.IsNullOrEmpty(binding))
-        {
-            return true;
-        }
-
-        if (!ShortcutGesture.TryParse(binding, out var gesture) ||
-            !TrySetRecordedShortcutDraft(recordingCommandId, gesture))
-        {
-            return true;
-        }
-
-        _shortcutRecordingCommandId = null;
-        SuspendPluginShortcutRegistrations();
-        try
-        {
-            ApplyShortcutDraft(recordingCommandId);
-        }
-        finally
-        {
-            if (!IsExiting)
-            {
-                RefreshPluginShortcuts();
-            }
-        }
-        return true;
     }
 
     private bool ExecutePluginShortcut(PluginShortcutRegistration registration)
