@@ -183,10 +183,13 @@ public sealed partial class PaperWindow
                 m.Right,
                 m.Bottom + (showMarkdownTools ? ExpandedEditorStatusHeight : 0));
         }
-        if (_textZoomIndicator?.Parent is Border zoomHost)
-            zoomHost.Margin = new Thickness(0, 0,
-                12,
-                7 + (showMarkdownTools ? ExpandedEditorStatusHeight : 0));
+        if (_bottomBar != null)
+        {
+            var m = DefaultBottomBarMargin;
+            _bottomBar.Margin = new Thickness(
+                m.Left + (IsExpandedEditorMode && IsExpandedEditorSidebarOpen ? ExpandedEditorSidebarWidth : 0),
+                m.Top, m.Right, m.Bottom + (showMarkdownTools ? ExpandedEditorStatusHeight : 0));
+        }
         RefreshExpandedEditorTopBarControls();
         UpdateTopBarResponsiveLayout();
     }

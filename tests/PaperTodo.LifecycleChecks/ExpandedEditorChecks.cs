@@ -204,6 +204,8 @@ internal static class ExpandedEditorChecks
         var windows = (Dictionary<string, PaperWindow>)Member(controller, "_windows");
         var a = windows["editor-a"];
         var b = windows["editor-b"];
+        var bottomBar = (FrameworkElement)Member(a, "_bottomBar");
+        var desktopBarMargin = bottomBar.Margin;
         var before = controller.State.Papers.ToDictionary(
             paper => paper.Id, paper => (paper.X, paper.Y, paper.Width, paper.Height));
 
@@ -235,6 +237,8 @@ internal static class ExpandedEditorChecks
         Check(a.IsExpandedEditorHosted && !a.IsVisible, "The original paper remained visible alongside the editor");
         a.SetExpandedEditorSidebarOpen(true);
         host.UpdateLayout();
+        Check(bottomBar.Margin.Left > desktopBarMargin.Left && bottomBar.Margin.Bottom > desktopBarMargin.Bottom,
+            "The shared bottom bar overlaps the Studio sidebar or word-count footer");
         var livePaperList = (ListBox)Member(host, "_editorPaperList");
         var paperB = controller.State.Papers.Single(p => p.Id == "editor-b");
         controller.State.Papers.Single(p => p.Id == "editor-a").AlwaysOnTop = true;
@@ -273,6 +277,8 @@ internal static class ExpandedEditorChecks
         Check(new WindowInteropHelper(host).Handle == hwnd, "Switching papers changed the editor HWND");
         Check(host.CurrentPaperId == "editor-b", "Sidebar did not select the second paper");
         Check(a.Topmost, "Collapsing the prior paper lost its pin state");
+        Check(bottomBar.Margin == desktopBarMargin,
+            "The old paper retained Studio insets after its shell returned to the desktop");
         Check(controller.State.Papers.Single(p => p.Id == "editor-a").IsCollapsed && a.IsVisible,
             "Switching away from an expanded paper did not collapse its desktop surface");
         Check(secondEditor.ShowLineNumbers && !((MarkdownTextBox)Member(a, "_noteBox")).ShowLineNumbers,

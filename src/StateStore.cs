@@ -122,7 +122,8 @@ public sealed partial class StateStore
             {
                 var state = ReadLoadDocument(backupBytes);
                 _pendingStartupRecovery = PendingStartupRecovery.FromFixedBackup(
-                    BackupPath, backupBytes, primaryBytes);
+                    BackupPath, backupBytes, primaryBytes,
+                    RecoveryReceipt("WorkspaceRecoverySourceFixed", BackupPath, TryGetSnapshotTimeUtc(BackupPath)));
                 NeedsStartupRecoverySave = true;
                 return state;
             }
@@ -134,7 +135,8 @@ public sealed partial class StateStore
         if (latest != null)
         {
             _pendingStartupRecovery = PendingStartupRecovery.FromTemporary(
-                latest.Path, latest.Bytes, primaryBytes, equivalentPaths.ToArray());
+                latest.Path, latest.Bytes, primaryBytes, equivalentPaths.ToArray(),
+                RecoveryReceipt("WorkspaceRecoverySourceTemporary", latest.Path, latest.LastWriteTimeUtc));
             NeedsStartupRecoverySave = true;
             NormalizedCollapsedStateOnLoad = latest.NormalizedCollapsedState;
             return latest.State;
@@ -158,7 +160,8 @@ public sealed partial class StateStore
                     if (catalog != null) catalog.Active = 1;
                     return new AppState { Workspaces = catalog };
                 }
-                _pendingStartupRecovery = PendingStartupRecovery.FromHistory(snapshot, primaryBytes);
+                _pendingStartupRecovery = PendingStartupRecovery.FromHistory(snapshot, primaryBytes,
+                    RecoveryReceipt("WorkspaceRecoverySourceHistory", snapshot.ArchivePath, snapshot.TimestampUtc));
                 return historicalState!;
             }
 
@@ -205,14 +208,25 @@ public sealed partial class StateStore
 
     internal bool TryCollectProtectedImageIds(
         AppState currentState,
-        out HashSet<string> protectedImageIds)
+        out HashSet<string> protectedImageIds) =>
+        TryCollectImageReferences(currentState, out protectedImageIds, requireCommittedState: true);
+
+    internal bool TryReadProtectedImageIds(
+        AppState currentState,
+        out HashSet<string> protectedImageIds) =>
+        TryCollectImageReferences(currentState, out protectedImageIds, requireCommittedState: false);
+
+    private bool TryCollectImageReferences(
+        AppState currentState,
+        out HashSet<string> protectedImageIds,
+        bool requireCommittedState)
     {
         protectedImageIds = new HashSet<string>(StringComparer.Ordinal);
         try
         {
-            // Never collect while an interrupted source is still the authority
-            // for the first recovery save.
-            if (WriteLifetime.IsStopped || _pendingStartupRecovery != null ||
+            // Reference protection can inspect pending recovery. GC and ID reuse
+            // still require the selected recovery to commit first.
+            if (WriteLifetime.IsStopped || (requireCommittedState && _pendingStartupRecovery != null) ||
                 !TryAddImageReferences(currentState, protectedImageIds))
             {
                 protectedImageIds.Clear();
@@ -220,44 +234,18 @@ public sealed partial class StateStore
             }
 
             var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            var hasPersistedState = FileExistsForCollection(FilePath);
             AddIfExists(paths, FilePath);
             AddIfExists(paths, BackupPath);
-            AddIfExists(paths, FilePath + ".tmp");
-            AddIfExists(paths, BackupPath + ".tmp");
-
-            var directory = Path.GetDirectoryName(FilePath);
-            if (string.IsNullOrWhiteSpace(directory))
-            {
-                directory = AppContext.BaseDirectory;
-            }
-
-            // An interrupted first save may have been moved aside before the next
-            // primary/backup write. Its references are as important as the live JSON.
-            foreach (var tempPath in new[] { FilePath + ".tmp", BackupPath + ".tmp" })
-            {
-                foreach (var orphan in Directory.EnumerateFiles(
-                             directory, Path.GetFileNameWithoutExtension(tempPath) + ".orphaned.*.tmp"))
-                    paths.Add(orphan);
-            }
-            // An interrupted first save may have been moved aside before the next
-            // primary/backup write. Its references are as important as the live JSON.
-            foreach (var tempPath in new[] { FilePath + ".tmp", BackupPath + ".tmp" })
-            {
-                foreach (var orphan in Directory.EnumerateFiles(
-                             directory, Path.GetFileNameWithoutExtension(tempPath) + ".orphaned.*.tmp"))
-                    paths.Add(orphan);
-            }
+            paths.UnionWith(InterruptedWritePaths());
             // Recovery includes rejected local/baseline values, not just the external file.
-            // Half-written archives also disable GC until they can be inspected safely.
+            var directory = Path.GetDirectoryName(FilePath)!;
             foreach (var path in Directory.EnumerateFiles(directory, ConflictFilePrefix + "*.json*"))
             {
                 if (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ||
                     path.EndsWith(".json.tmp", StringComparison.OrdinalIgnoreCase)) paths.Add(path);
             }
 
-            hasPersistedState |= paths.Count > 0;
-            if (!hasPersistedState)
+            if (requireCommittedState && paths.Count == 0)
             {
                 protectedImageIds.Clear();
                 return false;
@@ -267,7 +255,7 @@ public sealed partial class StateStore
             {
                 try
                 {
-                    var json = File.ReadAllText(path);
+                    var json = DecodeStateBytes(File.ReadAllBytes(path));
                     var isDiff = path.EndsWith(".diff.json", StringComparison.OrdinalIgnoreCase) ||
                         path.EndsWith(".diff.json.tmp", StringComparison.OrdinalIgnoreCase);
                     if (isDiff)
@@ -277,12 +265,7 @@ public sealed partial class StateStore
                         _ = TryAddConflictImageReferences(json, protectedImageIds);
                         continue;
                     }
-                    var root = System.Text.Json.Nodes.JsonNode.Parse(json,
-                        documentOptions: StateJsonReadPolicy.DocumentOptions);
-                    if (root is not System.Text.Json.Nodes.JsonObject obj ||
-                        obj["papers"] is not System.Text.Json.Nodes.JsonArray)
-                        continue;
-                    var snapshot = JsonSerializer.Deserialize<AppState>(json, JsonOptions);
+                    var snapshot = ReadCoreState(json);
                     if (snapshot != null)
                         _ = TryAddImageReferences(snapshot, protectedImageIds);
                 }
@@ -298,8 +281,7 @@ public sealed partial class StateStore
         }
         catch
         {
-            // Image collection is destructive. An unreadable or malformed recovery snapshot
-            // therefore disables the whole collection pass instead of guessing reachability.
+            // An unreadable source leaves the reference set incomplete.
             protectedImageIds.Clear();
             return false;
         }
@@ -445,18 +427,31 @@ public sealed partial class StateStore
             ValidatePendingStartupRecovery();
             beforeReplace?.Invoke();
         }
-        ValidateWrite();
         var completingRecovery = _pendingStartupRecovery != null;
-        PreparePendingStartupRecoveryForSave(ValidateWrite);
-        // Backup recovery or a healthy primary may coexist with a complete,
-        // uncommitted primary temp. Never truncate a DISTINCT full snapshot.
-        var preservedTemporarySource = PreserveDistinctTemporarySource(FilePath + ".tmp", json, ValidateWrite);
-        var bytes = Encoding.UTF8.GetBytes(json);
-        _atomicWriter.Write(FilePath, bytes, beforeReplace: ValidateWrite);
+        bool preservedTemporarySource;
+        byte[] bytes;
+        try
+        {
+            ValidateWrite();
+            PreparePendingStartupRecoveryForSave(ValidateWrite);
+            // Backup recovery or a healthy primary may coexist with a complete,
+            // uncommitted primary temp. Never truncate a DISTINCT full snapshot.
+            preservedTemporarySource = PreserveDistinctTemporarySource(FilePath + ".tmp", json, ValidateWrite);
+            bytes = Encoding.UTF8.GetBytes(json);
+            _atomicWriter.Write(FilePath, bytes, beforeReplace: ValidateWrite);
+        }
+        catch (Exception ex) when (completingRecovery && ex is not OperationCanceledException)
+        {
+            throw new WorkspaceRecoveryCommitException("WorkspaceRecoveryWriteFailed", WorkspaceNumber, FilePath, ex);
+        }
         // Replacement is already durable even if recovery readback fails.
         // Older queued snapshots must not roll back that committed generation.
         _latestWrittenVersion = version;
-        CompletePendingStartupRecovery(bytes);
+        try { CompletePendingStartupRecovery(bytes); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            throw new WorkspaceRecoveryCommitException("WorkspaceRecoveryReadbackFailed", WorkspaceNumber, FilePath, ex);
+        }
         NeedsStartupRecoverySave = false;
         // Ordinary saves with no displaced source do not scan recovery files.
         if (completingRecovery || preservedTemporarySource) TryCleanupOrphanedTempsCore();
@@ -681,6 +676,7 @@ public sealed partial class StateStore
         state.ColorScheme = ColorSchemes.Normalize(state.ColorScheme);
         state.MicaBackdropType = MicaBackdropTypes.Normalize(state.MicaBackdropType);
         state.MaterialTransparency = MaterialTransparencyLevels.Normalize(state.MaterialTransparency);
+        state.PaperBackgroundLayout = PaperBackgroundLayouts.Normalize(state.PaperBackgroundLayout);
 
         state.MarkdownRenderMode = MarkdownRenderModes.Normalize(state.MarkdownRenderMode);
 
@@ -690,6 +686,8 @@ public sealed partial class StateStore
         state.DeepCapsuleGapSize = DeepCapsuleGapSizes.Normalize(state.DeepCapsuleGapSize);
         state.DeepCapsuleMonitorDeviceName = WindowWorkAreaHelper.NormalizeQueueMonitorDeviceName(state.DeepCapsuleMonitorDeviceName);
         state.TodoVisualSize = TodoVisualSizes.Normalize(state.TodoVisualSize);
+        state.NoteLineSpacing = VisualTextSizes.Normalize(state.NoteLineSpacing);
+        state.TodoItemSpacing = VisualTextSizes.Normalize(state.TodoItemSpacing);
         state.NoteTextSize = VisualTextSizes.Normalize(state.NoteTextSize);
         state.TitleTextSize = VisualTextSizes.Normalize(state.TitleTextSize);
         state.CapsuleTextSize = VisualTextSizes.Normalize(state.CapsuleTextSize);

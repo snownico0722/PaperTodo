@@ -12,7 +12,7 @@ internal static class Program
     private const BindingFlags Private = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
     private const string FixtureMarker = ".papertodo-lifecycle-fixture";
     private const string FixtureSkipped = "LIFECYCLE_FIXTURE_SKIPPED";
-    private static readonly string[] Cases = ["native-free-queue-review", "native-free-queues", "startup", "missing-monitor", "master-queue-transfer", "master-queue-cancel", "master-queue-drag-preparation", "master-queue-drop-handoff", "master-queue-membership", "master-queue-mutations", "master-queue-hide", "master-queue-hidden-retains-collapse", "master-queue-disconnect", "master-queue-merge", "master-queue-merge-collapsed", "master-queue-lightweight-handoff", "controller-hide-create-reentry", "controller-hide-show-reentry", "controller-zorder-create-reentry", "controller-close-delete-reentry", "todo-visibility", "real-exit", "early-expand", "edge-expand-foreground", "expanded-paper-display-recovery", "cancel-prewarm", "real-exit-scripts", "early-exit", "todo-context-menu", "todo-history", "editor-switch", "studio-foreground", "editor-resume", "image-export", "paper-bindings"];
+    private static readonly string[] Cases = ["native-free-queue-review", "native-free-queues", "startup", "missing-monitor", "master-queue-transfer", "master-queue-cancel", "master-queue-drag-preparation", "master-queue-drop-handoff", "master-queue-membership", "master-queue-mutations", "master-queue-hide", "master-queue-hidden-retains-collapse", "master-queue-disconnect", "master-queue-merge", "master-queue-merge-collapsed", "master-queue-lightweight-handoff", "controller-hide-create-reentry", "controller-hide-show-reentry", "controller-zorder-create-reentry", "controller-close-delete-reentry", "todo-visibility", "real-exit", "early-expand", "edge-expand-foreground", "expanded-paper-display-recovery", "cancel-prewarm", "real-exit-scripts", "early-exit", "todo-context-menu", "todo-history", "editor-switch", "studio-foreground", "editor-resume", "image-export", "paper-bottom-bar", "paper-bindings", "plugin-capsule-preview"];
 
     [STAThread]
     private static int Main(string[] args)
@@ -75,6 +75,7 @@ internal static class Program
                 ? [caseName]
                 : args.Length == 0 ? Cases
                 : throw new ArgumentException("Use --case with a lifecycle fixture name; measurements moved to tools/PaperTodo.DesktopBenchmarks.");
+            PaperBottomBarChecks.CheckLayout();
             var passed = 0;
             foreach (var name in cases) if (RunIsolated(name)) passed++;
             Console.WriteLine($"PASS {passed} lifecycle fixtures (isolated data); SKIP {cases.Length - passed}");
@@ -246,6 +247,7 @@ internal static class Program
             EdgeExpandForegroundChecks.Prepare(state);
         if (name == "expanded-paper-display-recovery")
             ExpandedPaperDisplayRecoveryChecks.Prepare(state);
+        if (name == "paper-bottom-bar") PaperBottomBarChecks.Prepare(state);
         if (name == "native-free-queues") NativeFreeQueueChecks.Prepare(state);
         if (name == "native-free-queue-review") NativeFreeQueueReviewChecks.Prepare(state);
         var store = new StateStore();
@@ -259,6 +261,16 @@ internal static class Program
             await controller.StartAsync(createDefaultPaper: false);
             await Dispatcher.CurrentDispatcher.InvokeAsync(static () => { }, DispatcherPriority.Render);
             var visible = windows.Values.Count(window => window.HasVisibleSurface);
+            if (name == "paper-bottom-bar")
+            {
+                PaperBottomBarChecks.Run(controller, windows);
+                return;
+            }
+            if (name == "plugin-capsule-preview")
+            {
+                await PluginCapsulePreviewChecks.Run(controller, windows["fixture-0"]);
+                return;
+            }
             if (name == "native-free-queues")
             {
                 await NativeFreeQueueChecks.Run(controller, windows, store);

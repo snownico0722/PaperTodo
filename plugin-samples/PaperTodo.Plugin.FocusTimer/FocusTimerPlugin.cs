@@ -1,7 +1,10 @@
 using System.Media;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using PaperTodo.Plugin;
@@ -93,19 +96,21 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
         private readonly Button _focusButton;
         private readonly Button _breakButton;
         private readonly TextBlock _completedText;
-        private readonly Border _todoHost;
+        private readonly StackPanel _todoHost;
+        private readonly TextBlock _headerHint;
+        private readonly ToolTip _headerTip;
         private readonly ComboBox _todoBox;
         private readonly TextBlock _todoStatusText;
+        private readonly Grid _timeRow;
         private readonly TextBlock _timeText;
         private readonly TextBlock _statusText;
         private readonly ProgressBar _progress;
-        private readonly Button _minusButton;
-        private readonly TextBlock _durationText;
-        private readonly Button _plusButton;
+        private readonly RepeatButton _minusButton;
+        private readonly RepeatButton _plusButton;
         private readonly Button _startButton;
         private readonly Button _skipButton;
         private readonly Button _resetButton;
-        private readonly Button[] _buttons;
+        private readonly ButtonBase[] _buttons;
         private readonly DispatcherTimer _timer;
         private readonly DispatcherTimer _hostRefreshTimer;
         private readonly IDisposable? _subscription;
@@ -133,29 +138,59 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             _breakButton = MakeButton("休息");
             _completedText = new TextBlock
             {
-                HorizontalAlignment = HorizontalAlignment.Right,
+                TextAlignment = TextAlignment.Right,
+                TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center
+            };
+            _headerHint = new TextBlock
+            {
+                Text = "ⓘ",
+                Background = Brushes.Transparent,
+                FontFamily = new FontFamily("Segoe UI Symbol"),
+                Padding = new Thickness(6, 4, 0, 4),
+                VerticalAlignment = VerticalAlignment.Center,
+                Cursor = Cursors.Help,
+                Focusable = true
+            };
+            _headerTip = new ToolTip
+            {
+                PlacementTarget = _headerHint,
+                Placement = PlacementMode.Bottom,
+                VerticalOffset = 8,
+                Padding = new Thickness(10, 7, 10, 7),
+                Content = new TextBlock { TextWrapping = TextWrapping.Wrap, MaxWidth = 260 }
+            };
+            // Extended help stays available when ordinary operation tooltips are disabled.
+            _headerHint.MouseEnter += (_, _) => UpdateHeaderHint();
+            _headerHint.MouseLeave += (_, _) => UpdateHeaderHint();
+            _headerHint.IsKeyboardFocusedChanged += (_, _) => UpdateHeaderHint();
+            _headerHint.IsVisibleChanged += (_, _) => UpdateHeaderHint();
+            _headerHint.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Escape && _headerTip.IsOpen)
+                {
+                    _headerTip.IsOpen = false;
+                    e.Handled = true;
+                }
             };
 
             var header = new Grid();
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             header.ColumnDefinitions.Add(new ColumnDefinition());
-            Grid.SetColumn(_focusButton, 0);
+            header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             Grid.SetColumn(_breakButton, 1);
             Grid.SetColumn(_completedText, 2);
+            Grid.SetColumn(_headerHint, 3);
             header.Children.Add(_focusButton);
             header.Children.Add(_breakButton);
             header.Children.Add(_completedText);
+            header.Children.Add(_headerHint);
 
             _todoBox = new ComboBox
             {
-                MinWidth = 170,
-                MaxWidth = 460,
-                Height = 30,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                DisplayMemberPath = nameof(TodoOption.Label),
-                ToolTip = "选择本轮专注对应的 PaperTodo 待办"
+                MinHeight = 30,
+                DisplayMemberPath = nameof(TodoOption.Label)
             };
             _todoBox.SelectionChanged += OnTodoSelectionChanged;
             _todoStatusText = new TextBlock
@@ -163,17 +198,14 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
                 Margin = new Thickness(0, 5, 0, 0),
                 TextWrapping = TextWrapping.Wrap
             };
-            var todoPanel = new StackPanel();
-            todoPanel.Children.Add(_todoBox);
-            todoPanel.Children.Add(_todoStatusText);
-            _todoHost = new Border
+            _todoHost = new StackPanel
             {
-                Margin = new Thickness(3, 10, 3, 0),
-                Padding = new Thickness(10, 8, 10, 8),
-                BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(7),
-                Child = todoPanel
+                MaxWidth = 480,
+                Margin = new Thickness(3, 10, 3, 0)
             };
+            _todoHost.Children.Add(_todoBox);
+            _todoHost.Children.Add(_todoStatusText);
+            UpdateHelpText();
 
             _timeText = new TextBlock
             {
@@ -195,33 +227,31 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
                 BorderThickness = new Thickness(0)
             };
 
+            _minusButton = MakeDurationButton("−");
+            _plusButton = MakeDurationButton("+");
+            _timeRow = new Grid();
+            _timeRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            _timeRow.ColumnDefinitions.Add(new ColumnDefinition());
+            _timeRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            var countdown = new Viewbox
+            {
+                StretchDirection = StretchDirection.DownOnly,
+                Margin = new Thickness(10, 0, 10, 0),
+                Child = _timeText
+            };
+            Grid.SetColumn(countdown, 1);
+            Grid.SetColumn(_plusButton, 2);
+            _timeRow.Children.Add(_minusButton);
+            _timeRow.Children.Add(countdown);
+            _timeRow.Children.Add(_plusButton);
+
             var center = new StackPanel
             {
-                HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Center
             };
-            center.Children.Add(_timeText);
+            center.Children.Add(_timeRow);
             center.Children.Add(_statusText);
             center.Children.Add(_progress);
-
-            _minusButton = MakeButton("−");
-            _durationText = new TextBlock
-            {
-                MinWidth = 100,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-                TextAlignment = TextAlignment.Center
-            };
-            _plusButton = MakeButton("+");
-
-            var durationRow = new WrapPanel
-            {
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(0, 0, 0, 10)
-            };
-            durationRow.Children.Add(_minusButton);
-            durationRow.Children.Add(_durationText);
-            durationRow.Children.Add(_plusButton);
 
             _startButton = MakeButton("开始");
             _startButton.MinWidth = 102;
@@ -238,10 +268,6 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             actionRow.Children.Add(_skipButton);
             actionRow.Children.Add(_resetButton);
 
-            var footer = new StackPanel();
-            footer.Children.Add(durationRow);
-            footer.Children.Add(actionRow);
-
             _root = new Grid
             {
                 Margin = new Thickness(18, 14, 18, 16),
@@ -254,11 +280,11 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             Grid.SetRow(header, 0);
             Grid.SetRow(_todoHost, 1);
             Grid.SetRow(center, 2);
-            Grid.SetRow(footer, 3);
+            Grid.SetRow(actionRow, 3);
             _root.Children.Add(header);
             _root.Children.Add(_todoHost);
             _root.Children.Add(center);
-            _root.Children.Add(footer);
+            _root.Children.Add(actionRow);
             _root.SizeChanged += (_, e) =>
                 ApplyResponsiveLayout(e.NewSize.Width);
 
@@ -343,7 +369,13 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
         {
             _miniView = new FocusTimerMiniView(context.Theme, ToggleRunning);
             UpdateView();
-            return _miniView;
+            // The host resets the root margin when mounting a native Mini.
+            return new Border
+            {
+                Padding = new Thickness(14, 11, 14, 13),
+                Background = Brushes.Transparent,
+                Child = _miniView
+            };
         }
 
         private sealed class FocusTimerMiniView : Grid
@@ -357,8 +389,6 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
             public FocusTimerMiniView(PaperBodyTheme theme, Action toggle)
             {
-                Margin = new Thickness(14, 11, 14, 13);
-                Background = Brushes.Transparent;
                 RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
                 RowDefinitions.Add(new RowDefinition());
                 RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -472,6 +502,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
                 _status.Foreground = weak;
                 _progress.Foreground = ToBrush(theme.AccentColor, "#B07A31");
                 _progress.Background = ToBrush("#30707070", "#30707070");
+                _toggle.Template = BuildButtonTemplate(theme);
                 _toggle.Foreground = text;
                 _toggle.Background = ToBrush(
                     theme.IsDark ? "#18FFFFFF" : "#0C000000",
@@ -482,7 +513,10 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         private void ApplyResponsiveLayout(double width)
         {
-            var compact = width < 300;
+            // SizeChanged excludes the margin. Use the full slot so changing the
+            // margin cannot switch the layout back on the next measure.
+            var slotWidth = width + _root.Margin.Left + _root.Margin.Right;
+            var compact = slotWidth < 336;
             if (_compactLayout == compact)
             {
                 return;
@@ -492,8 +526,54 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             _root.Margin = compact
                 ? new Thickness(9, 9, 9, 11)
                 : new Thickness(18, 14, 18, 16);
-            _todoBox.MaxWidth = compact ? 260 : 460;
         }
+
+        private void UpdateHelpText()
+        {
+            var auto = CanCompleteLinkedTodo();
+            var (stats, todo) = _context.UiLanguage.Split('-')[0] switch
+            {
+                "en" => ("Today shows completed focus sessions and the daily goal, if set. Total counts all completed focus sessions on this timer.",
+                    auto ? "Finishing a focus session marks the linked to-do as done. Skipping or taking a break does not."
+                         : "Linked to-dos are shown only. Automatic completion is off."),
+                "ja" => ("「今日」は本日の集中完了回数と目標（設定時）、「合計」はこのタイマーで完了した集中の累計回数です。",
+                    auto ? "集中時間が終わると関連付けたタスクが完了になります。休憩とスキップは対象外です。"
+                         : "関連付けたタスクは表示のみで、自動完了はオフです。"),
+                "ko" => ("오늘은 오늘 완료한 집중 횟수와 설정한 목표를, 총계는 이 타이머로 완료한 모든 집중 횟수를 나타냅니다.",
+                    auto ? "집중 시간이 끝나면 연결된 할 일이 완료됩니다. 휴식하거나 건너뛰면 완료되지 않습니다."
+                         : "연결된 할 일은 표시만 되며 자동 완료는 꺼져 있습니다."),
+                _ => ("「今日」显示今天完成的专注轮数。设有每日目标时，目标显示在斜线右侧。「总计」是本计时器累计完成的专注轮数。",
+                    auto ? "专注倒计时结束时，关联待办会自动勾选。休息或跳过本轮都不会勾选。"
+                         : "关联待办仅供查看。可在插件设置中开启「专注结束后完成待办」。")
+            };
+            _headerHint.Visibility = _settings.ShowCompleted || _settings.ShowLinkedTodo
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            var help = !_settings.ShowCompleted ? todo :
+                !_settings.ShowLinkedTodo ? stats : $"{stats}\n\n{todo}";
+            ((TextBlock)_headerTip.Content).Text = help;
+            AutomationProperties.SetName(_headerHint, help);
+            AutomationProperties.SetHelpText(_todoBox, todo);
+        }
+
+        private void UpdateHeaderHint()
+        {
+            _headerTip.IsOpen = !_disposed && _headerHint.IsVisible && _headerHint.IsHitTestVisible &&
+                (_headerHint.IsMouseOver || _headerHint.IsKeyboardFocused);
+        }
+
+        private static RepeatButton MakeDurationButton(string text) => new()
+        {
+            Content = text,
+            ClickMode = ClickMode.Press,
+            Delay = 400,
+            Interval = 100,
+            Margin = new Thickness(3, 0, 3, 0),
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Cursor = Cursors.Hand
+        };
 
         private static Button MakeButton(string text) => new()
         {
@@ -504,6 +584,38 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             BorderThickness = new Thickness(1),
             Cursor = System.Windows.Input.Cursors.Hand
         };
+
+        private static ControlTemplate BuildButtonTemplate(PaperBodyTheme theme)
+        {
+            var border = new FrameworkElementFactory(typeof(Border), "Chrome");
+            border.SetValue(Border.CornerRadiusProperty, new CornerRadius(5));
+            border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
+            border.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));
+            border.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Control.BorderThicknessProperty));
+            border.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
+
+            var content = new FrameworkElementFactory(typeof(ContentPresenter));
+            content.SetValue(ContentPresenter.ContentProperty, new TemplateBindingExtension(ContentControl.ContentProperty));
+            content.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+            content.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+            border.AppendChild(content);
+
+            var template = new ControlTemplate(typeof(ButtonBase)) { VisualTree = border };
+            var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
+            hover.Setters.Add(new Setter(Border.BackgroundProperty,
+                ToBrush(AddAlpha(theme.AccentColor, 36), "#24B07A31"), "Chrome"));
+            template.Triggers.Add(hover);
+
+            var pressed = new Trigger { Property = ButtonBase.IsPressedProperty, Value = true };
+            pressed.Setters.Add(new Setter(Border.BackgroundProperty,
+                ToBrush(AddAlpha(theme.AccentColor, 76), "#4CB07A31"), "Chrome"));
+            template.Triggers.Add(pressed);
+
+            var disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
+            disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.45, "Chrome"));
+            template.Triggers.Add(disabled);
+            return template;
+        }
 
         private bool HasPermission(string permission) =>
             _context.GrantedPermissions.Contains(permission);
@@ -646,10 +758,12 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             UpdateView();
         }
 
+        private bool CanCompleteLinkedTodo() =>
+            _settings.CompleteLinkedTodo && HasPermission(PaperTodoPermissionNames.TodosUpdate);
+
         private void CompleteLinkedTodo()
         {
-            if (!_settings.CompleteLinkedTodo ||
-                !HasPermission(PaperTodoPermissionNames.TodosUpdate) ||
+            if (!CanCompleteLinkedTodo() ||
                 string.IsNullOrWhiteSpace(_state.LinkedPaperId) ||
                 string.IsNullOrWhiteSpace(_state.LinkedTodoId))
             {
@@ -761,7 +875,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         private void ChangeDuration(int delta)
         {
-            if (_state.IsRunning)
+            if (_disposed || _state.IsRunning || !_root.IsHitTestVisible)
             {
                 return;
             }
@@ -992,7 +1106,6 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             _completedText.Visibility = _settings.ShowCompleted
                 ? Visibility.Visible
                 : Visibility.Collapsed;
-            _durationText.Text = $"{DurationMinutes()} 分钟 · ±{_settings.AdjustStep}";
             _progress.Visibility = _settings.ShowProgress
                 ? Visibility.Visible
                 : Visibility.Collapsed;
@@ -1010,7 +1123,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             }
             else if (currentTodo == null)
             {
-                _todoStatusText.Text = "本轮未关联待办；选择后可在专注结束时自动完成。";
+                _todoStatusText.Text = "";
             }
             else if (currentTodo.Done)
             {
@@ -1018,10 +1131,14 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             }
             else
             {
-                _todoStatusText.Text = _settings.CompleteLinkedTodo
+                _todoStatusText.Text = CanCompleteLinkedTodo()
                     ? "专注结束后将完成此待办。"
                     : "仅显示关联，不自动修改待办状态。";
             }
+
+            _todoStatusText.Visibility = _todoStatusText.Text.Length == 0
+                ? Visibility.Collapsed
+                : Visibility.Visible;
 
             UpdateModeButtons();
             var capsuleTitle = _settings.TitleStyle switch
@@ -1070,28 +1187,39 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             _timeText.FontFamily = fontFamily;
             _statusText.FontFamily = fontFamily;
             _completedText.FontFamily = fontFamily;
-            _durationText.FontFamily = fontFamily;
+            _headerTip.FontFamily = fontFamily;
             _todoStatusText.FontFamily = fontFamily;
+            // Keep both press targets stationary when the minute count crosses 100.
+            _timeRow.MaxWidth = 260 * scale;
             _timeText.FontSize = 46 * scale;
             _statusText.FontSize = 12 * scale;
             _completedText.FontSize = 10.5 * scale;
-            _durationText.FontSize = 11.5 * scale;
+            _headerHint.FontSize = 14 * scale;
+            _headerTip.FontSize = 12 * scale;
             _todoStatusText.FontSize = 10.5 * scale;
             _timeText.Foreground = text;
             _statusText.Foreground = weak;
             _completedText.Foreground = weak;
-            _durationText.Foreground = text;
+            _headerHint.Foreground = weak;
+            _headerTip.Foreground = text;
+            _headerTip.Background = ToBrush(theme.PaperColor, theme.IsDark ? "#25221E" : "#FFF8E6");
+            _headerTip.BorderBrush = border;
             _todoStatusText.Foreground = weak;
-            _todoHost.Background = background;
-            _todoHost.BorderBrush = border;
             _context.Body.Controls.ApplySelectStyle(_todoBox, 11.5 * scale);
             _progress.Foreground = ToBrush(theme.AccentColor, "#B07A31");
             _progress.Background = ToBrush("#30707070", "#30707070");
 
+            var buttonTemplate = BuildButtonTemplate(theme);
             foreach (var button in _buttons)
             {
+                var adjust = button is RepeatButton;
+                if (adjust)
+                {
+                    button.Width = button.Height = Math.Clamp(30 * scale, 32, 46);
+                }
+                button.Template = buttonTemplate;
                 button.FontFamily = fontFamily;
-                button.FontSize = 12 * scale;
+                button.FontSize = adjust ? Math.Min(16 * scale, 26) : 12 * scale;
                 button.Foreground = text;
                 button.Background = background;
                 button.BorderBrush = border;
@@ -1165,7 +1293,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
                     Boolean(root, "showCompleted", true),
                     Boolean(root, "confirmReset", true),
                     Boolean(root, "showLinkedTodo", true),
-                    Boolean(root, "completeLinkedTodo", false),
+                    Boolean(root, "completeLinkedTodo", true),
                     Boolean(root, "autoSelectNextTodo", false),
                     String(root, "sound", "asterisk"),
                     String(root, "titleStyle", "task"));
@@ -1174,7 +1302,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             {
                 return new Settings(
                     25, 5, 5, 4, false, true, true, true,
-                    true, false, false, "asterisk", "task");
+                    true, true, false, "asterisk", "task");
             }
         }
 
@@ -1204,22 +1332,42 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         private void ApplySettings(Settings settings)
         {
-            var previousDuration = DurationSeconds();
-            var remaining = RemainingSeconds();
-            var wasAtStart = !_state.IsRunning && remaining == previousDuration;
-
+            var previous = _settings;
             _settings = settings;
-            _state.FocusMinutes = settings.FocusMinutes;
-            _state.BreakMinutes = settings.BreakMinutes;
-            _state.RemainingSeconds = wasAtStart
-                ? DurationSeconds()
-                : Math.Clamp(remaining, 1, DurationSeconds());
-            if (_state.IsRunning)
+            UpdateHelpText();
+
+            // A settings notification contains every option, including unchanged defaults.
+            // Keep manual adjustments and the live deadline when only other options changed.
+            var focusChanged = settings.FocusMinutes != previous.FocusMinutes;
+            var breakChanged = settings.BreakMinutes != previous.BreakMinutes;
+            if (!focusChanged && !breakChanged)
             {
-                _state.EndsAtUtc =
-                    DateTimeOffset.UtcNow.AddSeconds(_state.RemainingSeconds);
+                UpdateView();
+                return;
             }
 
+            var previousDuration = DurationSeconds();
+            var remaining = RemainingSeconds();
+            if (focusChanged)
+            {
+                _state.FocusMinutes = settings.FocusMinutes;
+            }
+            if (breakChanged)
+            {
+                _state.BreakMinutes = settings.BreakMinutes;
+            }
+
+            if (previousDuration != DurationSeconds())
+            {
+                var wasAtStart = !_state.IsRunning && remaining == previousDuration;
+                _state.RemainingSeconds = wasAtStart
+                    ? DurationSeconds()
+                    : Math.Clamp(remaining, 1, DurationSeconds());
+                if (_state.IsRunning)
+                {
+                    _state.EndsAtUtc = DateTimeOffset.UtcNow.AddSeconds(_state.RemainingSeconds);
+                }
+            }
             SaveState();
             UpdateView();
         }
@@ -1318,7 +1466,10 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
 
         public void CancelInteractions()
         {
+            if (_minusButton.IsMouseCaptured) _minusButton.ReleaseMouseCapture();
+            if (_plusButton.IsMouseCaptured) _plusButton.ReleaseMouseCapture();
             _todoBox.IsDropDownOpen = false;
+            _headerTip.IsOpen = false;
         }
 
         public void Commit()
@@ -1338,6 +1489,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
         {
             if (!visible)
             {
+                CancelInteractions();
                 _hostRefreshTimer.Stop();
                 StartTimer();
                 return;
@@ -1357,7 +1509,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             _root.IsHitTestVisible = visible;
             if (!visible)
             {
-                _todoBox.IsDropDownOpen = false;
+                CancelInteractions();
             }
         }
 
@@ -1372,6 +1524,7 @@ public sealed class FocusTimerPlugin : IPaperBodyPlugin
             }
 
             _disposed = true;
+            CancelInteractions();
             _timer.Stop();
             _hostRefreshTimer.Stop();
             _timer.Tick -= OnTick;
