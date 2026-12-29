@@ -3064,4 +3064,20 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>Designed by trigger</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="MenuCopyAsMarkdown" xml:space="preserve">
+    <value>Markdown으로 복사</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MenuCopyAsPlainText" xml:space="preserve">
+    <value>일반 텍스트로 복사</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="HelpImprove" xml:space="preserve">
+    <value>개선에 도움 주기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>익명 앱 버전, 언어, 국가, 모니터 수와 기능 사용 횟수 등의 통계를 전송합니다. 메모 내용이나 개인정보는 전송하지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
 </root>

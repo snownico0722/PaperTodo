@@ -29,7 +29,7 @@ public sealed partial class AppController
             () => State.TelemetryEnabled,
             value => State.TelemetryEnabled = value,
             SettingEffects.Telemetry,
-            title: TelemetryStrings.Get("HelpImprove"));
+            title: Strings.Get("HelpImprove"));
         yield return DefineSetting<bool>("general.tooltips",
             () => State.EnableToolTips,
             value => State.EnableToolTips = value,

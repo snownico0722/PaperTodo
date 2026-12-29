@@ -3158,4 +3158,20 @@
     <value>Designed by trigger</value>
     <comment>reviewed=true</comment>
   </data>
+  <data name="MenuCopyAsMarkdown" xml:space="preserve">
+    <value>复制为 Markdown</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MenuCopyAsPlainText" xml:space="preserve">
+    <value>复制为纯文本</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="HelpImprove" xml:space="preserve">
+    <value>帮助改进</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>仅发送应用版本、语言、国家、显示器数量和功能使用次数等匿名统计；不会发送任何笔记内容和个人信息。</value>
+    <comment>reviewed=true</comment>
+  </data>
 </root>

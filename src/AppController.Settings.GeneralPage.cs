@@ -325,10 +325,10 @@ public sealed partial class AppController
     private UIElement CreateAnonymousUsageStatisticsSettingsRow() =>
         WrapWithHint(
             SettingsToggle(
-                TelemetryStrings.Get("HelpImprove"),
+                Strings.Get("HelpImprove"),
                 State.TelemetryEnabled,
                 ToggleAnonymousUsageStatistics),
-            BuildSettingsHintTooltip(TelemetryStrings.Get("Description")));
+            BuildSettingsHintTooltip(Strings.Get("Description")));
 
     private void ToggleAnonymousUsageStatistics() =>
         SetSettingFromUi("privacy.anonymous_usage", !State.TelemetryEnabled);
