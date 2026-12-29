@@ -217,8 +217,9 @@ internal static partial class Program
             foreach (var close in new[] { Key.Escape, Key.Enter })
             {
                 picker.Focus();
-                picker.IsDropDownOpen = true;
+                Press(Key.F4);
                 DrainSettingsUi();
+                Check(picker.IsDropDownOpen, "The focused picker must receive its open key while recording.");
                 var item = (ComboBoxItem)picker.ItemContainerGenerator.ContainerFromIndex(0);
                 item.Focus();
                 Check(Keyboard.FocusedElement is ComboBoxItem, "An open dropdown item has keyboard focus.");

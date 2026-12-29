@@ -247,12 +247,17 @@ public sealed partial class AppController
             return;
         }
 
-        if (e.OriginalSource is ComboBox { IsDropDownOpen: true } ||
-            e.OriginalSource is ComboBoxItem item &&
+        var key = ResolveShortcutEventKey(e);
+        var modifiers = Keyboard.Modifiers;
+        if (e.OriginalSource is ComboBox combo &&
+            (combo.IsDropDownOpen ||
+             modifiers == ModifierKeys.Alt && key is Key.Up or Key.Down ||
+             modifiers == ModifierKeys.None && key == Key.F4))
+            return;
+        if (e.OriginalSource is ComboBoxItem item &&
             ItemsControl.ItemsControlFromItemContainer(item) is ComboBox { IsDropDownOpen: true })
             return;
         var commandId = _shortcutRecordingCommandId;
-        var key = ResolveShortcutEventKey(e);
         e.Handled = true;
 
         if (key == Key.Escape)
@@ -262,18 +267,7 @@ public sealed partial class AppController
             return;
         }
 
-        if ((key == Key.Back || key == Key.Delete) && Keyboard.Modifiers == ModifierKeys.None)
-        {
-            return;
-        }
-
-        if (ShortcutGesture.IsModifierKey(key))
-        {
-            return;
-        }
-
-        var modifiers = Keyboard.Modifiers;
-        if (modifiers == ModifierKeys.None || key == Key.None)
+        if (modifiers == ModifierKeys.None || key == Key.None || ShortcutGesture.IsModifierKey(key))
         {
             return;
         }
