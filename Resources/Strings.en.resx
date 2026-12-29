@@ -17,21 +17,27 @@
 To avoid overwriting existing data, startup has been stopped.
 
 Error: {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ResourceTextVersion" xml:space="preserve">
     <value>3.1</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureTitle" xml:space="preserve">
     <value>PaperTodo - Startup Failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppUnhandledExceptionMessage" xml:space="preserve">
     <value>The app hit an unhandled error. A crash log was written to PaperTodo.crash.log.&#x0A;&#x0A;Restart the app. Recent changes rely on autosave and data.backup.json.&#x0A;&#x0A;Error: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppUnhandledExceptionTitle" xml:space="preserve">
     <value>PaperTodo - Unexpected Exit</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureTitle" xml:space="preserve">
     <value>PaperTodo - .NET Runtime Component Load Failure</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppDesktopRuntimeLoadFailureMessage" xml:space="preserve">
     <value>A .NET runtime component could not be loaded, so the app will exit completely. A crash log was written to PaperTodo.crash.log.
@@ -39,1702 +45,2240 @@ Error: {1}</value>
 Open PaperTodo again manually. If this keeps happening, restart the PC or repair/reinstall the .NET Desktop Runtime.
 
 Error: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppendAreaToolTip" xml:space="preserve">
     <value>Click to add content; drag here to delete</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleNote" xml:space="preserve">
     <value>Note</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleTodo" xml:space="preserve">
     <value>Todo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleTodoCount" xml:space="preserve">
     <value>{0} items</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CommonCancel" xml:space="preserve">
     <value>Cancel</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CommonOk" xml:space="preserve">
     <value>OK</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperBody" xml:space="preserve">
     <value>This paper will be permanently removed and cannot be restored from the tray.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperQuestion" xml:space="preserve">
     <value>Delete this paper?</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeletePaperTitle" xml:space="preserve">
     <value>Delete Paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DragSortToolTip" xml:space="preserve">
     <value>Drag to reorder</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EmptyNotePaper" xml:space="preserve">
     <value>Empty note paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EmptyTodoPaper" xml:space="preserve">
     <value>Empty todo paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownDefaultLinkLabel" xml:space="preserve">
     <value>Link</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToTodo" xml:space="preserve">
     <value>Drag onto a todo item to link this paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToAssociation" xml:space="preserve">
     <value>Drag onto a todo item or another window to link this paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AssociationDropTodo" xml:space="preserve">
     <value>Release to link to this todo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipOpenLinkedPaper" xml:space="preserve">
     <value>Open linked paper: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipRunLinkedScriptCapsule" xml:space="preserve">
     <value>Run linked script: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderBasic" xml:space="preserve">
     <value>Basic</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderFull" xml:space="preserve">
     <value>Full Render</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownRenderOff" xml:space="preserve">
     <value>Off</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeAvoid" xml:space="preserve">
     <value>Avoid</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeStayOnTop" xml:space="preserve">
     <value>Stay on top</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownPreviewFailure" xml:space="preserve">
     <value>*Preview failed. The original text was kept. Error: {0}*</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="OpenMarkdownFailureMessage" xml:space="preserve">
     <value>Could not open the default {0} editor:&#x0A;{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="OpenMarkdownFailureTitle" xml:space="preserve">
     <value>Open externally failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleEmptyMessage" xml:space="preserve">
     <value>This script capsule has nothing to run.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleEditMenu" xml:space="preserve">
     <value>Edit script capsule</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleExitFailureMessage" xml:space="preserve">
     <value>Script failed with exit code {0}.&#x0A;{1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleFailureTitle" xml:space="preserve">
     <value>Script failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleNoOutput" xml:space="preserve">
     <value>No output.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsuleStartFailureMessage" xml:space="preserve">
     <value>Could not start PowerShell.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ScriptCapsulePowerShell7NotFound" xml:space="preserve">
     <value>PowerShell 7 (pwsh.exe) was not found.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuBold" xml:space="preserve">
     <value>Bold</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCodeBlock" xml:space="preserve">
     <value>Code block</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCollapseToCapsule" xml:space="preserve">
     <value>Collapse to capsule</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDelete" xml:space="preserve">
     <value>Delete</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDeleteItem" xml:space="preserve">
     <value>Delete this item</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuFormat" xml:space="preserve">
     <value>Format</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuHeading" xml:space="preserve">
     <value>Heading</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuHide" xml:space="preserve">
     <value>Hide</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuInsertLink" xml:space="preserve">
     <value>Insert link</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuInsertImage" xml:space="preserve">
     <value>Insert image</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCopyImage" xml:space="preserve">
     <value>Copy image</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuDeleteImage" xml:space="preserve">
     <value>Delete image reference</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageMissing" xml:space="preserve">
     <value>Image unavailable</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageCorrupted" xml:space="preserve">
     <value>Image corrupted</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageFileDialogFilter" xml:space="preserve">
     <value>Image files|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff;*.webp|All files|*.*</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFailureTitle" xml:space="preserve">
     <value>Image insert failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFailureMessage" xml:space="preserve">
     <value>Could not insert the image:&#x0A;{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteRejectedTitle" xml:space="preserve">
     <value>Cannot paste</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteRejectedMessage" xml:space="preserve">
     <value>Nothing was inserted because the paste exceeds 30,000 characters, 6,000 characters on one line, or the note limit of 100,000 characters.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreUnavailable" xml:space="preserve">
     <value>The image data file could not be loaded. To avoid overwriting existing images, image writes are disabled.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreFailureDetails" xml:space="preserve">
     <value>{0}&#xA;Workspace {1}&#xA;Failed operation {2}&#xA;File {3}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreNativeErrorCode" xml:space="preserve">
     <value>LMDB error code {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreMissing" xml:space="preserve">
     <value>This workspace’s existing image database is missing. Restore the matching file and restart PaperTodo.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreProtectionUnverified" xml:space="preserve">
     <value>PaperTodo could not verify whether existing data still references old images. Creating an image database is temporarily blocked.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreUnloaded" xml:space="preserve">
     <value>The image database appeared after the workspace loaded. Reopen this workspace to load its image index.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreAccessDenied" xml:space="preserve">
     <value>Windows denied access to the image database. Check the permissions on the file or its folder.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreBusy" xml:space="preserve">
     <value>The image database is in use. Close the program using it, then reopen this workspace or restart PaperTodo.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreInvalidDatabase" xml:space="preserve">
     <value>The image database format, structure or index is invalid. Keep the current file.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreNativeLoadFailed" xml:space="preserve">
     <value>The native component for the image database could not be loaded. Check that the PaperTodo package is complete.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreFailureUnknown" xml:space="preserve">
     <value>The image database operation could not be completed.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreReferencedImageUnavailable" xml:space="preserve">
     <value>The referenced image {0} could not be read.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationCheck" xml:space="preserve">
     <value>checking the image database file</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationOpen" xml:space="preserve">
     <value>opening the image database</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationCreate" xml:space="preserve">
     <value>creating the image database</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationReadIndex" xml:space="preserve">
     <value>reading or validating the image index</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationProtect" xml:space="preserve">
     <value>checking existing image references</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationReadImage" xml:space="preserve">
     <value>reading the source image</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageStoreOperationWrite" xml:space="preserve">
     <value>writing images</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportInvalidNote" xml:space="preserve">
     <value>The note to bind this image to could not be determined.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportFileMissing" xml:space="preserve">
     <value>The image file does not exist.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnsupported" xml:space="preserve">
     <value>No insertable image was found, or the image format is unsupported.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnsupportedFiles" xml:space="preserve">
     <value>These image files are not supported: {0}.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportUnknownFile" xml:space="preserve">
     <value>unnamed file</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportAdditionalFiles" xml:space="preserve">
     <value>, plus {0} more files</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportDimensionsTooLarge" xml:space="preserve">
     <value>The image dimensions exceed the limit. Width and height must each be at most {0} pixels.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTooLargeCompressionDisabled" xml:space="preserve">
     <value>The image exceeds {0} MB. Automatic compression is off; enable it and try again.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionUnsafe" xml:space="preserve">
     <value>The image cannot be compressed safely without losing its content, so the import was canceled.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionFailed" xml:space="preserve">
     <value>Image compression failed, so the import was canceled.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressionNotSmaller" xml:space="preserve">
     <value>The compressed file was not smaller, so the import was canceled.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportCompressedTooLarge" xml:space="preserve">
     <value>The compressed image still exceeds {0} MB, so the import was canceled.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTooLarge" xml:space="preserve">
     <value>Each image can be at most {0} MB.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportSourceTooLarge" xml:space="preserve">
     <value>The source image file is too large. The pre-read limit is {0} MB.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ExternalMarkdownImageExportFailed" xml:space="preserve">
     <value>The note images could not be exported, so opening the external editor was canceled.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageImportTotalTooLarge" xml:space="preserve">
     <value>The image store has reached its total limit ({0} MB).</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenLinkedPaper" xml:space="preserve">
     <value>Open linked paper: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuEditLinkedScriptCapsule" xml:space="preserve">
     <value>Edit linked script: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuUnlinkPaper" xml:space="preserve">
     <value>Unlink paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuItalic" xml:space="preserve">
     <value>Italic</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuList" xml:space="preserve">
     <value>List</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNew" xml:space="preserve">
     <value>New</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuQuick" xml:space="preserve">
     <value>Quick</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNewNotePaper" xml:space="preserve">
     <value>+ Note paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuNewTodoPaper" xml:space="preserve">
     <value>+ Todo paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuQuote" xml:space="preserve">
     <value>Quote</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuRenameTitle" xml:space="preserve">
     <value>Rename title</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuRestoreWindow" xml:space="preserve">
     <value>Expand to paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuStrikethrough" xml:space="preserve">
     <value>Strikethrough</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCopy" xml:space="preserve">
     <value>Copy</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuPaste" xml:space="preserve">
     <value>Paste</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuSelectAll" xml:space="preserve">
     <value>Select all</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuText" xml:space="preserve">
     <value>Text</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuThisPaper" xml:space="preserve">
     <value>This paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTodo" xml:space="preserve">
     <value>Todo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTodoItem" xml:space="preserve">
     <value>Item</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperKindNote" xml:space="preserve">
     <value>Note</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperKindTodo" xml:space="preserve">
     <value>Todo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLabelFormat" xml:space="preserve">
     <value>{0} {1} · {2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLimitMessage" xml:space="preserve">
     <value>You have reached the 200-paper limit.&#x0A;Delete papers you no longer need before creating more.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperLimitTitle" xml:space="preserve">
     <value>Paper limit reached</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="Pin" xml:space="preserve">
     <value>Pin on top</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureIgnore" xml:space="preserve">
     <value>Ignore this time</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ExitSaveFailureMessage" xml:space="preserve">
     <value>PaperTodo failed to save and will now exit. Unsaved changes may be lost.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureMessage" xml:space="preserve">
     <value>Failed to save data:&#x0A;{0}&#x0A;Please check disk space or permissions.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SaveFailureTitle" xml:space="preserve">
     <value>Save Failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StateLoadFailed" xml:space="preserve">
     <value>Failed to load data. The file may be in use or corrupted.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StartupFailureMessage" xml:space="preserve">
     <value>Failed to configure startup. Permissions may be insufficient or security software may be blocking it.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="StartupFailureTitle" xml:space="preserve">
     <value>Startup Setting Failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeDark" xml:space="preserve">
     <value>Dark</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsColorScheme" xml:space="preserve">
     <value>Color scheme</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsFontGroup" xml:space="preserve"><value>Font settings</value></data>
+  <data name="SettingsFontGroup" xml:space="preserve"><value>Font settings</value><comment>reviewed=false</comment></data>
   <data name="SettingsUiFont" xml:space="preserve">
     <value>Font</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontDefault" xml:space="preserve">
     <value>Language default</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontYaHei" xml:space="preserve">
     <value>YaHei</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="UiFontDengXian" xml:space="preserve">
     <value>DengXian</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTextRenderingProfile" xml:space="preserve">
     <value>Text rendering</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingStandard" xml:space="preserve">
     <value>Standard</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingSoft" xml:space="preserve">
     <value>Soft</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TextRenderingSharp" xml:space="preserve">
     <value>Sharp</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeWarm" xml:space="preserve">
     <value>Paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeInk" xml:space="preserve">
     <value>Ink</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeForest" xml:space="preserve">
     <value>Forest</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeRose" xml:space="preserve">
     <value>Rose</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeLight" xml:space="preserve">
     <value>Light</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ThemeSystem" xml:space="preserve">
     <value>Follow system</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipCollapseToCapsule" xml:space="preserve">
     <value>Collapse to capsule</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipHideThisPaper" xml:space="preserve">
     <value>Hide this paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipEditTitle" xml:space="preserve">
     <value>Click to edit title</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipOpenMarkdownEditor" xml:space="preserve">
     <value>Open in {0} editor</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipResetTextZoom" xml:space="preserve">
     <value>Click to reset to 100%</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipNewNotePaper" xml:space="preserve">
     <value>New note paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipNewTodoPaper" xml:space="preserve">
     <value>New todo paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayCapsuleMode" xml:space="preserve">
     <value>Capsule mode</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayDeepCapsuleMode" xml:space="preserve">
     <value>Edge capsule mode</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMaxTitleLength" xml:space="preserve">
     <value>Title length limit</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleCollapseAll" xml:space="preserve">
     <value>Show main capsule</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>Keep capsule while expanded</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>Remember open position</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>Click capsule again to retract</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
     <value>Hide edge close button</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllLabel" xml:space="preserve">
     <value>Collapse</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllExpandedTip" xml:space="preserve">
     <value>Collapse current capsule queue</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllCollapsedTip" xml:space="preserve">
     <value>Expand current capsule queue</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="CapsuleCollapseAllCountFormat" xml:space="preserve">
     <value>{0} pc</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>Exit</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayHideAll" xml:space="preserve">
     <value>Hide all papers</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayMarkdownRenderMode" xml:space="preserve">
     <value>Markdown display</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsFullscreenTopmostMode" xml:space="preserve">
     <value>Yield to fullscreen</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoVisualSize" xml:space="preserve">
     <value>Todo size</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeSmall" xml:space="preserve">
     <value>Small</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeMedium" xml:space="preserve">
     <value>Medium</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeLarge" xml:space="preserve">
     <value>Large</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoVisualSizeExtraLarge" xml:space="preserve">
     <value>XL</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayInlineConfirmDelete" xml:space="preserve">
     <value>⚠ Delete</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayInlineConfirmAction" xml:space="preserve">
     <value>Confirm</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayNewNote" xml:space="preserve">
     <value>New note paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayNewTodo" xml:space="preserve">
     <value>New todo paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayPapers" xml:space="preserve">
     <value>Papers</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayShowAll" xml:space="preserve">
     <value>Show all papers</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TraySettings" xml:space="preserve">
     <value>Settings</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsExternalMarkdownExtension" xml:space="preserve">
     <value>External open file type</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsQuickActions" xml:space="preserve">
     <value>Quick actions</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDisplay" xml:space="preserve">
     <value>Display</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsExternalOpen" xml:space="preserve">
     <value>External open</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsScriptCapsule" xml:space="preserve">
     <value>Script capsule</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTopBarButtons" xml:space="preserve">
     <value>Top-bar buttons</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsule" xml:space="preserve">
     <value>Capsule</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoPaper" xml:space="preserve">
     <value>To-dos &amp; notes</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>Run linked scripts directly</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsGeneral" xml:space="preserve">
     <value>General</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipThemeMode" xml:space="preserve">
     <value>Light, dark, or follow the Windows system theme.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipColorScheme" xml:space="preserve">
     <value>Paper colors: background, accents, and muted text.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipUiFont" xml:space="preserve">
     <value>Default matches system fonts to the interface language; the interface and note content may use different fonts. Choosing Microsoft YaHei or DengXian applies the selected font consistently to the interface, tray, capsules, todos, and notes.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTextRenderingProfile" xml:space="preserve">
     <value>Standard uses Windows' default text rendering for the best compatibility. Soft smooths letter edges but may look slightly blurry at some display scales. Sharp makes outlines clearer but can slightly change the width or spacing of some fonts. These modes affect only appearance, not text content.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCustomFontEnhancedBold" xml:space="preserve">
     <value>Enhanced custom bold</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCustomFontEnhancedBold" xml:space="preserve">
     <value>Used together with a custom font. Place a separate bold font file named `papertodo_bold.ttf` (or `.otf`) in the app folder and enable this option. Bold text will use that font face directly.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMarkdownRender" xml:space="preserve">
     <value>Basic rendering keeps Markdown syntax marks but dims them, while showing simple formatting such as list bullets and dividers. Full rendering makes headings, lists, quotes, and code blocks look closer to the final result and hides most syntax marks. While editing, the block containing the cursor shows its marks again for easy changes.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMarkdownEditAnimation" xml:space="preserve">
     <value>Markdown edit animation</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMarkdownEditAnimation" xml:space="preserve">
     <value>When editing Markdown, syntax marks that reappear fade in smoothly as the editor changes state.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipFullscreenTopmostMode" xml:space="preserve">
     <value>When video, games, or other fullscreen apps are detected, unpinned papers and edge capsules can step aside.
 Manually pinned papers stay on top.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTodoVisualSize" xml:space="preserve">
     <value>Todo text, row height, and spacing.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableTodoPaperLinks" xml:space="preserve">
     <value>Drag any paper onto a todo item to link it, then open the paper from that item.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowLinkedPaperName" xml:space="preserve">
     <value>Show the linked paper title after the todo.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>Allow more room for linked titles shown after todos, so less text is cut off. Approximately five full-width characters fit on one line, or ten across multiple lines.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>Papers linked to todos leave the capsule list, avoiding duplicate entries.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipRunLinkedScriptCapsulesOnClick" xml:space="preserve">
     <value>If linked to a script capsule: left-click runs it, right-click opens edit.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNewTodoButton" xml:space="preserve">
     <value>Show “New todo” in the paper top bar.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNewNoteButton" xml:space="preserve">
     <value>Show “New note” in the paper top bar.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipExternalOpenButton" xml:space="preserve">
     <value>Top-bar external open: write the note to a temp file and hand it to the default app.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipExternalExtension" xml:space="preserve">
     <value>File suffix for external open, e.g. .md or .txt.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleMode" xml:space="preserve">
     <value>Collapse papers into small capsules to free desktop space. Edge features need this first.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleMode" xml:space="preserve">
     <value>Dock capsules to the screen edge as a queue; they slide out on hover.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowDeepCapsuleWhileExpanded" xml:space="preserve">
     <value>Keep the edge entry after expanding a paper; when off, hide it while open.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipRememberDeepCapsuleExpandedPosition" xml:space="preserve">
     <value>When expanding from the edge, restore the last position and size; otherwise use edge placement.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCollapseExpandedDeepCapsuleOnClick" xml:space="preserve">
     <value>Click the same capsule again to retract an expanded paper. If a linked paper is excluded from capsules, click its linked-paper entry again to hide it.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleCollapseAll" xml:space="preserve">
     <value>Show a master capsule at the top of the queue to collapse or expand it.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
-    <value>When enabled, ordinary edge capsules do not show or reserve space for a close button while hovered or active. To hide one, choose Hide in its context menu.</value>
+    <value>When enabled, ordinary edge capsules show neither the close button nor its reserved area while hovered or active. To hide one, choose Hide in its context menu.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMaxTitleLength" xml:space="preserve">
     <value>Set the maximum displayed length of a paper title. Chinese and other full-width characters count as 1; Latin letters, numbers, and other half-width characters count as 0.5.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipStartup" xml:space="preserve">
     <value>Start PaperTodo when Windows signs in.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableToolTips" xml:space="preserve">
     <value>Enable hover hints</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHidePapersFromTaskbar" xml:space="preserve">
     <value>Hide icons from taskbar</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHidePapersFromTaskbar" xml:space="preserve">
     <value>Expanded papers do not appear on the taskbar.
 Still reachable via tray, desktop papers, and capsules.
 Also forced on when “Hide papers in task switcher” is on.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>Hide papers in task switcher</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>Expanded papers will not appear in Alt+Tab, Task View, or the taskbar. You can still access them from the tray, desktop papers, or capsules. Papers will appear on every virtual desktop, and the Labs feature to wake papers on the current desktop will be unavailable.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableToolTips" xml:space="preserve">
     <value>Brief hints when the pointer rests on buttons or interactive areas.
 Settings info icons always stay available.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableAnimations" xml:space="preserve">
     <value>Enable transition animations</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableAnimations" xml:space="preserve">
     <value>Transition animations for common actions; off feels more immediate.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsFastAnimations" xml:space="preserve">
     <value>Enable fast animations</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipFastAnimations" xml:space="preserve">
     <value>Shorten interface animations to about 60% of their normal duration for faster responses while keeping transitions. This has no effect when animations are disabled.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleOutlineEnhancement" xml:space="preserve">
     <value>Enable capsule outline enhancement</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleOutlineEnhancement" xml:space="preserve">
     <value>When enabled, active edge capsules gain a thin translucent outer outline, making them easier to distinguish against similarly colored desktop backgrounds.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPersistentPowerShellProcess" xml:space="preserve">
     <value>!pf / !powerf use a persistent process for faster starts; variables and state may carry across scripts.
 Turning this off ends that process.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPreferPowerShell7" xml:space="preserve">
     <value>Prefer PowerShell 7 (pwsh.exe) when running scripts. If it is not installed, use the PowerShell included with Windows. Specify a particular version in the script with !pwsh or !ps5.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipHideScriptRunWindow" xml:space="preserve">
     <value>Hide the PowerShell window when scripts run. !p or !power waits for completion and captures errors; !pf or !powerf passes the script to the persistent process.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAutoClearCompletedTodos" xml:space="preserve">
     <value>Checking a todo as done removes it from the paper; Undo can restore it.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAutoCompressLargeImages" xml:space="preserve">
     <value>Over 8 MB, or any side over 2048 px: try scaling to a 2048-px longest edge and re-encode.
 Cancel import if compression is unsafe, fails, stays over 8 MB, or does not shrink the file.
 Off: no compression; over 8 MB is rejected.
 Either way, any side over 4096 px is rejected.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsEnableTodoPaperLinks" xml:space="preserve">
     <value>Enable todo-paper links</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAutoClearCompletedTodos" xml:space="preserve">
     <value>Auto-clear completed todos</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAutoCompressLargeImages" xml:space="preserve">
     <value>Auto-compress large images</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPersistentPowerShellProcess" xml:space="preserve">
     <value>Persistent PowerShell process</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPreferPowerShell7" xml:space="preserve">
     <value>Prefer PowerShell 7</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideScriptRunWindow" xml:space="preserve">
     <value>Hide script window</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarNewTodoButton" xml:space="preserve">
     <value>Show new todo button</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarNewNoteButton" xml:space="preserve">
     <value>Show new note button</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowTopBarExternalOpenButton" xml:space="preserve">
     <value>Show external open button</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShowLinkedPaperName" xml:space="preserve">
     <value>Show linked paper title</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAllowLongLinkedPaperTitles" xml:space="preserve">
     <value>Show more of linked titles</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsHideLinkedPapersFromCapsules" xml:space="preserve">
     <value>Hide linked paper capsules</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsResetNoteZoom" xml:space="preserve">
     <value>Restore note zoom</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRestoreAllCapsules" xml:space="preserve">
     <value>Expand all capsules</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayStartup" xml:space="preserve">
     <value>Start with Windows</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayThemeMode" xml:space="preserve">
     <value>Theme</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="Unpin" xml:space="preserve">
     <value>Unpin</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsShortcuts" xml:space="preserve">
     <value>Shortcuts</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsBehavior" xml:space="preserve">
     <value>Behavior</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAdvancedMode" xml:space="preserve">
     <value>Advanced</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsRestorePageDefaults" xml:space="preserve">
     <value>Restore defaults</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipAdvancedSettingsMode" xml:space="preserve">
     <value>When on, shows advanced settings.
 When off, only hides those items; selected values stay unchanged.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsVisual" xml:space="preserve">
     <value>Style &amp; Text</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsLabs" xml:space="preserve">
     <value>Labs</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsLabsIntro" xml:space="preserve">
     <value>These features are experimental, and their behavior or options may change. Each feature runs independently and stops its related runtime state as soon as it is turned off.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsFocusBehavior" xml:space="preserve">
     <value>Focus and idle behavior</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>Edge preview hover intent</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>Enable hover preview</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverPreview" xml:space="preserve">
     <value>Controls whether edge capsules can expand into previews on hover. Turning it off closes the current preview immediately without changing click, drag, or capsule behavior.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>Enable pointer-intent prediction</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntent" xml:space="preserve">
     <value>When enabled, mouse speed and direction help distinguish intentional previews from quick passes. After opening, a preview can stay visible while you cross a gap toward another capsule; without a clear target it closes after about 0.2–0.8 seconds, or immediately when you leave the queue. When disabled, the first hover opens instantly, switching waits about 50 ms, and crossing a gap keeps the preview for 1 second.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>Hover sensitivity</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsEdgeCapsuleHoverIntentSensitivity" xml:space="preserve">
     <value>Adjust how hover previews respond to mouse movement, with five levels. Lower sensitivity requires a clearer approach to a capsule and keeps previews longer in gaps. Higher sensitivity opens previews more readily and closes them sooner when no target is apparent.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryLow" xml:space="preserve">
     <value>Very low</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityLow" xml:space="preserve">
     <value>Low</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityMedium" xml:space="preserve">
     <value>Medium</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityHigh" xml:space="preserve">
     <value>High</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="EdgeCapsuleHoverIntentSensitivityVeryHigh" xml:space="preserve">
     <value>Very high</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowCoordination" xml:space="preserve">
     <value>Window coordination</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>Collapse paper when focus is lost</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCollapsePaperOnDeactivate" xml:space="preserve">
     <value>Collapses an unfocused paper into a capsule. It does not trigger during dragging, title editing, or while a menu or drop-down is open. Capsule mode is required.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsPaperOpacity" xml:space="preserve">
     <value>Paper opacity</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableInactivePaperOpacity" xml:space="preserve">
     <value>Fade on focus loss</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsInactivePaperOpacity" xml:space="preserve">
     <value>An expanded paper becomes translucent when it loses focus, so it obstructs less of the desktop. Click or activate it again to restore its original opacity.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsInactivePaperOpacityLevel" xml:space="preserve">
     <value>Inactive opacity</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleOpacity" xml:space="preserve">
     <value>Capsule opacity</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableRestingCapsuleOpacity" xml:space="preserve">
     <value>Fade resting capsules</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsRestingCapsuleOpacity" xml:space="preserve">
     <value>Only affects ordinary and edge capsules while resting. Hovering, activating, or dragging restores full opacity; the master capsule is unchanged.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsRestingCapsuleOpacityLevel" xml:space="preserve">
     <value>Resting opacity</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableCapsuleMagnetism" xml:space="preserve">
     <value>Enable edge snap</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCapsuleMagnetism" xml:space="preserve">
     <value>Dragging an ordinary capsule shows possible snap positions. Release it near a screen edge or another app window to snap there. With window binding enabled, an expanded paper also follows the window it was attached to. This works only for ordinary capsules outside edge queues. Dragging again, losing the target, or turning off the feature removes the snap.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleMagnetEdgeModeNotice" xml:space="preserve">
     <value>Edge capsule mode is enabled, so folded papers join an edge queue directly. Magnetic snapping for ordinary capsules is currently unavailable.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetScreenEdges" xml:space="preserve">
     <value>Screen edges</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetWindowEdges" xml:space="preserve">
     <value>Window edges</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetDistance" xml:space="preserve">
     <value>Trigger distance</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsMagnetDistanceValueFormat" xml:space="preserve">
     <value>About {0} px</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCapsuleMagnetDetach" xml:space="preserve">
     <value>Remove edge snap</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableWindowTethering" xml:space="preserve">
     <value>Enable window binding</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsWindowTethering" xml:space="preserve">
     <value>Drag the title-bar link icon onto another app window to bind it; collapsing and expanding preserve the binding. The binding remains after the app exits, and its menu can reopen the app. Minimizing or hiding a running target temporarily hides the paper; manually showing the paper at that point detaches it.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherPreferredEdge" xml:space="preserve">
     <value>Binding position</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeAuto" xml:space="preserve">
     <value>Auto</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeLeft" xml:space="preserve">
     <value>Left</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeRight" xml:space="preserve">
     <value>Right</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeTop" xml:space="preserve">
     <value>Top</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherEdgeBottom" xml:space="preserve">
     <value>Bottom</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherGap" xml:space="preserve">
     <value>Gap from target</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherGapValueFormat" xml:space="preserve">
     <value>About {0} px</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsWindowTetherDetach" xml:space="preserve">
     <value>Unbind from window</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipDragPaperToWindow" xml:space="preserve">
     <value>Drag onto another application window to bind</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ToolTipWindowBindingActiveFormat" xml:space="preserve">
     <value>Bound to “{0}”; drag to rebind, double-click to unbind, or right-click to open the target or unbind</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingDragHint" xml:space="preserve">
     <value>Drag onto the application window to bind</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingDropTargetFormat" xml:space="preserve">
     <value>Release to bind to “{0}”</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminders" xml:space="preserve">
     <value>Todo reminders</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsEnableTodoReminders" xml:space="preserve">
     <value>Enable todo reminders</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsTodoReminders" xml:space="preserve">
     <value>Set a reminder using the button beside a todo or its context menu. A countdown appears next to the todo; click it to change or cancel the reminder. A system notification appears at the scheduled time. Turning off todo reminders stops the countdown and hides reminder controls, but keeps saved times.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminderShowButton" xml:space="preserve">
     <value>Show inline reminder buttons</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsTodoReminderShowButton" xml:space="preserve">
     <value>When off, bell buttons are hidden and new reminders are created from a todo's context menu. Existing countdowns remain visible and can be clicked to change or clear them.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsTodoReminderQuickMinutes" xml:space="preserve">
     <value>Default quick reminder</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMinutesValueFormat" xml:space="preserve">
     <value>{0} minutes</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSetForFormat" xml:space="preserve">
     <value>Reminder: {0}; click to change or clear</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSet" xml:space="preserve">
     <value>Set reminder</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMenuHeader" xml:space="preserve">
     <value>Reminder time</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderMenuUnavailable" xml:space="preserve">
     <value>A reminder cannot be set right now</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInMinutesFormat" xml:space="preserve">
     <value>In {0} minutes</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderDefaultSuffix" xml:space="preserve">
     <value> (default)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderPresetAtFormat" xml:space="preserve">
     <value>{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustom" xml:space="preserve">
     <value>Custom time…</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderClear" xml:space="preserve">
     <value>Clear reminder</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustomTitle" xml:space="preserve">
     <value>Custom todo reminder</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCustomHint" xml:space="preserve">
     <value>Type the date and time; hold + or − to adjust quickly.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderDate" xml:space="preserve">
     <value>Date</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderTime" xml:space="preserve">
     <value>Time</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderToday" xml:space="preserve">
     <value>Today</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderTomorrow" xml:space="preserve">
     <value>Tomorrow</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidDate" xml:space="preserve">
     <value>Enter a valid date, for example 2026-08-01.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidTime" xml:space="preserve">
     <value>Enter a valid time, for example 09:30.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderSelectionFormat" xml:space="preserve">
     <value>{0} · {1:00}:{2:00}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderFutureRequired" xml:space="preserve">
     <value>Choose a reminder later than the current time.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderInvalidLocalTime" xml:space="preserve">
     <value>That local time does not exist because of a daylight-saving transition. Choose another time.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonTitle" xml:space="preserve">
     <value>Todo reminder</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonSingleFormat" xml:space="preserve">
     <value>{0} · {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderBalloonMultipleFormat" xml:space="preserve">
     <value>{0} todos are due. First: {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderUnnamed" xml:space="preserve">
     <value>(Unnamed todo)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownNow" xml:space="preserve">
     <value>now</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownMinutesFormat" xml:space="preserve">
     <value>{0}m</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownHoursFormat" xml:space="preserve">
     <value>{0}h</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TodoReminderCountdownDaysFormat" xml:space="preserve">
     <value>{0}d</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsPassiveMode" xml:space="preserve">
     <value>Shortcut pass-through</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsCurrentPaperPassive" xml:space="preserve">
     <value>Send current paper behind and make it click-through</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsCurrentPaperPassive" xml:space="preserve">
     <value>The shortcut sends the most recently active paper behind other windows and lets clicks pass through. Press it again to restore; turning this switch off also restores immediately.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsAllSurfacesPassive" xml:space="preserve">
     <value>Send all papers and capsules behind and make them click-through</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsAllSurfacesPassive" xml:space="preserve">
     <value>The shortcut affects every paper, ordinary capsule, edge capsule, and master capsule. Press it again to restore. It will not switch while a capsule is being dragged.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="LabsShortcut" xml:space="preserve">
     <value>Shortcut</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TrayRestoreInteraction" xml:space="preserve">
     <value>Restore paper and capsule interaction</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOverallFontScale" xml:space="preserve">
     <value>Overall font size</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipOverallFontScale" xml:space="preserve">
     <value>Overall text scale 80%–120% in 5% steps.
 Per-note percentage zoom stacks on top.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsImageReferenceText" xml:space="preserve">
     <value>Image markup visibility</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipImageReferenceText" xml:space="preserve">
     <value>Choose how Markdown syntax for images appears in notes. Editing only shows the image mark while editing but hides it in preview. Always hidden keeps the mark invisible even while editing, though its text can still be selected.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextAlways" xml:space="preserve">
     <value>Always show</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextEditing" xml:space="preserve">
     <value>Editing only</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextHidden" xml:space="preserve">
     <value>Always hide</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>Size</value></data>
-  <data name="SettingsLineSpacing" xml:space="preserve"><value>Line spacing</value></data>
-  <data name="SettingsItemSpacing" xml:space="preserve"><value>Item spacing</value></data>
+  <data name="SettingsFontSizeLabel" xml:space="preserve"><value>Size</value><comment>reviewed=false</comment></data>
+  <data name="SettingsLineSpacing" xml:space="preserve"><value>Line spacing</value><comment>reviewed=false</comment></data>
+  <data name="SettingsItemSpacing" xml:space="preserve"><value>Item spacing</value><comment>reviewed=false</comment></data>
   <data name="SettingsTextBold" xml:space="preserve">
     <value>Bold</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsNoteBodyText" xml:space="preserve">
     <value>Note body</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipNoteBodyTextStyle" xml:space="preserve">
     <value>Small / medium / large on top of overall size, optional bold.
 Per-note percentage zoom stacks on top.
 Line spacing applies while editing and browsing.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTodoBodyText" xml:space="preserve">
     <value>Todo body</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTodoBodyTextStyle" xml:space="preserve">
     <value>Size and bold control to-do text. Item spacing adjusts the gap between to-dos, including those that wrap onto several lines.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsTitleText" xml:space="preserve">
     <value>Title text</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTitleTextStyle" xml:space="preserve">
     <value>Paper title bar: small / medium / large, optional bold.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCapsuleText" xml:space="preserve">
     <value>Capsule text</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCapsuleTextStyle" xml:space="preserve">
     <value>Normal, edge, drag, and master capsule text: one size and bold setting.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>Edge capsule title length</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleTitleMeasureLimit" xml:space="preserve">
     <value>Set how many title characters a docked capsule shows while idle. Choose Unlimited or 0–20; setting 0 shows only the icon and hides the title text.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsCompactMasterCapsule" xml:space="preserve">
     <value>Shorten main capsule</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipCompactMasterCapsule" xml:space="preserve">
     <value>When enabled, the main capsule shows only the arrow and hides the capsule count for the current queue.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsAllCharacters" xml:space="preserve">
     <value>Unlimited</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEnabledHeader" xml:space="preserve">
     <value>On</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEnableTip" xml:space="preserve">
     <value>Register or unregister this global shortcut immediately.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusDisabled" xml:space="preserve">
     <value>Disabled</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
     <value>General</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
     <value>Quick-launch edge capsules</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
     <value>Modifiers + digits 1–9 open the Nth capsule in a side queue.
 Master capsule is not counted.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
     <value>Register or unregister this side’s full 1–9 set immediately.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
     <value>Press and release 2–3 modifiers (Ctrl / Alt / Shift / Win) to finish recording.
 Digits 1–9 are fixed; left and right queues cannot share the same modifiers.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
     <value>Left queue</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
     <value>Right queue</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
     <value>Prefer this monitor’s left queue 1–9, then the opposite side and neighbors.
 Default modifiers: Ctrl+Shift.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
     <value>Prefer this monitor’s right queue 1–9, then the opposite side and neighbors.
 Default modifiers: Ctrl+Alt.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
     <value>1–9</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
     <value>Digits are fixed to 1–9; only the modifiers can change.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>Open queue shortcuts at mouse</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
     <value>When on, edge-queue shortcuts expand the paper under the mouse pointer.
 When off, open at the docked edge or remembered position.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutCommandHeader" xml:space="preserve">
     <value>Command</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
     <value>Shortcut</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
     <value>Status</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRecording" xml:space="preserve">
     <value>Press shortcut</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutUnassigned" xml:space="preserve">
     <value>Unassigned</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRestoreDefault" xml:space="preserve">
     <value>Restore default</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutRestoreAll" xml:space="preserve">
     <value>Restore defaults</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusUnassigned" xml:space="preserve">
     <value>Unassigned</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusRegistered" xml:space="preserve">
     <value>Registered</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusDuplicate" xml:space="preserve">
     <value>Duplicate in app</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusSystemOccupied" xml:space="preserve">
     <value>Used by system</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusRegistrationFailed" xml:space="preserve">
     <value>Registration failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutShowAll" xml:space="preserve">
     <value>Show all</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutHideAll" xml:space="preserve">
     <value>Hide all</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutToggleVisibility" xml:space="preserve">
     <value>Toggle visibility</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNewTodo" xml:space="preserve">
     <value>New todo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNewNote" xml:space="preserve">
     <value>New note</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
     <value>Exit</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="LabsMcp" xml:space="preserve"><value>Local MCP interface</value></data>
-  <data name="LabsMcpEnable" xml:space="preserve"><value>Enable MCP connection</value></data>
-  <data name="TipLabsMcpEnable" xml:space="preserve"><value>Allow MCP-capable AI tools on this computer to connect to PaperTodo and read paper content. Editing or deleting requires separate permissions below. Disabling MCP stops the connection immediately.</value></data>
-  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>Allow creating and appending content</value></data>
-  <data name="TipLabsMcpBlankWrites" xml:space="preserve"><value>Allow connected AI tools to create papers, add todos, fill empty content, and append text to existing notes. This permission does not allow replacing or overwriting existing text.</value></data>
-  <data name="LabsMcpFullWrites" xml:space="preserve"><value>Allow editing existing content</value></data>
-  <data name="TipLabsMcpFullWrites" xml:space="preserve"><value>Allow connected AI tools to edit existing todos, replace note text, and change todo completion states and reminder times. This also includes permission to create papers, add todos, and append content.</value></data>
-  <data name="LabsMcpDeletes" xml:space="preserve"><value>Allow deleting content</value></data>
-  <data name="TipLabsMcpDeletes" xml:space="preserve"><value>Allow connected AI tools to delete papers or todos directly, without asking each time. Deletion cannot be automatically undone; enable this only for AI tools you trust.</value></data>
-  <data name="LabsMcpStatusReady" xml:space="preserve"><value>Local MCP interface is ready</value></data>
-  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>Local MCP interface is off</value></data>
-  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>Copy Codex config</value></data>
-  <data name="LabsMcpCopyJson" xml:space="preserve"><value>Copy JSON config</value></data>
-  <data name="LabsMcpCopied" xml:space="preserve"><value>Copied</value></data>
-  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>Copy failed</value></data>
+  <data name="LabsMcp" xml:space="preserve"><value>Local MCP interface</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpEnable" xml:space="preserve"><value>Enable MCP connection</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpEnable" xml:space="preserve"><value>Allow MCP-capable AI tools on this computer to connect to PaperTodo and read paper content. Editing or deleting requires separate permissions below. Disabling MCP stops the connection immediately.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpBlankWrites" xml:space="preserve"><value>Allow creating and appending content</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpBlankWrites" xml:space="preserve"><value>Allow connected AI tools to create papers, add todos, fill empty content, and append text to existing notes. This permission does not allow replacing or overwriting existing text.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpFullWrites" xml:space="preserve"><value>Allow editing existing content</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpFullWrites" xml:space="preserve"><value>Allow connected AI tools to edit existing todos, replace note text, and change todo completion states and reminder times. This also includes permission to create papers, add todos, and append content.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpDeletes" xml:space="preserve"><value>Allow deleting content</value><comment>reviewed=false</comment></data>
+  <data name="TipLabsMcpDeletes" xml:space="preserve"><value>Allow connected AI tools to delete papers or todos directly, without asking each time. Deletion cannot be automatically undone; enable this only for AI tools you trust.</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpStatusReady" xml:space="preserve"><value>Local MCP interface is ready</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpStatusDisabled" xml:space="preserve"><value>Local MCP interface is off</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyCodex" xml:space="preserve"><value>Copy Codex config</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyJson" xml:space="preserve"><value>Copy JSON config</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopied" xml:space="preserve"><value>Copied</value><comment>reviewed=false</comment></data>
+  <data name="LabsMcpCopyFailed" xml:space="preserve"><value>Copy failed</value><comment>reviewed=false</comment></data>
   <data name="SettingsPlugins" xml:space="preserve">
     <value>Plugins</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsCurrentProtocolFormat" xml:space="preserve">
     <value>Current plugin protocol: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsDescriptorVersionFormat" xml:space="preserve">
     <value>{0} · plugin v{1} · protocol {2} · state {3}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsPageTitle" xml:space="preserve">
     <value>Body plugins</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsIntro" xml:space="preserve">
     <value>Plugins have the current user's permissions. Install plugins only from sources you trust.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsMoreSettings" xml:space="preserve">
     <value>More settings</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsSettingsUnavailable" xml:space="preserve">
     <value>Settings unavailable</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLessSettings" xml:space="preserve">
     <value>Hide settings</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsProtocolTooltipFormat" xml:space="preserve">
     <value>Plugin protocol {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsOpenFolder" xml:space="preserve">
     <value>Open folder</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsRestartTooltip" xml:space="preserve">
     <value>Restart PaperTodo and rescan plugins</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="PluginsRestartTitle" xml:space="preserve">
+  <data name="CommonRestartTitle" xml:space="preserve">
     <value>Restart PaperTodo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsRestartMessage" xml:space="preserve">
     <value>Restart PaperTodo to rescan and load body plugins?</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="PluginsRestartNow" xml:space="preserve">
+  <data name="CommonRestartNow" xml:space="preserve">
     <value>Restart now</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLoadedCountFormat" xml:space="preserve">
     <value>{0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsLoadProblems" xml:space="preserve">
     <value>Load problems</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsNative" xml:space="preserve">
     <value>Native</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWeb" xml:space="preserve">
     <value>Web</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsBuiltIn" xml:space="preserve">
     <value>Built-in</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebLoading" xml:space="preserve">
     <value>Loading Web plugin…</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebNavigationFailed" xml:space="preserve">
     <value>The Web plugin page failed to load</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsWebProcessFailedFormat" xml:space="preserve">
     <value>Web plugin process failed: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsMissingProviderFormat" xml:space="preserve">
     <value>Body plugin not found: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsDisabledProviderFormat" xml:space="preserve">
     <value>{0} (disabled)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PaperBodyMenu" xml:space="preserve">
     <value>Body type</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="BodyProviderMarkdown" xml:space="preserve">
     <value>Markdown note</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="BodyProviderMarkdownDescription" xml:space="preserve">
     <value>PaperTodo built-in Markdown editing, preview, and image body.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyDisabledTitle" xml:space="preserve">
     <value>Body plugin is disabled</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyDisabledMessageFormat" xml:space="preserve">
     <value>{0} is disabled. Re-enable it in Settings → Plugins.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyFailureTitle" xml:space="preserve">
     <value>The body plugin could not run</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyFailureMessageFormat" xml:space="preserve">
     <value>{0}
 
 {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyRetry" xml:space="preserve">
     <value>Retry</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginBodyUseMarkdown" xml:space="preserve">
     <value>Use Markdown</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuSelectedTodoCount" xml:space="preserve"><value>{0} items selected</value></data>
-  <data name="MenuCopySelectedTodos" xml:space="preserve"><value>Copy selected items</value></data>
-  <data name="MenuCompleteSelectedTodos" xml:space="preserve"><value>Complete all</value></data>
-  <data name="MenuUncompleteSelectedTodos" xml:space="preserve"><value>Mark all incomplete</value></data>
-  <data name="MenuDeleteSelectedTodos" xml:space="preserve"><value>Delete {0} selected items</value></data>
-  <data name="TodoDragSelectedCount" xml:space="preserve"><value>{0} items selected</value></data>
-  <data name="TodoMultiSelectToolTip" xml:space="preserve"><value>Drag up or down to select multiple todos</value></data>
-  <data name="MenuOpenLinkedPath" xml:space="preserve"><value>Open linked path: {0}</value></data>
-  <data name="MenuOpenLinkedPathLocation" xml:space="preserve"><value>Open containing location</value></data>
-  <data name="MenuUnlinkPath" xml:space="preserve"><value>Remove path link</value></data>
-  <data name="ToolTipOpenLinkedPath" xml:space="preserve"><value>Open linked path: {0}</value></data>
-  <data name="ToolTipLinkedPathMissing" xml:space="preserve"><value>Linked path is unavailable: {0}</value></data>
-  <data name="LinkedPathSingleDropMessage" xml:space="preserve"><value>A todo can link to only one file or folder at a time.</value></data>
-  <data name="LinkedPathDropFailureTitle" xml:space="preserve"><value>Cannot link path</value></data>
-  <data name="LinkedPathDropFailureMessage" xml:space="preserve"><value>Could not link this file or folder:&#xA;{0}</value></data>
-  <data name="LinkedPathOpenFailureTitle" xml:space="preserve"><value>Cannot open linked path</value></data>
+  <data name="MenuSelectedTodoCount" xml:space="preserve"><value>{0} items selected</value><comment>reviewed=false</comment></data>
+  <data name="MenuCopySelectedTodos" xml:space="preserve"><value>Copy selected items</value><comment>reviewed=false</comment></data>
+  <data name="MenuCompleteSelectedTodos" xml:space="preserve"><value>Complete all</value><comment>reviewed=false</comment></data>
+  <data name="MenuUncompleteSelectedTodos" xml:space="preserve"><value>Mark all incomplete</value><comment>reviewed=false</comment></data>
+  <data name="MenuDeleteSelectedTodos" xml:space="preserve"><value>Delete {0} selected items</value><comment>reviewed=false</comment></data>
+  <data name="TodoDragSelectedCount" xml:space="preserve"><value>{0} items selected</value><comment>reviewed=false</comment></data>
+  <data name="TodoMultiSelectToolTip" xml:space="preserve"><value>Drag up or down to select multiple todos</value><comment>reviewed=false</comment></data>
+  <data name="MenuOpenLinkedPath" xml:space="preserve"><value>Open linked path: {0}</value><comment>reviewed=false</comment></data>
+  <data name="MenuOpenLinkedPathLocation" xml:space="preserve"><value>Open containing location</value><comment>reviewed=false</comment></data>
+  <data name="MenuUnlinkPath" xml:space="preserve"><value>Remove path link</value><comment>reviewed=false</comment></data>
+  <data name="ToolTipOpenLinkedPath" xml:space="preserve"><value>Open linked path: {0}</value><comment>reviewed=false</comment></data>
+  <data name="ToolTipLinkedPathMissing" xml:space="preserve"><value>Linked path is unavailable: {0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathSingleDropMessage" xml:space="preserve"><value>A todo can link to only one file or folder at a time.</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathDropFailureTitle" xml:space="preserve"><value>Cannot link path</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathDropFailureMessage" xml:space="preserve"><value>Could not link this file or folder:&#xA;{0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathOpenFailureTitle" xml:space="preserve"><value>Cannot open linked path</value><comment>reviewed=false</comment></data>
   <data name="LinkedPathOpenFailureMessage" xml:space="preserve"><value>Could not open the linked file or folder:
-{0}</value></data>
-  <data name="LinkedPathMissingMessage" xml:space="preserve"><value>The linked file or folder was moved or deleted:&#xA;{0}</value></data>
+{0}</value><comment>reviewed=false</comment></data>
+  <data name="LinkedPathMissingMessage" xml:space="preserve"><value>The linked file or folder was moved or deleted:&#xA;{0}</value><comment>reviewed=false</comment></data>
   <data name="SettingsShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>Show only linked file extensions</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipShowLinkedPathExtensionOnly" xml:space="preserve">
     <value>Linked files show only their extensions, such as .pdf or .png, instead of full filenames. Folders and files without extensions continue to show their names.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsDeepCapsuleGap" xml:space="preserve">
     <value>Edge capsule spacing</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipDeepCapsuleGap" xml:space="preserve">
     <value>Adjust the vertical spacing between capsules in the same edge queue.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapNarrow" xml:space="preserve">
     <value>Narrow</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapStandard" xml:space="preserve">
     <value>Standard</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DeepCapsuleGapWide" xml:space="preserve">
     <value>Wide</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AdvancedFeatureBadgeTip" xml:space="preserve">
     <value>Enhanced setting shown in Advanced mode</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusIssue" xml:space="preserve">
     <value>Plugin has an issue</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusStopped" xml:space="preserve">
     <value>Plugin enabled, currently idle</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusDisabled" xml:space="preserve">
     <value>Plugin disabled</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginsStatusRunning" xml:space="preserve">
     <value>Plugin is running</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
     <value>Preserve hidden state of linked papers</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginInstanceLimitTitle" xml:space="preserve">
     <value>Plugin instance limit reached</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="PluginInstanceLimitMessage" xml:space="preserve">
     <value>“{0}” allows at most {1} paper instance(s). Delete an existing instance before creating another.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteImageTextOnlyTitle" xml:space="preserve">
     <value>Some images were pasted as text</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NotePasteImageTextOnlyMessage" xml:space="preserve">
     <value>Images that could not be imported were kept as text. The rest of the content was pasted.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteClipboardIncompleteTitle" xml:space="preserve">
     <value>Clipboard operation canceled</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteClipboardIncompleteMessage" xml:space="preserve">
     <value>The selected images could not all be copied. Your original content is still in place. Try a smaller selection.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteCopyTextOnlyTitle" xml:space="preserve">
     <value>Text copied only</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="NoteCopyTextOnlyMessage" xml:space="preserve">
     <value>The selected images are too large to include. Only the text was copied.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="ColorSchemeMica" xml:space="preserve">
     <value>Mica</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipColorSchemeMica" xml:space="preserve">
     <value>Uses native DWM Mica on Windows 11 22H2 or later, composed by Windows without reading or simulating the wallpaper. Applies to expanded papers and Settings; capsules, folding animations and translucent states keep solid rendering. Falls back to solid colors when transparency is disabled, high contrast is enabled, or native APIs are unavailable. After switching from another skin for the first time, exit and reopen PaperTodo.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaRestartRequired" xml:space="preserve">
     <value>Mica selection saved. Exit PaperTodo from the tray and reopen it to enable native Mica. Existing windows use solid colors for now; changing skins does not recreate your editors or undo history.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaUnsupported" xml:space="preserve">
     <value>Native Mica requires Windows 11 22H2 (build 22621) or later. This system uses solid Mica palette colors.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaScope" xml:space="preserve">
     <value>Native Mica applies to expanded papers and Settings. Capsules, folding animations and translucent states use solid backgrounds. Windows may also use its fallback based on transparency and power settings.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMicaBackdrop" xml:space="preserve">
     <value>Backdrop material</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMicaBackdrop" xml:space="preserve">
     <value>Choose Mica, standard Acrylic or Clear Acrylic. Standard Acrylic has a soft frosted finish; Clear Acrylic uses a lighter tint to reveal more background color.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropMica" xml:space="preserve">
     <value>Mica</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropAcrylic" xml:space="preserve">
     <value>Acrylic</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MicaBackdropClearAcrylic" xml:space="preserve">
     <value>Clear Acrylic</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsMicaAlwaysActive" xml:space="preserve">
     <value>Always show active material</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipMicaAlwaysActive" xml:space="preserve">
     <value>Keep the active material appearance on expanded papers and Settings when they lose focus.</value>
+    <comment>reviewed=false</comment>
   </data>
 
   <data name="ColorSchemeNeutral" xml:space="preserve">
     <value>Neutral</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SettingsPaperSkin" xml:space="preserve">
     <value>Skin (experimental)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipPaperSkin" xml:space="preserve">
     <value>Skins control materials; palettes control colors.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinPaper" xml:space="preserve">
     <value>Default paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinTracingPaper" xml:space="preserve">
     <value>Tracing paper</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinAero" xml:space="preserve">
     <value>Aero glass</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinPixel" xml:space="preserve">
     <value>Pixel</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinTracingPaper" xml:space="preserve">
     <value>A milky wash and fine fibers let background colors softly show through while keeping text readable.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinAero" xml:space="preserve">
     <value>Pale blue transparent glass with diagonal reflections. No desktop capture.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinPixel" xml:space="preserve">
     <value>A retro quest panel with compact stepped corners, a single frame, pixel-aligned icons and square controls. Body text keeps the normal font.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinRestartRequired" xml:space="preserve">
     <value>Restart PaperTodo to enable native backdrops.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="SkinNativeUnsupported" xml:space="preserve">
     <value>Native backdrops require Windows 11 22H2 or later.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuPaperActions" xml:space="preserve">
     <value>Paper actions</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCustomizeTopBar" xml:space="preserve">
     <value>Customize title bar</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuReorderTopBar" xml:space="preserve">
     <value>Reorder shortcuts</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarMoveLeft" xml:space="preserve">
     <value>Move left</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarMoveRight" xml:space="preserve">
     <value>Move right</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuAssociationTarget" xml:space="preserve"><value>Link target</value></data>
+  <data name="MenuAssociationTarget" xml:space="preserve"><value>Link target</value><comment>reviewed=false</comment></data>
   <data name="MenuTopBarAssociationDrag" xml:space="preserve">
     <value>Drag to a todo or window to associate</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuTopBarPluginActions" xml:space="preserve">
     <value>Plugin actions</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarSettingsTitle" xml:space="preserve">
     <value>Title-bar actions</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipTopBarShortcutSettings" xml:space="preserve">
     <value>Drag shortcuts to reorder them, or move them across the divider to place them in the top bar or overflow menu. Checking Hide removes the action from both the top bar and paper menus. If the top bar runs out of space, its shortcuts temporarily move into the overflow menu.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarShownHeading" xml:space="preserve">
     <value>Show in title bar</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarMenuHeading" xml:space="preserve">
     <value>Show in overflow menu</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarEmptyDropArea" xml:space="preserve">
     <value>Drag an action here</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarAssociation" xml:space="preserve">
     <value>Drag to associate</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarExternalEditor" xml:space="preserve">
     <value>Open externally</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictTitle" xml:space="preserve">
     <value>Data conflict found</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictPath" xml:space="preserve">
     <value>Path: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictMemoryHeader" xml:space="preserve">
     <value>Current data</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictExternalHeader" xml:space="preserve">
     <value>Imported data</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictKeepMemory" xml:space="preserve">
     <value>Keep current</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictKeepExternal" xml:space="preserve">
     <value>Keep imported</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictValueMissing" xml:space="preserve">
     <value>(Not present)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictMemoryOnlyTooltip" xml:space="preserve">
     <value>This item exists only in PaperTodo's current data, not in the imported file. Keep current preserves it; Keep imported removes it from the current data.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadConflictExternalOnlyTooltip" xml:space="preserve">
     <value>This item exists only in the imported file, not in PaperTodo's current data. Keep imported adds it; Keep current leaves it out.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictTitle" xml:space="preserve">
     <value>Paper content conflict</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictHeader" xml:space="preserve">
     <value>Paper ID: {0} · Type: {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictField" xml:space="preserve">
     <value>Conflicting item: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllMemory" xml:space="preserve">
     <value>Keep current for all</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictKeepAllExternal" xml:space="preserve">
     <value>Keep all imported</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="DataReloadPaperConflictWholePaper" xml:space="preserve">
     <value>(Entire paper)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsTitle" xml:space="preserve">
     <value>Workspaces</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceTopBarNamePicker" xml:space="preserve">
     <value>Choose by name</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TipWorkspaceTopBarNamePicker" xml:space="preserve">
     <value>When on, the top-bar workspace button opens a list of workspace names. When off, clicking it cycles through workspaces.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsDescription" xml:space="preserve">
     <value>When enabled, you can create separate workspaces. Each keeps its own papers, images, layout, and plugin data. Switch from the paper top bar or Settings. Turning off workspaces does not delete saved data, so you can resume using them later.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceEnabled" xml:space="preserve">
     <value>Enable workspaces</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCount" xml:space="preserve">
     <value>Workspace count (including main)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCountHint" xml:space="preserve">
     <value>Up to 5. Reducing the count or disabling workspaces never deletes their files.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSelectLabel" xml:space="preserve">
     <value>Current workspace</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMainSlotLabel" xml:space="preserve">
     <value>Main workspace (1)</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSlotLabel" xml:space="preserve">
     <value>Workspace {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCurrent" xml:space="preserve">
     <value>Current workspace: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFollowMain" xml:space="preserve">
     <value>Follow main settings</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFollowHint" xml:space="preserve">
     <value>When enabled, this workspace uses the main workspace's app settings, while its papers, images, layout, and plugin data remain separate. Turning off this option restores this workspace's previous independent settings.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMainHint" xml:space="preserve">
     <value>This is the main workspace. Other workspaces that follow it use these software settings when opened.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceNext" xml:space="preserve">
     <value>Next workspace</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCycleTooltip" xml:space="preserve">
     <value>Workspace {0}
 Click to switch to workspace {1}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceTrayCycle" xml:space="preserve">
     <value>Switch workspace (current {0} / {1})</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSettingsReadOnly" xml:space="preserve">
     <value>Software settings currently follow the main workspace. Edit them there, or turn off “Follow main workspace settings” first.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspacePluginSettingsHint" xml:space="preserve">
     <value>Plugin enablement follows the main workspace; plugin-private settings and data remain local to this workspace.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSwitching" xml:space="preserve">
     <value>A workspace switch is in progress. Try again after it completes.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSwitchFailed" xml:space="preserve">
     <value>Workspace switch did not complete</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSaveFailed" xml:space="preserve">
     <value>The workspace could not be saved. Switching was stopped.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceImagesMissing" xml:space="preserve">
     <value>This workspace references images, but its image database is missing.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceImagesUnavailable" xml:space="preserve">
     <value>Cannot read workspace image database: {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceStartupFallback" xml:space="preserve">
     <value>The last workspace could not be opened. The main workspace was opened instead; the original files were not replaced.
 {0}</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>Conflicts during data merge</value></data>
-  <data name="DataMergeConflictAsk" xml:space="preserve"><value>Ask on conflict (default)</value></data>
-  <data name="DataMergeConflictExternal" xml:space="preserve"><value>Prefer imported data</value></data>
-  <data name="DataMergeConflictInternal" xml:space="preserve"><value>Prefer current data</value></data>
-  <data name="TipDataMergeConflicts" xml:space="preserve"><value>When merging, changes that do not conflict are preserved from both sets of data. If the same item conflicts, the selected rule determines which version to keep. Current data is what PaperTodo currently stores; imported data comes from the external file. If no original version is available for comparison, you will still be asked to decide.</value></data>
-  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="SettingsDataMergeConflicts" xml:space="preserve"><value>Conflicts during data merge</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictAsk" xml:space="preserve"><value>Ask on conflict (default)</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictExternal" xml:space="preserve"><value>Prefer imported data</value><comment>reviewed=false</comment></data>
+  <data name="DataMergeConflictInternal" xml:space="preserve"><value>Prefer current data</value><comment>reviewed=false</comment></data>
+  <data name="TipDataMergeConflicts" xml:space="preserve"><value>When merging, changes that do not conflict are preserved from both sets of data. If the same item conflicts, the selected rule determines which version to keep. Current data is what PaperTodo currently stores; imported data comes from the external file. If no original version is available for comparison, you will still be asked to decide.</value><comment>reviewed=false</comment></data>
+  <data name="DataReloadConflictEmpty" xml:space="preserve"><value>(empty)</value><comment>reviewed=false</comment></data>
   <data name="NoteHtmlSaved" xml:space="preserve"><value>Saved to: {0}
-The original note is kept.</value></data>
-  <data name="NoteExportCurrent" xml:space="preserve"><value>Export this note</value></data>
-  <data name="NoteExportAll" xml:space="preserve"><value>Export all notes and todos</value></data>
-  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown document</value></data>
-  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML document</value></data>
-  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown ZIP</value></data>
-  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML ZIP</value></data>
-  <data name="NoteExportMissingImageText" xml:space="preserve"><value>Missing image</value></data>
-  <data name="NoteExportSummary" xml:space="preserve"><value>Exported {0}/{1} papers.&#xA;Missing images: {2} across {3} papers.&#xA;Saved to: {4}</value></data>
-  <data name="NoteExportFailedNotes" xml:space="preserve"><value>Failed papers:&#xA;{0}</value></data>
-  <data name="NoteExportFailure" xml:space="preserve"><value>Export failed: {0}</value></data>
-  <data name="NoteExportNoNotes" xml:space="preserve"><value>There are no papers to export in this selection.</value></data>
-  <data name="NoteExportCancelling" xml:space="preserve"><value>Cancelling export…</value></data>
-  <data name="NoteExportProgress" xml:space="preserve"><value>Exporting {0}/{1} papers</value></data>
-  <data name="TodoExportCurrent" xml:space="preserve"><value>Export this todo paper</value></data>
-  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>Capsule free queues</value></data>
-  <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>When enabled, drag a capsule away from its queue to form a separate queue. Hold Ctrl while dragging, or drag a queue's main capsule, to move the whole group.</value></data>
+The original note is kept.</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportCurrent" xml:space="preserve"><value>Export this note</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportAll" xml:space="preserve"><value>Export all notes and todos</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMarkdownType" xml:space="preserve"><value>Markdown document</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportHtmlType" xml:space="preserve"><value>HTML document</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMarkdownZipType" xml:space="preserve"><value>Markdown ZIP</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportHtmlZipType" xml:space="preserve"><value>HTML ZIP</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportMissingImageText" xml:space="preserve"><value>Missing image</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportSummary" xml:space="preserve"><value>Exported {0}/{1} papers.&#xA;Missing images: {2} across {3} papers.&#xA;Saved to: {4}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportFailedNotes" xml:space="preserve"><value>Failed papers:&#xA;{0}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportFailure" xml:space="preserve"><value>Export failed: {0}</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportNoNotes" xml:space="preserve"><value>There are no papers to export in this selection.</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportCancelling" xml:space="preserve"><value>Cancelling export…</value><comment>reviewed=false</comment></data>
+  <data name="NoteExportProgress" xml:space="preserve"><value>Exporting {0}/{1} papers</value><comment>reviewed=false</comment></data>
+  <data name="TodoExportCurrent" xml:space="preserve"><value>Export this todo paper</value><comment>reviewed=false</comment></data>
+  <data name="SettingsCapsuleFreeQueues" xml:space="preserve"><value>Capsule free queues</value><comment>reviewed=false</comment></data>
+  <data name="TipCapsuleFreeQueues" xml:space="preserve"><value>When enabled, drag a capsule away from its queue to form a separate queue. Hold Ctrl while dragging, or drag a queue's main capsule, to move the whole group.</value><comment>reviewed=false</comment></data>
   <data name="WorkspaceRecoveryCompletedTitle" xml:space="preserve">
     <value>Workspace recovery complete</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryCompletedDetails" xml:space="preserve">
     <value>Workspace {0} · {1} · Snapshot time {2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceFixed" xml:space="preserve">
     <value>Fixed backup</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceTemporary" xml:space="preserve">
     <value>Temporary snapshot</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySourceHistory" xml:space="preserve">
     <value>Historical backup</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoverySnapshotTimeUnknown" xml:space="preserve">
     <value>Unavailable</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryWriteFailed" xml:space="preserve">
     <value>Could not write back the recovered data for workspace {0}.&#xA;File {1}&#xA;{2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryReadbackFailed" xml:space="preserve">
     <value>The recovered data for workspace {0} was written, but reading it back or verifying it failed.&#xA;File {1}&#xA;{2}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryTitle" xml:space="preserve">
     <value>Restore workspace</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryMessage" xml:space="preserve">
     <value>Workspace {0} data cannot be read.
@@ -1742,201 +2286,808 @@ Latest available backup: {1}.
 
 Restoring returns this workspace to that time; later changes will be lost. Only its notes, tasks and settings are restored, not images or plugin data.
 Choosing “Rebuild workspace” starts the notes, tasks and settings of workspace {0} from scratch.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryRestore" xml:space="preserve">
     <value>Try restoring from backup</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRetry" xml:space="preserve">
     <value>Retry</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureExit" xml:space="preserve">
     <value>Exit PaperTodo</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureHistoryChoiceRequired" xml:space="preserve">
     <value>A historical backup is available. Open this workspace to choose Restore or Rebuild.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureAccessDenied" xml:space="preserve">
     <value>Permission to access the workspace files was denied. Check folder permissions and retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureMissing" xml:space="preserve">
     <value>A required workspace file or folder could not be found. Check whether it was moved or deleted, then retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureInvalidData" xml:space="preserve">
     <value>The workspace data has an invalid format, so the switch could not be completed. Check the data file and retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureBusy" xml:space="preserve">
     <value>A workspace file is in use. Close the program accessing it and retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureDiskFull" xml:space="preserve">
     <value>There is not enough disk space to save the workspace data. Free up space and retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureIo" xml:space="preserve">
     <value>The workspace files could not be read or written. Check the disk or storage device and retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureUnknown" xml:space="preserve">
     <value>The workspace switch could not be completed. Retry; if it still fails, exit PaperTodo and open it again.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailurePrimaryChanged" xml:space="preserve">
     <value>The data file changed during recovery. Recovery was stopped to avoid overwriting newer content. Please retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRecoveryChanged" xml:space="preserve">
     <value>The recovery file has changed. Retry to select a recovery source again.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureRecoveryUnverified" xml:space="preserve">
     <value>The restored file could not be verified after saving. The recovery source has been retained. Please retry.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="HistoryRecoveryCreate" xml:space="preserve">
     <value>Rebuild workspace</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureBusy" xml:space="preserve">
     <value>the file is in use</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureCorrupt" xml:space="preserve">
     <value>the data file is corrupted or has an invalid format</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureUnknown" xml:space="preserve">
     <value>unknown cause</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceFailureMainRecoveryRequired" xml:space="preserve">
     <value>The main workspace data could not be read. Open the main workspace to restore or rebuild it, then try again.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailable" xml:space="preserve">
     <value>The current workspace data and backups are corrupted.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryFallback" xml:space="preserve">
     <value>Return to workspace {0}</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceRecoveryUnavailableMessage" xml:space="preserve">
     <value>The data and backups for workspace {0} cannot be restored.
 
 Choosing “Rebuild workspace” starts the notes, tasks and settings of workspace {0} from scratch.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceBackupReadFailedMessage" xml:space="preserve">
     <value>The fixed backup for workspace {0} cannot currently be read.
 {1}
 
 Resolve the file access problem and retry, or choose “Rebuild workspace” to start its notes, tasks and settings from scratch.</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>Notes &amp; Todos</value></data>
-  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>There is only one workspace.</value></data>
-  <data name="WorkspaceCreate" xml:space="preserve"><value>New</value></data>
+  <data name="SettingsNotesAndTodos" xml:space="preserve"><value>Notes &amp; Todos</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceSingleMessage" xml:space="preserve"><value>There is only one workspace.</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceCreate" xml:space="preserve"><value>New</value><comment>reviewed=false</comment></data>
   <data name="TopBarHideShortcut" xml:space="preserve">
     <value>Hide</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarRunScript" xml:space="preserve">
     <value>Run script</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="TipTopBarRunScript" xml:space="preserve"><value>Enter and save a PowerShell script in Edit, then choose Run script to execute it. Papers in this workspace share the script. It uses the PowerShell version in Settings unless you put !pwsh or !ps5 on its own on the first line.</value></data>
+  <data name="TipTopBarRunScript" xml:space="preserve"><value>Enter and save a PowerShell script in Edit, then choose Run script to execute it. Papers in this workspace share the script. It uses the PowerShell version in Settings unless you put !pwsh or !ps5 on its own on the first line.</value><comment>reviewed=false</comment></data>
   <data name="TopBarEditScript" xml:space="preserve">
     <value>Edit script</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="TopBarScriptSave" xml:space="preserve">
     <value>Save</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsStoppedTitle" xml:space="preserve">
     <value>Workspace switched</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsStoppedMessage" xml:space="preserve">
     <value>Script processes from the previous workspace have ended.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSessionsClosedMessage" xml:space="preserve">
     <value>Persistent PowerShell sessions from the previous workspace have closed.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceScriptsAndSessionsStoppedMessage" xml:space="preserve">
     <value>Script processes from the previous workspace have ended, and its persistent PowerShell sessions have closed.</value>
+    <comment>reviewed=false</comment>
   </data>
-  <data name="MenuExport" xml:space="preserve"><value>Export</value></data>
-  <data name="MenuExportCurrent" xml:space="preserve"><value>Current</value></data>
-  <data name="MenuExportAllNotes" xml:space="preserve"><value>All notes</value></data>
-  <data name="MenuExportAllTodos" xml:space="preserve"><value>All todos</value></data>
-  <data name="MenuExportAllPapers" xml:space="preserve"><value>All notes and todos</value></data>
-  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>Drag to a todo to associate</value></data>
-  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>Drag to a window to associate</value></data>
-  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>Spaces &amp; Data</value></data>
-  <data name="SettingsDataProcessing" xml:space="preserve"><value>Data handling</value></data>
-  <data name="WorkbenchTitle" xml:space="preserve"><value>Infinite workbench</value></data>
-  <data name="WorkbenchOverview" xml:space="preserve"><value>All workspaces</value></data>
-  <data name="WorkbenchCurrent" xml:space="preserve"><value>Current workspace</value></data>
-  <data name="WorkbenchNewNote" xml:space="preserve"><value>New note</value></data>
-  <data name="WorkbenchNewTodo" xml:space="preserve"><value>New to-do</value></data>
-  <data name="WorkbenchArrange" xml:space="preserve"><value>Arrange</value></data>
-  <data name="WorkbenchUndo" xml:space="preserve"><value>Undo layout</value></data>
-  <data name="WorkbenchSearch" xml:space="preserve"><value>Search all workspaces; press Enter to navigate</value></data>
-  <data name="WorkbenchRefresh" xml:space="preserve"><value>Refresh overview</value></data>
-  <data name="WorkbenchClose" xml:space="preserve"><value>Back to desktop</value></data>
-  <data name="WorkbenchHint" xml:space="preserve"><value>Drag the title bar to move, double-click it to rename, and resize from the lower right. Middle-drag to pan and Alt+wheel to zoom. Switching apps keeps the workbench open.</value></data>
-  <data name="WorkbenchError" xml:space="preserve"><value>Workbench operation failed: {0}</value></data>
-  <data name="WorkbenchPinConflict" xml:space="preserve"><value>Pinned papers overlap. Their positions were kept; move or unpin one to resolve the conflict.</value></data>
-  <data name="WorkbenchDelete" xml:space="preserve"><value>Delete paper</value></data>
-  <data name="WorkbenchOpenWorkspace" xml:space="preserve"><value>Work in this workspace</value></data>
-  <data name="WorkbenchPin" xml:space="preserve"><value>Pin or unpin position</value></data>
-  <data name="WorkbenchWorkspace" xml:space="preserve"><value>Workspace {0}</value></data>
-  <data name="WorkbenchReadError" xml:space="preserve"><value>Cannot read this workspace: {0}</value></data>
-  <data name="WorkbenchEmpty" xml:space="preserve"><value>No papers here yet.</value></data>
-  <data name="WorkbenchSearchNoResults" xml:space="preserve"><value>No matching papers.</value></data>
-  <data name="WorkbenchSearchResult" xml:space="preserve"><value>Result {0}/{1}</value></data>
-  <data name="WorkbenchShowOnDesktop" xml:space="preserve"><value>Show on desktop</value></data>
-  <data name="WorkbenchHideOnDesktop" xml:space="preserve"><value>Hide from desktop</value></data>
-  <data name="WorkbenchBindToTodo" xml:space="preserve"><value>Link to a to-do item</value></data>
-  <data name="WorkbenchUnnamedTodo" xml:space="preserve"><value>Untitled to-do</value></data>
-  <data name="WorkbenchBindTodoFailed" xml:space="preserve"><value>Could not link to that to-do item.</value></data>
-  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>Hide the thin outer border on papers, capsules and menus without changing their size. Borders stay visible in high-contrast mode.</value></data>
-  <data name="TipScriptCapsule" xml:space="preserve"><value>Start a note with !p or another script prefix, then write PowerShell below. Click the collapsed capsule to run it. These settings also apply to the title-bar Run Script action.</value></data>
+  <data name="MenuExport" xml:space="preserve"><value>Export</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportCurrent" xml:space="preserve"><value>Current</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllNotes" xml:space="preserve"><value>All notes</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllTodos" xml:space="preserve"><value>All todos</value><comment>reviewed=false</comment></data>
+  <data name="MenuExportAllPapers" xml:space="preserve"><value>All notes and todos</value><comment>reviewed=false</comment></data>
+  <data name="MenuTopBarAssociationDragTodo" xml:space="preserve"><value>Drag to a todo to associate</value><comment>reviewed=false</comment></data>
+  <data name="MenuTopBarAssociationDragWindow" xml:space="preserve"><value>Drag to a window to associate</value><comment>reviewed=false</comment></data>
+  <data name="WorkspaceDataSettingsTitle" xml:space="preserve"><value>Spaces &amp; Data</value><comment>reviewed=false</comment></data>
+  <data name="SettingsDataProcessing" xml:space="preserve"><value>Data handling</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchTitle" xml:space="preserve"><value>Infinite workbench</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchOverview" xml:space="preserve"><value>All workspaces</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchCurrent" xml:space="preserve"><value>Current workspace</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchNewNote" xml:space="preserve"><value>New note</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchNewTodo" xml:space="preserve"><value>New to-do</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchArrange" xml:space="preserve"><value>Arrange</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchUndo" xml:space="preserve"><value>Undo layout</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchSearch" xml:space="preserve"><value>Search all workspaces; press Enter to navigate</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchRefresh" xml:space="preserve"><value>Refresh overview</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchClose" xml:space="preserve"><value>Back to desktop</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchHint" xml:space="preserve"><value>Drag the title bar to move, double-click it to rename, and resize from the lower right. Middle-drag to pan and Alt+wheel to zoom. Switching apps keeps the workbench open.</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchError" xml:space="preserve"><value>Workbench operation failed: {0}</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchPinConflict" xml:space="preserve"><value>Pinned papers overlap. Their positions were kept; move or unpin one to resolve the conflict.</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchDelete" xml:space="preserve"><value>Delete paper</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchOpenWorkspace" xml:space="preserve"><value>Work in this workspace</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchPin" xml:space="preserve"><value>Pin or unpin position</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchWorkspace" xml:space="preserve"><value>Workspace {0}</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchReadError" xml:space="preserve"><value>Cannot read this workspace: {0}</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchEmpty" xml:space="preserve"><value>No papers here yet.</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchSearchNoResults" xml:space="preserve"><value>No matching papers.</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchSearchResult" xml:space="preserve"><value>Result {0}/{1}</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchShowOnDesktop" xml:space="preserve"><value>Show on desktop</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchHideOnDesktop" xml:space="preserve"><value>Hide from desktop</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchBindToTodo" xml:space="preserve"><value>Link to a to-do item</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchUnnamedTodo" xml:space="preserve"><value>Untitled to-do</value><comment>reviewed=false</comment></data>
+  <data name="WorkbenchBindTodoFailed" xml:space="preserve"><value>Could not link to that to-do item.</value><comment>reviewed=false</comment></data>
+  <data name="TipHideSurfaceOutline" xml:space="preserve"><value>Hide the thin outer border on papers, capsules and menus without changing their size. Borders stay visible in high-contrast mode.</value><comment>reviewed=false</comment></data>
+  <data name="TipScriptCapsule" xml:space="preserve"><value>Start a note with !p or another script prefix, then write PowerShell below. Click the collapsed capsule to run it. These settings also apply to the title-bar Run Script action.</value><comment>reviewed=false</comment></data>
   <data name="WorkspaceSwitchGroup" xml:space="preserve">
     <value>Switch</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveGroup" xml:space="preserve">
     <value>Move to</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCreateSlotsOccupied" xml:space="preserve">
     <value>No number is available for a new workspace. Workspace numbers {0} still have data that could not be verified. Their files have been kept.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceCreateNew" xml:space="preserve">
     <value>Create new workspace</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveFailed" xml:space="preserve">
     <value>Move failed</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceMoveRollbackFailed" xml:space="preserve">
     <value>The paper was kept in its original workspace, but the copy in the destination workspace could not be removed.</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuCancelBinding" xml:space="preserve">
     <value>Unbind</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingTarget" xml:space="preserve">
     <value>Open linked target</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingNote" xml:space="preserve">
     <value>Open target note</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingTodo" xml:space="preserve">
     <value>Open target to-do</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="MenuOpenBindingProgram" xml:space="preserve">
     <value>Open target app</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingOpenFailureTitle" xml:space="preserve">
     <value>Unable to open target app</value>
+    <comment>reviewed=false</comment>
   </data>
   <data name="WindowBindingProgramUnavailable" xml:space="preserve">
     <value>The app location could not be read. Bind its running window again.</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsCustomFont" xml:space="preserve">
     <value>Custom font</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipCustomFont" xml:space="preserve">
     <value>Rename a `.ttf` or `.otf` font file to `papertodo.ttf` (or `.otf`), place it beside `PaperTodo.exe`, and restart PaperTodo to replace the default font used by the interface and note content.</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsDataBackup" xml:space="preserve">
     <value>Data backup</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="SettingsAutoGradientBackup" xml:space="preserve">
     <value>Automatic tiered backups</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipAutoGradientBackup" xml:space="preserve">
     <value>When enabled, PaperTodo packages text and settings from all workspaces into the `PaperTodo-backups` folder. It keeps up to four history archives spanning roughly 10 minutes, 6 hours, 3 days, and 1 month. Archives do not include note images or plugin data. For a PC migration or a complete backup, copy the entire application folder.</value>
+    <comment>reviewed=false</comment>
   </data>
 <data name="TipPluginBodyTypes" xml:space="preserve">
     <value>Notes use the built-in Markdown editor by default. After installing a plugin that provides a custom interface, right-click a note and choose “Body type” to switch that note to a plugin panel, such as a clock. The original note content is preserved and you can switch back to Markdown at any time.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsUiLanguage" xml:space="preserve">
+    <value>Interface language</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipSettingsUiLanguage" xml:space="preserve">
+    <value>Choose the interface language; restart PaperTodo to apply.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageSystem" xml:space="preserve">
+    <value>Follow system</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageZhHans" xml:space="preserve">
+    <value>简体中文</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageJapanese" xml:space="preserve">
+    <value>日本語</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageKorean" xml:space="preserve">
+    <value>한국어</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>Distinguish numpad digits</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>When enabled, number-row and numpad digits can be registered separately. When disabled, either key triggers the stored binding without rewriting it. Edge quick-launch sequences are unchanged.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
+    <value>Numpad shortcut conflict</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutNumpadModeConflictMessage" xml:space="preserve">
+    <value>The numpad mode could not be changed because existing bindings conflict across number-row/numpad digits, or a required mixed-mode combination is already owned by another app. Existing bindings were not changed.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAdvancedShortcuts" xml:space="preserve">
+    <value>Advanced shortcuts</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusInactiveGroup" xml:space="preserve">
+    <value>Inactive</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingGroup" xml:space="preserve">
+    <value>Resting</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsDockedCapsuleBehavior" xml:space="preserve">
+    <value>Docked capsules</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingOpacity" xml:space="preserve">
+    <value>Fade capsules automatically</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsFocusRestingOpacity" xml:space="preserve">
+    <value>Affects ordinary and docked capsules while resting; hover, activation, or dragging restores full opacity. The master capsule is excluded by default and can be included below.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingIncludeMaster" xml:space="preserve">
+    <value>Include master capsule</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusRestingAlways" xml:space="preserve">
+    <value>Keep transparent while active</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsInteractionLock" xml:space="preserve">
+    <value>Interaction lock</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsLockAllPapers" xml:space="preserve">
+    <value>Lock all papers</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsLockAllPapers" xml:space="preserve">
+    <value>Toggle interaction lock for all regular and plugin papers.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllowLockIconUnlock" xml:space="preserve">
+    <value>Allow lock icon to unlock</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllowLockIconUnlock" xml:space="preserve">
+    <value>When off, the lock is only an indicator and the shortcut is required to unlock.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsUnlockAllPapers" xml:space="preserve">
+    <value>Unlock all papers</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsShortcutTransparency" xml:space="preserve">
+    <value>Shortcut transparency</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsShortcutOpacityLevel" xml:space="preserve">
+    <value>Opacity level</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllPapersTransparent" xml:space="preserve">
+    <value>Toggle all papers transparent</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllPapersTransparent" xml:space="preserve">
+    <value>If only some are transparent, all become transparent; press again only when all are transparent to cancel.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsAllCapsulesTransparent" xml:space="preserve">
+    <value>Toggle all capsules transparent</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsAllCapsulesTransparent" xml:space="preserve">
+    <value>Explicit transparency overrides idle transparency and applies to all capsules.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsCurrentPaperTransparent" xml:space="preserve">
+    <value>Toggle focused paper transparent</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsCurrentPaperTransparent" xml:space="preserve">
+    <value>Affects only the regular or plugin paper focused when the shortcut fires.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>Hide inactive top-bar buttons</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>Hide top-bar action buttons while the paper is inactive; reveal them on hover or activation without changing layout.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsHideInactiveTitleBar" xml:space="preserve">
+    <value>Hide inactive title bar</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsHideInactiveTitleBar" xml:space="preserve">
+    <value>Fade out the title-bar area when a floating paper becomes inactive. Once fully hidden, clicks pass through to windows behind it. Window size, body and bottom edge stay fixed; activation restores the title bar. Maximized and snapped papers keep the full title bar.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>Allow docked capsules below topmost</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>When enabled, docked and master capsules no longer stay topmost; expanded papers keep their own topmost setting.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsFocusOpacity" xml:space="preserve">
+    <value>Inactive and resting transparency</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityIncludeMaster" xml:space="preserve">
+    <value>Include master capsule</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsRestingCapsuleOpacityAlways" xml:space="preserve">
+    <value>Keep transparent while active</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsMcpCopyAiSkill" xml:space="preserve">
+    <value>Copy AI skill</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsShowTodoBottomBar" xml:space="preserve">
+    <value>Show todo bottom bar</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShowTodoBottomBar" xml:space="preserve">
+    <value>Show the quick-add bar at the bottom of todo papers. While dragging todos it becomes the delete target; turning this off hides the bar and disables drag-to-delete.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>Move completed todos to bottom</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>Move a completed todo to the end of the completed group; restoring it moves it to the end of the active group. This is temporarily disabled while auto-clear is on, without forgetting the setting.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>Play reminder sound</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>Play a sound when a reminder fires. A valid papertodo.wav beside the app takes priority over the selected Windows system sound.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="LabsTodoReminderSound" xml:space="preserve">
+    <value>Reminder sound</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipLabsTodoReminderSound" xml:space="preserve">
+    <value>Choose a Windows system sound. A readable papertodo.wav beside the app is used first; invalid or failed custom audio falls back to this choice.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundAsterisk" xml:space="preserve">
+    <value>Asterisk</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundBeep" xml:space="preserve">
+    <value>Beep</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundExclamation" xml:space="preserve">
+    <value>Exclamation</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundHand" xml:space="preserve">
+    <value>Critical stop</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoReminderSoundQuestion" xml:space="preserve">
+    <value>Question</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoCollapseFold" xml:space="preserve">
+    <value>Collapse todo</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoExpandFold" xml:space="preserve">
+    <value>Expand todo</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteTruncatedTitle" xml:space="preserve">
+    <value>Paste was truncated</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteItemLimitMessage" xml:space="preserve">
+    <value>Only the first {0} todos were inserted; the rest were not inserted.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TodoPasteTextLimitMessage" xml:space="preserve">
+    <value>A todo can contain at most {0} characters; excess text was not inserted.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="NoteInputLimitTitle" xml:space="preserve">
+    <value>Note limit reached</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="NoteInputLimitMessage" xml:space="preserve">
+    <value>A note can contain at most {0} characters. Delete some content before typing more.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsWindows" xml:space="preserve">
+    <value>Windows</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsCapturePapers" xml:space="preserve">
+    <value>Papers</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsCaptureCapsules" xml:space="preserve">
+    <value>Capsules</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsHideFromCapture" xml:space="preserve">
+    <value>Hide from capture</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipHideFromCapture" xml:space="preserve">
+    <value>Selected items stay visible on your screen and you can use them as usual. They are hidden from screenshots, recordings, and screen sharing. On Windows versions before Windows 10 20H1, a blank area may appear where the window was. Some windows or capture tools may not support this feature. Don’t rely on it for privacy.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="UiLanguageRestartMessage" xml:space="preserve">
+    <value>The interface language will take effect after restarting PaperTodo. Restart now?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonRestartLater" xml:space="preserve">
+    <value>Later</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsImages" xml:space="preserve">
+    <value>Images</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsMarkdown" xml:space="preserve">
+    <value>Markdown</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperLinks" xml:space="preserve">
+    <value>Paper links</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackground" xml:space="preserve">
+    <value>Paper background</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipPaperBackground" xml:space="preserve">
+    <value>Name the image papertodo.png, papertodo.jpg, or papertodo.jpeg, place it beside PaperTodo.exe, and restart PaperTodo to use it as the background for todos and notes.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundNotEnabled" xml:space="preserve">
+    <value>Not enabled</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundLoadFailed" xml:space="preserve">
+    <value>The background image could not be loaded. Check the image file.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundBlend" xml:space="preserve">
+    <value>Enable background color blending</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipPaperBackgroundBlend" xml:space="preserve">
+    <value>When enabled, the image is blended with the current paper colors; when disabled, the original image is shown.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundStretch" xml:space="preserve">
+    <value>Stretch</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsPaperBackgroundPosition" xml:space="preserve">
+    <value>Position</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundCenter" xml:space="preserve">
+    <value>Center</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomLeft" xml:space="preserve">
+    <value>Bottom left</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomCenter" xml:space="preserve">
+    <value>Bottom center</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="PaperBackgroundBottomRight" xml:space="preserve">
+    <value>Bottom right</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SkinNativeRestartMessage" xml:space="preserve">
+    <value>The native material will take effect after restarting PaperTodo. Restart now?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsMaterialTransparency" xml:space="preserve">
+    <value>Expanded paper material transparency</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyVeryLow" xml:space="preserve">
+    <value>Very low</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyLow" xml:space="preserve">
+    <value>Low</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyMedium" xml:space="preserve">
+    <value>Medium</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyHigh" xml:space="preserve">
+    <value>High</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MaterialTransparencyVeryHigh" xml:space="preserve">
+    <value>Very high</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsHideSurfaceOutline" xml:space="preserve">
+    <value>Hide outer border</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>Edit</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceConfirmSwitch" xml:space="preserve">
+    <value>Confirm switch</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceEditName" xml:space="preserve">
+    <value>Edit name</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceEditNameAccessible" xml:space="preserve">
+    <value>Edit workspace name</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceSaveName" xml:space="preserve">
+    <value>Save name</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceDeleteTitle" xml:space="preserve">
+    <value>Delete workspace</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceDeleteMessage" xml:space="preserve">
+    <value>Permanently delete this workspace's papers, images and plugin data?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsEdgeBrowsing" xml:space="preserve">
+    <value>Edge browsing</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsEdgePreviewPreferDownward" xml:space="preserve">
+    <value>Prefer downward expansion while browsing</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipEdgePreviewPreferDownward" xml:space="preserve">
+    <value>Disabled by default. When enabled, browsing edge capsules downward keeps the hovered card in place and expands downward when it fits; otherwise the original placement is used. When disabled, the upper space released by the previous card is preferred.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperBackgroundBlend" xml:space="preserve">
+    <value>Blend with paper colors</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsExcludePapersFromCapture" xml:space="preserve">
+    <value>Exclude papers from capture</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsExcludeCapsulesFromCapture" xml:space="preserve">
+    <value>Exclude capsules from capture</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsSidebarGeneral" xml:space="preserve">
+    <value>General</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceOpenSettings" xml:space="preserve">
+    <value>Open workspace settings</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceSwitchToFormat" xml:space="preserve">
+    <value>Switch to {0}</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Yes</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>No</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceCreateTitle" xml:space="preserve">
+    <value>Create workspace</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="WorkspaceRestartMessage" xml:space="preserve">
+    <value>Workspace settings have changed. Without restarting, some visual effects may not appear at their best. Restart now?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleOutlineDescription" xml:space="preserve">
+    <value>Adds a thin translucent outer rim to active edge capsules without changing their focus color or geometry.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
+    <value>Paper surface style. A native style may require restarting a session that was created with layered windows.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
+    <value>Controls the native material appearance of expanded papers and Settings windows. Capsules and menus keep an opaque lightweight surface; these levels do not enable background transmission for them.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExternalExtensionDescription" xml:space="preserve">
+    <value>Filename extension used for external notes; up to 32 characters including the leading dot. Empty restores .md.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCompactMasterCapsuleDescription" xml:space="preserve">
+    <value>Show only the arrow in the master capsule and hide its queue count.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiTitleLengthDescription" xml:space="preserve">
+    <value>Full-width character limit; two half-width characters count as one. Lowering it hides excess title text without changing stored titles; renaming uses the current limit.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleTitleLimitDescription" xml:space="preserve">
+    <value>0 means unlimited; -1 hides title text.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
+    <value>One sequence per edge: a 2-3 modifier chord plus 1. Changing its modifiers updates keys 1-9 together.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
+    <value>A modifier chord and key, for example Ctrl+Alt+K; empty removes the binding. Enabling is separate.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutEnabledDescription" xml:space="preserve">
+    <value>Enable or disable this shortcut/edge sequence.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRecording" xml:space="preserve">
+    <value>Finish shortcut recording before changing shortcuts through the API.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutDraft" xml:space="preserve">
+    <value>Apply or discard the shortcut editor draft first.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidValue" xml:space="preserve">
+    <value>Use the type, range and options returned by list_settings/get_setting.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiDisableSwitcherFirst" xml:space="preserve">
+    <value>Disable window.hide_from_switcher first.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiStartupFailed" xml:space="preserve">
+    <value>Could not update the Windows startup registration.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidShortcut" xml:space="preserve">
+    <value>Invalid shortcut gesture.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidEdgeGesture" xml:space="preserve">
+    <value>Use a 2-3 modifier chord plus 1 for an edge sequence.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiNumpadRequired" xml:space="preserve">
+    <value>These digit shortcuts require distinguish_numpad.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRegistrationFailed" xml:space="preserve">
+    <value>Could not register shortcut {0}: {1}.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCommitBusy" xml:space="preserve">
+    <value>Another settings change is being committed.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReadOnly" xml:space="preserve">
+    <value>This setting is read-only.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReloadBusy" xml:space="preserve">
+    <value>PaperTodo is reloading or merging data. Retry after it completes.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiSaveFailed" xml:space="preserve">
+    <value>PaperTodo could not save the setting; the previous value was restored.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiUnknownSetting" xml:space="preserve">
+    <value>Unknown public setting ID. Call list_settings first.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExiting" xml:space="preserve">
+    <value>PaperTodo is exiting.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAuthorSignature" xml:space="preserve">
+    <value>Designed by trigger</value>
+    <comment>reviewed=false</comment>
   </data>
 </root>

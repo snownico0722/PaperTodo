@@ -276,15 +276,10 @@ public sealed partial class AppController
         if (owner == null || !owner.IsVisible) return;
         if (!PaperNoticeDialog.ShowChoice(
                 owner,
-                SettingsSidebarLocalized(
-                    "重启 PaperTodo", "Restart PaperTodo", "PaperTodo を再起動", "PaperTodo 다시 시작"),
-                SettingsSidebarLocalized(
-                    "工作区设置已切换。如果不重启，部分视觉效果可能并非最佳。是否立即重启？",
-                    "Workspace settings have changed. Without restarting, some visual effects may not appear at their best. Restart now?",
-                    "ワークスペース設定を切り替えました。再起動しない場合、一部の視覚効果が最適に表示されない可能性があります。今すぐ再起動しますか？",
-                    "작업 공간 설정이 변경되었습니다. 다시 시작하지 않으면 일부 시각 효과가 최적으로 표시되지 않을 수 있습니다. 지금 다시 시작할까요?"),
-                SettingsSidebarLocalized("稍后", "Later", "後で", "나중에"),
-                SettingsSidebarLocalized("立即重启", "Restart now", "今すぐ再起動", "지금 다시 시작")))
+                Strings.Get("CommonRestartTitle"),
+                Strings.Get("WorkspaceRestartMessage"),
+                Strings.Get("CommonRestartLater"),
+                Strings.Get("CommonRestartNow")))
             return;
 
         if (Application.Current is App app) app.RequestRestartAfterExit();
