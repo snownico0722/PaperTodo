@@ -2536,6 +2536,10 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <value>한국어</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="UiLanguageCustom" xml:space="preserve">
+    <value>Custom</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
     <value>Distinguish numpad digits</value>
     <comment>reviewed=false</comment>
@@ -3062,6 +3066,22 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
   </data>
   <data name="SettingsAuthorSignature" xml:space="preserve">
     <value>Designed by trigger</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MenuCopyAsMarkdown" xml:space="preserve">
+    <value>Copy as Markdown</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MenuCopyAsPlainText" xml:space="preserve">
+    <value>Copy as plain text</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="HelpImprove" xml:space="preserve">
+    <value>Help improve</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Sends anonymous statistics on app version, language, country, monitor count, and feature usage counts. No note content or personal information is sent.</value>
     <comment>reviewed=false</comment>
   </data>
 </root>
