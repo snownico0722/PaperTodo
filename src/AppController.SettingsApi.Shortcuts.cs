@@ -141,7 +141,8 @@ public sealed partial class AppController
             {
                 if (newMode.HasValue) SuspendPluginShortcutRegistrations();
                 if (!EnsureGlobalHotkeyManager().TryApply(bindings, active, mode, out var failed, out var failure))
-                    throw PaperSettingsService.Error("shortcut_conflict", Strings.Format("SettingsApiShortcutRegistrationFailed", failed, failure));
+                    throw PaperSettingsService.Error("shortcut_conflict",
+                        Strings.Format("SettingsApiShortcutRegistrationFailed", failed ?? string.Empty, failure));
                 applied = true;
                 State.GlobalHotkeys = new Dictionary<string, string>(bindings, StringComparer.Ordinal);
                 State.GlobalHotkeyEnabled = new Dictionary<string, bool>(enabled, StringComparer.Ordinal);
