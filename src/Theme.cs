@@ -194,6 +194,9 @@ public static class Theme
 
     public static Brush HoverBrush => Tint((byte)(IsDark ? 48 : 32));
     public static Brush CapsuleFocusBorderBrush => Solid(Mix(Current.Active, Current.Text, IsDark ? 0.38 : 0.08));
+    internal static Brush EdgeCapsuleFocusBrush => SystemParameters.HighContrast
+        ? SystemColors.WindowTextBrush
+        : IsDark ? Solid(Mix(Current.Active, Current.Text, 0.72)) : CapsuleFocusBorderBrush;
 
     // Reuse the Workbench palette from #398. Each surface is derived from the selected
     // PaperTodo color scheme rather than a fixed blue/gray or a separate color setting.

@@ -89,10 +89,15 @@ internal static partial class Program
                     !recovering.TryCollectProtectedImageIds(state, out _) && File.Exists(orphan),
                 "history was not staged as a protected full recovery");
             Throws<IOException>(() => recovering.SaveJsonSync(recovering.SerializeState(state), 2));
-            Require(File.ReadAllText(store.FilePath) == "{unrecoverable primary" && File.Exists(orphan),
-                "failed historical recovery changed primary or cleaned orphans");
+            Require(File.ReadAllText(store.FilePath) == "{unrecoverable primary" && File.Exists(orphan) &&
+                    recovering.TakeVerifiedRecovery() == null,
+                "failed historical recovery changed primary, cleaned orphans or reported success");
             reject = false;
             recovering.SaveJsonSync(recovering.SerializeState(state), 3);
+            var receipt = recovering.TakeVerifiedRecovery();
+            Require(receipt == new WorkspaceRecoveryReceipt(number, "WorkspaceRecoverySourceHistory",
+                        Path.GetFileName(selected), stamp) && recovering.TakeVerifiedRecovery() == null,
+                "history recovery did not report the selected ZIP and timestamp exactly once");
             Require(!recovering.NeedsStartupRecoverySave && !File.Exists(orphan) &&
                     recovering.Load().Papers[0].Content == "latest valid history" &&
                     File.ReadAllText(otherPath) == "other workspace must stay untouched" &&
@@ -127,6 +132,7 @@ internal static partial class Program
             Require(File.ReadAllText(store.FilePath) == "{old unavailable data", "failed restart overwrote old data");
             fail = false;
             restarting.SaveJsonSync(restarting.SerializeState(blank), 3);
+            Require(restarting.TakeVerifiedRecovery() == null, "rebuilding an empty workspace reported a restore");
             Require(restarting.Load().Papers.Count == 0 && File.ReadAllBytes(archive).SequenceEqual(archiveBytes),
                 "explicit restart restored old content or removed the historical backup");
         }
@@ -266,6 +272,16 @@ internal static partial class Program
             Require(offered.SequenceEqual(new[] { 1, 2 }) && !main.Store.NeedsStartupRecoverySave &&
                     second.Store.NeedsStartupRecoverySave && second.State.Papers[0].Content == "original",
                 "workspace entry did not route historical recovery through the shared store");
+            second.Store.SaveJsonSync(second.Store.SerializeState(second.State), 2);
+            var receipts = catalog.TakeVerifiedRecoveries();
+            Require(receipts is { Count: 2 } && receipts.Select(r => r.WorkspaceNumber).Order().SequenceEqual(new[] { 1, 2 }) &&
+                    catalog.TakeVerifiedRecoveries() == null, "verified recoveries were lost or repeated");
+            var summary = AppController.FormatRecoveryNotice(receipts);
+            var lines = summary.Split(Environment.NewLine);
+            Require(summary.Length <= 255 && lines.Length == 2 && lines.All(line =>
+                    line.Contains(Strings.Get("WorkspaceRecoverySourceHistory"), StringComparison.Ordinal) &&
+                    line.Contains(stamp.ToLocalTime().ToString("g", UiLanguages.EffectiveCulture), StringComparison.Ordinal)),
+                "a combined recovery notice lost a snapshot time or exceeded the tray limit");
         }
         Console.WriteLine("PASS historical recovery: latest valid ZIP entry, confirmation, isolation, retry and source/termination fences");
     }

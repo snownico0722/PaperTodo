@@ -10,6 +10,8 @@ using PaperTodo;
 internal static class Program
 {
     private const string Marker = ".papertodo-window-stack-fixture";
+    private const int SmCxScreen = 0;
+    private const int SmCyScreen = 1;
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(8);
 
     [STAThread]
@@ -36,14 +38,15 @@ internal static class Program
         var total = 0;
         foreach (var visibility in new[] { "normal", "taskbar-hidden", "switcher-hidden" })
         foreach (var operation in new[] { "delete", "close-hide", "button-hide", "background-delete", "background-hide",
-            "animated-hide", "focus-change-during-fade", "hide-all", "peer-next", "animated-reopen" })
+            "animated-hide", "focus-change-during-fade", "hide-all", "peer-next", "animated-reopen", "fullscreen-pin",
+            "taskbar-minimize" })
         {
             // Run every close route with the hidden native owner, where owner activation
             // can disturb the external window stack. Unowned and taskbar-only windows
             // retain destructive-close, cancelled-close and animated-close representatives;
             // the common target-selection policy is covered by WindowCloseActivationChecks.
-            if (visibility == "normal" && operation is not ("delete" or "animated-reopen")) continue;
-            if (visibility == "taskbar-hidden" && operation != "animated-hide") continue;
+            if (visibility == "normal" && operation is not ("delete" or "animated-reopen" or "taskbar-minimize")) continue;
+            if (visibility == "taskbar-hidden" && operation is not ("animated-hide" or "taskbar-minimize")) continue;
             total++;
             try { RunIsolated(visibility, operation); }
             catch (Exception ex) { failed++; Console.Error.WriteLine(ex); }
@@ -186,6 +189,88 @@ internal static class Program
             Require(Stack(known).SequenceEqual(initialStack), "Could not establish Z0/Z1/Z2/Z3: " + Describe(known));
             Console.WriteLine($"BEFORE {visibility}/{operation} {Describe(known)} managedOwner={new WindowInteropHelper(closing).Owner} nativeOwner={GetWindow(z0, 4)}");
 
+            if (operation == "taskbar-minimize")
+            {
+                var enteredMinimized = false;
+                closing.StateChanged += (_, _) => enteredMinimized |= closing.WindowState == WindowState.Minimized;
+                SystemCommands.MinimizeWindow(closing);
+                await Settle();
+                Require(closing.HasExpandedPaperSurface && GetForegroundWindow() == z0,
+                    "Minimize changed the foreground paper with capsule mode off.");
+
+                controller.State.UseCapsuleMode = true;
+                controller.State.EnableAnimations = true;
+                if (visibility == "normal")
+                {
+                    var setLock = typeof(PaperWindow).GetMethod("SetAdvancedInteractionLocked",
+                        BindingFlags.Instance | BindingFlags.NonPublic)!;
+                    setLock.Invoke(closing, [true]);
+                    SystemCommands.MinimizeWindow(closing);
+                    await Settle();
+                    Require(closing.HasExpandedPaperSurface && GetForegroundWindow() == z0,
+                        "Minimize bypassed the interaction lock.");
+                    setLock.Invoke(closing, [false]);
+                }
+
+                SystemCommands.MinimizeWindow(peer);
+                SystemCommands.MinimizeWindow(closing);
+                if (visibility == "normal")
+                {
+                    // Taskbar membership changes at the end of each form animation.
+                    await Until(() => paper.IsCollapsed && !closing.ShowInTaskbar,
+                        "The foreground paper did not leave the taskbar after collapse.");
+                    Require(closing.IsVisible && closing.WindowState == WindowState.Normal,
+                        "Expected a visible floating capsule.");
+                    closing.SetCollapsedState(false);
+                    await Until(() => closing.HasExpandedPaperSurface && closing.ShowInTaskbar,
+                        "Expanding the capsule did not restore the taskbar button.");
+                }
+                else
+                {
+                    await Settle();
+                    Require(closing.HasExpandedPaperSurface, "Minimize collapsed a paper hidden from the taskbar.");
+                }
+                Require(!enteredMinimized, "The paper briefly entered native minimize.");
+                Require(peer.HasExpandedPaperSurface, "Minimize collapsed a background paper.");
+                return;
+            }
+
+            if (operation == "fullscreen-pin")
+            {
+                var toggle = typeof(PaperWindow).GetMethod("ToggleTopmost",
+                    BindingFlags.Instance | BindingFlags.NonPublic)!;
+                toggle.Invoke(closing, null);
+                Require(SetWindowPos(z1, IntPtr.Zero, 0, 0,
+                    GetSystemMetrics(SmCxScreen), GetSystemMetrics(SmCyScreen), 0x0214),
+                    "Could not make the external window fullscreen.");
+                Require(SetForegroundWindow(z1), "Could not foreground the fullscreen avoidance target.");
+                await Until(() => GetForegroundWindow() == z1, "activate fullscreen avoidance target");
+
+                // Exercise the same show and activation paths as a background plugin.
+                controller.ShowPaper(paper);
+                var avoidanceTarget = typeof(AppController).GetMethod("FullscreenAvoidanceWindowFor",
+                    BindingFlags.Instance | BindingFlags.NonPublic)!;
+                Require(Equals(avoidanceTarget.Invoke(controller, [closing]), z1) && GetForegroundWindow() == z1,
+                    "Showing a pinned paper must retain the fullscreen focus guard.");
+                Require(closing.Topmost && Stack([z0, z1]).SequenceEqual(new[] { z0, z1 }),
+                    "Fullscreen avoidance lowered a pinned paper.");
+                controller.BringPaperToFront(paper);
+                Require(GetForegroundWindow() == z1, "Activating a pinned paper interrupted fullscreen.");
+                toggle.Invoke(closing, null);
+                Require(!closing.Topmost && Stack([z0, z1]).SequenceEqual(new[] { z1, z0 }),
+                    "Unpinning must move the paper below the fullscreen target immediately.");
+                toggle.Invoke(closing, null);
+                Require(closing.Topmost && GetForegroundWindow() == z1,
+                    "Pinning while avoidance is active must raise the paper without stealing focus.");
+                controller.HidePaper(paper);
+                Require(!closing.IsVisible, "Fixture did not hide the pinned paper before reopening it.");
+                controller.ShowPaper(paper);
+                await Settle();
+                Require(closing.IsVisible && closing.Topmost && GetForegroundWindow() == z1,
+                    "Reopening a hidden pinned paper must keep the fullscreen app in the foreground.");
+                return;
+            }
+
             if (operation is "background-delete" or "background-hide")
             {
                 Require(SetForegroundWindow(z1), "Could not foreground external Z1 for background-deletion test.");
@@ -293,6 +378,7 @@ internal static class Program
     [DllImport("user32.dll")] private static extern IntPtr GetTopWindow(IntPtr hwnd);
     [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hwnd, uint command);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after,
         int x, int y, int width, int height, uint flags);
 }

@@ -102,7 +102,16 @@ internal static partial class WorkbenchChecks
         editor.Document.Insert(editor.Document.TextLength, "\nPending desktop edit");
         var pendingText = editor.Text;
         var before = controller.State.Papers.ToDictionary(p => p.Id, Geometry);
-        controller.ToggleWorkbench();
+        if (name == "surface")
+        {
+            var tray = controller.CreateTrayMenu();
+            controller.RebuildTrayMenu(tray);
+            var entry = tray.Items.OfType<MenuItem>().Single(item => Equals(item.Header, Strings.Get("WorkbenchTitle")));
+            entry.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent, entry));
+            await Until(() => Application.Current.Windows.OfType<WorkbenchWindow>().Any(w => w.IsVisible),
+                "Clicking the workbench entry in the tray did not open the desk");
+        }
+        else controller.ToggleWorkbench();
         var workbench = (WorkbenchWindow)Member(controller, "_workbenchWindow");
         await Until(() => workbench.HostedPaperCount == 3 && controller.State.Workbench?.Cards.Count == 3, "Workbench layout did not settle");
         editor = (MarkdownTextBox)Member(originalWindow, "_noteBox");
@@ -234,7 +243,8 @@ internal static partial class WorkbenchChecks
             editor.Redo();
             Assert(editor.Text == "Edited inside the workbench", "Desktop redo lost the workbench edit");
             foreach (var paper in controller.State.Papers) Assert(before[paper.Id] == Geometry(paper), "Desktop state changed on return: " + paper.Id);
-            controller.ToggleWorkbench(); workbench = (WorkbenchWindow)Member(controller, "_workbenchWindow");
+            controller.ExecuteStartupCommand(StartupCommand.Parse(["--workbench"]));
+            workbench = (WorkbenchWindow)Member(controller, "_workbenchWindow");
             await Until(() => workbench.HostedPaperCount == 3, "Second enter failed");
             // A rejected external deletion must return both the paper and its canvas placement.
             var placementBefore = controller.WorkbenchLayout.Cards["note-b"].Copy();
