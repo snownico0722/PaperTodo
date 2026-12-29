@@ -195,6 +195,7 @@ internal sealed partial class WorkbenchWindow
         var id = _controller.CreateWorkbenchMaterial(WorkspaceMaterialKinds.Node, "", "", "", point);
         if (string.IsNullOrEmpty(id)) return "";
         _focusAfterRefresh = id;
+        _focusEditorAfterRefresh = false;
         SyncActiveScene(); SelectOnly(id);
         return id;
     }

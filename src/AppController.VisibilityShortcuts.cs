@@ -17,6 +17,19 @@ public sealed partial class AppController
             return;
         }
         var commandKind = definition.StartupCommandKind;
+        if (commandKind == StartupCommandKind.NewNote && State.FocusNewNoteFromShortcut)
+        {
+            RefreshTopmostForForegroundWindow(forceGlobalScan: true);
+            if (CreatePaper(PaperTypes.Note) is { } note)
+            {
+                // The workbench creates the borrowed editor during its model refresh.
+                if (_workbenchWindow is { IsSuspended: false } workbench)
+                    workbench.QueueModelRefresh(note.Id, focusEditor: true);
+                else if (_windows.TryGetValue(note.Id, out var window))
+                    window.FocusNewNoteFromShortcut();
+            }
+            return;
+        }
         if (commandKind is not (
                 StartupCommandKind.Show or
                 StartupCommandKind.Hide or

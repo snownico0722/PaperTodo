@@ -557,7 +557,7 @@ MCP 提供 `list_settings(category?)`、`get_setting(id)`、`set_setting(id, val
 
 List 返回数组。每项包含稳定的 `id`、`category`、本地化 `title`、`type`、当前 `value`、针对调用方权限的 `writable`、`requires_restart`，以及适用时的 `unavailable_reason`、`min`、`max`、`step`、`max_length`、`options`。Set 返回 `setting`、`previous_value`、`changed`；设置为当前值不会重复保存或刷新。应先查询目录，不能猜内部字段名。
 
-目录覆盖一般/语言/开机启动、隐私、外观/字体/背景偏好、笔记/待办/标题/胶囊、边缘浏览、提醒、窗口/专注/交互、脚本、MCP 和全局快捷键。返回的是保存的偏好：从属选项可能保持勾选，但要等主功能开启才生效。快捷键分别提供 `.gesture`、`.enabled`；每侧胶囊序列用“修饰键组合＋1”配置，同步应用到 1～9。快捷键录制/未提交草稿以及系统注册冲突会明确报错，不静默覆盖。语言标记 `requires_restart: true`，接口不强制退出重启。
+目录覆盖一般/语言/开机启动、隐私、外观/字体/背景偏好、笔记/待办/标题/胶囊、边缘浏览、提醒、窗口/专注/交互、脚本、MCP 和全局快捷键。返回的是保存的偏好：从属选项可能保持勾选，但要等主功能开启才生效。快捷键提供 `.gesture` 和 `.enabled`。左右启动与浏览序列（`shortcuts.edge_left`、`shortcuts.edge_right`、`shortcuts.preview_left`、`shortcuts.preview_right`）还提供 `.digits`（`Main`、`Numpad` 或 `Both`）。用两个或三个修饰键加 `1` 或 `NumPad1` 设置 `.gesture`，同组修饰键应用到 1～9、0，0 对应第十个胶囊。数字键来源只由 `.digits` 决定。旧版启动序列沿用主键盘，0 仅在空闲时生效，直到用户更改组合或数字键来源。快捷键录制/未提交草稿以及系统注册冲突会明确报错，不静默覆盖。语言标记 `requires_restart: true`，接口不强制退出重启。
 
 已退役的 `window.tether_visibility_link`、`window.tether_minimized` 不再列入目录，Get/Set 返回 `setting_not_found`。窗口绑定始终随目标隐藏和恢复实际纸片；旧配置中的这两个值会被忽略，`window.tether_enabled`、`window.tether_edge`、`window.tether_gap` 继续支持。
 
