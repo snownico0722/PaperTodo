@@ -664,7 +664,7 @@ Manually pinned papers stay on top.</value>
     <value>Show a master capsule at the top of the queue to collapse or expand it.</value>
   </data>
   <data name="TipHideEdgeCapsuleCloseButtonOnHover" xml:space="preserve">
-    <value>When enabled, ordinary edge capsules do not show or reserve space for a close button while hovered or active. To hide one, choose Hide in its context menu.</value>
+    <value>When enabled, ordinary edge capsules show neither the close button nor its reserved area while hovered or active. To hide one, choose Hide in its context menu.</value>
   </data>
   <data name="TipMaxTitleLength" xml:space="preserve">
     <value>Set the maximum displayed length of a paper title. Chinese and other full-width characters count as 1; Latin letters, numbers, and other half-width characters count as 0.5.</value>
@@ -1297,13 +1297,13 @@ When off, open at the docked edge or remembered position.</value>
   <data name="PluginsRestartTooltip" xml:space="preserve">
     <value>Restart PaperTodo and rescan plugins</value>
   </data>
-  <data name="PluginsRestartTitle" xml:space="preserve">
+  <data name="CommonRestartTitle" xml:space="preserve">
     <value>Restart PaperTodo</value>
   </data>
   <data name="PluginsRestartMessage" xml:space="preserve">
     <value>Restart PaperTodo to rescan and load body plugins?</value>
   </data>
-  <data name="PluginsRestartNow" xml:space="preserve">
+  <data name="CommonRestartNow" xml:space="preserve">
     <value>Restart now</value>
   </data>
   <data name="PluginsLoadedCountFormat" xml:space="preserve">
@@ -1912,5 +1912,344 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
   </data>
 <data name="TipPluginBodyTypes" xml:space="preserve">
     <value>Notes use the built-in Markdown editor by default. After installing a plugin that provides a custom interface, right-click a note and choose “Body type” to switch that note to a plugin panel, such as a clock. The original note content is preserved and you can switch back to Markdown at any time.</value>
+  </data>
+  <data name="SettingsUiLanguage" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="TipSettingsUiLanguage" xml:space="preserve">
+    <value>Choose the interface language; restart PaperTodo to apply.</value>
+  </data>
+  <data name="UiLanguageSystem" xml:space="preserve">
+    <value>Follow system</value>
+  </data>
+  <data name="UiLanguageZhHans" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="UiLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="UiLanguageJapanese" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="UiLanguageKorean" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>Distinguish numpad digits</value>
+  </data>
+  <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>When enabled, number-row and numpad digits can be registered separately. When disabled, either key triggers the stored binding without rewriting it. Edge quick-launch sequences are unchanged.</value>
+  </data>
+  <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
+    <value>Numpad shortcut conflict</value>
+  </data>
+  <data name="ShortcutNumpadModeConflictMessage" xml:space="preserve">
+    <value>The numpad mode could not be changed because existing bindings conflict across number-row/numpad digits, or a required mixed-mode combination is already owned by another app. Existing bindings were not changed.</value>
+  </data>
+  <data name="LabsAdvancedShortcuts" xml:space="preserve">
+    <value>Advanced shortcuts</value>
+  </data>
+  <data name="LabsFocusInactiveGroup" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="LabsFocusRestingGroup" xml:space="preserve">
+    <value>Resting</value>
+  </data>
+  <data name="LabsDockedCapsuleBehavior" xml:space="preserve">
+    <value>Docked capsules</value>
+  </data>
+  <data name="LabsFocusRestingOpacity" xml:space="preserve">
+    <value>Fade capsules automatically</value>
+  </data>
+  <data name="TipLabsFocusRestingOpacity" xml:space="preserve">
+    <value>Affects ordinary and docked capsules while resting; hover, activation, or dragging restores full opacity. The master capsule is excluded by default and can be included below.</value>
+  </data>
+  <data name="LabsFocusRestingIncludeMaster" xml:space="preserve">
+    <value>Include master capsule</value>
+  </data>
+  <data name="LabsFocusRestingAlways" xml:space="preserve">
+    <value>Keep transparent while active</value>
+  </data>
+  <data name="LabsInteractionLock" xml:space="preserve">
+    <value>Interaction lock</value>
+  </data>
+  <data name="LabsLockAllPapers" xml:space="preserve">
+    <value>Lock all papers</value>
+  </data>
+  <data name="TipLabsLockAllPapers" xml:space="preserve">
+    <value>Toggle interaction lock for all regular and plugin papers.</value>
+  </data>
+  <data name="LabsAllowLockIconUnlock" xml:space="preserve">
+    <value>Allow lock icon to unlock</value>
+  </data>
+  <data name="TipLabsAllowLockIconUnlock" xml:space="preserve">
+    <value>When off, the lock is only an indicator and the shortcut is required to unlock.</value>
+  </data>
+  <data name="LabsUnlockAllPapers" xml:space="preserve">
+    <value>Unlock all papers</value>
+  </data>
+  <data name="LabsShortcutTransparency" xml:space="preserve">
+    <value>Shortcut transparency</value>
+  </data>
+  <data name="LabsShortcutOpacityLevel" xml:space="preserve">
+    <value>Opacity level</value>
+  </data>
+  <data name="LabsAllPapersTransparent" xml:space="preserve">
+    <value>Toggle all papers transparent</value>
+  </data>
+  <data name="TipLabsAllPapersTransparent" xml:space="preserve">
+    <value>If only some are transparent, all become transparent; press again only when all are transparent to cancel.</value>
+  </data>
+  <data name="LabsAllCapsulesTransparent" xml:space="preserve">
+    <value>Toggle all capsules transparent</value>
+  </data>
+  <data name="TipLabsAllCapsulesTransparent" xml:space="preserve">
+    <value>Explicit transparency overrides idle transparency and applies to all capsules.</value>
+  </data>
+  <data name="LabsCurrentPaperTransparent" xml:space="preserve">
+    <value>Toggle focused paper transparent</value>
+  </data>
+  <data name="TipLabsCurrentPaperTransparent" xml:space="preserve">
+    <value>Affects only the regular or plugin paper focused when the shortcut fires.</value>
+  </data>
+  <data name="LabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>Hide inactive top-bar buttons</value>
+  </data>
+  <data name="TipLabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>Hide top-bar action buttons while the paper is inactive; reveal them on hover or activation without changing layout.</value>
+  </data>
+  <data name="LabsHideInactiveTitleBar" xml:space="preserve">
+    <value>Hide inactive title bar</value>
+  </data>
+  <data name="TipLabsHideInactiveTitleBar" xml:space="preserve">
+    <value>Fade out the title-bar area when a floating paper becomes inactive. Once fully hidden, clicks pass through to windows behind it. Window size, body and bottom edge stay fixed; activation restores the title bar. Maximized and snapped papers keep the full title bar.</value>
+  </data>
+  <data name="LabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>Allow docked capsules below topmost</value>
+  </data>
+  <data name="TipLabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>When enabled, docked and master capsules no longer stay topmost; expanded papers keep their own topmost setting.</value>
+  </data>
+  <data name="LabsFocusOpacity" xml:space="preserve">
+    <value>Inactive and resting transparency</value>
+  </data>
+  <data name="LabsRestingCapsuleOpacityIncludeMaster" xml:space="preserve">
+    <value>Include master capsule</value>
+  </data>
+  <data name="LabsRestingCapsuleOpacityAlways" xml:space="preserve">
+    <value>Keep transparent while active</value>
+  </data>
+  <data name="LabsMcpCopyAiSkill" xml:space="preserve">
+    <value>Copy AI skill</value>
+  </data>
+  <data name="SettingsShowTodoBottomBar" xml:space="preserve">
+    <value>Show todo bottom bar</value>
+  </data>
+  <data name="TipShowTodoBottomBar" xml:space="preserve">
+    <value>Show the quick-add bar at the bottom of todo papers. While dragging todos it becomes the delete target; turning this off hides the bar and disables drag-to-delete.</value>
+  </data>
+  <data name="SettingsAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>Move completed todos to bottom</value>
+  </data>
+  <data name="TipAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>Move a completed todo to the end of the completed group; restoring it moves it to the end of the active group. This is temporarily disabled while auto-clear is on, without forgetting the setting.</value>
+  </data>
+  <data name="LabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>Play reminder sound</value>
+  </data>
+  <data name="TipLabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>Play a sound when a reminder fires. A valid papertodo.wav beside the app takes priority over the selected Windows system sound.</value>
+  </data>
+  <data name="LabsTodoReminderSound" xml:space="preserve">
+    <value>Reminder sound</value>
+  </data>
+  <data name="TipLabsTodoReminderSound" xml:space="preserve">
+    <value>Choose a Windows system sound. A readable papertodo.wav beside the app is used first; invalid or failed custom audio falls back to this choice.</value>
+  </data>
+  <data name="TodoReminderSoundAsterisk" xml:space="preserve">
+    <value>Asterisk</value>
+  </data>
+  <data name="TodoReminderSoundBeep" xml:space="preserve">
+    <value>Beep</value>
+  </data>
+  <data name="TodoReminderSoundExclamation" xml:space="preserve">
+    <value>Exclamation</value>
+  </data>
+  <data name="TodoReminderSoundHand" xml:space="preserve">
+    <value>Critical stop</value>
+  </data>
+  <data name="TodoReminderSoundQuestion" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="TodoCollapseFold" xml:space="preserve">
+    <value>Collapse todo</value>
+  </data>
+  <data name="TodoExpandFold" xml:space="preserve">
+    <value>Expand todo</value>
+  </data>
+  <data name="TodoPasteTruncatedTitle" xml:space="preserve">
+    <value>Paste was truncated</value>
+  </data>
+  <data name="TodoPasteItemLimitMessage" xml:space="preserve">
+    <value>Only the first {0} todos were inserted; the rest were not inserted.</value>
+  </data>
+  <data name="TodoPasteTextLimitMessage" xml:space="preserve">
+    <value>A todo can contain at most {0} characters; excess text was not inserted.</value>
+  </data>
+  <data name="NoteInputLimitTitle" xml:space="preserve">
+    <value>Note limit reached</value>
+  </data>
+  <data name="NoteInputLimitMessage" xml:space="preserve">
+    <value>A note can contain at most {0} characters. Delete some content before typing more.</value>
+  </data>
+  <data name="SettingsWindows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="SettingsCapturePapers" xml:space="preserve">
+    <value>Papers</value>
+  </data>
+  <data name="SettingsCaptureCapsules" xml:space="preserve">
+    <value>Capsules</value>
+  </data>
+  <data name="SettingsHideFromCapture" xml:space="preserve">
+    <value>Hide from capture</value>
+  </data>
+  <data name="TipHideFromCapture" xml:space="preserve">
+    <value>Selected items stay visible on your screen and you can use them as usual. They are hidden from screenshots, recordings, and screen sharing. On Windows versions before Windows 10 20H1, a blank area may appear where the window was. Some windows or capture tools may not support this feature. Don’t rely on it for privacy.</value>
+  </data>
+  <data name="UiLanguageRestartMessage" xml:space="preserve">
+    <value>The interface language will take effect after restarting PaperTodo. Restart now?</value>
+  </data>
+  <data name="CommonRestartLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="SettingsImages" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="SettingsMarkdown" xml:space="preserve">
+    <value>Markdown</value>
+  </data>
+  <data name="SettingsPaperLinks" xml:space="preserve">
+    <value>Paper links</value>
+  </data>
+  <data name="SettingsPaperBackground" xml:space="preserve">
+    <value>Paper background</value>
+  </data>
+  <data name="TipPaperBackground" xml:space="preserve">
+    <value>Name the image papertodo.png, papertodo.jpg, or papertodo.jpeg, place it beside PaperTodo.exe, and restart PaperTodo to use it as the background for todos and notes.</value>
+  </data>
+  <data name="PaperBackgroundNotEnabled" xml:space="preserve">
+    <value>Not enabled</value>
+  </data>
+  <data name="PaperBackgroundLoadFailed" xml:space="preserve">
+    <value>The background image could not be loaded. Check the image file.</value>
+  </data>
+  <data name="SettingsPaperBackgroundBlend" xml:space="preserve">
+    <value>Enable background color blending</value>
+  </data>
+  <data name="TipPaperBackgroundBlend" xml:space="preserve">
+    <value>When enabled, the image is blended with the current paper colors; when disabled, the original image is shown.</value>
+  </data>
+  <data name="SettingsPaperBackgroundStretch" xml:space="preserve">
+    <value>Stretch</value>
+  </data>
+  <data name="SettingsPaperBackgroundPosition" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="PaperBackgroundCenter" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="PaperBackgroundBottomLeft" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="PaperBackgroundBottomCenter" xml:space="preserve">
+    <value>Bottom center</value>
+  </data>
+  <data name="PaperBackgroundBottomRight" xml:space="preserve">
+    <value>Bottom right</value>
+  </data>
+  <data name="SkinNativeRestartMessage" xml:space="preserve">
+    <value>The native material will take effect after restarting PaperTodo. Restart now?</value>
+  </data>
+  <data name="SettingsMaterialTransparency" xml:space="preserve">
+    <value>Expanded paper material transparency</value>
+  </data>
+  <data name="MaterialTransparencyVeryLow" xml:space="preserve">
+    <value>Very low</value>
+  </data>
+  <data name="MaterialTransparencyLow" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="MaterialTransparencyMedium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="MaterialTransparencyHigh" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="MaterialTransparencyVeryHigh" xml:space="preserve">
+    <value>Very high</value>
+  </data>
+  <data name="SettingsHideSurfaceOutline" xml:space="preserve">
+    <value>Hide outer border</value>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="WorkspaceConfirmSwitch" xml:space="preserve">
+    <value>Confirm switch</value>
+  </data>
+  <data name="WorkspaceEditName" xml:space="preserve">
+    <value>Edit name</value>
+  </data>
+  <data name="WorkspaceEditNameAccessible" xml:space="preserve">
+    <value>Edit workspace name</value>
+  </data>
+  <data name="WorkspaceSaveName" xml:space="preserve">
+    <value>Save name</value>
+  </data>
+  <data name="WorkspaceDeleteTitle" xml:space="preserve">
+    <value>Delete workspace</value>
+  </data>
+  <data name="WorkspaceDeleteMessage" xml:space="preserve">
+    <value>Permanently delete this workspace's papers, images and plugin data?</value>
+  </data>
+  <data name="SettingsEdgeBrowsing" xml:space="preserve">
+    <value>Edge browsing</value>
+  </data>
+  <data name="SettingsEdgePreviewPreferDownward" xml:space="preserve">
+    <value>Prefer downward expansion while browsing</value>
+  </data>
+  <data name="TipEdgePreviewPreferDownward" xml:space="preserve">
+    <value>Disabled by default. When enabled, browsing edge capsules downward keeps the hovered card in place and expands downward when it fits; otherwise the original placement is used. When disabled, the upper space released by the previous card is preferred.</value>
+  </data>
+  <data name="SettingsApiPaperBackgroundBlend" xml:space="preserve">
+    <value>Blend with paper colors</value>
+  </data>
+  <data name="SettingsExcludePapersFromCapture" xml:space="preserve">
+    <value>Exclude papers from capture</value>
+  </data>
+  <data name="SettingsExcludeCapsulesFromCapture" xml:space="preserve">
+    <value>Exclude capsules from capture</value>
+  </data>
+  <data name="SettingsSidebarGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="WorkspaceOpenSettings" xml:space="preserve">
+    <value>Open workspace settings</value>
+  </data>
+  <data name="WorkspaceSwitchToFormat" xml:space="preserve">
+    <value>Switch to {0}</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="WorkspaceCreateTitle" xml:space="preserve">
+    <value>Create workspace</value>
+  </data>
+  <data name="WorkspaceRestartMessage" xml:space="preserve">
+    <value>Workspace settings have changed. Without restarting, some visual effects may not appear at their best. Restart now?</value>
   </data>
 </root>

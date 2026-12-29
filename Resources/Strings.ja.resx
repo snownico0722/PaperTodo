@@ -1297,13 +1297,13 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   <data name="PluginsRestartTooltip" xml:space="preserve">
     <value>PaperTodo を再起動してプラグインを再スキャン</value>
   </data>
-  <data name="PluginsRestartTitle" xml:space="preserve">
+  <data name="CommonRestartTitle" xml:space="preserve">
     <value>PaperTodo を再起動</value>
   </data>
   <data name="PluginsRestartMessage" xml:space="preserve">
     <value>再起動して本文プラグインを再スキャンし、読み込みますか？</value>
   </data>
-  <data name="PluginsRestartNow" xml:space="preserve">
+  <data name="CommonRestartNow" xml:space="preserve">
     <value>今すぐ再起動</value>
   </data>
   <data name="PluginsLoadedCountFormat" xml:space="preserve">
@@ -1912,5 +1912,344 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   </data>
 <data name="TipPluginBodyTypes" xml:space="preserve">
     <value>ノートは既定で内蔵 Markdown エディターを使用します。独自の画面を提供するプラグインをインストールした後、ノートを右クリックして「本文の種類」を選ぶと、そのノートを時計などのプラグインパネルに切り替えられます。元のノート内容は保持され、いつでも Markdown に戻せます。</value>
+  </data>
+  <data name="SettingsUiLanguage" xml:space="preserve">
+    <value>表示言語</value>
+  </data>
+  <data name="TipSettingsUiLanguage" xml:space="preserve">
+    <value>表示言語を選択します。PaperTodo の再起動後に反映されます。</value>
+  </data>
+  <data name="UiLanguageSystem" xml:space="preserve">
+    <value>システムに従う</value>
+  </data>
+  <data name="UiLanguageZhHans" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="UiLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="UiLanguageJapanese" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="UiLanguageKorean" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>テンキー数字を区別</value>
+  </data>
+  <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>オンでは数字列とテンキーを別々に登録できます。オフでは保存値を書き換えず両方で反応します。端のクイック起動シーケンスには影響しません。</value>
+  </data>
+  <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
+    <value>テンキーショートカットの競合</value>
+  </data>
+  <data name="ShortcutNumpadModeConflictMessage" xml:space="preserve">
+    <value>既存の数字列/テンキー割り当てが競合しているか、混合応答に必要な組み合わせを他のアプリが使用しているため切り替えできません。既存の割り当ては変更されません。</value>
+  </data>
+  <data name="LabsAdvancedShortcuts" xml:space="preserve">
+    <value>高度なショートカット</value>
+  </data>
+  <data name="LabsFocusInactiveGroup" xml:space="preserve">
+    <value>非アクティブ</value>
+  </data>
+  <data name="LabsFocusRestingGroup" xml:space="preserve">
+    <value>静置</value>
+  </data>
+  <data name="LabsDockedCapsuleBehavior" xml:space="preserve">
+    <value>端のカプセル</value>
+  </data>
+  <data name="LabsFocusRestingOpacity" xml:space="preserve">
+    <value>カプセルを自動で半透明に</value>
+  </data>
+  <data name="TipLabsFocusRestingOpacity" xml:space="preserve">
+    <value>通常カプセルと端のカプセルの静置時だけ半透明にし、ホバー・アクティブ化・ドラッグで不透明に戻します。マスターカプセルは既定では対象外で、下の項目から含められます。</value>
+  </data>
+  <data name="LabsFocusRestingIncludeMaster" xml:space="preserve">
+    <value>マスターカプセルにも適用</value>
+  </data>
+  <data name="LabsFocusRestingAlways" xml:space="preserve">
+    <value>操作中も透明を維持</value>
+  </data>
+  <data name="LabsInteractionLock" xml:space="preserve">
+    <value>操作ロック</value>
+  </data>
+  <data name="LabsLockAllPapers" xml:space="preserve">
+    <value>すべての紙をロック</value>
+  </data>
+  <data name="TipLabsLockAllPapers" xml:space="preserve">
+    <value>通常およびプラグインの紙をすべてロックします。</value>
+  </data>
+  <data name="LabsAllowLockIconUnlock" xml:space="preserve">
+    <value>ロックアイコンで解除を許可</value>
+  </data>
+  <data name="TipLabsAllowLockIconUnlock" xml:space="preserve">
+    <value>オフの場合、ロックは表示のみで解除にはショートカットが必要です。</value>
+  </data>
+  <data name="LabsUnlockAllPapers" xml:space="preserve">
+    <value>すべての紙のロックを解除</value>
+  </data>
+  <data name="LabsShortcutTransparency" xml:space="preserve">
+    <value>ショートカット透明度</value>
+  </data>
+  <data name="LabsShortcutOpacityLevel" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="LabsAllPapersTransparent" xml:space="preserve">
+    <value>すべての紙の透明を切替</value>
+  </data>
+  <data name="TipLabsAllPapersTransparent" xml:space="preserve">
+    <value>一部だけ透明な場合はすべて透明にし、全て透明な場合のみ再度押すと解除します。</value>
+  </data>
+  <data name="LabsAllCapsulesTransparent" xml:space="preserve">
+    <value>すべてのカプセルの透明を切替</value>
+  </data>
+  <data name="TipLabsAllCapsulesTransparent" xml:space="preserve">
+    <value>明示的な透明度はアイドル透明度より優先され、全カプセルに適用されます。</value>
+  </data>
+  <data name="LabsCurrentPaperTransparent" xml:space="preserve">
+    <value>フォーカス中の紙の透明を切替</value>
+  </data>
+  <data name="TipLabsCurrentPaperTransparent" xml:space="preserve">
+    <value>ショートカット実行時にフォーカス中の通常またはプラグインの紙だけに作用します。</value>
+  </data>
+  <data name="LabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>非アクティブ時に上部ボタンを隠す</value>
+  </data>
+  <data name="TipLabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>紙が非アクティブな間は上部の操作ボタンを隠し、ホバーまたは再アクティブ化で表示します。レイアウト幅は保持します。</value>
+  </data>
+  <data name="LabsHideInactiveTitleBar" xml:space="preserve">
+    <value>非アクティブ時にタイトルバーを隠す</value>
+  </data>
+  <data name="TipLabsHideInactiveTitleBar" xml:space="preserve">
+    <value>フローティング紙が非アクティブになるとタイトルバー領域をフェードアウトし、完全に隠れた領域は背後のウィンドウをクリックできます。ウィンドウサイズ、本文と下端の位置は変わらず、再アクティブ化で復元します。最大化・スナップ時はタイトルバーを表示します。</value>
+  </data>
+  <data name="LabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>端に固定したカプセルの非最前面を許可</value>
+  </data>
+  <data name="TipLabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>有効にすると端のカプセルとマスターカプセルは最前面を維持せず、展開した紙は個別設定に従います。</value>
+  </data>
+  <data name="LabsFocusOpacity" xml:space="preserve">
+    <value>非アクティブ・静止時の透明度</value>
+  </data>
+  <data name="LabsRestingCapsuleOpacityIncludeMaster" xml:space="preserve">
+    <value>マスターカプセルにも適用</value>
+  </data>
+  <data name="LabsRestingCapsuleOpacityAlways" xml:space="preserve">
+    <value>操作中も透明を維持</value>
+  </data>
+  <data name="LabsMcpCopyAiSkill" xml:space="preserve">
+    <value>AI Skill をコピー</value>
+  </data>
+  <data name="SettingsShowTodoBottomBar" xml:space="preserve">
+    <value>ToDo の下部バーを表示</value>
+  </data>
+  <data name="TipShowTodoBottomBar" xml:space="preserve">
+    <value>ToDo の下部にクイック追加バーを表示します。ドラッグ中は削除領域に変わります。オフにするとバーを隠し、ドラッグによる削除も無効になります。</value>
+  </data>
+  <data name="SettingsAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>完了したToDoを下へ移動</value>
+  </data>
+  <data name="TipAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>完了時は完了グループの末尾へ、未完了に戻すと未完了グループの末尾へ移動します。完了項目の自動削除中は無効になりますが、設定値は保持されます。</value>
+  </data>
+  <data name="LabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>リマインダー音を鳴らす</value>
+  </data>
+  <data name="TipLabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>有効にするとリマインダー時に音を鳴らします。アプリと同じフォルダーの有効な papertodo.wav が、選択した Windows システム音より優先されます。</value>
+  </data>
+  <data name="LabsTodoReminderSound" xml:space="preserve">
+    <value>リマインダー音</value>
+  </data>
+  <data name="TipLabsTodoReminderSound" xml:space="preserve">
+    <value>Windows のシステム音を選びます。アプリと同じフォルダーに読み取り可能な papertodo.wav があれば優先し、無効または再生失敗時はこの音へ戻ります。</value>
+  </data>
+  <data name="TodoReminderSoundAsterisk" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="TodoReminderSoundBeep" xml:space="preserve">
+    <value>ビープ</value>
+  </data>
+  <data name="TodoReminderSoundExclamation" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="TodoReminderSoundHand" xml:space="preserve">
+    <value>重大な警告</value>
+  </data>
+  <data name="TodoReminderSoundQuestion" xml:space="preserve">
+    <value>質問</value>
+  </data>
+  <data name="TodoCollapseFold" xml:space="preserve">
+    <value>ToDo を折りたたむ</value>
+  </data>
+  <data name="TodoExpandFold" xml:space="preserve">
+    <value>ToDo を展開</value>
+  </data>
+  <data name="TodoPasteTruncatedTitle" xml:space="preserve">
+    <value>貼り付け内容を切り詰めました</value>
+  </data>
+  <data name="TodoPasteItemLimitMessage" xml:space="preserve">
+    <value>先頭の {0} 件だけを挿入し、残りは挿入しませんでした。</value>
+  </data>
+  <data name="TodoPasteTextLimitMessage" xml:space="preserve">
+    <value>ToDo は最大 {0} 文字です。超えた部分は挿入しませんでした。</value>
+  </data>
+  <data name="NoteInputLimitTitle" xml:space="preserve">
+    <value>ノートの上限に達しました</value>
+  </data>
+  <data name="NoteInputLimitMessage" xml:space="preserve">
+    <value>ノートは最大 {0} 文字です。続けて入力するには一部の内容を削除してください。</value>
+  </data>
+  <data name="SettingsWindows" xml:space="preserve">
+    <value>ウィンドウ</value>
+  </data>
+  <data name="SettingsCapturePapers" xml:space="preserve">
+    <value>付箋</value>
+  </data>
+  <data name="SettingsCaptureCapsules" xml:space="preserve">
+    <value>カプセル</value>
+  </data>
+  <data name="SettingsHideFromCapture" xml:space="preserve">
+    <value>スクリーンショット・録画から隠す</value>
+  </data>
+  <data name="TipHideFromCapture" xml:space="preserve">
+    <value>選んだ項目は自分の画面ではいつもどおり表示・操作でき、スクリーンショットや録画、画面共有では非表示になります。Windows 10 20H1 より前のバージョンでは、ウィンドウの位置に空白が残ることがあります。一部のウィンドウやキャプチャツールでは機能しない場合があります。プライバシー保護の目的では使用しないでください。</value>
+  </data>
+  <data name="UiLanguageRestartMessage" xml:space="preserve">
+    <value>表示言語は PaperTodo の再起動後に反映されます。今すぐ再起動しますか？</value>
+  </data>
+  <data name="CommonRestartLater" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="SettingsImages" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="SettingsMarkdown" xml:space="preserve">
+    <value>Markdown</value>
+  </data>
+  <data name="SettingsPaperLinks" xml:space="preserve">
+    <value>紙片リンク</value>
+  </data>
+  <data name="SettingsPaperBackground" xml:space="preserve">
+    <value>紙面背景</value>
+  </data>
+  <data name="TipPaperBackground" xml:space="preserve">
+    <value>画像を papertodo.png、papertodo.jpg、または papertodo.jpeg という名前で PaperTodo.exe と同じフォルダーに置き、再起動すると ToDo とノートの背景として使用できます。</value>
+  </data>
+  <data name="PaperBackgroundNotEnabled" xml:space="preserve">
+    <value>未有効</value>
+  </data>
+  <data name="PaperBackgroundLoadFailed" xml:space="preserve">
+    <value>背景画像を読み込めません。画像ファイルを確認してください。</value>
+  </data>
+  <data name="SettingsPaperBackgroundBlend" xml:space="preserve">
+    <value>背景色のブレンドを有効化</value>
+  </data>
+  <data name="TipPaperBackgroundBlend" xml:space="preserve">
+    <value>オンにすると背景画像を現在の紙面配色と混合し、オフにすると元画像を表示します。</value>
+  </data>
+  <data name="SettingsPaperBackgroundStretch" xml:space="preserve">
+    <value>ストレッチ</value>
+  </data>
+  <data name="SettingsPaperBackgroundPosition" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="PaperBackgroundCenter" xml:space="preserve">
+    <value>中央</value>
+  </data>
+  <data name="PaperBackgroundBottomLeft" xml:space="preserve">
+    <value>左下</value>
+  </data>
+  <data name="PaperBackgroundBottomCenter" xml:space="preserve">
+    <value>下中央</value>
+  </data>
+  <data name="PaperBackgroundBottomRight" xml:space="preserve">
+    <value>右下</value>
+  </data>
+  <data name="SkinNativeRestartMessage" xml:space="preserve">
+    <value>ネイティブ素材は PaperTodo の再起動後に反映されます。今すぐ再起動しますか？</value>
+  </data>
+  <data name="SettingsMaterialTransparency" xml:space="preserve">
+    <value>展開した紙片の素材透明度</value>
+  </data>
+  <data name="MaterialTransparencyVeryLow" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="MaterialTransparencyLow" xml:space="preserve">
+    <value>低め</value>
+  </data>
+  <data name="MaterialTransparencyMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="MaterialTransparencyHigh" xml:space="preserve">
+    <value>高め</value>
+  </data>
+  <data name="MaterialTransparencyVeryHigh" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="SettingsHideSurfaceOutline" xml:space="preserve">
+    <value>外枠を隠す</value>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="WorkspaceConfirmSwitch" xml:space="preserve">
+    <value>切り替えを確認</value>
+  </data>
+  <data name="WorkspaceEditName" xml:space="preserve">
+    <value>名前を編集</value>
+  </data>
+  <data name="WorkspaceEditNameAccessible" xml:space="preserve">
+    <value>ワークスペース名を編集</value>
+  </data>
+  <data name="WorkspaceSaveName" xml:space="preserve">
+    <value>名前を保存</value>
+  </data>
+  <data name="WorkspaceDeleteTitle" xml:space="preserve">
+    <value>ワークスペースを削除</value>
+  </data>
+  <data name="WorkspaceDeleteMessage" xml:space="preserve">
+    <value>この作業領域のメモ、画像、プラグインデータを完全に削除しますか？</value>
+  </data>
+  <data name="SettingsEdgeBrowsing" xml:space="preserve">
+    <value>エッジ閲覧</value>
+  </data>
+  <data name="SettingsEdgePreviewPreferDownward" xml:space="preserve">
+    <value>閲覧時は下方向への展開を優先</value>
+  </data>
+  <data name="TipEdgePreviewPreferDownward" xml:space="preserve">
+    <value>初期設定はオフです。有効にすると、エッジカプセルを下方向に閲覧する際、カードが収まる場合はマウス位置を保って下に展開し、収まらない場合は従来の配置を使います。オフでは前のカードが空けた上側の空間を優先します。</value>
+  </data>
+  <data name="SettingsApiPaperBackgroundBlend" xml:space="preserve">
+    <value>紙面カラーと混合する</value>
+  </data>
+  <data name="SettingsExcludePapersFromCapture" xml:space="preserve">
+    <value>撮影から付箋を除外</value>
+  </data>
+  <data name="SettingsExcludeCapsulesFromCapture" xml:space="preserve">
+    <value>撮影からカプセルを除外</value>
+  </data>
+  <data name="SettingsSidebarGeneral" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="WorkspaceOpenSettings" xml:space="preserve">
+    <value>ワークスペース設定を開く</value>
+  </data>
+  <data name="WorkspaceSwitchToFormat" xml:space="preserve">
+    <value>{0}に切替</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="WorkspaceCreateTitle" xml:space="preserve">
+    <value>ワークスペースを作成</value>
+  </data>
+  <data name="WorkspaceRestartMessage" xml:space="preserve">
+    <value>ワークスペース設定を切り替えました。再起動しない場合、一部の視覚効果が最適に表示されない可能性があります。今すぐ再起動しますか？</value>
   </data>
 </root>

@@ -72,14 +72,14 @@ public sealed partial class AppController
             () => MaterialTransparencyLevels.Normalize(State.MaterialTransparency),
             value => State.MaterialTransparency = value,
             SettingEffects.MaterialTransparency,
-            title: SettingsSidebarLocalized("展开纸片材质透明度", "Expanded paper material transparency", "展開した紙片の素材透明度", "펼친 메모의 재질 투명도"),
+            title: Strings.Get("SettingsMaterialTransparency"),
             options: MaterialTransparencyLevels.All,
             description: "Controls the native material appearance of expanded papers and Settings windows. Capsules and menus keep an opaque lightweight surface; these levels do not enable background transmission for them.");
         yield return DefineSetting<bool>("appearance.hide_surface_outline",
             () => State.HideSurfaceOutline,
             value => State.HideSurfaceOutline = value,
             SettingEffects.SurfaceOutline,
-            title: SettingsSidebarLocalized("隐藏外轮廓", "Hide outer border", "外枠を隠す", "외곽선 숨기기"));
+            title: Strings.Get("SettingsHideSurfaceOutline"));
         yield return DefineSetting<bool>("appearance.native_material_always_active",
             () => State.MicaAlwaysActive,
             value => State.MicaAlwaysActive = value,
@@ -89,17 +89,17 @@ public sealed partial class AppController
             () => State.PaperBackgroundBlendWithTheme,
             value => State.PaperBackgroundBlendWithTheme = value,
             SettingEffects.PaperBackground,
-            title: SettingsSidebarLocalized("启用和配色混合", "Blend with paper colors", "紙面カラーと混合する", "종이 색상과 혼합"));
+            title: Strings.Get("SettingsApiPaperBackgroundBlend"));
         yield return DefineSetting<bool>("appearance.background_stretch",
             () => State.PaperBackgroundStretch,
             value => State.PaperBackgroundStretch = value,
             SettingEffects.PaperBackground,
-            title: SettingsSidebarLocalized("拉伸", "Stretch", "ストレッチ", "늘이기"));
+            title: Strings.Get("SettingsPaperBackgroundStretch"));
         yield return DefineSetting<string>("appearance.background_layout",
             () => State.PaperBackgroundLayout,
             value => State.PaperBackgroundLayout = value,
             SettingEffects.PaperBackground,
-            title: SettingsSidebarLocalized("位置", "Position", "位置", "위치"),
+            title: Strings.Get("SettingsPaperBackgroundPosition"),
             options: [PaperBackgroundLayouts.Center, PaperBackgroundLayouts.BottomLeft,
                 PaperBackgroundLayouts.BottomCenter, PaperBackgroundLayouts.BottomRight]);
         yield return DefineSetting<string>("appearance.font_preset",
@@ -291,12 +291,12 @@ public sealed partial class AppController
             () => State.HidePapersInCapture,
             value => State.HidePapersInCapture = value,
             SettingEffects.CaptureExclusion,
-            title: SettingsSidebarLocalized("截图排除：纸片", "Exclude papers from capture", "撮影から付箋を除外", "캡처에서 메모 제외"));
+            title: Strings.Get("SettingsExcludePapersFromCapture"));
         yield return DefineSetting<bool>("window.hide_capsules_in_capture",
             () => State.HideCapsulesInCapture,
             value => State.HideCapsulesInCapture = value,
             SettingEffects.CaptureExclusion,
-            title: SettingsSidebarLocalized("截图排除：胶囊", "Exclude capsules from capture", "撮影からカプセルを除外", "캡처에서 캡슐 제외"));
+            title: Strings.Get("SettingsExcludeCapsulesFromCapture"));
         yield return DefineSetting<string>("window.fullscreen_mode",
             () => State.FullscreenTopmostMode,
             value => State.FullscreenTopmostMode = value,
@@ -387,7 +387,7 @@ public sealed partial class AppController
             () => State.EdgeCapsulePreviewPreferDownward,
             value => State.EdgeCapsulePreviewPreferDownward = value,
             SettingEffects.None,
-            title: SettingsSidebarLocalized("浏览时优先向下展开", "Prefer downward expansion while browsing", "閲覧時は下方向への展開を優先", "탐색 중 아래로 펼치기 우선"));
+            title: Strings.Get("SettingsEdgePreviewPreferDownward"));
         yield return DefineSetting<bool>("edge.hover_intent",
             () => State.ExperimentalEdgeCapsuleHoverIntent,
             value => State.ExperimentalEdgeCapsuleHoverIntent = value,

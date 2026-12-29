@@ -1329,13 +1329,13 @@
   <data name="PluginsRestartTooltip" xml:space="preserve">
     <value>重启 PaperTodo 并重新扫描插件</value>
   </data>
-  <data name="PluginsRestartTitle" xml:space="preserve">
+  <data name="CommonRestartTitle" xml:space="preserve">
     <value>重启 PaperTodo</value>
   </data>
   <data name="PluginsRestartMessage" xml:space="preserve">
     <value>重启后将重新扫描并加载正文插件。是否立即重启？</value>
   </data>
-  <data name="PluginsRestartNow" xml:space="preserve">
+  <data name="CommonRestartNow" xml:space="preserve">
     <value>立即重启</value>
   </data>
   <data name="PluginsLoadedCountFormat" xml:space="preserve">
@@ -1988,5 +1988,344 @@
   </data>
 <data name="TipPluginBodyTypes" xml:space="preserve">
     <value>笔记纸默认使用内置 Markdown 编辑器。安装支持自定义界面的插件后，右键笔记纸选择「正文类型」，即可把这张纸切换成时钟等插件面板。原有笔记内容会安全保留，随时可切回 Markdown。</value>
+  </data>
+  <data name="SettingsUiLanguage" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="TipSettingsUiLanguage" xml:space="preserve">
+    <value>选择界面语言；重启 PaperTodo 后生效。</value>
+  </data>
+  <data name="UiLanguageSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="UiLanguageZhHans" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="UiLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="UiLanguageJapanese" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="UiLanguageKorean" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>区分小键盘数字键</value>
+  </data>
+  <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
+    <value>开启后数字键与小键盘数字键可分别注册；关闭后两者混合响应，但不会修改已保存的快捷键。快速启动侧边胶囊不受影响。</value>
+  </data>
+  <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
+    <value>小键盘快捷键冲突</value>
+  </data>
+  <data name="ShortcutNumpadModeConflictMessage" xml:space="preserve">
+    <value>无法切换小键盘模式：现有快捷键存在数字键/小键盘冲突，或混合响应所需的组合已被其他程序占用。现有快捷键不会被修改。</value>
+  </data>
+  <data name="LabsAdvancedShortcuts" xml:space="preserve">
+    <value>高级快捷键</value>
+  </data>
+  <data name="LabsFocusInactiveGroup" xml:space="preserve">
+    <value>失焦</value>
+  </data>
+  <data name="LabsFocusRestingGroup" xml:space="preserve">
+    <value>静置</value>
+  </data>
+  <data name="LabsDockedCapsuleBehavior" xml:space="preserve">
+    <value>贴边胶囊</value>
+  </data>
+  <data name="LabsFocusRestingOpacity" xml:space="preserve">
+    <value>胶囊自动半透明</value>
+  </data>
+  <data name="TipLabsFocusRestingOpacity" xml:space="preserve">
+    <value>仅影响普通胶囊和贴边胶囊的静置状态；悬停、激活或拖动时恢复为不透明。默认不影响主胶囊，可在下方选择同时应用。</value>
+  </data>
+  <data name="LabsFocusRestingIncludeMaster" xml:space="preserve">
+    <value>主胶囊也透明</value>
+  </data>
+  <data name="LabsFocusRestingAlways" xml:space="preserve">
+    <value>激活时也保持透明</value>
+  </data>
+  <data name="LabsInteractionLock" xml:space="preserve">
+    <value>交互锁定</value>
+  </data>
+  <data name="LabsLockAllPapers" xml:space="preserve">
+    <value>锁定全部便签</value>
+  </data>
+  <data name="TipLabsLockAllPapers" xml:space="preserve">
+    <value>切换全部普通与插件便签的交互锁定。</value>
+  </data>
+  <data name="LabsAllowLockIconUnlock" xml:space="preserve">
+    <value>允许点击锁头解锁</value>
+  </data>
+  <data name="TipLabsAllowLockIconUnlock" xml:space="preserve">
+    <value>关闭后锁头仅作提示，只能通过快捷键解锁。</value>
+  </data>
+  <data name="LabsUnlockAllPapers" xml:space="preserve">
+    <value>解锁全部便签</value>
+  </data>
+  <data name="LabsShortcutTransparency" xml:space="preserve">
+    <value>快捷透明度</value>
+  </data>
+  <data name="LabsShortcutOpacityLevel" xml:space="preserve">
+    <value>透明度值</value>
+  </data>
+  <data name="LabsAllPapersTransparent" xml:space="preserve">
+    <value>切换全部纸片透明</value>
+  </data>
+  <data name="TipLabsAllPapersTransparent" xml:space="preserve">
+    <value>部分透明时会先统一设为透明；全部已透明时再次按下才取消。</value>
+  </data>
+  <data name="LabsAllCapsulesTransparent" xml:space="preserve">
+    <value>切换全部胶囊透明</value>
+  </data>
+  <data name="TipLabsAllCapsulesTransparent" xml:space="preserve">
+    <value>显式透明优先于空闲半透明，并统一作用于全部胶囊。</value>
+  </data>
+  <data name="LabsCurrentPaperTransparent" xml:space="preserve">
+    <value>切换当前焦点纸片透明</value>
+  </data>
+  <data name="TipLabsCurrentPaperTransparent" xml:space="preserve">
+    <value>只作用于快捷键触发时拥有焦点的普通或插件纸片。</value>
+  </data>
+  <data name="LabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>失焦隐藏顶栏按钮</value>
+  </data>
+  <data name="TipLabsHideInactiveTopBarButtons" xml:space="preserve">
+    <value>纸片失去焦点时隐藏顶栏操作按钮；悬停或重新激活时显示，并保留原布局空间。</value>
+  </data>
+  <data name="LabsHideInactiveTitleBar" xml:space="preserve">
+    <value>失焦隐藏标题栏</value>
+  </data>
+  <data name="TipLabsHideInactiveTitleBar" xml:space="preserve">
+    <value>浮动纸片失焦时淡出标题栏区域，完全隐藏后可点击到后面的窗口；窗口尺寸、正文与底边位置不动，重新激活时恢复。最大化和 Snap 状态保持完整标题栏。</value>
+  </data>
+  <data name="LabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>允许贴边胶囊非置顶</value>
+  </data>
+  <data name="TipLabsDockedCapsulesNonTopmost" xml:space="preserve">
+    <value>开启后贴边胶囊和主胶囊不再保持置顶；展开纸片仍按自身置顶设置。</value>
+  </data>
+  <data name="LabsFocusOpacity" xml:space="preserve">
+    <value>失焦与静止透明</value>
+  </data>
+  <data name="LabsRestingCapsuleOpacityIncludeMaster" xml:space="preserve">
+    <value>覆盖主胶囊</value>
+  </data>
+  <data name="LabsRestingCapsuleOpacityAlways" xml:space="preserve">
+    <value>无论是否激活都透明</value>
+  </data>
+  <data name="LabsMcpCopyAiSkill" xml:space="preserve">
+    <value>复制 AI Skill</value>
+  </data>
+  <data name="SettingsShowTodoBottomBar" xml:space="preserve">
+    <value>显示待办底栏</value>
+  </data>
+  <data name="TipShowTodoBottomBar" xml:space="preserve">
+    <value>显示底部快速新建区域；拖动待办时这里会变成删除区。关闭后同时隐藏底栏并禁用拖入删除。</value>
+  </data>
+  <data name="SettingsAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>已完成待办自动置底</value>
+  </data>
+  <data name="TipAutoMoveCompletedTodosToBottom" xml:space="preserve">
+    <value>完成待办时移到已完成区域末尾；取消完成时移到未完成区域末尾。开启“自动清除已完成待办”时暂时禁用，但会保留此设置。</value>
+  </data>
+  <data name="LabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>允许提醒声音</value>
+  </data>
+  <data name="TipLabsTodoReminderSoundEnabled" xml:space="preserve">
+    <value>开启后提醒触发时播放声音。程序目录中的有效 papertodo.wav 会优先于所选 Windows 系统声音。</value>
+  </data>
+  <data name="LabsTodoReminderSound" xml:space="preserve">
+    <value>提醒声音</value>
+  </data>
+  <data name="TipLabsTodoReminderSound" xml:space="preserve">
+    <value>选择 Windows 系统声音。若程序目录存在可读取的 papertodo.wav，则自动优先使用；文件无效或播放失败时回退到这里的选择。</value>
+  </data>
+  <data name="TodoReminderSoundAsterisk" xml:space="preserve">
+    <value>提示音</value>
+  </data>
+  <data name="TodoReminderSoundBeep" xml:space="preserve">
+    <value>蜂鸣</value>
+  </data>
+  <data name="TodoReminderSoundExclamation" xml:space="preserve">
+    <value>感叹</value>
+  </data>
+  <data name="TodoReminderSoundHand" xml:space="preserve">
+    <value>严重警告</value>
+  </data>
+  <data name="TodoReminderSoundQuestion" xml:space="preserve">
+    <value>询问</value>
+  </data>
+  <data name="TodoCollapseFold" xml:space="preserve">
+    <value>收起待办</value>
+  </data>
+  <data name="TodoExpandFold" xml:space="preserve">
+    <value>展开待办</value>
+  </data>
+  <data name="TodoPasteTruncatedTitle" xml:space="preserve">
+    <value>粘贴内容已截断</value>
+  </data>
+  <data name="TodoPasteItemLimitMessage" xml:space="preserve">
+    <value>本次最多插入前 {0} 条待办，其余未插入。</value>
+  </data>
+  <data name="TodoPasteTextLimitMessage" xml:space="preserve">
+    <value>待办最多支持 {0} 个字符，超出部分未插入。</value>
+  </data>
+  <data name="NoteInputLimitTitle" xml:space="preserve">
+    <value>笔记已达上限</value>
+  </data>
+  <data name="NoteInputLimitMessage" xml:space="preserve">
+    <value>笔记最多支持 {0} 个字符。请删除部分内容后再继续输入。</value>
+  </data>
+  <data name="SettingsWindows" xml:space="preserve">
+    <value>窗口</value>
+  </data>
+  <data name="SettingsCapturePapers" xml:space="preserve">
+    <value>纸片</value>
+  </data>
+  <data name="SettingsCaptureCapsules" xml:space="preserve">
+    <value>胶囊</value>
+  </data>
+  <data name="SettingsHideFromCapture" xml:space="preserve">
+    <value>在截图和录屏中隐藏</value>
+  </data>
+  <data name="TipHideFromCapture" xml:space="preserve">
+    <value>勾选后，对应内容在你的屏幕上照常显示和使用，但会从截图、录屏和屏幕共享中隐藏。Windows 10 20H1 之前的版本可能会在窗口位置留下空白。部分窗口或捕获工具可能不支持此功能，请勿将它用作隐私保障。</value>
+  </data>
+  <data name="UiLanguageRestartMessage" xml:space="preserve">
+    <value>界面语言将在重启 PaperTodo 后生效。要现在立即重启吗？</value>
+  </data>
+  <data name="CommonRestartLater" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="SettingsImages" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="SettingsMarkdown" xml:space="preserve">
+    <value>Markdown</value>
+  </data>
+  <data name="SettingsPaperLinks" xml:space="preserve">
+    <value>纸片关联</value>
+  </data>
+  <data name="SettingsPaperBackground" xml:space="preserve">
+    <value>纸片背景</value>
+  </data>
+  <data name="TipPaperBackground" xml:space="preserve">
+    <value>将图片命名为 papertodo.png、papertodo.jpg 或 papertodo.jpeg，放到 PaperTodo.exe 所在文件夹，重启后即可作为待办纸和笔记纸的背景。</value>
+  </data>
+  <data name="PaperBackgroundNotEnabled" xml:space="preserve">
+    <value>未启用</value>
+  </data>
+  <data name="PaperBackgroundLoadFailed" xml:space="preserve">
+    <value>背景图片加载失败，请检查图片文件。</value>
+  </data>
+  <data name="SettingsPaperBackgroundBlend" xml:space="preserve">
+    <value>启用背景色混合</value>
+  </data>
+  <data name="TipPaperBackgroundBlend" xml:space="preserve">
+    <value>开启后，背景图与当前纸片配色混合；关闭后显示原图。</value>
+  </data>
+  <data name="SettingsPaperBackgroundStretch" xml:space="preserve">
+    <value>拉伸</value>
+  </data>
+  <data name="SettingsPaperBackgroundPosition" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="PaperBackgroundCenter" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="PaperBackgroundBottomLeft" xml:space="preserve">
+    <value>左下</value>
+  </data>
+  <data name="PaperBackgroundBottomCenter" xml:space="preserve">
+    <value>正下</value>
+  </data>
+  <data name="PaperBackgroundBottomRight" xml:space="preserve">
+    <value>右下</value>
+  </data>
+  <data name="SkinNativeRestartMessage" xml:space="preserve">
+    <value>原生材质将在重启 PaperTodo 后生效。要现在立即重启吗？</value>
+  </data>
+  <data name="SettingsMaterialTransparency" xml:space="preserve">
+    <value>展开纸片材质透明度</value>
+  </data>
+  <data name="MaterialTransparencyVeryLow" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="MaterialTransparencyLow" xml:space="preserve">
+    <value>较低</value>
+  </data>
+  <data name="MaterialTransparencyMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="MaterialTransparencyHigh" xml:space="preserve">
+    <value>较高</value>
+  </data>
+  <data name="MaterialTransparencyVeryHigh" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="SettingsHideSurfaceOutline" xml:space="preserve">
+    <value>隐藏外轮廓</value>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="WorkspaceConfirmSwitch" xml:space="preserve">
+    <value>确认切换</value>
+  </data>
+  <data name="WorkspaceEditName" xml:space="preserve">
+    <value>编辑名称</value>
+  </data>
+  <data name="WorkspaceEditNameAccessible" xml:space="preserve">
+    <value>编辑工作区名称</value>
+  </data>
+  <data name="WorkspaceSaveName" xml:space="preserve">
+    <value>保存名称</value>
+  </data>
+  <data name="WorkspaceDeleteTitle" xml:space="preserve">
+    <value>删除工作区</value>
+  </data>
+  <data name="WorkspaceDeleteMessage" xml:space="preserve">
+    <value>将永久删除此工作区的纸片、图片和插件数据。确定删除吗？</value>
+  </data>
+  <data name="SettingsEdgeBrowsing" xml:space="preserve">
+    <value>边缘浏览</value>
+  </data>
+  <data name="SettingsEdgePreviewPreferDownward" xml:space="preserve">
+    <value>浏览时优先向下展开</value>
+  </data>
+  <data name="TipEdgePreviewPreferDownward" xml:space="preserve">
+    <value>默认关闭。开启后，向下浏览边缘胶囊时，如果当前卡片下方空间足够，就保持鼠标处的位置并向下展开；空间不足时仍使用原有补位。关闭时优先利用上一张卡片释放的上方空位。</value>
+  </data>
+  <data name="SettingsApiPaperBackgroundBlend" xml:space="preserve">
+    <value>启用和配色混合</value>
+  </data>
+  <data name="SettingsExcludePapersFromCapture" xml:space="preserve">
+    <value>截图排除：纸片</value>
+  </data>
+  <data name="SettingsExcludeCapsulesFromCapture" xml:space="preserve">
+    <value>截图排除：胶囊</value>
+  </data>
+  <data name="SettingsSidebarGeneral" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="WorkspaceOpenSettings" xml:space="preserve">
+    <value>打开工作区设置</value>
+  </data>
+  <data name="WorkspaceSwitchToFormat" xml:space="preserve">
+    <value>切换到工作区{0}</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="WorkspaceCreateTitle" xml:space="preserve">
+    <value>新建工作区</value>
+  </data>
+  <data name="WorkspaceRestartMessage" xml:space="preserve">
+    <value>工作区设置已切换。如果不重启，部分视觉效果可能并非最佳。是否立即重启？</value>
   </data>
 </root>
