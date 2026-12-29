@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Threading;
 using ModelContextProtocol;
 using PaperTodo;
@@ -72,6 +73,9 @@ internal static partial class Program
             CatalogBehavior();
             NativeQueueSettingsBehavior();
             TopBarShortcutBehavior();
+            EdgeShortcutBehavior();
+            ShortcutEditorBehavior();
+            ShortcutDropdownBehavior();
             TodoMoveBehavior();
             AdapterBehavior();
             SharedUiSettingBehavior();
@@ -91,6 +95,150 @@ internal static partial class Program
             return 0;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
+    }
+
+    private static void EdgeShortcutBehavior()
+    {
+        var state = new AppState();
+        Check(state.FocusNewNoteFromShortcut && !state.HoldEdgeShortcutToPreview, "New note and hold defaults");
+        var bindings = GlobalShortcutCatalog.NormalizeBindings(null);
+        Check(bindings["edge.left.10"] == "Ctrl+Shift+0" && bindings["preview.left.1"] == "" &&
+              GlobalShortcutCatalog.DigitSource(bindings, GlobalShortcutGroup.EdgeLeft) == EdgeDigitSource.Both,
+              "Ten positions and opt-in preview");
+        var legacy = GlobalShortcutCatalog.NormalizeBindings(new() { ["edge.left.1"] = "Ctrl+Alt+1" });
+        Check(legacy["edge.left.10"] == "Ctrl+Alt+0" &&
+              GlobalShortcutCatalog.DigitSource(legacy, GlobalShortcutGroup.EdgeLeft) == EdgeDigitSource.Main,
+              "Upgrading must not reserve the numpad");
+        var papers = Enumerable.Range(0, 10).Select(_ => new PaperData()).ToArray();
+        EdgeCapsuleShortcutQueue[] queues = [new("b", 60, papers[4..]), new("a", 20, papers[..4])];
+        Check(EdgeCapsuleShortcutResolver.Resolve(queues, 10) == papers[9] &&
+              EdgeCapsuleShortcutResolver.Resolve(queues, 11) == null, "Tenth capsule across queues");
+
+        int[] scans = [0x52, 0x4F, 0x50, 0x51, 0x4B, 0x4C, 0x4D, 0x47, 0x48, 0x49];
+        for (var i = 0; i < scans.Length; i++)
+            Check(GlobalHotkeyBroker.KeypadDigit(scans[i], false) == i &&
+                  GlobalHotkeyBroker.KeypadDigit(scans[i], true) == -1, "Keep dedicated navigation keys separate");
+
+        // Replay hook events without installing a hook or sending input to the desktop.
+        var keypad = new GlobalHotkeyBroker.KeypadListener(IntPtr.Zero);
+        // A modifier change can turn an ordinary NumPad1 into End during auto-repeat.
+        Check(keypad.TrackKey(0x61, scans[1], false, false).FirstDown, "First digit can match a shortcut.");
+        keypad.TrackKey(0xA0, 0x2A, false, false);
+        Check(!keypad.TrackKey(0x23, scans[1], false, false).FirstDown &&
+              !keypad.TrackKey(0x23, scans[1], false, true).FirstDown &&
+              keypad.TrackKey(0x23, scans[1], false, false).FirstDown,
+              "Only a fresh press may take over a digit previously passed through.");
+        keypad.TrackKey(0x23, scans[1], false, true);
+        keypad.TrackKey(0xA0, 0x22A, false, true); // Windows temporarily releases left Shift.
+        keypad.TrackKey(0x23, scans[1], false, false);
+        keypad.HeldDigits = 1 << 1; // Only NumPad1 was consumed.
+        keypad.TrackKey(0x0C, scans[5], false, false);
+        keypad.TrackKey(0x0C, scans[5], false, true);
+        keypad.TrackKey(0x23, scans[1], true, true); // Dedicated End cannot release NumPad1.
+        Check(keypad.HeldState(Key.NumPad1) == (true, true) &&
+              keypad.HeldState(Key.D1) == (false, false) &&
+              keypad.HeldState(Key.NumPad5) == (false, false),
+              "Only the held navigation shortcut inherits simulated Shift.");
+        keypad.TrackKey(0x23, scans[1], false, true); // No synthetic Shift-down follows.
+        keypad.TrackKey(0x2D, scans[0], false, false);
+        keypad.HeldDigits = 1;
+        Check(keypad.HeldState(Key.NumPad0) == (true, false),
+              "The last digit release clears Shift before the next keypad shortcut.");
+        keypad.TrackKey(0xA1, 0x236, false, true);
+        keypad.TrackKey(0xA1, 0x36, false, true);
+        Check(keypad.HeldState(Key.NumPad0) == (true, false),
+              "Releasing physical Shift before the digit ends the correction immediately.");
+        keypad.TrackKey(0x2D, scans[0], false, false, 1000);
+        keypad.TrackKey(0x2D, scans[0], false, false, 1600);
+        Check(keypad.HeldState(Key.NumPad0).Held,
+              "Repeats after releasing modifiers must remain consumed.");
+        // Lose NumPad0 up, then type the same physical key without a shortcut.
+        keypad.TrackKey(0x60, scans[0], false, false, 3600);
+        Check(!keypad.HeldState(Key.NumPad0).Held, "A lost release swallowed a later ordinary digit.");
+        // Leave another stale down bit. New Shift compensation must end with the new digit.
+        keypad.TrackKey(0xA0, 0x22A, false, true, 5600);
+        keypad.TrackKey(0x23, scans[1], false, false, 5601);
+        keypad.HeldDigits = 1 << 1;
+        Check(keypad.HeldState(Key.NumPad1) == (true, true), "Fresh simulated Shift was discarded.");
+        keypad.TrackKey(0x23, scans[1], false, true, 5650);
+        keypad.TrackKey(0x28, scans[2], false, false, 5700);
+        keypad.HeldDigits = 1 << 2;
+        Check(keypad.HeldState(Key.NumPad2) == (true, false), "A stale digit extended simulated Shift.");
+        keypad.ResetKeys(); // Switch desktops before NumPad2 up.
+        keypad.TrackKey(0x28, scans[2], false, false, 5750);
+        Check(!keypad.HeldState(Key.NumPad2).Held, "A desktop switch left a consumed digit behind.");
+
+        // Use reservations for the full four-sequence matrix.
+        const ModifierKeys shift = ModifierKeys.Control | ModifierKeys.Shift;
+        const ModifierKeys alt = ModifierKeys.Control | ModifierKeys.Alt;
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeLeft, shift, EdgeDigitSource.Numpad);
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeRight, alt, EdgeDigitSource.Numpad);
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Main);
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewRight, shift, EdgeDigitSource.Main);
+        bindings = GlobalShortcutCatalog.NormalizeBindings(bindings);
+        var shortcuts = Controller();
+        shortcuts.State.GlobalHotkeys = bindings;
+        var saves = 0;
+        var settings = SettingsFor(shortcuts, () => { saves++; return true; }, _ => { });
+        var launch = settings.Set("shortcuts.edge_left.gesture", Json("Ctrl+Shift+1"));
+        var preview = settings.Set("shortcuts.preview_right.gesture", Json("Ctrl+Shift+NumPad1"));
+        Check(!launch.Changed && launch.Setting.Value.GetString() == "Ctrl+Shift+NumPad1" &&
+              !preview.Changed && preview.Setting.Value.GetString() == "Ctrl+Shift+1" && saves == 0,
+              "Equivalent sequence spellings must respect .digits without saving.");
+
+        var ids = GlobalShortcutCatalog.Definitions.Where(d => d.IsEdgeCapsule).Select(d => d.Id).ToArray();
+        using var manager = new GlobalHotkeyManager();
+        Check(ids.Length == 40 && bindings["edge.right.10"] == "Ctrl+Alt+NumPad0" &&
+              manager.TryApply(bindings, [], ids, false, out _, out _), "Four disjoint launch and preview sequences");
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.PreviewLeft, alt, EdgeDigitSource.Both);
+        Check(!manager.TryApply(bindings, [], ids, true, out _, out var failure) &&
+              failure == GlobalShortcutRegistrationFailure.Conflict, "Either keyboard overlaps a numpad-only binding");
+
+        // Exercise hook startup, suspension and re-registration without injecting keystrokes.
+        GlobalShortcutCatalog.SetEdgeSequence(bindings, GlobalShortcutGroup.EdgeRight, alt | shift, EdgeDigitSource.Numpad);
+        Check(manager.TryApply(bindings, ["edge.right.10"], true, out _, out _) &&
+              manager.ActiveBindings.ContainsKey("edge.right.10"), "Numpad listener starts with an active sequence.");
+        manager.Suspend();
+        Check(manager.ActiveBindings.Count == 0 &&
+              manager.TryApply(bindings, ["edge.right.10"], true, out _, out _), "Reactivate a suspended keypad shortcut.");
+
+        var c = Controller();
+        Field(c, "_globalHotkeys", manager);
+        var conflicts = new Dictionary<string, string>();
+        Field(c, "_shortcutConflicts", conflicts);
+        legacy[GlobalShortcutCatalog.NewNote] = "Ctrl+Alt+0";
+        c.State.GlobalHotkeys = GlobalShortcutCatalog.NormalizeBindings(legacy);
+        c.State.GlobalHotkeyEnabled = GlobalShortcutCatalog.NormalizeEnabled(new()
+            { ["edge.left.1"] = true, [GlobalShortcutCatalog.NewNote] = true });
+        Invoke(c, "EnsureShortcutDraft");
+        var api = SettingsFor(c, () => true, _ => { });
+        Check(conflicts.Count == 0 && api.Set("shortcuts.startup.newTodo.gesture", Json("Ctrl+Shift+K")).Changed &&
+              manager.ActiveBindings.Count == 10 && manager.ActiveBindings.ContainsKey(GlobalShortcutCatalog.NewNote) &&
+              !manager.ActiveBindings.ContainsKey("edge.left.10"),
+              "Editing an unrelated binding must keep the nine old digits and the existing zero shortcut.");
+
+        var row = (UIElement)Invoke(c, "BuildShortcutRow", GlobalShortcutCatalog.Find("edge.left.1")!, manager.ActiveBindings)!;
+        var zero = ShortcutGesture.ForEdgeOrdinal(alt, 10).ToDisplayString();
+        Check(SettingsControls<System.Windows.Controls.TextBlock>(row).Any(t =>
+                  t.Text.Contains(zero) && t.Text.Contains(Strings.Get("ShortcutStatusRegistrationFailed"))),
+              "Only the unavailable zero should be identified in the old sequence.");
+
+        var oldIds = GlobalShortcutCatalog.DefinitionsInGroup(GlobalShortcutGroup.EdgeLeft).Select(d => d.Id).ToArray();
+        c.State.GlobalHotkeyEnabled[GlobalShortcutCatalog.NewNote] = false;
+        var builtIns = (HashSet<ShortcutGesture>)Invoke(c, "ConfiguredBuiltInRegistrationGestures")!;
+        Check(!builtIns.Contains(ShortcutGesture.ForEdgeOrdinal(alt, 10)) &&
+              manager.TryApply(legacy, oldIds, false, out _, out _) && manager.ActiveBindings.ContainsKey("edge.left.10"),
+              "A free legacy zero works without excluding plugins.");
+        using var plugin = new GlobalHotkeyManager();
+        var pluginBindings = new Dictionary<string, string> { ["plugin"] = "Ctrl+Alt+0" };
+        Check(plugin.TryApply(pluginBindings, ["plugin"], false, out _, out _) &&
+              manager.TryApply(legacy, oldIds, false, out _, out _) && manager.ActiveBindings.Count == 9 &&
+              plugin.ActiveBindings.ContainsKey("plugin"), "A plugin keeps zero across reapplication.");
+        plugin.Suspend();
+        GlobalShortcutCatalog.SetEdgeSequence(legacy, GlobalShortcutGroup.EdgeLeft, alt, EdgeDigitSource.Main);
+        Check(!manager.TryApply(legacy, oldIds, false, out _, out failure) &&
+              failure == GlobalShortcutRegistrationFailure.Conflict && manager.ActiveBindings.Count == 9,
+              "Explicit sequences still conflict with a suspended plugin reservation.");
     }
 
     private static void TopBarShortcutBehavior()

@@ -90,6 +90,26 @@ public sealed partial class PaperWindow
     }
 
 
+    internal void FocusNewNoteFromShortcut()
+    {
+        if (_noteBox is not { } box || !ShowActivated) return;
+        var presenter = _notePresenterGeneration;
+        var deferred = _noteDeferredWorkGeneration;
+
+        // Loaded reapplies the taskbar styles and can clear focus, putting the editor
+        // back in read-only preview. Enter edit mode after that work, before typing.
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (!IsCurrentNoteDeferredWork(presenter, deferred, box) || !IsVisible || _paper.IsCollapsed ||
+                _advancedInteractionLocked || IsExperimentalPassive || box.IsKeyboardFocusWithin ||
+                _controller.FullscreenAvoidanceWindowFor(this) != IntPtr.Zero)
+                return;
+
+            if (TryActivateAfterCapsuleInteraction() && IsCurrentNoteDeferredWork(presenter, deferred, box))
+                _markdownBodySession?.FocusEditor?.Invoke();
+        }, System.Windows.Threading.DispatcherPriority.Input);
+    }
+
     private void ExitNoteEditor()
     {
         if (_paper.Type != PaperTypes.Note || _noteBox == null)
@@ -277,6 +297,11 @@ public sealed partial class PaperWindow
         }
 
         _showNotePreview = ShowPreview;
+        RequireMarkdownBodySession().FocusEditor = () =>
+        {
+            ShowEditor(focus: false);
+            box.TextArea.Focus();
+        };
 
         void ShowEditor(bool focus = true)
         {

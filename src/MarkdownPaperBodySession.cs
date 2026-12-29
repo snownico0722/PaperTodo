@@ -81,6 +81,7 @@ internal sealed class MarkdownPaperBodySession : IPaperBodySession
 
     internal ContextMenu? PreviewContextMenu { get; set; }
     internal Action? ShowPreview { get; set; }
+    internal Action? FocusEditor { get; set; }
     internal int PresenterGeneration { get; set; }
     internal int DeferredWorkGeneration { get; set; }
     internal Action? CancelPresenterInteractions { get; set; }
@@ -106,6 +107,7 @@ internal sealed class MarkdownPaperBodySession : IPaperBodySession
         NoteBox = null;
         PreviewContextMenu = null;
         ShowPreview = null;
+        FocusEditor = null;
         CancelPresenterInteractions = null;
         ContentDirty = false;
         ApplyingExternalChange = false;
