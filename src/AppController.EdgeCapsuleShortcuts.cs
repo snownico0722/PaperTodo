@@ -1,21 +1,148 @@
+using System.Windows.Threading;
+
 namespace PaperTodo;
 
 public sealed partial class AppController
 {
-    private void ActivateEdgeCapsuleShortcut(string preferredSide, int ordinal)
+    private const int EdgeShortcutHoldMilliseconds = 200;
+    private PaperWindow? _shortcutPreview;
+    private volatile EdgeShortcutPress? _edgePress;
+    private sealed record EdgeShortcutPress(PaperWindow Window, ShortcutGesture Gesture, long Started, bool PreviewOnly)
+    {
+        public bool Held => Environment.TickCount64 - Started >= EdgeShortcutHoldMilliseconds;
+    }
+
+    internal bool IsShortcutPreview(PaperWindow window) => ReferenceEquals(_shortcutPreview, window);
+
+    private void HandleEdgeShortcut(GlobalShortcutDefinition command, ShortcutGesture gesture, long pressedAt)
+    {
+        // A second tap may arrive before the previous release reaches the dispatcher.
+        if (_edgePress is { } previous && !GlobalHotkeyBroker.IsChordDown(previous.Gesture))
+            UpdateEdgeShortcut(previous, down: false, held: previous.Held);
+        var window = ResolveEdgeShortcut(command.PreferredCapsuleSide, command.EdgeOrdinal);
+        if (window == null) return;
+
+        StopEdgePress();
+        if (command.IsPreview && IsShortcutPreview(window))
+        {
+            CancelEdgeShortcut();
+            return;
+        }
+        if (!command.IsPreview && !State.HoldEdgeShortcutToPreview)
+        {
+            CancelEdgeShortcut();
+            window.ActivateFromEdgeShortcut();
+            return;
+        }
+
+        // Sample once before building a cold preview. A queued hold that has
+        // already ended needs neither a preview nor a release notification.
+        var press = new EdgeShortcutPress(window, gesture, pressedAt, command.IsPreview);
+        var down = GlobalHotkeyBroker.IsChordDown(gesture);
+        var held = press.Held;
+        if (!down && held)
+        {
+            CancelEdgeShortcut();
+            return;
+        }
+
+        _edgePress = press;
+        _ = TrackEdgeShortcutAsync(press, down, held);
+        if (command.IsPreview) ShowShortcutPreview(window);
+    }
+
+    private async Task TrackEdgeShortcutAsync(EdgeShortcutPress press, bool down, bool held)
+    {
+        var dispatcher = press.Window.Dispatcher;
+        var waitForPreview = !press.PreviewOnly;
+        void Notify(bool isDown, bool isHeld) =>
+            _ = dispatcher.InvokeAsync(() => UpdateEdgeShortcut(press, isDown, isHeld), DispatcherPriority.Input);
+
+        using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(16));
+        while (ReferenceEquals(_edgePress, press))
+        {
+            if (!down || (waitForPreview && held))
+            {
+                Notify(down, held);
+                if (!down) return;
+                waitForPreview = false;
+            }
+            await timer.WaitForNextTickAsync().ConfigureAwait(false);
+            down = GlobalHotkeyBroker.IsChordDown(press.Gesture);
+            held = press.Held;
+        }
+    }
+
+    private void UpdateEdgeShortcut(EdgeShortcutPress press, bool down, bool held)
+    {
+        if (!ReferenceEquals(_edgePress, press)) return;
+        var window = press.Window;
+        if (IsExiting || window.IsClosed || !window.EdgeCapsulePreviewPaper.IsVisible ||
+            !State.UseCapsuleMode || !State.UseDeepCapsuleMode || HasDeepCapsuleReorderDragInProgress())
+        {
+            CancelEdgeShortcut();
+            return;
+        }
+
+        if (down)
+        {
+            if (!IsShortcutPreview(window) && GlobalHotkeyBroker.IsChordDown(press.Gesture))
+                ShowShortcutPreview(window);
+            return;
+        }
+
+        StopEdgePress();
+        if (press.PreviewOnly && !held) return;
+        CancelEdgeShortcut();
+        // A late first preview frame must never turn a hold into a launch (or run a script).
+        if (!press.PreviewOnly && !held) window.ActivateFromEdgeShortcut();
+    }
+
+    private void ShowShortcutPreview(PaperWindow window)
+    {
+        var previous = _shortcutPreview;
+        _shortcutPreview = window;
+        ResetEdgeCapsulePreviewCorridorExitIntent();
+        ClearEdgeCapsulePreviewHostBoundaryLeaveConfirmation();
+        OpenOrTransferEdgeCapsulePreview(window, null);
+        if (IsEdgeCapsulePreviewOwner(window) && window.IsEdgeCapsulePreviewOpen) return;
+
+        _shortcutPreview = previous != null && IsEdgeCapsulePreviewOwner(previous) ? previous : null;
+        CancelEdgeShortcut();
+    }
+
+    private void StopEdgePress() => _edgePress = null;
+
+    private void ReleaseShortcutPreview()
+    {
+        if (_shortcutPreview == null) return;
+        _shortcutPreview = null;
+        StopEdgePress();
+    }
+
+    internal void CancelEdgeShortcut()
+    {
+        StopEdgePress();
+        if (_shortcutPreview is { } target && IsEdgeCapsulePreviewOwner(target))
+            CloseEdgeCapsulePreview(animate: !IsExiting, arrange: !IsExiting && !_workspaceClosingSurfaces);
+        else
+            _shortcutPreview = null;
+    }
+
+    private PaperWindow? ResolveEdgeShortcut(string preferredSide, int ordinal)
     {
         if (HasDeepCapsuleReorderDragInProgress() ||
-            ordinal is < 1 or > 9 ||
+            ordinal is < 1 or > 10 ||
             !State.UseCapsuleMode ||
             !State.UseDeepCapsuleMode)
         {
-            return;
+            return null;
         }
 
         var papers = DeepCapsulePapersInOrder();
         if (papers.Count == 0)
         {
-            return;
+            return null;
         }
 
         var normalizedPreferredSide = DeepCapsuleSides.Normalize(preferredSide);
@@ -54,13 +181,10 @@ public sealed partial class AppController
                     continue;
                 }
 
-                if (_windows.TryGetValue(target.Id, out var window))
-                {
-                    window.ActivateFromEdgeShortcut();
-                }
-                return;
+                return _windows.GetValueOrDefault(target.Id);
             }
         }
+        return null;
     }
 
     /// <summary>
@@ -176,7 +300,7 @@ internal static class EdgeCapsuleShortcutResolver
         IReadOnlyList<EdgeCapsuleShortcutQueue> queues,
         int ordinal)
     {
-        if (ordinal is < 1 or > 9)
+        if (ordinal is < 1 or > 10)
         {
             return null;
         }

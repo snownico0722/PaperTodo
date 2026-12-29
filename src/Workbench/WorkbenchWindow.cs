@@ -35,6 +35,7 @@ internal sealed class WorkbenchWindow : Window
     private string _modelSignature = "";
     private bool _refreshPendingAfterDrag;
     private string? _focusAfterRefresh;
+    private bool _focusEditorAfterRefresh;
     private int _searchCursor;
     private Point? _panPointer;
     private Point _panStart;
@@ -147,6 +148,8 @@ internal sealed class WorkbenchWindow : Window
             SyncActiveScene();
             await RefreshOverviewAsync();
         };
+        Deactivated += (_, _) => _focusEditorAfterRefresh = false;
+        PreviewMouseDown += (_, _) => _focusEditorAfterRefresh = false;
         Closing += (_, _) => { if (!_shutdown) CommitPendingTitles(); };
         Closed += (_, _) => DisposePresentation();
         SetHint(); UpdateZoomLabel();
@@ -158,6 +161,7 @@ internal sealed class WorkbenchWindow : Window
             (modifiers != ModifierKeys.Control &&
              modifiers != (ModifierKeys.Control | ModifierKeys.Shift)))
             return false;
+        _focusEditorAfterRefresh = false;
         _search.Focus();
         _search.SelectAll();
         return true;
@@ -357,9 +361,13 @@ internal sealed class WorkbenchWindow : Window
         e.Handled = true;
     }
 
-    internal void QueueModelRefresh(string? focusId)
+    internal void QueueModelRefresh(string? focusId, bool focusEditor = false)
     {
-        if (focusId != null) _focusAfterRefresh = focusId;
+        if (focusId != null)
+        {
+            _focusAfterRefresh = focusId;
+            _focusEditorAfterRefresh = focusEditor;
+        }
         QueueModelRefresh();
         if (focusId != null && !IsActive) Activate();
     }
@@ -575,6 +583,10 @@ internal sealed class WorkbenchWindow : Window
         if (_focusAfterRefresh is not { } id || ActiveScene is not { } scene || !scene.Cards.TryGetValue(id, out var card)) return;
         Fit(card.Bounds.Inflate(64).Offset(scene.Origin), 1);
         _focusAfterRefresh = null;
+        var focusEditor = _focusEditorAfterRefresh;
+        _focusEditorAfterRefresh = false;
+        if (focusEditor && IsActive && card.Lease != null)
+            _controller.WorkbenchPaperWindow(id).FocusNewNoteFromShortcut();
     }
     private static bool SearchMatches(WorkbenchPaperSnapshot paper, string query) =>
         paper.Title.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
@@ -965,6 +977,7 @@ internal sealed class WorkbenchWindow : Window
     {
         if (_closed || IsSuspended || _dragging) return;
         _focusAfterRefresh = paperId;
+        _focusEditorAfterRefresh = false;
         await _controller.SwitchWorkspaceAsync(number);
         if (!_closed && number == _controller.WorkspaceNumber) FocusRequestedPaper();
     }
@@ -972,6 +985,7 @@ internal sealed class WorkbenchWindow : Window
     {
         if (_closed || IsSuspended) return;
         ClearPaperFocus(restoreCamera: false);
+        _focusEditorAfterRefresh = false;
         IsSuspended = true; _toolbar.IsEnabled = false; _viewport.IsEnabled = false;
         _dragging = false; _refreshPendingAfterDrag = false;
         CancelLayout(); _overviewCancellation?.Cancel(); _refreshTimer.Stop();

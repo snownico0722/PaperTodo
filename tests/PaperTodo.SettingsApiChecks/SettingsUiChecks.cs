@@ -98,6 +98,166 @@ internal static partial class Program
         Dispatcher.PushFrame(frame);
     }
 
+    private static void ShortcutEditorBehavior()
+    {
+        var c = Controller();
+        Field(c, "_shortcutConflicts", new Dictionary<string, string>());
+        c.State.GlobalHotkeys = GlobalShortcutCatalog.NormalizeBindings(null);
+        c.State.GlobalHotkeyEnabled = GlobalShortcutCatalog.NormalizeEnabled(new() { ["edge.left.1"] = true });
+        UIElement Render()
+        {
+            var page = (UIElement)Invoke(c, "BuildShortcutSettingsPage")!;
+            page.Measure(new Size(620, double.PositiveInfinity));
+            page.Arrange(new Rect(0, 0, 620, page.DesiredSize.Height));
+            page.UpdateLayout();
+            return page;
+        }
+        var page = Render();
+        Check(SettingsControls<ComboBox>(page).Count(x => x.Items.Count == 3) == 4 &&
+              SettingsControls<Button>(page).Count(x => Equals(x.Content, Strings.Get("ShortcutResetRow"))) == 10,
+              "Each sequence gets a source selector and each shortcut can be reset individually.");
+        Check(SettingsControls<CheckBox>(page).Any(x => Equals(x.Content, Strings.Get("ShortcutPreserveLinkedPaperHiddenState"))) &&
+              SettingsControls<CheckBox>(page).Any(x => Equals(x.Content, Strings.Get("ShortcutFocusNewNote")) && x.IsChecked == true),
+              "Visibility and quick note options are present without advanced mode.");
+
+        // A conflicting mouse selection must not register keys or overwrite the saved preview.
+        Field(c, "_shortcutRecordingCommandId", "preview.right.1");
+        page = Render();
+        Button Find(string label) => SettingsControls<Button>(page).Single(x => Equals(x.Content, label));
+        var apply = Find(Strings.Get("CommonOk"));
+        Find("Ctrl").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(!apply.IsEnabled, "One modifier is insufficient.");
+        Find("Shift").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(apply.IsEnabled, "Two modifiers make a complete sequence.");
+        apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        page = Render();
+        Check(!c.State.GlobalHotkeyEnabled["preview.right.1"] && c.State.GlobalHotkeys["preview.right.1"] == "" &&
+              SettingsControls<TextBlock>(page).Any(t => t.Text == Strings.Format("ShortcutConflictWith",
+                  Strings.Get("ShortcutEdgeLeftSequence"))), "Conflicting row named, original shortcuts intact.");
+
+        // The edited sequence owns the error even if its first digit is free and the other row is off-page.
+        var left = GlobalShortcutCatalog.EdgeSequenceUiDefinition(GlobalShortcutGroup.EdgeLeft);
+        foreach (var (other, digit) in new[] { (GlobalShortcutCatalog.NewNote, 2), (GlobalShortcutCatalog.LockAllPapers, 0) })
+        {
+            c.State.GlobalHotkeys = GlobalShortcutCatalog.NormalizeBindings(null);
+            c.State.GlobalHotkeys[other] = $"Ctrl+Shift+{digit}";
+            c.State.GlobalHotkeyEnabled = GlobalShortcutCatalog.NormalizeEnabled(new() { [other] = true });
+            Invoke(c, "ResetShortcutDraftToSavedState");
+            Invoke(c, "SetShortcutEnabledImmediately", left, true);
+            var row = (UIElement)Invoke(c, "BuildShortcutRow", left, new Dictionary<string, string>())!;
+            var error = Strings.Format("ShortcutConflictWith", Strings.Get(GlobalShortcutCatalog.Find(other)!.LabelKey));
+            Check(!c.State.GlobalHotkeyEnabled[left.Id] && c.State.GlobalHotkeyEnabled[other] &&
+                  SettingsControls<TextBlock>(row).Any(t => t.Text == error),
+                  $"Digit {digit} conflict must roll back and identify {other} on the capsule row.");
+        }
+    }
+
+    private static void ShortcutRowChanges(AppController c)
+    {
+        c.State.FocusNewNoteFromShortcut = false;
+        Invoke(c, "EnsureShortcutDraft");
+        var note = (UIElement)Invoke(c, "BuildShortcutRow", GlobalShortcutCatalog.Find(GlobalShortcutCatalog.NewNote)!,
+            new Dictionary<string, string>())!;
+        var reset = SettingsControls<Button>(note).Single(b => Equals(b.Content, Strings.Get("ShortcutResetRow")));
+        Check(reset.IsEnabled, "A changed input option alone must enable the New Note row reset.");
+        reset.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(c.State.FocusNewNoteFromShortcut && !c.State.GlobalHotkeyEnabled[GlobalShortcutCatalog.NewNote],
+            "Resetting New Note restores immediate input without enabling the shortcut.");
+
+        var left = GlobalShortcutCatalog.EdgeSequenceUiDefinition(GlobalShortcutGroup.EdgeLeft);
+        c.State.DistinguishNumpadShortcutDigits = true;
+        GlobalShortcutCatalog.SetEdgeSequence(c.State.GlobalHotkeys, left.Group,
+            ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift, EdgeDigitSource.Both);
+        Invoke(c, "ResetShortcutDraftToSavedState");
+        Invoke(c, "SetShortcutEnabledImmediately", left, true);
+        var active = ReadField<GlobalHotkeyManager>(c, "_globalHotkeys").ActiveBindings;
+        Check(active.ContainsKey(left.Id), "The capsule row must first own both keyboards.");
+
+        const string id = "tests.shortcut";
+        var descriptors = ReadField<Dictionary<string, PaperBodyPluginDescriptor>>(c.PaperBodyPlugins, "_descriptors");
+        var paper = new PaperData { Id = "shortcut-owner", Type = PaperTypes.Note, BodyProviderId = id };
+        var manifest = new PaperBodyPluginManifest { Id = id, Settings =
+            [new() { Id = "toggle", Type = "shortcut", Default = Json("Ctrl+Alt+Shift+NumPad1") }] };
+        descriptors[id] = descriptors[PaperBodyProviderIds.Markdown] with
+            { Id = id, Kind = PaperBodyPluginKind.Web, Manifest = manifest };
+        c.State.Papers.Add(paper);
+        try
+        {
+            c.RefreshPluginShortcuts();
+            var plugin = ReadField<GlobalHotkeyManager>(c, "_pluginHotkeys");
+            Check(plugin.ActiveBindings.Count == 0, "The conflicting plugin shortcut must be unavailable.");
+            var row = (UIElement)Invoke(c, "BuildShortcutRow", left, active)!;
+            SettingsControls<ComboBox>(row).Single().SelectedIndex = (int)EdgeDigitSource.Main;
+            Check(plugin.ActiveBindings.Values.Contains("Ctrl+Alt+Shift+NumPad1"),
+                "Releasing the numpad in the UI must restore the plugin without opening its page.");
+
+            var page = typeof(AppController).GetNestedType("SettingsPage", BindingFlags.NonPublic)!;
+            Field(c, "_settingsPage", Enum.Parse(page, "Shortcuts"));
+            Field(c, "_shortcutRecordingCommandId", GlobalShortcutCatalog.NewNote);
+            var binding = plugin.ActiveBindings.Single();
+            ShortcutGesture.TryParse(binding.Value, out var gesture);
+            Invoke(c, "OnPluginHotkeyInvoked", binding.Key, gesture, Environment.TickCount64);
+            Check(ReadField<string?>(c, "_shortcutRecordingCommandId") == null &&
+                  c.State.GlobalHotkeys[GlobalShortcutCatalog.NewNote] == "" && plugin.ActiveBindings.ContainsKey(binding.Key),
+                  "Recording a plugin key must preserve its reservation and roll back the conflicting edit.");
+        }
+        finally
+        {
+            descriptors.Remove(id);
+            c.State.Papers.Remove(paper);
+            c.RefreshPluginShortcuts();
+        }
+    }
+
+    private static void ShortcutDropdownBehavior()
+    {
+        var c = Controller();
+        var page = typeof(AppController).GetNestedType("SettingsPage", BindingFlags.NonPublic)!;
+        Field(c, "_settingsPage", Enum.Parse(page, "Shortcuts"));
+        Field(c, "_shortcutRecordingCommandId", GlobalShortcutCatalog.NewNote);
+        var editor = (UIElement)Invoke(c, "BuildShortcutRecorder", GlobalShortcutCatalog.Find(GlobalShortcutCatalog.NewNote)!, "")!;
+        var window = new Window { Content = editor, Width = 620, Height = 200 };
+        window.PreviewKeyDown += (sender, e) => Invoke(c, "OnSettingsWindowPreviewKeyDown", sender, e);
+        try
+        {
+            window.Show();
+            window.Activate();
+            DrainSettingsUi();
+            var picker = SettingsControls<ComboBox>(editor).Single();
+            foreach (var close in new[] { Key.Escape, Key.Enter })
+            {
+                picker.Focus();
+                Press(Key.F4);
+                DrainSettingsUi();
+                Check(picker.IsDropDownOpen, "The focused picker must receive its open key while recording.");
+                var item = (ComboBoxItem)picker.ItemContainerGenerator.ContainerFromIndex(0);
+                item.Focus();
+                Check(Keyboard.FocusedElement is ComboBoxItem, "An open dropdown item has keyboard focus.");
+                Press(Key.Down);
+                Press(Key.Up);
+                Press(close);
+                Check(!picker.IsDropDownOpen && ReadField<string>(c, "_shortcutRecordingCommandId") == GlobalShortcutCatalog.NewNote,
+                    $"{close} closes only the picker, leaving the recorder active.");
+            }
+            picker.Focus();
+            Press(Key.Escape);
+            Check(ReadField<string?>(c, "_shortcutRecordingCommandId") == null, "Escape outside the dropdown cancels recording.");
+        }
+        finally { window.Close(); }
+
+        void Press(Key key)
+        {
+            var target = (UIElement)Keyboard.FocusedElement;
+            var args = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(target),
+                Environment.TickCount, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+            target.RaiseEvent(args);
+            if (target is ComboBoxItem) Check(!args.Handled, $"{key} must reach the open dropdown.");
+            if (args.Handled) return;
+            args.RoutedEvent = Keyboard.KeyDownEvent;
+            target.RaiseEvent(args);
+        }
+    }
+
     private static void SettingsEditorBehavior()
     {
         var c = Controller();

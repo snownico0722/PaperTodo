@@ -145,6 +145,46 @@ internal static partial class WorkbenchChecks
                 "Workbench search shortcuts have the wrong modifiers");
             search.Clear();
 
+            // The new-note shortcut must work while the real editor is being borrowed by
+            // the desk, rather than looking for its still-uncreated desktop window.
+            controller.State.FocusNewNoteFromShortcut = true;
+            var dispatchShortcut = typeof(AppController).GetMethod("OnGlobalHotkeyInvoked", Private)!;
+            async Task<PaperData> CreateFromShortcut()
+            {
+                var oldIds = controller.State.Papers.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+                Assert(ShortcutGesture.TryParse("Ctrl+Alt+N", out var gesture), "new-note shortcut fixture");
+                dispatchShortcut.Invoke(controller, [GlobalShortcutCatalog.NewNote, gesture, Environment.TickCount64]);
+                await Until(() => controller.State.Papers.Any(p => !oldIds.Contains(p.Id)), "Shortcut did not create its note");
+                return controller.State.Papers.Single(p => !oldIds.Contains(p.Id));
+            }
+            workbench.Activate();
+            var shortcutNote = await CreateFromShortcut();
+            await Until(() => workbench.HostedPaperCount == 4, "New note was not hosted by the desk");
+            var shortcutEditor = (MarkdownTextBox)Member(controller.WorkbenchPaperWindow(shortcutNote.Id), "_noteBox");
+            await Until(() => !shortcutEditor.IsPreviewMode && shortcutEditor.IsKeyboardFocusWithin,
+                "New-note shortcut did not enter the borrowed editor");
+            LifecycleInput.KeyChord([0x41]);
+            await Until(() => string.Equals(shortcutEditor.Text, "a", StringComparison.OrdinalIgnoreCase),
+                "First key was lost in the borrowed shortcut editor");
+            controller.DeletePaper(shortcutNote);
+            await Until(() => workbench.HostedPaperCount == 3, "Shortcut note did not leave the desk");
+
+            // A search focused after the shortcut but before the delayed desk refresh
+            // must remain focused; the old request cannot steal its keyboard input.
+            var dragging = typeof(WorkbenchWindow).GetField("_dragging", Private)!;
+            dragging.SetValue(workbench, true);
+            var cancelledShortcutNote = await CreateFromShortcut();
+            Assert((bool)openSearch.Invoke(workbench, [Key.F, ModifierKeys.Control])!, "Could not cancel pending edit by focusing search");
+            dragging.SetValue(workbench, false);
+            workbench.QueueModelRefresh(null);
+            await Until(() => workbench.HostedPaperCount == 4, "Cancelled-focus note was not created");
+            var cancelledEditor = (MarkdownTextBox)Member(controller.WorkbenchPaperWindow(cancelledShortcutNote.Id), "_noteBox");
+            await Until(() => typeof(WorkbenchWindow).GetField("_focusAfterRefresh", Private)!.GetValue(workbench) == null, "Pending shortcut positioning did not finish");
+            Assert(search.IsKeyboardFocusWithin && !cancelledEditor.IsKeyboardFocusWithin,
+                "Delayed new-note shortcut stole newer search focus");
+            controller.DeletePaper(cancelledShortcutNote);
+            await Until(() => workbench.HostedPaperCount == 3, "Cancelled-focus note did not leave the desk");
+
             // Whole-row deletion must follow the borrowed body's focus, including
             // a Todo whose desktop window has never been shown.
             var todoWindow = controller.WorkbenchPaperWindow("todo-a");

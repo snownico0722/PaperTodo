@@ -1551,56 +1551,132 @@
     <value>未启用</value>
     <comment>reviewed=true</comment>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>按下组合键，或选择 2 至 3 个修饰键。数字 1 至 0 自动补齐。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>按下组合键，或选择修饰键和主键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>主键</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>清除</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>组合键与「{0}」冲突。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>单击组合键即可重新录制。使用其他程序时，也可以调用已启用的快捷键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>用快捷键隐藏全部后，再次显示时，原本隐藏的关联纸片仍保持隐藏。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>快速浏览左侧胶囊</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>快速浏览右侧胶囊</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>按下立即浏览，不抢焦点。短按后再次按下收回，长按后松手即收。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>新建后直接输入</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>长按启动键浏览</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>短按侧边胶囊的快速启动快捷键可展开纸片。长按时只显示预览，松开即收起。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>数字键来源</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>选项</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>操作</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>不区分</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>主键盘</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>小键盘</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>归位</value>
+    <comment>reviewed=true</comment>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>常用</value>
+    <value>全局快捷键</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>快速启动侧边胶囊</value>
+    <value>侧边胶囊</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>修饰键 + 数字 1–9 打开侧边队列第 N 个胶囊。
-主胶囊不计入序号。</value>
+    <value>数字 1 至 9 对应队列前九个胶囊，0 对应第十个。主胶囊不计入序号。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>切换后立即注册或注销本侧 1–9 整组快捷键。</value>
+    <value>启用或停用本行的整组快捷键。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>同时按下并松开 2～3 个修饰键（Ctrl / Alt / Shift / Win）完成录入。
-数字 1–9 固定；左右队列不能用相同修饰键。</value>
+    <value>同时按下并松开 2～3 个修饰键（Ctrl / Alt / Shift / Win）。数字键来源不重叠时，可以使用相同的组合键。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>左侧队列</value>
+    <value>快速启动左侧胶囊</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>右侧队列</value>
+    <value>快速启动右侧胶囊</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>优先本显示器左侧队列 1–9，再对侧与邻屏。
-默认修饰键：Ctrl+Shift。</value>
+    <value>优先展开当前显示器左侧对应序号的纸片，再查找对侧与邻屏。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>优先本显示器右侧队列 1–9，再对侧与邻屏。
-默认修饰键：Ctrl+Alt。</value>
+    <value>优先展开当前显示器右侧对应序号的纸片，再查找对侧与邻屏。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>数字固定 1–9，只能改前面的修饰键。</value>
+    <value>数字 1～0 固定，只能更改修饰键。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>快捷键打开到鼠标位置</value>
+    <value>在鼠标位置展开纸片</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
@@ -1613,7 +1689,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>快捷键</value>
+    <value>组合键</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
@@ -1677,7 +1753,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
-    <value>退出</value>
+    <value>退出程序</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>MCP 本地接口</value><comment>reviewed=true</comment></data>
@@ -2656,12 +2732,16 @@
     <value>한국어</value>
     <comment>reviewed=true</comment>
   </data>
+  <data name="UiLanguageCustom" xml:space="preserve">
+    <value>自定义</value>
+    <comment>reviewed=true</comment>
+  </data>
   <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
     <value>区分小键盘数字键</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
-    <value>开启后数字键与小键盘数字键可分别注册；关闭后两者混合响应，但不会修改已保存的快捷键。快速启动侧边胶囊不受影响。</value>
+    <value>开启后数字键与小键盘数字键可分别注册。关闭后两者混合响应，但不会修改已保存的快捷键。此设置不影响侧边胶囊的数字键来源。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
@@ -3109,7 +3189,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
-    <value>每侧设置一组快捷键，使用 2 至 3 个修饰键加数字 1。修改修饰键后，该侧数字 1–9 的快捷键会一起更新。</value>
+    <value>使用 2 至 3 个修饰键加数字 1 设置整组快捷键（1 至 9 和 0）。通过同一组的 .digits 设置选择使用哪个键盘。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
@@ -3182,6 +3262,22 @@
   </data>
   <data name="SettingsAuthorSignature" xml:space="preserve">
     <value>Designed by trigger</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MenuCopyAsMarkdown" xml:space="preserve">
+    <value>复制为 Markdown</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="MenuCopyAsPlainText" xml:space="preserve">
+    <value>复制为纯文本</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="HelpImprove" xml:space="preserve">
+    <value>帮助改进</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>仅发送应用版本、语言、国家、显示器数量和功能使用次数等匿名统计；不会发送任何笔记内容和个人信息。</value>
     <comment>reviewed=true</comment>
   </data>
 </root>

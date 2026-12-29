@@ -26,10 +26,15 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Settings & Appearance
 
+- **Shortcuts**. Open or preview the first ten edge capsules with 1–9 and 0. Choose the number row, numpad or both separately for each side and action. Optionally hold a launch shortcut to preview until release. You can type immediately in notes created by shortcut and reset individual shortcut rows. Plugin shortcuts resume automatically when a built-in shortcut change frees their keys.
+
+- **Editing long notes.** With Markdown rendering off, ordinary typing skips Markdown parsing and moving the pointer along a long line reuses the URL check. Basic mode reformats fewer lines during local edits. Full mode can also reformat fewer lines when typing text, adding punctuation after bold text or a link, closing italic markup, or pressing Backspace. Opening notes without an internal image prefix skips an extra image scan.
+
 - **Defaults for new users.** The top bar shows New Note and New Todo by default, and notes use Full Markdown rendering. Todo reminders are on by default. Inline bell buttons are hidden by default, and you can set reminders from a todo's context menu. Upgrades from 3.x switch the old Enhanced mode to Full.
 
 - **Note line spacing and to-do item spacing.** Both controls are shown only in Advanced mode, with independent Small, Medium and Large levels. Use Tab to reach each selector and the arrow keys to switch levels. Changes apply immediately. Medium preserves the previous layout.
 - **Settings visibility and shortcuts.** Normal mode now hides Data Handling and the local MCP interface; these settings remain available in Advanced mode. Outside Advanced mode, the Run Script option is also hidden from shortcut settings without disabling an already-configured shortcut. New installations hide Run Script by default, and users can show it manually.
+- **Custom language.** Place `Strings.resx` next to `PaperTodo.exe`, start PaperTodo, select **Custom** under **Settings → General → Interface language**, and restart. You can translate just a few entries and use English for the rest.
 - **Settings API language.** Setting descriptions, reasons why a setting is unavailable, and error messages now follow the interface language when accessed through plugins or MCP.
 - **Global automatic tiered-backup control.** Workspaces & Data adds a default-on switch shared by all workspaces. Turning it off stops new scheduled tiered archives without deleting existing ZIPs or disabling recovery.
 - **Custom font control.** A default-on **Custom font** switch controls loading `papertodo.ttf` or `papertodo.otf`. **Custom font enhanced bold** is nested beneath it and can use a separate bold font file; setup guidance is available from the option's info icon.

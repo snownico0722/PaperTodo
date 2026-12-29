@@ -12,7 +12,7 @@ public sealed partial class AppController
             value => State.UiLanguage = value,
             SettingEffects.None,
             title: Strings.Get("SettingsUiLanguage"),
-            options: [UiLanguages.System, UiLanguages.ChineseSimplified, UiLanguages.English, UiLanguages.Japanese, UiLanguages.Korean],
+            options: UiLanguages.Options.Select(option => option.Id).ToArray(),
             requiresRestart: true);
         yield return DefineSetting<string>("general.data_merge_conflicts",
             () => DataMergeConflictPolicies.Normalize(State.DataMergeConflictPolicy),
@@ -29,7 +29,7 @@ public sealed partial class AppController
             () => State.TelemetryEnabled,
             value => State.TelemetryEnabled = value,
             SettingEffects.Telemetry,
-            title: TelemetryStrings.Get("HelpImprove"));
+            title: Strings.Get("HelpImprove"));
         yield return DefineSetting<bool>("general.tooltips",
             () => State.EnableToolTips,
             value => State.EnableToolTips = value,
@@ -554,6 +554,14 @@ public sealed partial class AppController
             value => State.HideScriptRunWindow = value,
             SettingEffects.None,
             title: Strings.Get("SettingsHideScriptRunWindow"));
+        yield return DefineSetting<bool>("shortcuts.focus_new_note",
+            () => State.FocusNewNoteFromShortcut,
+            value => State.FocusNewNoteFromShortcut = value,
+            title: Strings.Get("ShortcutFocusNewNote"));
+        yield return DefineSetting<bool>("shortcuts.hold_to_preview",
+            () => State.HoldEdgeShortcutToPreview,
+            value => State.HoldEdgeShortcutToPreview = value,
+            title: Strings.Get("ShortcutHoldToPreview"));
         yield return DefineSetting<bool>("shortcuts.preserve_linked_hidden",
             () => State.PreserveLinkedPaperHiddenStateInVisibilityShortcuts,
             value => State.PreserveLinkedPaperHiddenStateInVisibilityShortcuts = value,

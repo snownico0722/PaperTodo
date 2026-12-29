@@ -1523,56 +1523,132 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>사용 안 함</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="ShortcutPickEdge" xml:space="preserve">
+    <value>단축키를 누르거나 보조 키 2~3개를 선택하세요. 1~9와 0은 자동으로 추가됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPickKey" xml:space="preserve">
+    <value>단축키를 누르거나 보조 키와 기본 키를 선택하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutMainKey" xml:space="preserve">
+    <value>기본 키</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutClear" xml:space="preserve">
+    <value>지우기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutConflictWith" xml:space="preserve">
+    <value>‘{0}’ 단축키와 충돌합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutGroupGeneralTip" xml:space="preserve">
+    <value>키 조합을 클릭해 다시 지정하세요. 활성화한 단축키는 다른 앱에서도 사용할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShortcutPreserveLinkedPaperHiddenState" xml:space="preserve">
+    <value>단축키로 모두 숨긴 후 다시 표시해도 원래 숨겨져 있던 연결된 페이퍼는 숨겨진 상태를 유지합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewLeft" xml:space="preserve">
+    <value>왼쪽 캡슐 미리 보기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewRight" xml:space="preserve">
+    <value>오른쪽 캡슐 미리 보기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutPreviewTip" xml:space="preserve">
+    <value>포커스를 옮기지 않고 바로 미리 봅니다. 다시 누르거나 길게 눌렀다 놓으면 닫힙니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutFocusNewNote" xml:space="preserve">
+    <value>생성 후 바로 입력</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutHoldToPreview" xml:space="preserve">
+    <value>실행 키를 길게 눌러 미리 보기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="TipShortcutHoldToPreview" xml:space="preserve">
+    <value>실행 단축키를 짧게 누르면 페이퍼가 열립니다. 길게 누르면 미리 보기가 표시되고 놓으면 닫힙니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitSource" xml:space="preserve">
+    <value>숫자 키 구분</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutOptions" xml:space="preserve">
+    <value>옵션</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutAction" xml:space="preserve">
+    <value>작업</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsBoth" xml:space="preserve">
+    <value>구분 안 함</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsMain" xml:space="preserve">
+    <value>주 키보드</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutDigitsNumpad" xml:space="preserve">
+    <value>숫자 패드</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="ShortcutResetRow" xml:space="preserve">
+    <value>초기화</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="ShortcutGroupGeneral" xml:space="preserve">
-    <value>일반</value>
+    <value>전역 단축키</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequences" xml:space="preserve">
-    <value>가장자리 캡슐 빠른 실행</value>
+    <value>가장자리 캡슐</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutGroupEdgeSequencesTip" xml:space="preserve">
-    <value>수정 키 + 숫자 1~9로 가장자리 큐의 N번째 캡슐을 엽니다.
-마스터 캡슐은 번호에 포함되지 않습니다.</value>
+    <value>1~9는 첫 9개 캡슐에, 0은 열 번째 캡슐에 해당합니다. 마스터 캡슐은 제외합니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeEnableTip" xml:space="preserve">
-    <value>전환 즉시 같은 쪽 1~9 전체를 등록하거나 해제합니다.</value>
+    <value>이 행의 단축키 전체를 켜거나 끕니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>수정 키(Ctrl / Alt / Shift / Win) 2~3개를 함께 눌렀다가 놓으면 기록이 완료됩니다.
-숫자 1~9는 고정이며 좌우 큐는 같은 수정 키를 쓸 수 없습니다.</value>
+    <value>보조 키(Ctrl, Alt, Shift, Win) 2~3개를 동시에 눌렀다 놓으세요. 숫자 키 범위가 겹치지 않으면 같은 조합을 쓸 수 있습니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
-    <value>왼쪽 큐</value>
+    <value>왼쪽 캡슐 열기</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightSequence" xml:space="preserve">
-    <value>오른쪽 큐</value>
+    <value>오른쪽 캡슐 열기</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftTip" xml:space="preserve">
-    <value>이 모니터 왼쪽 큐 1~9를 우선 찾고, 반대쪽·인접 모니터 순으로 검색합니다.
-기본 수정 키: Ctrl+Shift.</value>
+    <value>현재 화면의 왼쪽부터 찾고 반대쪽과 인접 화면을 확인합니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeRightTip" xml:space="preserve">
-    <value>이 모니터 오른쪽 큐 1~9를 우선 찾고, 반대쪽·인접 모니터 순으로 검색합니다.
-기본 수정 키: Ctrl+Alt.</value>
+    <value>현재 화면의 오른쪽부터 찾고 반대쪽과 인접 화면을 확인합니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixed" xml:space="preserve">
-    <value>1–9</value>
+    <value>1 ~ 0</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeDigitsFixedTip" xml:space="preserve">
-    <value>숫자는 1~9로 고정되며, 수정 키만 바꿀 수 있습니다.</value>
+    <value>숫자 1~0은 고정이며 보조 키만 변경할 수 있습니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
-    <value>큐 바로 가기를 마우스 위치에 열기</value>
+    <value>마우스 위치에서 열기</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipOpenEdgeCapsuleShortcutAtCursor" xml:space="preserve">
@@ -1585,7 +1661,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutKeyHeader" xml:space="preserve">
-    <value>바로 가기</value>
+    <value>키 조합</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutStatusHeader" xml:space="preserve">
@@ -1649,7 +1725,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutExit" xml:space="preserve">
-    <value>종료</value>
+    <value>앱 종료</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsMcp" xml:space="preserve"><value>로컬 MCP 인터페이스</value><comment>reviewed=false</comment></data>
@@ -2562,12 +2638,16 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>한국어</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="UiLanguageCustom" xml:space="preserve">
+    <value>사용자 지정</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
     <value>숫자 키패드 숫자 구분</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipSettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
-    <value>켜면 숫자열과 숫자 키패드를 따로 등록할 수 있습니다. 끄면 저장된 값을 바꾸지 않고 둘 다 반응합니다. 가장자리 빠른 실행 시퀀스에는 영향을 주지 않습니다.</value>
+    <value>켜면 숫자열과 숫자 키패드를 따로 등록할 수 있습니다. 끄면 저장된 값을 바꾸지 않고 둘 다 반응합니다. 이 설정은 가장자리 캡슐 단축키에서 선택한 숫자 키에 영향을 주지 않습니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutNumpadModeConflictTitle" xml:space="preserve">
@@ -3015,7 +3095,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
-    <value>양쪽 가장자리마다 보조 키 2~3개와 숫자 1을 조합해 설정합니다. 보조 키를 변경하면 해당 쪽의 숫자 1~9 단축키가 함께 바뀝니다.</value>
+    <value>보조 키 2~3개와 숫자 1로 단축키 전체(1~9와 0)를 설정합니다. 이 단축키 묶음에 사용할 키보드는 .digits에서 선택하세요.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
@@ -3088,6 +3168,22 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
   </data>
   <data name="SettingsAuthorSignature" xml:space="preserve">
     <value>Designed by trigger</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MenuCopyAsMarkdown" xml:space="preserve">
+    <value>Markdown으로 복사</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="MenuCopyAsPlainText" xml:space="preserve">
+    <value>일반 텍스트로 복사</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="HelpImprove" xml:space="preserve">
+    <value>개선에 도움 주기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>익명 앱 버전, 언어, 국가, 모니터 수와 기능 사용 횟수 등의 통계를 전송합니다. 메모 내용이나 개인정보는 전송하지 않습니다.</value>
     <comment>reviewed=false</comment>
   </data>
 </root>

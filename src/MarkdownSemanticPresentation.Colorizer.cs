@@ -14,10 +14,7 @@ internal sealed partial class MarkdownSemanticPresentation
         private TypefaceCacheRevision _typefaceCacheRevision;
         private bool _hasTypefaceCacheRevision;
 
-        private readonly record struct SourceRange(int Start, int End)
-        {
-            public bool Covers(int start, int end) => Start <= start && End >= end;
-        }
+        private readonly record struct StyleBoundary(int Offset, int StrongDelta, int EmphasisDelta);
 
         private readonly record struct TypefaceCacheKey(
             FontFamily Family,
@@ -251,9 +248,7 @@ internal sealed partial class MarkdownSemanticPresentation
                 return;
             }
 
-            List<SourceRange>? emphasisRanges = null;
-            List<SourceRange>? strongRanges = null;
-            List<int>? boundaries = null;
+            List<StyleBoundary>? boundaries = null;
             var fullMode = _owner.IsFullMode;
 
             Brush MarkerBrushFor(MarkdownSemanticSpan span)
@@ -361,19 +356,10 @@ internal sealed partial class MarkdownSemanticPresentation
                     continue;
                 }
 
-                var range = new SourceRange(clippedStart, clippedEnd);
-                if (span.Kind == MarkdownSemanticSpanKind.Strong)
-                {
-                    (strongRanges ??= new List<SourceRange>()).Add(range);
-                }
-                else
-                {
-                    (emphasisRanges ??= new List<SourceRange>()).Add(range);
-                }
-
-                boundaries ??= new List<int> { lineStart, lineEnd };
-                boundaries.Add(clippedStart);
-                boundaries.Add(clippedEnd);
+                var isStrong = span.Kind == MarkdownSemanticSpanKind.Strong;
+                boundaries ??= new List<StyleBoundary>();
+                boundaries.Add(new(clippedStart, isStrong ? 1 : 0, isStrong ? 0 : 1));
+                boundaries.Add(new(clippedEnd, isStrong ? -1 : 0, isStrong ? 0 : -1));
             }
 
             if (boundaries == null)
@@ -381,31 +367,20 @@ internal sealed partial class MarkdownSemanticPresentation
                 return;
             }
 
-            boundaries.Sort();
-            var compactCount = 0;
-            var previous = int.MinValue;
-            for (var read = 0; read < boundaries.Count; read++)
+            // Sweep both styles together. Process all ties before emitting the next interval.
+            boundaries.Sort(static (left, right) => left.Offset.CompareTo(right.Offset));
+            var strongDepth = 0;
+            var emphasisDepth = 0;
+            for (var index = 0; index + 1 < boundaries.Count; index++)
             {
-                var boundary = boundaries[read];
-                if (boundary == previous)
-                {
-                    continue;
-                }
-                boundaries[compactCount++] = boundary;
-                previous = boundary;
-            }
-
-            for (var index = 0; index + 1 < compactCount; index++)
-            {
-                var start = boundaries[index];
-                var end = boundaries[index + 1];
-                if (end <= start)
-                {
-                    continue;
-                }
-
-                var strong = Covers(strongRanges, start, end);
-                var emphasis = Covers(emphasisRanges, start, end);
+                var boundary = boundaries[index];
+                strongDepth += boundary.StrongDelta;
+                emphasisDepth += boundary.EmphasisDelta;
+                var start = boundary.Offset;
+                var end = boundaries[index + 1].Offset;
+                if (end == start) continue;
+                var strong = strongDepth > 0;
+                var emphasis = emphasisDepth > 0;
                 if (!strong && !emphasis)
                 {
                     continue;
@@ -430,23 +405,6 @@ internal sealed partial class MarkdownSemanticPresentation
                             current.Stretch));
                     });
             }
-        }
-
-        private static bool Covers(List<SourceRange>? ranges, int start, int end)
-        {
-            if (ranges == null)
-            {
-                return false;
-            }
-
-            foreach (var range in ranges)
-            {
-                if (range.Covers(start, end))
-                {
-                    return true;
-                }
-            }
-            return false;
         }
 
         private Typeface GetCachedTypeface(
