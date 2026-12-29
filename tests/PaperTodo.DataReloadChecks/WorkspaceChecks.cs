@@ -1762,9 +1762,15 @@ internal static partial class Program
 
             var clickPaper = windows["note-a"];
             clickPaper.EnsureShellBuilt();
+            // Exercise the title-bar button here; WorkspacePaperMenuChecks tests overflow at narrow widths.
+            clickPaper.Width = Math.Max(clickPaper.Width, 520);
+            clickPaper.Show();
+            clickPaper.UpdateLayout();
+            await Dispatcher.Yield(DispatcherPriority.Background);
             var cycleButton = Field<Button>(clickPaper, "_workspaceButton");
-            Require(cycleButton.Visibility == Visibility.Visible &&
-                Field<TextBlock>(clickPaper, "_workspaceNumberBadge").Text == "1", "wrong top-bar badge");
+            var badge = Field<TextBlock>(clickPaper, "_workspaceNumberBadge").Text;
+            Require(cycleButton.IsVisible && badge == "1",
+                $"wrong top-bar badge: visible={cycleButton.IsVisible}, badge={badge}, width={clickPaper.ActualWidth}");
             cycleButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             await Until(() => controller.WorkspaceNumber == 2 && !controller.IsWorkspaceSwitching, "top-bar click did not switch");
             Require(await controller.SwitchWorkspaceAsync(1), "return after actual button event failed");
