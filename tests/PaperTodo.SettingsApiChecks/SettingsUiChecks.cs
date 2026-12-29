@@ -154,6 +154,16 @@ internal static partial class Program
 
     private static void ShortcutRowChanges(AppController c)
     {
+        c.State.FocusNewNoteFromShortcut = false;
+        Invoke(c, "EnsureShortcutDraft");
+        var note = (UIElement)Invoke(c, "BuildShortcutRow", GlobalShortcutCatalog.Find(GlobalShortcutCatalog.NewNote)!,
+            new Dictionary<string, string>())!;
+        var reset = SettingsControls<Button>(note).Single(b => Equals(b.Content, Strings.Get("ShortcutResetRow")));
+        Check(reset.IsEnabled, "A changed input option alone must enable the New Note row reset.");
+        reset.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(c.State.FocusNewNoteFromShortcut && !c.State.GlobalHotkeyEnabled[GlobalShortcutCatalog.NewNote],
+            "Resetting New Note restores immediate input without enabling the shortcut.");
+
         var left = GlobalShortcutCatalog.EdgeSequenceUiDefinition(GlobalShortcutGroup.EdgeLeft);
         c.State.DistinguishNumpadShortcutDigits = true;
         GlobalShortcutCatalog.SetEdgeSequence(c.State.GlobalHotkeys, left.Group,

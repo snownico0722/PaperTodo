@@ -736,6 +736,7 @@ public sealed partial class AppController
         var restore = SettingsTextButton(Strings.Get("ShortcutResetRow"));
         restore.ToolTip = Strings.Get("ShortcutRestoreDefault");
         restore.IsEnabled = binding != definition.DefaultGesture || enabled != definition.DefaultEnabled ||
+            id == GlobalShortcutCatalog.NewNote && !State.FocusNewNoteFromShortcut ||
             edge && GlobalShortcutCatalog.DigitSource(_shortcutDraft!, definition.Group) != EdgeDigitSource.Both;
         restore.Padding = new Thickness(2, 0, 2, 0);
         restore.Foreground = TrayWeakTextBrush;
@@ -755,7 +756,7 @@ public sealed partial class AppController
                 _shortcutEnabledDraft![id] = definition.DefaultEnabled;
             }
             _shortcutRecordingCommandId = null;
-            ApplyShortcutDraft(id);
+            ApplyShortcutDraft(id, resetRow: true);
         };
         Grid.SetColumn(restore, 4);
         grid.Children.Add(restore);
@@ -1088,7 +1089,7 @@ public sealed partial class AppController
         return _globalHotkeys;
     }
 
-    private void ApplyShortcutDraft(string? changedCommandId = null)
+    private void ApplyShortcutDraft(string? changedCommandId = null, bool resetRow = false)
     {
         EnsureShortcutDraft();
         RefreshShortcutConflicts();
@@ -1130,6 +1131,8 @@ public sealed partial class AppController
         if (changed == null || changed.IsEdgeCapsule) CancelEdgeShortcut();
         State.GlobalHotkeys = desired;
         State.GlobalHotkeyEnabled = desiredEnabled;
+        if (resetRow && changedCommandId == GlobalShortcutCatalog.NewNote)
+            State.FocusNewNoteFromShortcut = true;
         _shortcutDraft = new Dictionary<string, string>(desired, StringComparer.Ordinal);
         _shortcutEnabledDraft = new Dictionary<string, bool>(desiredEnabled, StringComparer.Ordinal);
         if (changed?.Group == GlobalShortcutGroup.Labs && oldEnabled.GetValueOrDefault(changed.Id) != desiredEnabled[changed.Id])
