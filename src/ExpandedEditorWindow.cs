@@ -221,8 +221,7 @@ internal sealed partial class ExpandedEditorWindow : Window
             _controller.RestoreExpandedEditorPaper(current.PaperId);
     }
 
-    // The original far-right × always folds the editor's current paper to a
-    // capsule (or hides it when capsules are disabled). It is not a second close button.
+    // The far-right × folds a desktop paper or leaves a hidden paper hidden.
     internal void CollapseCurrentPaper()
     {
         if (_finishing) return;

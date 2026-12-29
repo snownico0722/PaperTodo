@@ -87,7 +87,9 @@ public sealed partial class AppController
     internal void CollapseExpandedEditorPaper(string id)
     {
         var paper = State.Papers.FirstOrDefault(p => p.Id == id);
-        if (paper == null || IsExiting) return;
+        // Browsing a hidden paper does not opt it back into the desktop.
+        // Its lease has already restored its original form and released the body.
+        if (paper == null || !paper.IsVisible || IsExiting) return;
         if (!CanPaperDisplayAsCapsule(paper))
         {
             HidePaper(paper);

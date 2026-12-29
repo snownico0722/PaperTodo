@@ -186,7 +186,7 @@ Export is for reading, sharing, or moving text to another editor—it is not a f
 
 ### 2.7 Studio
 
-Choose **Open in Studio** from a paper's title bar or menu. Multiple Studio windows can stay open, each with its own paper list. Selecting a paper already open in another Studio activates that window. Switching papers collapses the previous paper to its capsule, or hides it when capsules are unavailable. Window bounds, maximized state and sidebar visibility are remembered separately from desktop paper geometry; editing keeps the existing document and undo history.
+Choose **Open in Studio** from a paper's title bar or menu. Multiple Studio windows can stay open, each with its own paper list. Selecting a paper already open in another Studio activates that window. When you switch papers or close Studio, hidden papers stay hidden. Visible desktop papers collapse into capsules or hide if capsules are unavailable. Use **Return to paper** to bring a hidden paper back to the desktop. Window bounds, maximized state and sidebar visibility are remembered separately from desktop paper geometry; editing keeps the existing document and undo history.
 
 The tray Studio icon and `PaperTodo.exe --studio` open a blank Studio with the left paper list and New Note / New Todo actions, without creating a placeholder paper. If a Studio already exists, the most recently used window is activated and restored from minimization. Normal cold startup still displays desktop papers normally before activating Studio, without forcing always-on-top.
 

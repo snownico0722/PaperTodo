@@ -484,7 +484,20 @@ internal static class ExpandedEditorChecks
         Check(listHost.IsActive &&
               Application.Current.Windows.OfType<ExpandedEditorWindow>().Count() == 2,
             "Studio command did not restore the most recently used window");
-        listHost.CloseWithoutPaperAction();
+        var browsed = listHost.CurrentPaper!;
+        var nextHidden = listHost.CurrentPaperId == "list-0" ? "list-1" : "list-0";
+        controller.SwitchStudioPaper(listHost, nextHidden);
+        var last = listHost.CurrentPaper!;
+        Check(last.PaperId == nextHidden && !browsed.IsExpandedEditorHosted,
+            "Switching hidden papers did not return the previous editor");
+        listHost.Close();
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        foreach (var hidden in new[] { browsed, last })
+        {
+            var data = controller.State.Papers.Single(p => p.Id == hidden.PaperId);
+            Check(!data.IsVisible && !data.IsCollapsed && !hidden.IsVisible && !hidden.IsDeepCapsuleSlotVisible,
+                "Browsing or closing a hidden paper created a desktop capsule");
+        }
         otherHost.CloseWithoutPaperAction();
         controller.State.Papers.RemoveAll(p => p.Id.StartsWith("list-"));
         controller.State.UseCapsuleMode = false;
