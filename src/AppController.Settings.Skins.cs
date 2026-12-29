@@ -29,22 +29,10 @@ public sealed partial class AppController
 
         if (!PaperNoticeDialog.ShowChoice(
                 _settingsWindow,
-                SettingsSidebarLocalized(
-                    "重启 PaperTodo",
-                    "Restart PaperTodo",
-                    "PaperTodo を再起動",
-                    "PaperTodo 다시 시작"),
-                SettingsSidebarLocalized(
-                    "原生材质将在重启 PaperTodo 后生效。要现在立即重启吗？",
-                    "The native material will take effect after restarting PaperTodo. Restart now?",
-                    "ネイティブ素材は PaperTodo の再起動後に反映されます。今すぐ再起動しますか？",
-                    "네이티브 재질은 PaperTodo를 다시 시작한 후 적용됩니다. 지금 다시 시작할까요?"),
-                SettingsSidebarLocalized("稍后", "Later", "後で", "나중에"),
-                SettingsSidebarLocalized(
-                    "立即重启",
-                    "Restart now",
-                    "今すぐ再起動",
-                    "지금 다시 시작")))
+                Strings.Get("CommonRestartTitle"),
+                Strings.Get("SkinNativeRestartMessage"),
+                Strings.Get("CommonRestartLater"),
+                Strings.Get("CommonRestartNow")))
         {
             return;
         }
@@ -68,21 +56,20 @@ public sealed partial class AppController
             PaperSkins.All.Select(id => (id, Strings.Get(PaperSkins.LabelKey(id)))).ToArray(), skin, SetPaperSkin));
         if (PaperSkins.UsesNativeBackdrop(skin))
         {
-            panel.Children.Add(SettingsFieldLabel(SettingsSidebarLocalized(
-                "展开纸片材质透明度", "Expanded paper material transparency", "展開した紙片の素材透明度", "펼친 메모의 재질 투명도")));
+            panel.Children.Add(SettingsFieldLabel(Strings.Get("SettingsMaterialTransparency")));
             panel.Children.Add(CreateSegmentSelector(
                 [
-                    (MaterialTransparencyLevels.VeryLow, SettingsSidebarLocalized("最低", "Very low", "最低", "매우 낮음")),
-                    (MaterialTransparencyLevels.Low, SettingsSidebarLocalized("较低", "Low", "低め", "낮음")),
-                    (MaterialTransparencyLevels.Medium, SettingsSidebarLocalized("中", "Medium", "中", "중간")),
-                    (MaterialTransparencyLevels.High, SettingsSidebarLocalized("较高", "High", "高め", "높음")),
-                    (MaterialTransparencyLevels.VeryHigh, SettingsSidebarLocalized("最高", "Very high", "最高", "매우 높음"))
+                    (MaterialTransparencyLevels.VeryLow, Strings.Get("MaterialTransparencyVeryLow")),
+                    (MaterialTransparencyLevels.Low, Strings.Get("MaterialTransparencyLow")),
+                    (MaterialTransparencyLevels.Medium, Strings.Get("MaterialTransparencyMedium")),
+                    (MaterialTransparencyLevels.High, Strings.Get("MaterialTransparencyHigh")),
+                    (MaterialTransparencyLevels.VeryHigh, Strings.Get("MaterialTransparencyVeryHigh"))
                 ],
                 MaterialTransparencyLevels.Normalize(State.MaterialTransparency),
                 value => SetSettingFromUi("appearance.material_transparency", value)));
         }
         panel.Children.Add(WrapWithHint(SettingsToggle(
-            SettingsSidebarLocalized("隐藏外轮廓", "Hide outer border", "外枠を隠す", "외곽선 숨기기"),
+            Strings.Get("SettingsHideSurfaceOutline"),
             State.HideSurfaceOutline, () =>
             {
                 SetSettingFromUi("appearance.hide_surface_outline", !State.HideSurfaceOutline);

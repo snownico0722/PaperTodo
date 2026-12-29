@@ -77,6 +77,7 @@ public sealed partial class AppController
             FontWeight = FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center
         });
+        heading.Children.Add(CreateSettingsHintGlyph("TipPluginBodyTypes", new Thickness(5, 0, 0, 0)));
         heading.Children.Add(new TextBlock
         {
             Text = Strings.Format("PluginsLoadedCountFormat", descriptors.Length),
@@ -142,10 +143,10 @@ public sealed partial class AppController
         if (_settingsWindow == null ||
             !PaperNoticeDialog.ShowChoice(
                 _settingsWindow,
-                Strings.Get("PluginsRestartTitle"),
+                Strings.Get("CommonRestartTitle"),
                 Strings.Get("PluginsRestartMessage"),
                 Strings.Get("CommonCancel"),
-                Strings.Get("PluginsRestartNow")))
+                Strings.Get("CommonRestartNow")))
         {
             return;
         }

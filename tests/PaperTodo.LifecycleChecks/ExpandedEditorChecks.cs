@@ -40,7 +40,10 @@ internal static class ExpandedEditorChecks
         File.WriteAllText(note, original, new UTF8Encoding(false));
         var window = new StandaloneStudioWindow(settings, recovery);
         window.Show();
-        window.Initialize(note);
+        var launch = StartupCommand.Parse(["--studio", "--standalone", "--file", note]);
+        Check(launch.Kind == StartupCommandKind.Studio && launch.Standalone && launch.FilePath == note,
+            "The standalone file command did not preserve its path or select standalone Studio");
+        window.Initialize(launch.FilePath);
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Check(window.Editor.Text == original && !window.Document.IsDirty, "Opening changed file text");
         window.Editor.CaretOffset = window.Editor.Text.Length;
@@ -97,6 +100,13 @@ internal static class ExpandedEditorChecks
         window.Editor.Undo();
         Check(window.Editor.Text == changed, "Image drop did not undo as one edit");
 
+        // Without a bitmap the same PaperTodo-looking text is ordinary literal file source.
+        var sourceOnly = new DataObject(DataFormats.UnicodeText, "![literal](i:123)");
+        var sourcePaste = new DataObjectPastingEventArgs(sourceOnly, false, DataFormats.UnicodeText)
+            { RoutedEvent = DataObject.PastingEvent };
+        window.Editor.RaiseEvent(sourcePaste);
+        Check(!sourcePaste.CommandCancelled && sourcePaste.DataObject == sourceOnly && window.Editor.Text == changed,
+            "File Markdown paste consumed or rewrote a literal PaperTodo-looking reference without image bytes");
         var copiedImage = new DataObject(DataFormats.UnicodeText, "![image|100%](i:123)");
         ClipboardHelper.AddImageFormats(copiedImage, encoder.Frames[0]);
         window.Editor.Select(window.Editor.Text.Length, 0);
@@ -423,6 +433,8 @@ internal static class ExpandedEditorChecks
         var windows = (Dictionary<string, PaperWindow>)Member(controller, "_windows");
         var a = windows["editor-a"];
         var b = windows["editor-b"];
+        var bottomBar = (FrameworkElement)Member(a, "_bottomBar");
+        var desktopBarMargin = bottomBar.Margin;
         var before = controller.State.Papers.ToDictionary(
             paper => paper.Id, paper => (paper.X, paper.Y, paper.Width, paper.Height));
 
@@ -454,6 +466,8 @@ internal static class ExpandedEditorChecks
         Check(a.IsExpandedEditorHosted && !a.IsVisible, "The original paper remained visible alongside the editor");
         a.SetExpandedEditorSidebarOpen(true);
         host.UpdateLayout();
+        Check(bottomBar.Margin.Left > desktopBarMargin.Left && bottomBar.Margin.Bottom > desktopBarMargin.Bottom,
+            "The shared bottom bar overlaps the Studio sidebar or word-count footer");
         var livePaperList = (ListBox)Member(host, "_editorPaperList");
         var paperB = controller.State.Papers.Single(p => p.Id == "editor-b");
         controller.State.Papers.Single(p => p.Id == "editor-a").AlwaysOnTop = true;
@@ -492,6 +506,8 @@ internal static class ExpandedEditorChecks
         Check(new WindowInteropHelper(host).Handle == hwnd, "Switching papers changed the editor HWND");
         Check(host.CurrentPaperId == "editor-b", "Sidebar did not select the second paper");
         Check(a.Topmost, "Collapsing the prior paper lost its pin state");
+        Check(bottomBar.Margin == desktopBarMargin,
+            "The old paper retained Studio insets after its shell returned to the desktop");
         Check(controller.State.Papers.Single(p => p.Id == "editor-a").IsCollapsed && a.IsVisible,
             "Switching away from an expanded paper did not collapse its desktop surface");
         Check(secondEditor.ShowLineNumbers && !((MarkdownTextBox)Member(a, "_noteBox")).ShowLineNumbers,

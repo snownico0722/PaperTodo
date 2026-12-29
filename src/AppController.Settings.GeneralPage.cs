@@ -96,7 +96,7 @@ public sealed partial class AppController
             options.Add(WrapWithHint(
                 SettingsToggle(Strings.Get("SettingsHideEdgeCapsuleCloseButtonOnHover"),
                     State.HideEdgeCapsuleCloseButtonOnHover, ToggleHideEdgeCapsuleCloseButtonOnHover),
-                BuildSettingsHintTooltip(HideEdgeCapsuleCloseButtonOnHoverTip())));
+                "TipHideEdgeCapsuleCloseButtonOnHover"));
             options.Add(CompactSettingsField(Strings.Get("SettingsDeepCapsuleTitleMeasureLimit"),
                 CreateDeepCapsuleTitleMeasureLimitStepper(), editorWidth: 132,
                 tipKey: "TipDeepCapsuleTitleMeasureLimit", topMargin: 8));
@@ -152,10 +152,17 @@ public sealed partial class AppController
             "general.telemetry",
             CreateAnonymousUsageStatisticsSettingsRow));
 
+        leftColumn.Children.Add(SettingsSectionLabel(
+            Strings.Get("SettingsWindows")));
+        leftColumn.Children.Add(CompactSettingsField(
+            Strings.Get("SettingsFullscreenTopmostMode"),
+            CreateFullscreenTopmostModeSegmentSelector(),
+            editorWidth: 156,
+            tipKey: "TipFullscreenTopmostMode",
+            topMargin: 8));
+
         if (State.AdvancedSettingsMode)
         {
-            leftColumn.Children.Add(SettingsSectionLabel(
-                SettingsSidebarLocalized("窗口", "Windows", "ウィンドウ", "창")));
             _settingsHidePapersFromTaskbarCheckBox = SettingsToggle(
                 Strings.Get("SettingsHidePapersFromTaskbar"),
                 State.HidePapersFromTaskbar,
@@ -171,12 +178,7 @@ public sealed partial class AppController
                 WrapWithHint(
                     _settingsHidePapersFromWindowSwitcherCheckBox,
                     "TipHidePapersFromWindowSwitcher"),
-                CompactSettingsField(
-                    Strings.Get("SettingsFullscreenTopmostMode"),
-                    CreateFullscreenTopmostModeSegmentSelector(),
-                    editorWidth: 156,
-                    tipKey: "TipFullscreenTopmostMode",
-                    topMargin: 8)));
+                CreateCaptureExclusionSettingsRow()));
         }
 
         leftColumn.Children.Add(SettingsSoftDivider());
@@ -186,6 +188,42 @@ public sealed partial class AppController
         RefreshSettingsSystemVisibilityToggleStates();
         return leftColumn;
     }
+
+    private UIElement CreateCaptureExclusionSettingsRow()
+    {
+        var toggles = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var paper = SettingsToggle(
+            Strings.Get("SettingsCapturePapers"),
+            State.HidePapersInCapture,
+            ToggleHidePapersInCapture);
+        paper.Margin = new Thickness(0);
+        var capsule = SettingsToggle(
+            Strings.Get("SettingsCaptureCapsules"),
+            State.HideCapsulesInCapture,
+            ToggleHideCapsulesInCapture);
+        capsule.Margin = new Thickness(9, 0, 0, 0);
+        toggles.Children.Add(paper);
+        toggles.Children.Add(capsule);
+
+        return WrapWithHint(
+            (FrameworkElement)CompactSettingsField(
+                Strings.Get("SettingsHideFromCapture"),
+                toggles,
+                editorWidth: double.NaN,
+                topMargin: 5),
+            "TipHideFromCapture");
+    }
+
+    private void ToggleHidePapersInCapture() =>
+        SetSettingFromUi("window.hide_papers_in_capture", !State.HidePapersInCapture);
+
+    private void ToggleHideCapsulesInCapture() =>
+        SetSettingFromUi("window.hide_capsules_in_capture", !State.HideCapsulesInCapture);
 
     private void SetUiLanguage(string language)
     {
@@ -200,22 +238,10 @@ public sealed partial class AppController
         if (_settingsWindow == null ||
             !PaperNoticeDialog.ShowChoice(
                 _settingsWindow,
-                SettingsSidebarLocalized(
-                    "重启 PaperTodo",
-                    "Restart PaperTodo",
-                    "PaperTodo を再起動",
-                    "PaperTodo 다시 시작"),
-                SettingsSidebarLocalized(
-                    "界面语言将在重启 PaperTodo 后生效。要现在立即重启吗？",
-                    "The interface language will take effect after restarting PaperTodo. Restart now?",
-                    "表示言語は PaperTodo の再起動後に反映されます。今すぐ再起動しますか？",
-                    "인터페이스 언어는 PaperTodo를 다시 시작한 후 적용됩니다. 지금 다시 시작할까요?"),
-                SettingsSidebarLocalized("稍后", "Later", "後で", "나중에"),
-                SettingsSidebarLocalized(
-                    "立即重启",
-                    "Restart now",
-                    "今すぐ再起動",
-                    "지금 다시 시작")))
+                Strings.Get("CommonRestartTitle"),
+                Strings.Get("UiLanguageRestartMessage"),
+                Strings.Get("CommonRestartLater"),
+                Strings.Get("CommonRestartNow")))
         {
             return;
         }
@@ -252,19 +278,14 @@ public sealed partial class AppController
     private void ToggleEdgeCapsulePreviewPreferDownward() =>
         SetSettingFromUi("edge.preview_prefer_downward", !State.EdgeCapsulePreviewPreferDownward);
 
-    private string HideEdgeCapsuleCloseButtonOnHoverTip() =>
-        SettingsSidebarLocalized(
-            "开启后，普通边缘胶囊在悬停或激活时不显示关闭按钮，也不保留关闭区域；需要隐藏时可在右键菜单中选择「隐藏」。",
-            "When enabled, ordinary edge capsules show neither the close button nor its reserved area while hovered or active. To hide one, choose Hide in its context menu.",
-            "有効にすると、通常の端のカプセルはホバー中やアクティブ時に閉じるボタンもその領域も表示しません。隠すには右クリックメニューから「非表示」を選びます。",
-            "켜면 일반 가장자리 캡슐은 마우스 오버나 활성 상태에서 닫기 버튼과 그 영역을 표시하지 않습니다. 숨기려면 오른쪽 클릭 메뉴에서 '숨김'을 선택하세요.");
-
     private void RestoreSettingsSidebarGeneralDefaults()
     {
         var defaults = new AppState();
         State.UiLanguage = defaults.UiLanguage;
         State.HidePapersFromTaskbar = defaults.HidePapersFromTaskbar;
         State.HidePapersFromWindowSwitcher = defaults.HidePapersFromWindowSwitcher;
+        State.HidePapersInCapture = defaults.HidePapersInCapture;
+        State.HideCapsulesInCapture = defaults.HideCapsulesInCapture;
         State.FullscreenTopmostMode = defaults.FullscreenTopmostMode;
         State.ShowTopBarNewTodoButton = defaults.ShowTopBarNewTodoButton;
         State.ShowTopBarNewNoteButton = defaults.ShowTopBarNewNoteButton;

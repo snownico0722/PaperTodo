@@ -528,9 +528,9 @@ public sealed partial class AppController
         menu.Items.Add(TrayTitleBar(menu));
         menu.Items.Add(TraySeparator());
 
-        menu.Items.Add(TrayPaperToolbar(menu));
         if (WorkspaceOptions.Enabled)
             menu.Items.Add(TrayWorkspaceSelector(menu));
+        menu.Items.Add(TrayPaperToolbar(menu));
 
         if (State.Papers.Count > 0)
         {
@@ -622,7 +622,7 @@ public sealed partial class AppController
         };
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        var heading = new TextBlock
+        var headingText = new TextBlock
         {
             Text = Strings.Get("WorkspaceSettingsTitle"),
             Foreground = TrayWeakTextBrush,
@@ -631,6 +631,12 @@ public sealed partial class AppController
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(1, 0, 9, 0)
         };
+        var heading = TrayToolbarAction(menu, headingText,
+            Strings.Get("WorkspaceOpenSettings"),
+            () => ShowSettingsWindow(SettingsPage.Workspaces));
+        heading.Width = double.NaN;
+        heading.VerticalAlignment = VerticalAlignment.Center;
+        AutomationProperties.SetAutomationId(heading, "TrayWorkspaceSettings");
         row.Children.Add(heading);
         var choices = new ContentPresenter
         {
@@ -654,11 +660,7 @@ public sealed partial class AppController
             actions.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             actions.Children.Add(new TextBlock
             {
-                Text = SettingsSidebarLocalized(
-                    "切换到工作区" + target,
-                    "Switch to " + target,
-                    target + "に切替",
-                    target + "로 전환"),
+                Text = Strings.Format("WorkspaceSwitchToFormat", target),
                 Foreground = TrayTextBrush,
                 VerticalAlignment = VerticalAlignment.Center,
                 FontSize = AppTypography.Scale(11),
@@ -666,8 +668,7 @@ public sealed partial class AppController
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 Margin = new Thickness(0, 0, 6, 0)
             });
-            var confirm = PluginPageButton(SettingsSidebarLocalized(
-                "是", "Yes", "はい", "예"));
+            var confirm = PluginPageButton(Strings.Get("CommonYes"));
             confirm.MinWidth = 28;
             confirm.Height = 22;
             confirm.Padding = new Thickness(4, 1, 4, 1);
@@ -676,8 +677,7 @@ public sealed partial class AppController
                 e.Handled = true;
                 InvokeTrayAction(menu, () => { _ = SwitchWorkspaceAsync(target); });
             };
-            var cancel = PluginPageButton(SettingsSidebarLocalized(
-                "否", "No", "いいえ", "아니요"));
+            var cancel = PluginPageButton(Strings.Get("CommonNo"));
             cancel.MinWidth = 28;
             cancel.Height = 22;
             cancel.Padding = new Thickness(4, 1, 4, 1);
@@ -740,8 +740,7 @@ public sealed partial class AppController
             if (firstEmpty != 0)
             {
                 var tile = tiles[^1];
-                var tooltip = SettingsSidebarLocalized(
-                    "新建工作区", "Create workspace", "ワークスペースを作成", "작업 공간 만들기");
+                var tooltip = Strings.Get("WorkspaceCreateTitle");
                 tile.Child = CreateTrayWorkspacePlusIcon();
                 tile.ToolTip = tooltip;
                 ToolTipService.SetInitialShowDelay(tile, 300);
@@ -922,6 +921,7 @@ public sealed partial class AppController
         grid.Children.Add(newTodoButton);
         grid.Children.Add(newNoteButton);
 
+        AutomationProperties.SetAutomationId(item, "TrayPaperToolbar");
         item.Header = grid;
         item.Click += (_, e) => e.Handled = true;
         item.PreviewKeyDown += (_, e) =>

@@ -3,6 +3,7 @@ using System.IO;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -37,15 +38,37 @@ public sealed class NoteImageStore : IDisposable
     private long _totalImageBytes;
     private long _totalDecodedBitmapBytes;
     private int _nextImageNumber = 1;
-    private bool _writeDisabled;
+    private enum WriteBlockReason
+    {
+        MissingStore,
+        MissingStoreDuringRecovery,
+        DatabaseUnavailable
+    }
+
+    private sealed record WriteBlock(
+        WriteBlockReason Reason, string OperationKey, string MessageKey, Exception? Cause = null);
+
+    private volatile WriteBlock? _writeBlock;
+    private readonly int _workspaceNumber = 1;
     private bool _disposed;
 
     public string FilePath { get; } = Path.Combine(AppContext.BaseDirectory, "note-assets.lmdb");
+    internal Guid ClipboardIdentity { get; } = Guid.NewGuid();
 
     public NoteImageStore() { }
-    internal NoteImageStore(string filePath) => FilePath = Path.GetFullPath(filePath);
+    internal NoteImageStore(string filePath, int workspaceNumber = 1)
+    {
+        FilePath = Path.GetFullPath(filePath);
+        _workspaceNumber = workspaceNumber;
+    }
 
-    public bool IsWriteDisabled => _writeDisabled;
+    public bool IsWriteDisabled => _writeBlock != null;
+
+    internal bool NeedsMissingStoreProtection =>
+        _database == null && _writeBlock?.Reason != WriteBlockReason.DatabaseUnavailable;
+
+    internal bool NeedsRecoveryProtectionRefresh =>
+        _writeBlock?.Reason == WriteBlockReason.MissingStoreDuringRecovery;
 
     public bool AutoCompressLargeImages { get; set; } = true;
 
@@ -65,35 +88,29 @@ public sealed class NoteImageStore : IDisposable
             _reusableImageNumberRanges.Clear();
             _totalImageBytes = 0;
             _nextImageNumber = 1;
-            _writeDisabled = false;
+            _writeBlock = null;
 
-            if (!File.Exists(FilePath))
-            {
-                return;
-            }
-
+            var operationKey = "ImageStoreOperationCheck";
             try
             {
+                if (!ImageStoreExists()) return;
+                operationKey = "ImageStoreOperationOpen";
                 _database = LmdbImageDatabase.Open(FilePath);
+                operationKey = "ImageStoreOperationReadIndex";
                 var index = _database.ReadIndex();
                 if (!TryValidateIndex(index, out var images, out var corruptedImageIds, out var totalBytes))
-                {
-                    _database.Dispose();
-                    _database = null;
-                    _writeDisabled = true;
-                    return;
-                }
+                    throw new InvalidDataException("The image index contains an invalid next image number.");
 
                 _totalImageBytes = totalBytes;
                 _nextImageNumber = index.NextImageNumber;
                 _corruptedImageIds.UnionWith(corruptedImageIds);
                 ReplaceImages(images);
             }
-            catch
+            catch (Exception ex)
             {
                 _database?.Dispose();
                 _database = null;
-                _writeDisabled = true;
+                _writeBlock = DatabaseFailure(operationKey, ex);
             }
         }
     }
@@ -102,7 +119,7 @@ public sealed class NoteImageStore : IDisposable
     // failure. A missing entire LMDB must not be replaced by a new empty store when
     // its live or recovery documents still reference the former image IDs.
     internal void ProtectPersistedImageReferences(
-        AppState state, IReadOnlySet<string>? protectedImageIds, bool hasPersistedDocument)
+        AppState state, IReadOnlySet<string>? protectedImageIds, bool recoveryPending = false)
     {
         var referenced = state.Papers
             .Where(paper => paper.Type == PaperTypes.Note)
@@ -120,12 +137,28 @@ public sealed class NoteImageStore : IDisposable
 
             // No loaded image database + references to historical pictures means that
             // creating a fresh LMDB could reuse IDs or obscure recovery of the old one.
-            // An unreadable protection scan is likewise not permission to replace a
-            // missing store for an existing document. Only image WRITES are disabled.
-            if (_database == null && !File.Exists(FilePath) &&
-                (referenced.Count > 0 ||
-                 (hasPersistedDocument && protectedImageIds == null)))
-                _writeDisabled = true;
+            // A missing store can be created only after a complete scan finds no references.
+            if (!NeedsMissingStoreProtection) return;
+
+            try
+            {
+                if (ImageStoreExists())
+                {
+                    _writeBlock = UnloadedStore();
+                    return;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _writeBlock = DatabaseFailure("ImageStoreOperationCheck", ex);
+                return;
+            }
+
+            _writeBlock = referenced.Count == 0 && protectedImageIds != null
+                ? null
+                : new WriteBlock(recoveryPending ? WriteBlockReason.MissingStoreDuringRecovery : WriteBlockReason.MissingStore,
+                    "ImageStoreOperationProtect",
+                    referenced.Count > 0 ? "ImageStoreMissing" : "ImageStoreProtectionUnverified");
         }
     }
 
@@ -389,10 +422,7 @@ public sealed class NoteImageStore : IDisposable
 
     internal NoteImageAsset ImportBitmapSource(string noteId, BitmapSource source, bool repairMissingAlpha)
     {
-        if (_writeDisabled)
-        {
-            throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"));
-        }
+        ThrowIfWritesBlocked();
 
         if (string.IsNullOrWhiteSpace(noteId))
         {
@@ -411,10 +441,7 @@ public sealed class NoteImageStore : IDisposable
 
     public NoteImageAsset ImportImageFile(string noteId, string path)
     {
-        if (_writeDisabled)
-        {
-            throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"));
-        }
+        ThrowIfWritesBlocked();
 
         if (string.IsNullOrWhiteSpace(noteId))
         {
@@ -438,13 +465,12 @@ public sealed class NoteImageStore : IDisposable
             image.Height);
     }
 
-    // MCP supplies encoded image bytes. Reuse the same WIC decoding, compression and
+    // External callers supply encoded image bytes. Reuse the same WIC decoding, compression and
     // LMDB limits as file/clipboard imports; never persist Base64 as Markdown content.
     internal NoteImageAsset ImportImageBytes(string noteId, byte[] bytes, string originalName)
     {
         ArgumentNullException.ThrowIfNull(bytes);
-        if (_writeDisabled)
-            throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"));
+        ThrowIfWritesBlocked();
         if (string.IsNullOrWhiteSpace(noteId))
             throw new InvalidOperationException(Strings.Get("ImageImportInvalidNote"));
 
@@ -454,10 +480,7 @@ public sealed class NoteImageStore : IDisposable
 
     public IReadOnlyList<NoteImageAsset> ImportImageFiles(string noteId, IEnumerable<string> paths)
     {
-        if (_writeDisabled)
-        {
-            throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"));
-        }
+        ThrowIfWritesBlocked();
 
         if (string.IsNullOrWhiteSpace(noteId))
         {
@@ -681,10 +704,17 @@ public sealed class NoteImageStore : IDisposable
         var prepared = new List<PreparedImage>(ids.Length);
         foreach (var id in ids)
         {
-            if (!TryGetEncodedImageBytes(id, out var asset, out var bytes))
-                throw new InvalidDataException(Strings.Get("ImageStoreUnavailable"));
-            prepared.Add(new PreparedImage(bytes, asset.Mime, asset.OriginalName ?? "",
-                asset.Width, asset.Height));
+            try
+            {
+                if (!TryGetEncodedImageBytes(id, out var asset, out var bytes))
+                    throw ImageReadFailure(id);
+                prepared.Add(new PreparedImage(bytes, asset.Mime, asset.OriginalName ?? "",
+                    asset.Width, asset.Height));
+            }
+            catch (LmdbException ex)
+            {
+                throw DescribeFailure(DatabaseFailure("ImageStoreOperationReadImage", ex));
+            }
         }
         // Copy encoded bytes, without decoding/recompression or reusing IDs from
         // another workspace. The destination owns allocation and the LMDB write.
@@ -722,10 +752,7 @@ public sealed class NoteImageStore : IDisposable
                 return markdown;
             }
 
-            if (_writeDisabled)
-            {
-                throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"));
-            }
+            ThrowIfWritesBlocked();
 
             var additionalBytes = foreignAssets.Sum(asset => (long)asset.ByteLength);
             if (_totalImageBytes + additionalBytes > MaxTotalImageBytes)
@@ -741,7 +768,7 @@ public sealed class NoteImageStore : IDisposable
             {
                 if (!TryReadImageBytesLocked(source, out var bytes))
                 {
-                    throw new InvalidDataException(Strings.Get("ImageStoreUnavailable"));
+                    throw ImageReadFailure(source.Id);
                 }
 
                 var clone = new NoteImageAsset
@@ -760,7 +787,7 @@ public sealed class NoteImageStore : IDisposable
                 replacements[source.Id] = clone.Id;
             }
 
-            RequireDatabaseLocked().AddImages(writes, nextImageNumber);
+            WriteImagesLocked(writes, nextImageNumber);
             foreach (var write in writes)
             {
                 _images.Add(write.Asset.Id, write.Asset);
@@ -836,7 +863,7 @@ public sealed class NoteImageStore : IDisposable
     {
         lock (_gate)
         {
-            if (_writeDisabled || _bitmapCache.Count == 0)
+            if (IsWriteDisabled || _bitmapCache.Count == 0)
                 return;
         }
 
@@ -857,7 +884,7 @@ public sealed class NoteImageStore : IDisposable
 
     internal void CollectUnprotectedImages(IReadOnlySet<string> protectedImageIds)
     {
-        if (_writeDisabled)
+        if (IsWriteDisabled)
         {
             return;
         }
@@ -891,7 +918,7 @@ public sealed class NoteImageStore : IDisposable
         lock (_gate)
         {
             _reusableImageNumberRanges.Clear();
-            if (_writeDisabled ||
+            if (IsWriteDisabled ||
                 _nextImageNumber <= 1 ||
                 protectedImageIds == null)
             {
@@ -1059,10 +1086,7 @@ public sealed class NoteImageStore : IDisposable
 
         lock (_gate)
         {
-            if (_writeDisabled)
-            {
-                throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"));
-            }
+            ThrowIfWritesBlocked();
 
             var additionalBytes = images.Sum(image => (long)image.Bytes.Length);
             if (_totalImageBytes + additionalBytes > MaxTotalImageBytes)
@@ -1090,7 +1114,7 @@ public sealed class NoteImageStore : IDisposable
                 writes.Add(new LmdbImageWrite(asset, image.Bytes));
             }
 
-            RequireDatabaseLocked().AddImages(writes, nextImageNumber);
+            WriteImagesLocked(writes, nextImageNumber);
             foreach (var write in writes)
             {
                 _images.Add(write.Asset.Id, write.Asset);
@@ -1617,27 +1641,100 @@ public sealed class NoteImageStore : IDisposable
     private LmdbImageDatabase RequireDatabaseLocked()
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
-        if (_writeDisabled)
-        {
-            throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"));
-        }
+        ThrowIfWritesBlocked();
 
         if (_database != null)
         {
             return _database;
         }
 
+        // A database copied into place after Load needs the normal index load before it can be written.
+        WriteBlock failure;
+        var operationKey = "ImageStoreOperationCheck";
         try
         {
-            _database = LmdbImageDatabase.Open(FilePath);
-            return _database;
+            if (!ImageStoreExists())
+            {
+                operationKey = "ImageStoreOperationCreate";
+                _database = LmdbImageDatabase.Open(FilePath);
+                return _database;
+            }
+            failure = UnloadedStore();
         }
         catch (Exception ex)
         {
-            _database?.Dispose();
-            _database = null;
-            _writeDisabled = true;
-            throw new InvalidOperationException(Strings.Get("ImageStoreUnavailable"), ex);
+            failure = DatabaseFailure(operationKey, ex);
+        }
+
+        _writeBlock = failure;
+        throw DescribeFailure(failure);
+    }
+
+    private bool ImageStoreExists()
+    {
+        try
+        {
+            _ = File.GetAttributes(FilePath);
+            return true;
+        }
+        catch (FileNotFoundException) { return false; }
+        catch (DirectoryNotFoundException) { return false; }
+    }
+
+    private void ThrowIfWritesBlocked()
+    {
+        if (_writeBlock is { } failure) throw DescribeFailure(failure);
+    }
+
+    private static WriteBlock UnloadedStore() =>
+        new(WriteBlockReason.DatabaseUnavailable, "ImageStoreOperationCheck", "ImageStoreUnloaded");
+
+    private static WriteBlock DatabaseFailure(string operationKey, Exception error)
+    {
+        var messageKey = error switch
+        {
+            UnauthorizedAccessException => "ImageStoreAccessDenied",
+            LmdbException { ErrorCode: 5 } => "ImageStoreAccessDenied",
+            LmdbException { ErrorCode: 32 or 33 } => "ImageStoreBusy",
+            LmdbException { ErrorCode: LmdbNative.PageNotFound or LmdbNative.Corrupted or
+                LmdbNative.VersionMismatch or LmdbNative.InvalidDatabase or LmdbNative.Incompatible } =>
+                "ImageStoreInvalidDatabase",
+            IOException io when io is not LmdbException && (io.HResult & 0xffff) == 5 => "ImageStoreAccessDenied",
+            IOException io when io is not LmdbException && (io.HResult & 0xffff) is 32 or 33 => "ImageStoreBusy",
+            InvalidDataException or JsonException when operationKey is "ImageStoreOperationOpen" or "ImageStoreOperationReadIndex" =>
+                "ImageStoreInvalidDatabase",
+            DllNotFoundException or BadImageFormatException or EntryPointNotFoundException =>
+                "ImageStoreNativeLoadFailed",
+            _ => "ImageStoreFailureUnknown"
+        };
+        return new WriteBlock(WriteBlockReason.DatabaseUnavailable, operationKey, messageKey, error);
+    }
+
+    private InvalidOperationException DescribeFailure(WriteBlock failure) =>
+        new(FormatFailure(Strings.Get(failure.MessageKey), failure.OperationKey, failure.Cause), failure.Cause);
+
+    private Exception ImageReadFailure(string imageId) =>
+        _writeBlock is { } failure ? DescribeFailure(failure) :
+            new InvalidDataException(FormatFailure(
+                Strings.Format("ImageStoreReferencedImageUnavailable", imageId), "ImageStoreOperationReadImage"));
+
+    private string FormatFailure(string reason, string operationKey, Exception? cause = null)
+    {
+        var message = Strings.Format("ImageStoreFailureDetails", reason, _workspaceNumber,
+            Strings.Get(operationKey), FilePath);
+        if (cause is LmdbException native)
+            message += Environment.NewLine + Strings.Format("ImageStoreNativeErrorCode", native.ErrorCode);
+        return message;
+    }
+
+    private void WriteImagesLocked(IReadOnlyList<LmdbImageWrite> writes, int nextImageNumber)
+    {
+        var database = RequireDatabaseLocked();
+        try { database.AddImages(writes, nextImageNumber); }
+        catch (Exception ex) when (ex is LmdbException or DllNotFoundException or
+                                   BadImageFormatException or EntryPointNotFoundException)
+        {
+            throw DescribeFailure(DatabaseFailure("ImageStoreOperationWrite", ex));
         }
     }
 

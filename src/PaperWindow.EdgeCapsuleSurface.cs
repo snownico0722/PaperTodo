@@ -159,6 +159,10 @@ public sealed partial class PaperWindow
 
     private void ActivateFromDeepCapsuleSlot()
     {
+        if (!IsWindowAlive)
+        {
+            return;
+        }
         CloseDeepCapsuleSlotContextMenu();
         if (_expandedEditorHostWindow is { } editor)
         {
@@ -174,6 +178,10 @@ public sealed partial class PaperWindow
         if (_paper.IsCollapsed)
         {
             ShowMainWindowForDeepCapsuleActivation();
+            if (!IsWindowAlive)
+            {
+                return;
+            }
             SetCollapsedState(false, alignExpandedToDockedEdge: true, activateOnExpand: true);
         }
         else if (!TryHandleExpandedDeepCapsuleRepeatClick())
@@ -206,7 +214,15 @@ public sealed partial class PaperWindow
 
     private void ShowMainWindowForDeepCapsuleActivation(ProgrammaticPaperExpansionOrigin? programmaticOrigin = null)
     {
+        if (!IsWindowAlive)
+        {
+            return;
+        }
         EnsureShellBuilt();
+        if (!IsWindowAlive)
+        {
+            return;
+        }
         if (IsVisible)
         {
             BeginAnimation(Window.OpacityProperty, null);

@@ -182,7 +182,6 @@ internal sealed class StandaloneStudioImages(string assetsDirectory) : IMarkdown
 
     // Foreign i: IDs belong to PaperTodo's image database. They are ordinary source text
     // in a file document; never open the normal database to resolve or clone them.
-    public string CloneForeignImageReferencesForNote(string noteId, string markdown) => markdown;
 
     internal PreparedSave PrepareSave(string text, string destination)
     {

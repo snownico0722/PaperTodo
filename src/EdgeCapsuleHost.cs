@@ -83,6 +83,7 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
     private IntPtr _appliedTopmostInsertAfter;
     private bool _experimentalPassive;
     private bool _interactionLocked;
+    private bool _captureExcluded;
     private bool _disposed;
     private Window Window { get; }
     private Grid Root { get; }
@@ -129,6 +130,11 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
         _textBrush = options.StrongTextBrush;
         _weakTextBrush = options.TextBrush;
         Window = window;
+        window.SourceInitialized += (_, _) =>
+        {
+            if (_captureExcluded)
+                WindowCaptureExclusion.Apply(window, true);
+        };
         Root = root;
         VisualSurface = visualSurface;
         VisualSurfaceOffset = visualSurfaceOffset;
@@ -142,6 +148,15 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
         CloseArea = closeArea;
         CloseGlyph = closeGlyph;
         Label = label;
+    }
+
+    internal void UpdateCaptureExclusion(bool excluded)
+    {
+        if (_disposed) return;
+        _captureExcluded = excluded;
+        // A not-yet-created HWND is handled by SourceInitialized.
+        if (new WindowInteropHelper(Window).Handle != IntPtr.Zero)
+            WindowCaptureExclusion.Apply(Window, excluded);
     }
 
     public bool IsVisible => !_disposed && Window.IsVisible;
@@ -1012,6 +1027,10 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
 
         void BeginContentPointer(MouseButtonEventArgs e)
         {
+            if (_disposed)
+            {
+                return;
+            }
             if (IsPreviewInteractiveSource(
                     e.OriginalSource as DependencyObject))
             {
@@ -1020,6 +1039,10 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
             }
 
             callbacks.PointerPressed(PointerScreenPosition(e));
+            if (_disposed)
+            {
+                return;
+            }
             if (!content.CaptureMouse())
             {
                 callbacks.CaptureLost(new EdgeCapsuleCaptureLoss(
@@ -1031,12 +1054,13 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
 
         void CompleteContentPointer(MouseButtonEventArgs e)
         {
-            if (!content.IsMouseCaptured ||
+            if (_disposed ||
+                !content.IsMouseCaptured ||
                 !callbacks.PointerReleased(PointerScreenPosition(e)))
             {
                 return;
             }
-            content.ReleaseMouseCapture();
+            ReleaseContentPointer();
             e.Handled = true;
         }
 
@@ -1059,14 +1083,22 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
                 close.Background = Brushes.Transparent;
             }
         };
-        shell.MouseEnter += (_, _) => callbacks.PointerInvalidated(null);
-        shell.MouseLeave += (_, _) => callbacks.PointerInvalidated(null);
+        shell.MouseEnter += (_, _) =>
+        {
+            if (!_disposed) callbacks.PointerInvalidated(null);
+        };
+        shell.MouseLeave += (_, _) =>
+        {
+            if (!_disposed) callbacks.PointerInvalidated(null);
+        };
         content.PreviewMouseLeftButtonDown += (_, e) => BeginContentPointer(e);
         content.PreviewMouseRightButtonDown += (_, _) =>
-            ArmPreviewInteractiveCaptureLease();
+        {
+            if (!_disposed) ArmPreviewInteractiveCaptureLease();
+        };
         content.PreviewMouseMove += (_, e) =>
         {
-            if (!content.IsMouseCaptured)
+            if (_disposed || !content.IsMouseCaptured)
             {
                 return;
             }
@@ -1077,12 +1109,17 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
         content.PreviewMouseLeftButtonUp += (_, e) => CompleteContentPointer(e);
         content.LostMouseCapture += (_, _) =>
         {
+            if (_disposed)
+            {
+                _contentCaptureLossReason = EdgeCapsuleCaptureLossReason.Unplanned;
+                return;
+            }
             var reason = _contentCaptureLossReason;
             _contentCaptureLossReason = EdgeCapsuleCaptureLossReason.Unplanned;
             var action = callbacks.CaptureLost(new EdgeCapsuleCaptureLoss(
                 Mouse.LeftButton == MouseButtonState.Pressed,
                 reason));
-            if (action == EdgeCapsuleCaptureAction.Recapture)
+            if (!_disposed && action == EdgeCapsuleCaptureAction.Recapture)
             {
                 if (!content.IsVisible ||
                     !content.IsEnabled ||
@@ -1131,6 +1168,10 @@ internal sealed partial class EdgeCapsuleHost : IDisposable
         };
         close.MouseLeftButtonUp += (_, e) =>
         {
+            if (_disposed)
+            {
+                return;
+            }
             if (_appliedFrame.CloseSegmentActsAsContent)
             {
                 CompleteContentPointer(e);

@@ -18,11 +18,11 @@ internal interface IMarkdownImageSource
     void SetViewportProtectedBitmapIds(string ownerKey, IReadOnlyCollection<string> imageIds);
     IReadOnlyList<NoteImageAsset> ImportImageFiles(string noteId, IEnumerable<string> paths);
     NoteImageAsset ImportBitmapSource(string noteId, BitmapSource source, bool repairMissingAlpha);
-    string CloneForeignImageReferencesForNote(string noteId, string markdown);
 }
 
 internal sealed class NoteMarkdownImageSource(NoteImageStore store) : IMarkdownImageSource
 {
+    internal NoteImageStore ClipboardStore => store;
     public bool UsesFilePaths => false;
     public bool TryParseReference(string line, out MarkdownImageReference reference) =>
         MarkdownImageReferences.TryParseReferenceLine(line, out reference);
@@ -41,6 +41,4 @@ internal sealed class NoteMarkdownImageSource(NoteImageStore store) : IMarkdownI
         store.ImportImageFiles(noteId, paths);
     public NoteImageAsset ImportBitmapSource(string noteId, BitmapSource source, bool repairMissingAlpha) =>
         store.ImportBitmapSource(noteId, source, repairMissingAlpha);
-    public string CloneForeignImageReferencesForNote(string noteId, string markdown) =>
-        store.CloneForeignImageReferencesForNote(noteId, markdown);
 }
