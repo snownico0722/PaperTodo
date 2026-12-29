@@ -75,6 +75,14 @@ public sealed partial class AppController
         }
     }
 
+    private void RetryConflictingPluginShortcuts()
+    {
+        // Conflicting bindings were excluded from the broker's reservations.
+        // Reconsider them after a built-in edit that may have freed their keys.
+        if (_pluginShortcutStatuses.ContainsValue(ShortcutUiStatus.Duplicate))
+            RefreshPluginShortcuts();
+    }
+
     internal void RefreshPluginShortcuts(
         IReadOnlyDictionary<string, string>? bindingOverrides = null,
         string? excludedCommandId = null)
@@ -578,7 +586,7 @@ public sealed partial class AppController
         {
             return;
         }
-        if (TryRecordRegisteredPluginHotkey(gesture))
+        if (TryRecordRegisteredGlobalHotkey(gesture))
         {
             return;
         }
@@ -592,35 +600,6 @@ public sealed partial class AppController
             if (AllowsPluginGlobalChrome(registration.ProviderId))
                 ExecutePluginShortcut(registration);
         }, DispatcherPriority.Input);
-    }
-
-    private bool TryRecordRegisteredPluginHotkey(ShortcutGesture gesture)
-    {
-        if (!SupportsShortcutRecording(_settingsPage) ||
-            _shortcutRecordingCommandId is not { Length: > 0 } recordingCommandId)
-        {
-            return false;
-        }
-
-        if (!TrySetRecordedShortcutDraft(recordingCommandId, gesture))
-        {
-            return true;
-        }
-
-        _shortcutRecordingCommandId = null;
-        SuspendPluginShortcutRegistrations();
-        try
-        {
-            ApplyShortcutDraft(recordingCommandId);
-        }
-        finally
-        {
-            if (!IsExiting)
-            {
-                RefreshPluginShortcuts();
-            }
-        }
-        return true;
     }
 
     private bool ExecutePluginShortcut(PluginShortcutRegistration registration)

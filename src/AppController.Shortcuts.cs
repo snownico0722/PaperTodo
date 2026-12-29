@@ -1140,6 +1140,8 @@ public sealed partial class AppController
         _shortcutEnabledDraft = new Dictionary<string, bool>(desiredEnabled, StringComparer.Ordinal);
         if (changed?.Group == GlobalShortcutGroup.Labs && oldEnabled.GetValueOrDefault(changed.Id) != desiredEnabled[changed.Id])
             HandleExperimentalShortcutFeatureChanged(changed, desiredEnabled[changed.Id]);
+        // A full page reset restores its suspended plugin registrations itself.
+        if (changed != null) RetryConflictingPluginShortcuts();
         ClearShortcutApplyFailure();
         SaveNow();
         RefreshShortcutSettingsUi();
@@ -1181,6 +1183,7 @@ public sealed partial class AppController
         {
             HandleExperimentalShortcutFeatureChanged(definition, enabled: false);
         }
+        RetryConflictingPluginShortcuts();
         ClearShortcutApplyFailure();
     }
 }

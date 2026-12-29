@@ -152,6 +152,53 @@ internal static partial class Program
         }
     }
 
+    private static void ShortcutRowChanges(AppController c)
+    {
+        var left = GlobalShortcutCatalog.EdgeSequenceUiDefinition(GlobalShortcutGroup.EdgeLeft);
+        c.State.DistinguishNumpadShortcutDigits = true;
+        GlobalShortcutCatalog.SetEdgeSequence(c.State.GlobalHotkeys, left.Group,
+            ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift, EdgeDigitSource.Both);
+        Invoke(c, "ResetShortcutDraftToSavedState");
+        Invoke(c, "SetShortcutEnabledImmediately", left, true);
+        var active = ReadField<GlobalHotkeyManager>(c, "_globalHotkeys").ActiveBindings;
+        Check(active.ContainsKey(left.Id), "The capsule row must first own both keyboards.");
+
+        const string id = "tests.shortcut";
+        var descriptors = ReadField<Dictionary<string, PaperBodyPluginDescriptor>>(c.PaperBodyPlugins, "_descriptors");
+        var paper = new PaperData { Id = "shortcut-owner", Type = PaperTypes.Note, BodyProviderId = id };
+        var manifest = new PaperBodyPluginManifest { Id = id, Settings =
+            [new() { Id = "toggle", Type = "shortcut", Default = Json("Ctrl+Alt+Shift+NumPad1") }] };
+        descriptors[id] = descriptors[PaperBodyProviderIds.Markdown] with
+            { Id = id, Kind = PaperBodyPluginKind.Web, Manifest = manifest };
+        c.State.Papers.Add(paper);
+        try
+        {
+            c.RefreshPluginShortcuts();
+            var plugin = ReadField<GlobalHotkeyManager>(c, "_pluginHotkeys");
+            Check(plugin.ActiveBindings.Count == 0, "The conflicting plugin shortcut must be unavailable.");
+            var row = (UIElement)Invoke(c, "BuildShortcutRow", left, active)!;
+            SettingsControls<ComboBox>(row).Single().SelectedIndex = (int)EdgeDigitSource.Main;
+            Check(plugin.ActiveBindings.Values.Contains("Ctrl+Alt+Shift+NumPad1"),
+                "Releasing the numpad in the UI must restore the plugin without opening its page.");
+
+            var page = typeof(AppController).GetNestedType("SettingsPage", BindingFlags.NonPublic)!;
+            Field(c, "_settingsPage", Enum.Parse(page, "Shortcuts"));
+            Field(c, "_shortcutRecordingCommandId", GlobalShortcutCatalog.NewNote);
+            var binding = plugin.ActiveBindings.Single();
+            ShortcutGesture.TryParse(binding.Value, out var gesture);
+            Invoke(c, "OnPluginHotkeyInvoked", binding.Key, gesture, Environment.TickCount64);
+            Check(ReadField<string?>(c, "_shortcutRecordingCommandId") == null &&
+                  c.State.GlobalHotkeys[GlobalShortcutCatalog.NewNote] == "" && plugin.ActiveBindings.ContainsKey(binding.Key),
+                  "Recording a plugin key must preserve its reservation and roll back the conflicting edit.");
+        }
+        finally
+        {
+            descriptors.Remove(id);
+            c.State.Papers.Remove(paper);
+            c.RefreshPluginShortcuts();
+        }
+    }
+
     private static void ShortcutDropdownBehavior()
     {
         var c = Controller();

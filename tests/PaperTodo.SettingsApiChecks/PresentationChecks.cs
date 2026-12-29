@@ -286,6 +286,7 @@ internal static partial class Program
         // These checks own their stores/transport and do not depend on paper presentation.
         if (!edge)
         {
+            ShortcutRowChanges(c);
             TodoPasteUsesEventPayload();
             ReviewArchiveUnreadableDataFailsClosed();
             await ArchiveNotificationsCannotBlockPersistence();
