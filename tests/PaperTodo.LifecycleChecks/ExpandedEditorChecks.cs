@@ -223,6 +223,11 @@ internal static class ExpandedEditorChecks
         var before = controller.State.Papers.ToDictionary(
             paper => paper.Id, paper => (paper.X, paper.Y, paper.Width, paper.Height));
 
+        var toolbar = typeof(PaperWindow).GetField("_editorMarkdownToolbar", Private)!;
+        var timer = typeof(PaperWindow).GetField("_editorStatisticsTimer", Private)!;
+        Check(toolbar.GetValue(a) == null && timer.GetValue(a) == null &&
+              typeof(PaperWindow).GetField("_editorSidebarButton", Private)!.GetValue(a) == null,
+            "Desktop paper allocated Studio controls before the first visit");
         var initialVisibility = controller.State.Papers.ToDictionary(p => p.Id, p => p.IsVisible);
         controller.State.HidePapersInCapture = true;
         controller.OpenStudio();
@@ -258,6 +263,8 @@ internal static class ExpandedEditorChecks
         host.UpdateLayout();
         Check(bottomBar.Margin.Left > desktopBarMargin.Left && bottomBar.Margin.Bottom > desktopBarMargin.Bottom,
             "The shared bottom bar overlaps the Studio sidebar or word-count footer");
+        var firstToolbar = (Border)Member(a, "_editorMarkdownToolbar");
+        Check(firstToolbar.IsVisible && timer.GetValue(a) != null, "First visit did not initialize Markdown tools");
         var livePaperList = (ListBox)Member(host, "_editorPaperList");
         var paperB = controller.State.Papers.Single(p => p.Id == "editor-b");
         controller.State.Papers.Single(p => p.Id == "editor-a").AlwaysOnTop = true;
@@ -375,6 +382,8 @@ internal static class ExpandedEditorChecks
 
         // Sweep selection focuses the borrowed shell. Backspace must delete rows
         // through that input route and still form one undoable list edit.
+        Check(toolbar.GetValue(todo) == null && timer.GetValue(todo) == null,
+            "Todo Studio allocated Markdown-only tools");
         var todoData = controller.State.Papers.Single(p => p.Id == "editor-todo");
         var todoShell = (Grid)Member(todo, "_shell");
         typeof(PaperWindow).GetMethod("SelectTodoRange", Private)!.Invoke(todo, ["task-a", "task-b"]);
@@ -416,6 +425,7 @@ internal static class ExpandedEditorChecks
             "Plugin Collapse left a borrowed body inside the editor HWND");
 
         controller.OpenExpandedEditorFor(a);
+        Check(ReferenceEquals(firstToolbar, toolbar.GetValue(a)), "Reopening Studio rebuilt the Markdown toolbar");
         var close = (Button)Member(a, "_closeButton");
         close.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);

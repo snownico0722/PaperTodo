@@ -32,8 +32,7 @@ public sealed partial class PaperWindow
 
     // The mode action participates in PaperTopBarShortcuts' saved order like any other
     // user action. Only system-window controls and the sidebar switch remain fixed.
-    private void BuildExpandedEditorTopBarControls(
-        StackPanel windowButtons, StackPanel userShortcuts)
+    private void BuildExpandedEditorShortcut(StackPanel userShortcuts)
     {
         _editorModeButton = IconButton("", Strings.Get("EditorOpen"));
         _editorModeButton.Content = CreateExpandedEditorModeIcon(_editorModeButton, expanded: false);
@@ -43,7 +42,10 @@ public sealed partial class PaperWindow
             else _controller.OpenExpandedEditorFor(this);
         };
         userShortcuts.Children.Add(_editorModeButton);
+    }
 
+    private void BuildExpandedEditorWindowButtons()
+    {
         _editorSidebarButton = IconButton("", Strings.Get("EditorSidebarShow"));
         _editorSidebarButton.Content = StudioIcons.Create(_editorSidebarButton, StudioIcon.Sidebar);
         _editorSidebarButton.Click += (_, _) =>
@@ -58,10 +60,11 @@ public sealed partial class PaperWindow
         _editorMaximizeButton = StudioIcons.Button(StudioIcon.Maximize, Strings.Get("EditorMaximizeRestore"));
         _editorMaximizeButton.Click += (_, _) => ToggleExpandedEditorMaximized();
 
-        windowButtons.Children.Add(_editorSidebarButton);
-        windowButtons.Children.Add(_editorMinimizeButton);
-        windowButtons.Children.Add(_editorMaximizeButton);
-        RefreshExpandedEditorTopBarControls();
+        var buttons = _topBarButtonsHost!.Children;
+        var index = buttons.IndexOf(_closeButton!);
+        buttons.Insert(index++, _editorSidebarButton);
+        buttons.Insert(index++, _editorMinimizeButton);
+        buttons.Insert(index, _editorMaximizeButton);
     }
 
     private static FrameworkElement CreateExpandedEditorModeIcon(Button owner, bool expanded) =>
@@ -119,7 +122,7 @@ public sealed partial class PaperWindow
 
     // This is deliberately layered over the existing body row. The Note/Plugin host
     // can replace its body at runtime without acquiring a second editor or visual tree.
-    private void BuildExpandedEditorChrome()
+    private void BuildExpandedEditorMarkdownTools()
     {
         var tools = StudioMarkdownToolbar.Create(
             () => _isExpandedEditorMode && IsCurrentBodyProviderMarkdown ? _noteBox : null,
@@ -152,18 +155,29 @@ public sealed partial class PaperWindow
 
     internal void RefreshExpandedEditorPresentation()
     {
-        if (_editorMarkdownToolbar == null) return;
+        // A desktop shell only needs the Studio shortcut. Todo and plugin bodies
+        // still need sidebar insets, but never allocate Markdown tools on their own.
+        if (_editorSidebarButton == null)
+        {
+            if (!_isExpandedEditorMode) return;
+            BuildExpandedEditorWindowButtons();
+        }
         var showMarkdownTools = _isExpandedEditorMode &&
             _paper.Type == PaperTypes.Note && IsCurrentBodyProviderMarkdown && _noteBox != null;
+        if (showMarkdownTools && _editorMarkdownToolbar == null)
+            BuildExpandedEditorMarkdownTools();
         if (_noteBox != null)
         {
             _noteBox.ShowLineNumbers = showMarkdownTools;
             _noteBox.SetResourceReference(MarkdownTextBox.LineNumbersForegroundProperty, "WeakTextBrushKey");
         }
-        RefreshExpandedEditorStatistics(showMarkdownTools);
-        _editorMarkdownToolbar.Visibility = showMarkdownTools ? Visibility.Visible : Visibility.Collapsed;
-        _editorMarkdownToolbar.Margin = new Thickness(
-            _isExpandedEditorMode && IsExpandedEditorSidebarOpen ? ExpandedEditorSidebarWidth : 0, 0, 0, 0);
+        if (_editorMarkdownToolbar != null)
+        {
+            RefreshExpandedEditorStatistics(showMarkdownTools);
+            _editorMarkdownToolbar.Visibility = showMarkdownTools ? Visibility.Visible : Visibility.Collapsed;
+            _editorMarkdownToolbar.Margin = new Thickness(
+                IsExpandedEditorSidebarOpen ? ExpandedEditorSidebarWidth : 0, 0, 0, 0);
+        }
         // A plugin provider can swap out _bodyElement after the shell was constructed.
         var body = (_paper.Type == PaperTypes.Note ? _bodyElement : null) as FrameworkElement
             ?? _editorContentElement;
