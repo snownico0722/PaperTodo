@@ -143,10 +143,10 @@ public sealed partial class AppController
         if (_settingsWindow == null ||
             !PaperNoticeDialog.ShowChoice(
                 _settingsWindow,
-                Strings.Get("PluginsRestartTitle"),
+                Strings.Get("CommonRestartTitle"),
                 Strings.Get("PluginsRestartMessage"),
                 Strings.Get("CommonCancel"),
-                Strings.Get("PluginsRestartNow")))
+                Strings.Get("CommonRestartNow")))
         {
             return;
         }

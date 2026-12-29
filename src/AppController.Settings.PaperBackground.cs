@@ -23,24 +23,20 @@ public sealed partial class AppController
         };
         heading.Children.Add(new TextBlock
         {
-            Text = SettingsSidebarLocalized("纸片背景", "Paper background", "紙面背景", "종이 배경"),
+            Text = Strings.Get("SettingsPaperBackground"),
             Foreground = TrayWeakTextBrush,
             FontSize = AppTypography.Scale(12),
             FontWeight = FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center
         });
         heading.Children.Add(CreateSettingsHintGlyph(
-            BuildSettingsHintTooltip(SettingsSidebarLocalized(
-                "将图片命名为 papertodo.png、papertodo.jpg 或 papertodo.jpeg，放到 PaperTodo.exe 所在文件夹，重启后即可作为待办纸和笔记纸的背景。",
-                "Name the image papertodo.png, papertodo.jpg, or papertodo.jpeg, place it beside PaperTodo.exe, and restart PaperTodo to use it as the background for todos and notes.",
-                "画像を papertodo.png、papertodo.jpg、または papertodo.jpeg という名前で PaperTodo.exe と同じフォルダーに置き、再起動すると ToDo とノートの背景として使用できます。",
-                "이미지 이름을 papertodo.png, papertodo.jpg 또는 papertodo.jpeg로 지정해 PaperTodo.exe와 같은 폴더에 넣고 다시 시작하면 할 일과 노트의 배경으로 사용할 수 있습니다.")),
+            "TipPaperBackground",
             new Thickness(5, 0, 0, 0)));
         if (!imageFound)
         {
             heading.Children.Add(new TextBlock
             {
-                Text = SettingsSidebarLocalized("未启用", "Not enabled", "未有効", "사용 안 함"),
+                Text = Strings.Get("PaperBackgroundNotEnabled"),
                 Foreground = TrayWeakTextBrush,
                 FontSize = AppTypography.Scale(10.5),
                 Margin = new Thickness(7, 0, 0, 0),
@@ -56,11 +52,7 @@ public sealed partial class AppController
         {
             section.Children.Add(new TextBlock
             {
-                Text = SettingsSidebarLocalized(
-                    "背景图片加载失败，请检查图片文件。",
-                    "The background image could not be loaded. Check the image file.",
-                    "背景画像を読み込めません。画像ファイルを確認してください。",
-                    "배경 이미지를 불러오지 못했습니다. 이미지 파일을 확인하세요."),
+                Text = Strings.Get("PaperBackgroundLoadFailed"),
                 Foreground = Theme.DangerBrush,
                 FontSize = AppTypography.Scale(11.5),
                 TextWrapping = TextWrapping.Wrap,
@@ -72,20 +64,12 @@ public sealed partial class AppController
 
         section.Children.Add(WrapWithHint(
             SettingsToggle(
-                SettingsSidebarLocalized(
-                    "启用背景色混合",
-                    "Enable background color blending",
-                    "背景色のブレンドを有効化",
-                    "배경색 혼합 사용"),
+                Strings.Get("SettingsPaperBackgroundBlend"),
                 State.PaperBackgroundBlendWithTheme,
                 TogglePaperBackgroundBlend),
-            BuildSettingsHintTooltip(SettingsSidebarLocalized(
-                "开启后，背景图与当前纸片配色混合；关闭后显示原图。",
-                "When enabled, the image is blended with the current paper colors; when disabled, the original image is shown.",
-                "オンにすると背景画像を現在の紙面配色と混合し、オフにすると元画像を表示します。",
-                "켜면 배경 이미지가 현재 종이 색상과 혼합되고, 끄면 원본 이미지가 표시됩니다."))));
+            "TipPaperBackgroundBlend"));
         section.Children.Add(SettingsToggle(
-            SettingsSidebarLocalized("拉伸", "Stretch", "ストレッチ", "늘이기"),
+            Strings.Get("SettingsPaperBackgroundStretch"),
             State.PaperBackgroundStretch,
             TogglePaperBackgroundStretch));
         section.Children.Add(BuildPaperBackgroundLayoutRow());
@@ -106,8 +90,7 @@ public sealed partial class AppController
 
         var label = new TextBlock
         {
-            Text = SettingsSidebarLocalized(
-                "位置", "Position", "位置", "위치"),
+            Text = Strings.Get("SettingsPaperBackgroundPosition"),
             Foreground = TrayWeakTextBrush,
             FontSize = AppTypography.Scale(12),
             FontWeight = FontWeights.SemiBold,
@@ -119,13 +102,13 @@ public sealed partial class AppController
         var selector = CreateSettingsSelect(
             [
                 (PaperBackgroundLayouts.Center,
-                    SettingsSidebarLocalized("居中", "Center", "中央", "가운데")),
+                    Strings.Get("PaperBackgroundCenter")),
                 (PaperBackgroundLayouts.BottomLeft,
-                    SettingsSidebarLocalized("左下", "Bottom left", "左下", "왼쪽 아래")),
+                    Strings.Get("PaperBackgroundBottomLeft")),
                 (PaperBackgroundLayouts.BottomCenter,
-                    SettingsSidebarLocalized("正下", "Bottom center", "下中央", "아래 가운데")),
+                    Strings.Get("PaperBackgroundBottomCenter")),
                 (PaperBackgroundLayouts.BottomRight,
-                    SettingsSidebarLocalized("右下", "Bottom right", "右下", "오른쪽 아래"))
+                    Strings.Get("PaperBackgroundBottomRight"))
             ],
             State.PaperBackgroundLayout,
             SetPaperBackgroundLayout);

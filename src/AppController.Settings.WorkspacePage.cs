@@ -24,9 +24,6 @@ public sealed partial class AppController
     private void CancelWorkspaceRenameOnPointer(DependencyObject? hit) =>
         _workspaceRenameOutsideClick?.Invoke(hit);
 
-    private string WorkspaceUi(string zh, string en, string ja, string ko) =>
-        SettingsSidebarLocalized(zh, en, ja, ko);
-
     private void RefreshWorkspaceSwitchConfirmation()
     {
         if (_workspaceSwitchConfirmation is { } button)
@@ -86,7 +83,7 @@ public sealed partial class AppController
             }), "TipWorkspaceTopBarNamePicker"));
 
         var heading = new DockPanel { Margin = new Thickness(0, 12, 0, 5) };
-        var create = SettingsTextButton(WorkspaceUi("新建", "New", "新規", "새로 만들기"));
+        var create = SettingsTextButton(Strings.Get("WorkspaceCreate"));
         create.Padding = new Thickness(14, 0, 14, 0);
         create.HorizontalAlignment = HorizontalAlignment.Right;
         create.IsEnabled = WorkspaceOptions.Enabled && WorkspaceOptions.SlotNumbers.Count < 5;
@@ -107,8 +104,7 @@ public sealed partial class AppController
         foreach (var slot in WorkspaceOptions.SlotNumbers)
             optionsPanel.Children.Add(BuildWorkspaceSlotCard(slot, selected == slot));
 
-        var confirm = SettingsTextButton(WorkspaceUi(
-            "确认切换", "Confirm switch", "切り替えを確認", "전환 확인"));
+        var confirm = SettingsTextButton(Strings.Get("WorkspaceConfirmSwitch"));
         confirm.Padding = new Thickness(14, 0, 14, 0);
         confirm.HorizontalAlignment = HorizontalAlignment.Right;
         confirm.Margin = new Thickness(0, 8, 0, 2);
@@ -396,10 +392,9 @@ public sealed partial class AppController
         rename.Height = 25;
         rename.Padding = new Thickness(3, 1, 3, 1);
         rename.VerticalAlignment = VerticalAlignment.Center;
-        rename.ToolTip = WorkspaceUi("编辑名称", "Edit name", "名前を編集", "이름 편집");
+        rename.ToolTip = Strings.Get("WorkspaceEditName");
         AutomationProperties.SetAutomationId(rename, "WorkspaceRename" + slot);
-        AutomationProperties.SetName(rename, WorkspaceUi("编辑工作区名称", "Edit workspace name",
-            "ワークスペース名を編集", "작업 공간 이름 편집"));
+        AutomationProperties.SetName(rename, Strings.Get("WorkspaceEditNameAccessible"));
         var renameActions = new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -446,7 +441,7 @@ public sealed partial class AppController
             name.Visibility = Visibility.Visible;
             editor.Visibility = Visibility.Collapsed;
             renameIcon.Data = pencil;
-            rename.ToolTip = WorkspaceUi("编辑名称", "Edit name", "名前を編集", "이름 편집");
+            rename.ToolTip = Strings.Get("WorkspaceEditName");
             rename.IsEnabled = true;
             UpdateCardLayout();
             if (ReferenceEquals(_workspaceRenameOutsideClick, outsideClick))
@@ -486,7 +481,7 @@ public sealed partial class AppController
             name.Visibility = Visibility.Collapsed;
             editor.Visibility = Visibility.Visible;
             renameIcon.Data = check;
-            rename.ToolTip = WorkspaceUi("保存名称", "Save name", "名前を保存", "이름 저장");
+            rename.ToolTip = Strings.Get("WorkspaceSaveName");
             _workspaceRenameOutsideClick = outsideClick;
             editor.SelectAll();
             editor.Focus();
@@ -525,7 +520,7 @@ public sealed partial class AppController
             Grid.SetColumn(followWithHint, 0);
             controls.Children.Add(followWithHint);
 
-            var delete = PluginPageButton(WorkspaceUi("删除", "Delete", "削除", "삭제"));
+            var delete = PluginPageButton(Strings.Get("MenuDelete"));
             delete.VerticalContentAlignment = VerticalAlignment.Center;
             delete.MinWidth = 28;
             delete.Height = 25;
@@ -590,13 +585,10 @@ public sealed partial class AppController
         if (slot <= 1 || !WorkspaceOptions.ContainsSlot(slot) || _workspaceSwitching) return;
         var owner = _settingsWindow;
         if (owner == null || !PaperNoticeDialog.ShowChoice(owner,
-                WorkspaceUi("删除工作区", "Delete workspace", "ワークスペースを削除", "작업 공간 삭제"),
-                WorkspaceUi("将永久删除此工作区的纸片、图片和插件数据。确定删除吗？",
-                    "Permanently delete this workspace's papers, images and plugin data?",
-                    "この作業領域のメモ、画像、プラグインデータを完全に削除しますか？",
-                    "이 작업 공간의 메모, 이미지 및 플러그인 데이터를 영구 삭제하시겠습니까?"),
+                Strings.Get("WorkspaceDeleteTitle"),
+                Strings.Get("WorkspaceDeleteMessage"),
                 Strings.Get("CommonCancel"),
-                WorkspaceUi("删除", "Delete", "削除", "삭제")))
+                Strings.Get("MenuDelete")))
             return;
 
         if (WorkspaceNumber == slot && !await SwitchWorkspaceAsync(1)) return;
