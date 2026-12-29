@@ -12,7 +12,7 @@ public sealed partial class AppController
             value => State.UiLanguage = value,
             SettingEffects.None,
             title: Strings.Get("SettingsUiLanguage"),
-            options: ["system", "zh-CN", "en-US", "ja-JP", "ko-KR"],
+            options: [UiLanguages.System, UiLanguages.ChineseSimplified, UiLanguages.English, UiLanguages.Japanese, UiLanguages.Korean],
             requiresRestart: true);
         yield return DefineSetting<string>("general.data_merge_conflicts",
             () => DataMergeConflictPolicies.Normalize(State.DataMergeConflictPolicy),
@@ -43,6 +43,12 @@ public sealed partial class AppController
             () => State.FastAnimations,
             value => State.FastAnimations = value,
             title: Strings.Get("SettingsFastAnimations"));
+        yield return DefineSetting<bool>("appearance.capsule_outline_enhancement",
+            () => State.EnhanceCapsuleActiveOutline,
+            value => State.EnhanceCapsuleActiveOutline = value,
+            SettingEffects.CapsuleOutline,
+            title: Strings.Get("SettingsCapsuleOutlineEnhancement"),
+            description: Strings.Get("SettingsApiCapsuleOutlineDescription"));
         yield return DefineSetting<string>("appearance.theme",
             () => State.Theme,
             value => State.Theme = value,
@@ -61,24 +67,41 @@ public sealed partial class AppController
             SettingEffects.Theme,
             title: Strings.Get("SettingsPaperSkin"),
             options: PaperSkins.All,
-            description: "Paper surface style. A native style may require restarting a session that was created with layered windows.");
+            description: Strings.Get("SettingsApiPaperSkinDescription"));
         yield return DefineSetting<string>("appearance.material_transparency",
             () => MaterialTransparencyLevels.Normalize(State.MaterialTransparency),
             value => State.MaterialTransparency = value,
             SettingEffects.MaterialTransparency,
-            title: SettingsSidebarLocalized("展开纸片材质透明度", "Expanded paper material transparency", "展開した紙片の素材透明度", "펼친 메모의 재질 투명도"),
+            title: Strings.Get("SettingsMaterialTransparency"),
             options: MaterialTransparencyLevels.All,
-            description: "Controls the native material appearance of expanded papers and Settings windows. Capsules and menus keep an opaque lightweight surface; these levels do not enable background transmission for them.");
+            description: Strings.Get("SettingsApiMaterialTransparencyDescription"));
         yield return DefineSetting<bool>("appearance.hide_surface_outline",
             () => State.HideSurfaceOutline,
             value => State.HideSurfaceOutline = value,
             SettingEffects.SurfaceOutline,
-            title: SettingsSidebarLocalized("隐藏外轮廓", "Hide outer border", "外枠を隠す", "외곽선 숨기기"));
+            title: Strings.Get("SettingsHideSurfaceOutline"));
         yield return DefineSetting<bool>("appearance.native_material_always_active",
             () => State.MicaAlwaysActive,
             value => State.MicaAlwaysActive = value,
             SettingEffects.NativeMaterial,
             title: Strings.Get("SettingsMicaAlwaysActive"));
+        yield return DefineSetting<bool>("appearance.background_blend",
+            () => State.PaperBackgroundBlendWithTheme,
+            value => State.PaperBackgroundBlendWithTheme = value,
+            SettingEffects.PaperBackground,
+            title: Strings.Get("SettingsApiPaperBackgroundBlend"));
+        yield return DefineSetting<bool>("appearance.background_stretch",
+            () => State.PaperBackgroundStretch,
+            value => State.PaperBackgroundStretch = value,
+            SettingEffects.PaperBackground,
+            title: Strings.Get("SettingsPaperBackgroundStretch"));
+        yield return DefineSetting<string>("appearance.background_layout",
+            () => State.PaperBackgroundLayout,
+            value => State.PaperBackgroundLayout = value,
+            SettingEffects.PaperBackground,
+            title: Strings.Get("SettingsPaperBackgroundPosition"),
+            options: [PaperBackgroundLayouts.Center, PaperBackgroundLayouts.BottomLeft,
+                PaperBackgroundLayouts.BottomCenter, PaperBackgroundLayouts.BottomRight]);
         yield return DefineSetting<string>("appearance.font_preset",
             () => State.UiFontPreset,
             value => State.UiFontPreset = value,
@@ -99,6 +122,11 @@ public sealed partial class AppController
             minimum: 0.8,
             maximum: 1.2,
             step: 0.05);
+        yield return DefineSetting<bool>("appearance.custom_font_enabled",
+            () => State.CustomFontEnabled,
+            value => State.CustomFontEnabled = value,
+            SettingEffects.Typography,
+            title: Strings.Get("SettingsCustomFont"));
         yield return DefineSetting<bool>("appearance.enhanced_bold",
             () => State.CustomFontEnhancedBold,
             value => State.CustomFontEnhancedBold = value,
@@ -114,6 +142,18 @@ public sealed partial class AppController
             value => State.NoteTextSize = value,
             SettingEffects.Typography,
             title: Strings.Get("SettingsNoteBodyText"),
+            options: ["small", "medium", "large"]);
+        yield return DefineSetting<string>("note.line_spacing",
+            () => State.NoteLineSpacing,
+            value => State.NoteLineSpacing = value,
+            SettingEffects.NoteLineSpacing,
+            title: Strings.Get("SettingsNoteBodyText") + " · " + Strings.Get("SettingsLineSpacing"),
+            options: ["small", "medium", "large"]);
+        yield return DefineSetting<string>("todo.item_spacing",
+            () => State.TodoItemSpacing,
+            value => State.TodoItemSpacing = value,
+            SettingEffects.TodoItemSpacing,
+            title: Strings.Get("SettingsTodoBodyText") + " · " + Strings.Get("SettingsItemSpacing"),
             options: ["small", "medium", "large"]);
         yield return DefineSetting<bool>("todo.text_bold",
             () => State.TodoTextBold,
@@ -170,7 +210,7 @@ public sealed partial class AppController
             value => State.ExternalMarkdownExtension = value,
             SettingEffects.ExternalExtension,
             title: Strings.Get("SettingsExternalMarkdownExtension"),
-            description: "Filename extension used for external notes; up to 32 characters including the leading dot. Empty restores .md.");
+            description: Strings.Get("SettingsApiExternalExtensionDescription"));
         yield return DefineSetting<bool>("note.compress_large_images",
             () => State.AutoCompressLargeImages,
             value => State.AutoCompressLargeImages = value,
@@ -247,6 +287,16 @@ public sealed partial class AppController
             value => State.HidePapersFromWindowSwitcher = value,
             SettingEffects.SystemVisibility,
             title: Strings.Get("SettingsHidePapersFromWindowSwitcher"));
+        yield return DefineSetting<bool>("window.hide_papers_in_capture",
+            () => State.HidePapersInCapture,
+            value => State.HidePapersInCapture = value,
+            SettingEffects.CaptureExclusion,
+            title: Strings.Get("SettingsExcludePapersFromCapture"));
+        yield return DefineSetting<bool>("window.hide_capsules_in_capture",
+            () => State.HideCapsulesInCapture,
+            value => State.HideCapsulesInCapture = value,
+            SettingEffects.CaptureExclusion,
+            title: Strings.Get("SettingsExcludeCapsulesFromCapture"));
         yield return DefineSetting<string>("window.fullscreen_mode",
             () => State.FullscreenTopmostMode,
             value => State.FullscreenTopmostMode = value,
@@ -283,7 +333,7 @@ public sealed partial class AppController
             value => State.CompactMasterCapsule = value,
             SettingEffects.Arrange,
             title: Strings.Get("SettingsCompactMasterCapsule"),
-            description: "Show only the arrow in the master capsule and hide its queue count.");
+            description: Strings.Get("SettingsApiCompactMasterCapsuleDescription"));
         yield return DefineSetting<bool>("capsule.show_while_expanded",
             () => State.ShowDeepCapsuleWhileExpanded,
             value => State.ShowDeepCapsuleWhileExpanded = value,
@@ -318,7 +368,7 @@ public sealed partial class AppController
             minimum: 2,
             maximum: 20,
             step: 1,
-            description: "Full-width character limit; two half-width characters count as one. Lowering it hides excess title text without changing stored titles; renaming uses the current limit.");
+            description: Strings.Get("SettingsApiTitleLengthDescription"));
         yield return DefineSetting<int>("capsule.title_measure_limit",
             () => State.DeepCapsuleTitleMeasureCharacterLimit,
             value => State.DeepCapsuleTitleMeasureCharacterLimit = value,
@@ -327,7 +377,7 @@ public sealed partial class AppController
             minimum: -1,
             maximum: 20,
             step: 1,
-            description: "0 means unlimited; -1 hides title text.");
+            description: Strings.Get("SettingsApiCapsuleTitleLimitDescription"));
         yield return DefineSetting<bool>("edge.preview_enabled",
             () => State.ExperimentalEdgeCapsuleHoverPreview,
             value => State.ExperimentalEdgeCapsuleHoverPreview = value,
@@ -337,7 +387,7 @@ public sealed partial class AppController
             () => State.EdgeCapsulePreviewPreferDownward,
             value => State.EdgeCapsulePreviewPreferDownward = value,
             SettingEffects.None,
-            title: SettingsSidebarLocalized("浏览时优先向下展开", "Prefer downward expansion while browsing", "閲覧時は下方向への展開を優先", "탐색 중 아래로 펼치기 우선"));
+            title: Strings.Get("SettingsEdgePreviewPreferDownward"));
         yield return DefineSetting<bool>("edge.hover_intent",
             () => State.ExperimentalEdgeCapsuleHoverIntent,
             value => State.ExperimentalEdgeCapsuleHoverIntent = value,
@@ -539,7 +589,7 @@ public sealed partial class AppController
             value => State.McpAllowDeletes = value,
             SettingEffects.Mcp,
             title: Strings.Get("LabsMcpDeletes"));
-        foreach (var definition in CreateExternalSettingsCatalog()) yield return definition;
+        yield return CreateStartupSetting();
         foreach (var definition in CreateShortcutSettingsCatalog()) yield return definition;
     }
 }

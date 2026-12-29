@@ -28,7 +28,6 @@ public sealed partial class AppController
         Labs
     }
 
-    private const string AuthorName = "Designed by trigger";
     private const string AuthorGithubUrl = "https://github.com/snownico0722";
     private SettingsPage _settingsPage;
     private ScrollViewer? _settingsPageScrollViewer;
@@ -54,8 +53,6 @@ public sealed partial class AppController
             // StateStore already reports persistence failures; restore the clicked controls.
             if (id == "general.startup")
                 _trayIcon?.ShowBalloonTip(Strings.Get("StartupFailureTitle"), Strings.Get("StartupFailureMessage"), BalloonIcon.Warning);
-            else if (ex.Code == "save_failed" && id.StartsWith("appearance.background_", StringComparison.Ordinal))
-                ShowPaperBackgroundSaveFailure(ex);
             else if (id == "shortcuts.distinguish_numpad" && ex.Code == "shortcut_conflict")
                 ShowNumpadShortcutModeConflict();
             else if (ex.Code is not ("save_failed" or "setting_read_only"))
@@ -833,8 +830,7 @@ public sealed partial class AppController
         var intentEnabled =
             State.ExperimentalEdgeCapsuleHoverIntent;
         var content = new StackPanel();
-        content.Children.Add(SettingsSectionLabel(SettingsSidebarLocalized(
-            "边缘浏览", "Edge browsing", "エッジ閲覧", "가장자리 탐색")));
+        content.Children.Add(SettingsSectionLabel(Strings.Get("SettingsEdgeBrowsing")));
 
         var previewToggle = SettingsToggle(
             Strings.Get("LabsEnableEdgeCapsuleHoverPreview"),
@@ -875,22 +871,14 @@ public sealed partial class AppController
 
         var preferDownwardEnabled = edgePreviewAvailable && previewEnabled;
         var preferDownwardToggle = SettingsToggle(
-            SettingsSidebarLocalized(
-                "浏览时优先向下展开",
-                "Prefer downward expansion while browsing",
-                "閲覧時は下方向への展開を優先",
-                "탐색 중 아래로 펼치기 우선"),
+            Strings.Get("SettingsEdgePreviewPreferDownward"),
             State.EdgeCapsulePreviewPreferDownward,
             ToggleEdgeCapsulePreviewPreferDownward);
         preferDownwardToggle.IsEnabled = preferDownwardEnabled;
         preferDownwardToggle.Opacity = preferDownwardEnabled ? 1.0 : 0.55;
         content.Children.Add(WrapWithHint(
             preferDownwardToggle,
-            BuildSettingsHintTooltip(SettingsSidebarLocalized(
-                "默认关闭。开启后，向下浏览边缘胶囊时，如果当前卡片下方空间足够，就保持鼠标处的位置并向下展开；空间不足时仍使用原有补位。关闭时优先利用上一张卡片释放的上方空位。",
-                "Disabled by default. When enabled, browsing edge capsules downward keeps the hovered card in place and expands downward when it fits; otherwise the original placement is used. When disabled, the upper space released by the previous card is preferred.",
-                "初期設定はオフです。有効にすると、エッジカプセルを下方向に閲覧する際、カードが収まる場合はマウス位置を保って下に展開し、収まらない場合は従来の配置を使います。オフでは前のカードが空けた上側の空間を優先します。",
-                "기본값은 꺼짐입니다. 켜면 가장자리 캡슐을 아래로 탐색할 때 공간이 충분하면 마우스 위치를 유지하며 아래로 펼치고, 부족하면 기존 배치를 사용합니다. 끄면 이전 카드가 비운 위쪽 공간을 우선 사용합니다."))));
+            "TipEdgePreviewPreferDownward"));
         return content;
     }
 
@@ -1121,7 +1109,7 @@ public sealed partial class AppController
                 Strings.Get("LabsEnableWindowTethering"),
                 enabled,
                 ToggleExperimentalWindowTethering),
-            "TipLabsWindowTetheringFixed"));
+            "TipLabsWindowTethering"));
 
         var options = new StackPanel
         {
@@ -1571,22 +1559,29 @@ public sealed partial class AppController
             State.EnableAnimations, ToggleAnimations), "TipEnableAnimations"));
         leftColumn.Children.Add(WrapWithHint(SettingsToggle(Strings.Get("SettingsFastAnimations"),
             State.FastAnimations, ToggleFastAnimations), "TipFastAnimations"));
+        leftColumn.Children.Add(WrapWithHint(SettingsToggle(Strings.Get("SettingsCapsuleOutlineEnhancement"),
+            State.EnhanceCapsuleActiveOutline, ToggleCapsuleOutlineEnhancement), "TipCapsuleOutlineEnhancement"));
         rightColumn.Children.Add(SettingsSectionLabel(Strings.Get("SettingsFontGroup")));
         rightColumn.Children.Add(WrapWithHint(SettingsFieldLabel(Strings.Get("SettingsUiFont")), "TipUiFont"));
         rightColumn.Children.Add(CreateUiFontPresetSegmentSelector());
         rightColumn.Children.Add(WrapWithHint(SettingsFieldLabel(Strings.Get("SettingsTextRenderingProfile")), "TipTextRenderingProfile"));
         rightColumn.Children.Add(CreateTextRenderingProfileSegmentSelector());
+        rightColumn.Children.Add(WrapWithHint(
+            SettingsToggle(Strings.Get("SettingsCustomFont"), State.CustomFontEnabled, ToggleCustomFontEnabled),
+            "TipCustomFont"));
+        var customFontChildren = new StackPanel { Margin = new Thickness(14, 0, 0, 0) };
         var customBoldToggle = SettingsToggle(
             Strings.Get("SettingsCustomFontEnhancedBold"),
             State.CustomFontEnhancedBold,
             ToggleCustomFontEnhancedBold);
-        // Only meaningful with papertodo + papertodo_bold (or PaperTodo_Bold) beside the exe.
-        // Keep an already-enabled setting clickable when a file disappears so the user can turn
-        // it off; AppTypography itself refuses to mix a system regular face with a custom bold one.
-        customBoldToggle.IsEnabled =
-            (AppTypography.HasCustomFont && AppTypography.HasCustomBoldFont) ||
-            State.CustomFontEnhancedBold;
-        rightColumn.Children.Add(WrapWithHint(customBoldToggle, "TipCustomFontEnhancedBold"));
+        // Keep an enabled value switchable off if its font file disappears. The typography
+        // resolver independently falls back to the system face whenever either face is missing.
+        customBoldToggle.IsEnabled = State.CustomFontEnabled &&
+            ((AppTypography.HasCustomFont && AppTypography.HasCustomBoldFont) ||
+             State.CustomFontEnhancedBold);
+        customBoldToggle.Opacity = customBoldToggle.IsEnabled ? 1.0 : 0.55;
+        customFontChildren.Children.Add(WrapWithHint(customBoldToggle, "TipCustomFontEnhancedBold"));
+        rightColumn.Children.Add(customFontChildren);
         rightColumn.Children.Add(CompactSettingsField(
             Strings.Get("SettingsOverallFontScale"),
             CreateOverallFontScaleStepper(),
@@ -1616,6 +1611,8 @@ public sealed partial class AppController
             CreateVisualTextSizeSelector(State.NoteTextSize, SetNoteTextSize),
             State.NoteTextBold,
             ToggleNoteTextBold);
+        if (State.AdvancedSettingsMode)
+            rightColumn.Children.Add(CreateSpacingRow("SettingsLineSpacing", () => State.NoteLineSpacing, "note.line_spacing"));
 
         AddTextStyleEditor(
             "SettingsTodoBodyText",
@@ -1623,6 +1620,8 @@ public sealed partial class AppController
             CreateTodoVisualSizeSelector(),
             State.TodoTextBold,
             ToggleTodoTextBold);
+        if (State.AdvancedSettingsMode)
+            rightColumn.Children.Add(CreateSpacingRow("SettingsItemSpacing", () => State.TodoItemSpacing, "todo.item_spacing"));
 
         AddTextStyleEditor(
             "SettingsTitleText",
@@ -1637,11 +1636,8 @@ public sealed partial class AppController
             State.CapsuleTextBold,
             ToggleCapsuleTextBold);
 
-        if (PaperBackground.IsAvailable)
-        {
-            rightColumn.Children.Add(SettingsSoftDivider());
-            rightColumn.Children.Add(BuildPaperBackgroundSettingsSection());
-        }
+        rightColumn.Children.Add(SettingsSoftDivider());
+        rightColumn.Children.Add(BuildSettingsLiveRegion("visual.background", BuildPaperBackgroundSettingsSection));
 
         var separator = new Border
         {
@@ -1690,7 +1686,9 @@ public sealed partial class AppController
     private void RestoreVisualSettingsPageDefaults()
     {
         var defaults = new AppState();
-        TryResetPaperBackgroundPreferences();
+        State.PaperBackgroundBlendWithTheme = defaults.PaperBackgroundBlendWithTheme;
+        State.PaperBackgroundStretch = defaults.PaperBackgroundStretch;
+        State.PaperBackgroundLayout = defaults.PaperBackgroundLayout;
         // Theme lives on the visual page with color scheme / fonts.
         State.Theme = defaults.Theme;
         State.ColorScheme = defaults.ColorScheme;
@@ -1702,10 +1700,14 @@ public sealed partial class AppController
         State.EnableToolTips = defaults.EnableToolTips;
         State.EnableAnimations = defaults.EnableAnimations;
         State.FastAnimations = defaults.FastAnimations;
+        State.EnhanceCapsuleActiveOutline = defaults.EnhanceCapsuleActiveOutline;
         State.UiFontPreset = defaults.UiFontPreset;
         State.TextRenderingProfile = defaults.TextRenderingProfile;
+        State.CustomFontEnabled = defaults.CustomFontEnabled;
         State.CustomFontEnhancedBold = defaults.CustomFontEnhancedBold;
         State.Zoom = defaults.Zoom;
+        State.NoteLineSpacing = defaults.NoteLineSpacing;
+        State.TodoItemSpacing = defaults.TodoItemSpacing;
         State.NoteTextSize = defaults.NoteTextSize;
         State.NoteTextBold = defaults.NoteTextBold;
         State.TodoVisualSize = defaults.TodoVisualSize;
@@ -1719,6 +1721,7 @@ public sealed partial class AppController
         ConfigureSettingsTypography();
 
         SaveNow();
+        RefreshPaperBackgroundSurfaces();
         // Typography was configured above; the theme refresh rebuilds settings once.
         RefreshTypography();
         RefreshThemeSurfaces();
@@ -1733,6 +1736,7 @@ public sealed partial class AppController
         }
 
         RefreshPaperSystemVisibility(reapplyTaskbarShellState: true);
+        RefreshCaptureExclusion();
         RefreshTopBarNewPaperButtonsSetting();
         RefreshTopmostForForegroundWindow();
 
@@ -1755,7 +1759,7 @@ public sealed partial class AppController
     {
         var signatureText = new TextBlock
         {
-            Text = AuthorName,
+            Text = Strings.Get("SettingsAuthorSignature"),
             Foreground = TrayWeakTextBrush,
             FontSize = AppTypography.Scale(11),
             FontWeight = FontWeights.Medium,
@@ -2104,6 +2108,8 @@ public sealed partial class AppController
         };
         ToolTipPreferences.SetAlwaysEnabled(hint, true);
         ToolTipService.SetShowOnDisabled(hint, true);
+        ToolTipService.SetPlacement(hint, PlacementMode.Bottom);
+        ToolTipService.SetVerticalOffset(hint, 8);
         ToolTipService.SetInitialShowDelay(hint, 200);
         ToolTipService.SetShowDuration(hint, 20000);
         ToolTipService.SetBetweenShowDelay(hint, 0);
@@ -2455,6 +2461,12 @@ public sealed partial class AppController
 
     private void ToggleFastAnimations() =>
         SetSettingFromUi("appearance.fast_animations", !State.FastAnimations);
+
+    private void ToggleCapsuleOutlineEnhancement() =>
+        SetSettingFromUi("appearance.capsule_outline_enhancement", !State.EnhanceCapsuleActiveOutline);
+
+    private void ToggleCustomFontEnabled() =>
+        SetSettingFromUi("appearance.custom_font_enabled", !State.CustomFontEnabled);
 
     private void ToggleTodoBottomBar() =>
         SetSettingFromUi("todo.bottom_bar", !State.ShowTodoBottomBar);

@@ -41,7 +41,7 @@ public sealed partial class AppController
         _workspace.BindPersistence();
         _store = _workspace.Store;
         State = _workspace.State;
-        _imageStore = new NoteImageStore(_workspace.Paths.Images);
+        _imageStore = new NoteImageStore(_workspace.Paths.Images, _workspace.Paths.Number);
     }
 
     private WorkspaceRecoveryChoice ConfirmWorkspaceRecovery(StateStore store, DateTime? timestampUtc,
@@ -88,14 +88,52 @@ public sealed partial class AppController
         ReportWorkspaceError(Strings.Format("WorkspaceStartupFallback", error));
     }
 
+    private void NotifyVerifiedWorkspaceRecoveries()
+    {
+        if (IsExiting || _workspaceSwitching || _trayIcon is not { } tray) return;
+
+        try
+        {
+            if (_workspaceCatalog.TakeVerifiedRecoveries() is not { } receipts) return;
+            foreach (var receipt in receipts)
+                Trace.TraceInformation("Workspace {0} recovered from {1}.", receipt.WorkspaceNumber, receipt.SourceName);
+            tray.ShowBalloonTip(Strings.Get("WorkspaceRecoveryCompletedTitle"),
+                FormatRecoveryNotice(receipts), BalloonIcon.Info);
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceWarning("The verified workspace recovery notice could not be shown: {0}", ex);
+        }
+    }
+
+    // Main and active workspaces can both recover on startup. Keep filenames out of the 255-character balloon.
+    internal static string FormatRecoveryNotice(IEnumerable<WorkspaceRecoveryReceipt> receipts) =>
+        string.Join(Environment.NewLine, receipts.Select(receipt =>
+            Strings.Format("WorkspaceRecoveryCompletedDetails", receipt.WorkspaceNumber, Strings.Get(receipt.SourceKey),
+                receipt.SnapshotTimeUtc?.ToLocalTime().ToString("g", UiLanguages.EffectiveCulture) ??
+                    Strings.Get("WorkspaceRecoverySnapshotTimeUnknown"))));
+
     // Shared by the settings page and the tray. Creating a slot only updates the
     // catalog; its document and presentation are initialized on first switch.
     internal async Task<int> CreateWorkspaceAsync()
     {
         var options = WorkspaceOptions.Normalized();
-        if (!options.Enabled) return 0;
-        var slot = Enumerable.Range(2, 4).FirstOrDefault(number => !options.ContainsSlot(number));
-        if (slot == 0) return 0;
+        if (!options.Enabled || options.SlotNumbers.Count == 5) return 0;
+        // Files may also have been restored since startup. Register them before
+        // selecting a genuinely empty number for the requested new workspace.
+        var discovered = _workspaceCatalog.IncludeStoredWorkspaces(options);
+        var slot = _workspaceCatalog.FindNewWorkspaceSlot(options);
+        if (slot == 0)
+        {
+            if (discovered && !await ChangeWorkspaceConfigurationAsync(options)) return 0;
+            if (options.SlotNumbers.Count == 5) return 0;
+            var unlisted = Enumerable.Range(2, 4).Where(number => !options.ContainsSlot(number));
+            var owner = _settingsWindow is { IsVisible: true } ? _settingsWindow :
+                Application.Current.Windows.OfType<Window>().FirstOrDefault(window => window.IsActive);
+            PaperNoticeDialog.Show(owner, Strings.Get("WorkspaceCreateNew"),
+                Strings.Format("WorkspaceCreateSlotsOccupied", string.Join(", ", unlisted)));
+            return 0;
+        }
         options.Slots = options.SlotNumbers.Append(slot).OrderBy(number => number).ToList();
         return await ChangeWorkspaceConfigurationAsync(options) ? slot : 0;
     }
@@ -152,6 +190,8 @@ public sealed partial class AppController
                 _workspaceCatalog.MainStore.UpdateWorkspaceConfiguration(next, NextWorkspaceSaveVersion());
             }
             _workspaceCatalog.AdoptOptions(next);
+            if (previous.AutoGradientBackup != next.AutoGradientBackup)
+                RefreshCoreHistoryBackupPolicy();
             if (WorkspaceNumber == 1) State.Workspaces = WorkspaceOptions;
             Interlocked.Increment(ref _stateRevision);
             return true;
@@ -182,6 +222,7 @@ public sealed partial class AppController
             var (session, effectiveSettings) = _workspaceCatalog.PreviewSettingsChange(_workspace, options);
             var previousPersistentPowerShell = State.UsePersistentPowerShellProcess;
             var previousPreferPowerShell7 = State.PreferPowerShell7;
+            var remindersWereEnabled = State.ExperimentalTodoReminders;
 
             // Only the main catalog is persisted here. A failed write must not
             // change the current settings or the ordinary-save projection.
@@ -196,6 +237,8 @@ public sealed partial class AppController
 
             try
             {
+                if (remindersWereEnabled != State.ExperimentalTodoReminders)
+                    RefreshTodoReminderSchedule();
                 UiLanguages.ApplyWorkspacePreference(State.UiLanguage);
                 State.PaperSkin = PaperSkins.Resolve(State);
                 NormalizePaperSystemVisibilitySettings();
@@ -233,15 +276,10 @@ public sealed partial class AppController
         if (owner == null || !owner.IsVisible) return;
         if (!PaperNoticeDialog.ShowChoice(
                 owner,
-                SettingsSidebarLocalized(
-                    "重启 PaperTodo", "Restart PaperTodo", "PaperTodo を再起動", "PaperTodo 다시 시작"),
-                SettingsSidebarLocalized(
-                    "工作区设置已切换。如果不重启，部分视觉效果可能并非最佳。是否立即重启？",
-                    "Workspace settings have changed. Without restarting, some visual effects may not appear at their best. Restart now?",
-                    "ワークスペース設定を切り替えました。再起動しない場合、一部の視覚効果が最適に表示されない可能性があります。今すぐ再起動しますか？",
-                    "작업 공간 설정이 변경되었습니다. 다시 시작하지 않으면 일부 시각 효과가 최적으로 표시되지 않을 수 있습니다. 지금 다시 시작할까요?"),
-                SettingsSidebarLocalized("稍后", "Later", "後で", "나중에"),
-                SettingsSidebarLocalized("立即重启", "Restart now", "今すぐ再起動", "지금 다시 시작")))
+                Strings.Get("CommonRestartTitle"),
+                Strings.Get("WorkspaceRestartMessage"),
+                Strings.Get("CommonRestartLater"),
+                Strings.Get("CommonRestartNow")))
             return;
 
         if (Application.Current is App app) app.RequestRestartAfterExit();
@@ -360,15 +398,9 @@ public sealed partial class AppController
                 main: previous.Paths.Number == 1 ? previous.State : null);
             var needsInitialSave = candidate.Store.NeedsStartupRecoverySave;
             var originalHideFromTaskbar = candidate.State.HidePapersFromTaskbar;
-            candidateImages = new NoteImageStore(candidate.Paths.Images);
+            candidateImages = new NoteImageStore(candidate.Paths.Images, candidate.Paths.Number);
             candidateImages.Load();
-            // Missing images must not prevent entry or recreate an unsafe image library.
-            IReadOnlySet<string>? protectedImageIds = null;
-            if (!File.Exists(candidateImages.FilePath) &&
-                candidate.Store.TryCollectProtectedImageIds(candidate.State, out var ids))
-                protectedImageIds = ids;
-            candidateImages.ProtectPersistedImageReferences(candidate.State, protectedImageIds,
-                File.Exists(candidate.Paths.Data) || File.Exists(candidate.Paths.Backup));
+            ProtectWorkspaceImageReferences(candidate, candidateImages);
             candidatePluginData = new PaperBodyPluginDataStore(_paperBodyPlugins.PluginRoot, number)
                 { WriteLifetime = _store.WriteLifetime };
 
@@ -467,6 +499,7 @@ public sealed partial class AppController
                 RefreshWorkspaceControls();
                 ResumeWorkbench();
                 if (reopenSettings && _settingsWindow == null) ShowSettingsWindow(settingsPage);
+                NotifyVerifiedWorkspaceRecoveries();
             }
             ResumeExitAfterDataReload();
             if (committed && !IsExiting && (stoppedScripts.ScriptsStopped || stoppedScripts.SessionsClosed))

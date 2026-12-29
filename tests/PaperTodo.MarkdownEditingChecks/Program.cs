@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Media;
@@ -16,6 +17,9 @@ internal static partial class Program
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var failures = 0;
         ClipboardImageChecks.Run(Check);
+        Check("Selection stays straight across blank lines and rounded on text", CheckNoteSelection);
+        Check("Line spacing changes wrapped note lines in both modes", CheckNoteLineSpacing);
+        Check("All note spacing levels render the installed regular and bold files", CheckCustomFontSpacing);
         Check("Full mode preserves quote source and undo history", () =>
         {
             foreach (var source in new[] { "- > a\n  > b", "1. > a\n   > b", "> a\nb", "> a\n> > b\nlazy" })
@@ -295,6 +299,156 @@ internal static partial class Program
             Require(expected.SequenceEqual(table.Runs), $"incremental runs match full calculation at {caret.CaretOffset}");
             for (var index = 1; index < expected.Count; index++)
                 Require(expected[index - 1].End <= expected[index].Start, $"collapse cells do not overlap at {caret.CaretOffset}");
+        }
+    }
+
+    private static void CheckNoteSelection()
+    {
+        const string source = "可选\r\n\r\n\r\n正文";
+        using var editor = new Editor(source);
+        var box = editor.Box;
+        var view = box.TextArea.TextView;
+        var window = new Window { Content = box, Width = 320, Height = 280, ShowActivated = false, ShowInTaskbar = false };
+        try
+        {
+            window.Show();
+            box.Select(1, source.Length - 1);
+            Pump();
+            window.UpdateLayout();
+            Equal(source[1..], box.SelectedText, "selection includes each line break");
+            Equal(4, view.VisualLines.Count, "both text lines and both blank lines are visible");
+            var layer = view.Layers.OfType<NoteSelectionLayer>().Single();
+            var fills = VisualTreeHelper.GetDrawing(layer)?.Children.OfType<GeometryDrawing>()
+                .Where(d => d.Brush != null).Select(d => d.Geometry).ToArray() ?? [];
+            foreach (var line in view.VisualLines)
+            {
+                var y = line.VisualTop - view.ScrollOffset.Y;
+                if (line.FirstDocumentLine.Length != 0)
+                {
+                    var inside = new Point(line.TextLines[0].Width * 0.75, y + line.Height / 2);
+                    Require(fills.Any(g => g.MayHaveCurves() && g.FillContains(inside)),
+                        "text retains rounded selection");
+                    continue;
+                }
+                foreach (var fraction in new[] { 0.1, 0.5, 0.9 })
+                {
+                    var row = y + line.Height * fraction;
+                    Require(fills.Any(g => g.FillContains(new Point(0.5, row))) &&
+                        !fills.Any(g => g.FillContains(new Point(3, row))), "blank line has a straight thin highlight");
+                }
+            }
+
+            box.TextArea.ClearSelection();
+            Pump();
+            window.UpdateLayout();
+            Require(VisualTreeHelper.GetDrawing(layer) is null or { Bounds.IsEmpty: true },
+                "clearing the selection removes both the text and blank line highlights");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void CheckNoteLineSpacing()
+    {
+        var source = string.Concat(Enumerable.Repeat("纸片中的中文与 English 会自动换行。", 10));
+        using var editor = new Editor(source);
+        var box = editor.Box;
+        var window = new Window
+        {
+            Content = box, Width = 240, Height = 600,
+            ShowActivated = false, ShowInTaskbar = false
+        };
+        try
+        {
+            window.Show();
+            Pump();
+            foreach (var preview in new[] { false, true })
+            {
+                box.SetPreviewMode(preview);
+                var medium = Measure("medium");
+                var small = Measure("small");
+                var large = Measure("large");
+                Require(small.height < medium.height && medium.height < large.height,
+                    $"wrapped line heights (preview={preview}): {small.height}, {medium.height}, {large.height}");
+                Equal(medium.characters, small.characters, "compact spacing preserves wrapping");
+                Equal(medium.characters, large.characters, "large spacing preserves wrapping");
+                Near(medium.height, Measure("medium").height, "return to original line metrics");
+            }
+            Equal(source, box.Text, "spacing preserves source");
+            Require(!box.CanUndo, "spacing preserves undo history");
+        }
+        finally
+        {
+            window.Close();
+            NoteTypography.Configure(VisualTextSizes.Medium, false);
+        }
+
+        (double height, int characters) Measure(string spacing)
+        {
+            NoteTypography.Configure(VisualTextSizes.Medium, false, spacing);
+            box.RefreshTypography();
+            Pump();
+            window.UpdateLayout();
+            var view = box.TextArea.TextView;
+            view.EnsureVisualLines();
+            var family = (FontFamily)view.GetValue(System.Windows.Controls.TextBlock.FontFamilyProperty);
+            Require(family.Equals(box.FontFamily), "the loaded text view inherits the note font");
+            var lines = view.GetOrConstructVisualLine(box.Document.GetLineByNumber(1)).TextLines;
+            Require(lines.Count >= 3, "fixture must wrap onto multiple lines");
+            Console.WriteLine($"  {spacing}: font metrics {family.LineSpacing:F3} em, visual line {lines[1].Height:F3} DIP");
+            return (lines[1].Height, lines[1].Length);
+        }
+    }
+
+    private static void CheckCustomFontSpacing()
+    {
+        var folder = Directory.CreateTempSubdirectory("PaperTodo fonts, #").FullName;
+        var fonts = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+        var regular = Path.Combine(folder, "papertodo.ttf");
+        var bold = Path.Combine(folder, "papertodo_bold.ttf");
+        try
+        {
+            File.Copy(Path.Combine(fonts, "arial.ttf"), regular);
+            File.Copy(Path.Combine(fonts, "timesbd.ttf"), bold);
+            // Exercise the production file discovery without touching the user's program folder.
+            const string baseKey = "APP_CONTEXT_BASE_DIRECTORY";
+            var previousBase = AppContext.GetData(baseKey);
+            try
+            {
+                AppContext.SetData(baseKey, folder + Path.DirectorySeparatorChar);
+                AppTypography.Configure(null, customFontEnhancedBold: true);
+            }
+            finally { AppContext.SetData(baseKey, previousBase); }
+            Require(AppTypography.HasCustomFont && AppTypography.HasCustomBoldFont, "both fixture faces loaded");
+
+            using var editor = new Editor("PaperTodo");
+            var box = editor.Box;
+            var window = new Window { Content = box, Width = 240, Height = 180, ShowActivated = false, ShowInTaskbar = false };
+            try
+            {
+                window.Show();
+                foreach (var isBold in new[] { false, true })
+                foreach (var spacing in new[] { "medium", "small", "large" })
+                {
+                    NoteTypography.Configure(VisualTextSizes.Medium, isBold, spacing);
+                    box.RefreshTypography();
+                    Pump();
+                    window.UpdateLayout();
+                    var view = box.TextArea.TextView;
+                    view.EnsureVisualLines();
+                    var line = view.GetOrConstructVisualLine(box.Document.GetLineByNumber(1)).TextLines[0];
+                    var paths = line.GetIndexedGlyphRuns().Select(run => run.GlyphRun.GlyphTypeface.FontUri.LocalPath).ToArray();
+                    var expected = isBold ? bold : regular;
+                    Require(paths.Length > 0 && paths.All(path => string.Equals(path, expected, StringComparison.OrdinalIgnoreCase)),
+                        $"{spacing}: expected glyphs from {expected}, got {string.Join(", ", paths)}");
+                }
+            }
+            finally { window.Close(); }
+        }
+        finally
+        {
+            AppTypography.Configure(null);
+            NoteTypography.Configure(VisualTextSizes.Medium, false);
+            Directory.Delete(folder, recursive: true);
         }
     }
 

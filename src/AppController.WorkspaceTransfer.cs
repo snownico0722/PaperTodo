@@ -74,6 +74,10 @@ public sealed partial class AppController
             if (IsExiting || !State.Papers.Contains(paper)) return false;
             target.BindPersistence();
             targetBefore = target.Store.SerializeState(target.State);
+            // A recovery write can replace the document and then fail its readback.
+            // Commit only the recovered baseline before staging any part of the move.
+            if (target.Store.HasPendingStartupRecovery)
+                target.Store.SaveJsonSync(targetBefore, NextWorkspaceSaveVersion());
             var moved = JsonSerializer.Deserialize<PaperData>(
                 JsonSerializer.Serialize(paper, StateStore.JsonOptions), StateStore.JsonOptions)!;
             if (target.State.Papers.Any(candidate => candidate.Id == moved.Id))
@@ -89,13 +93,9 @@ public sealed partial class AppController
 
             if (moved.Type == PaperTypes.Note && MarkdownImageReferences.Enumerate(moved.Content).Any())
             {
-                using var images = new NoteImageStore(target.Paths.Images);
+                using var images = new NoteImageStore(target.Paths.Images, target.Paths.Number);
                 images.Load();
-                IReadOnlySet<string>? protectedIds = null;
-                if (!File.Exists(images.FilePath) &&
-                    target.Store.TryCollectProtectedImageIds(target.State, out var ids)) protectedIds = ids;
-                images.ProtectPersistedImageReferences(target.State, protectedIds,
-                    File.Exists(target.Paths.Data) || File.Exists(target.Paths.Backup));
+                ProtectWorkspaceImageReferences(target, images);
                 moved.Content = _imageStore.CopyImageReferencesTo(images, moved.Id, moved.Content);
             }
             using (var pluginData = new PaperBodyPluginDataStore(_paperBodyPlugins.PluginRoot, number)
@@ -148,6 +148,9 @@ public sealed partial class AppController
             if (!IsExiting && ex is not OperationCanceledException)
             {
                 Trace.TraceWarning("Workspace paper move failed: {0}", ex);
+                // Keep the filename and native error code visible in long installation paths.
+                if (message.Length > 255)
+                    message = message.Replace(AppContext.BaseDirectory, "", StringComparison.OrdinalIgnoreCase);
                 _trayIcon?.ShowBalloonTip(Strings.Get("WorkspaceMoveFailed"), message, BalloonIcon.Warning);
             }
             if (ex is WorkspaceRecoveryExitException) throw;
@@ -172,6 +175,7 @@ public sealed partial class AppController
             {
                 ResumeCoreHistoryBackupTimer();
                 RefreshWorkspaceControls();
+                NotifyVerifiedWorkspaceRecoveries();
             }
             ResumeExitAfterDataReload();
         }

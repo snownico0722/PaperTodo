@@ -50,6 +50,38 @@ public sealed partial class PaperWindow
         return scrollViewer;
     }
 
+    private void PrepareTodoRowsForExpand()
+    {
+        // A fading last row and its new blank replacement both count as one.
+        // Handlers capture the live item, so an equal ID alone is insufficient.
+        if (!TodoRowsMatchItems())
+        {
+            // A preview deletion can still be fading out. Retain the other editors.
+            ReconcileTodoRows();
+        }
+        else if (_pendingFocusItemId is { } target)
+        {
+            _pendingFocusItemId = null;
+            FocusTodoItem(target);
+        }
+
+        RefreshLinkedPaperRowsForVisibility();
+    }
+
+    private bool TodoRowsMatchItems()
+    {
+        if (_todoRows.Count == 0 || _todoRows.Count != _paper.Items.Count)
+            return false;
+
+        for (var index = 0; index < _todoRows.Count; index++)
+        {
+            var row = _todoRows[index];
+            var item = _paper.Items[index];
+            if (!ReferenceEquals(row.DataContext, item) || (row.Tag as string) != item.Id)
+                return false;
+        }
+        return true;
+    }
 
     public void RefreshTodoRowsForExternalChange()
     {
@@ -59,6 +91,23 @@ public sealed partial class PaperWindow
         }
 
         RebuildTodoRows(CurrentFocusedTodoItemId());
+    }
+
+    private Thickness TodoItemMargin()
+    {
+        var gap = _controller.State.TodoItemSpacing switch
+        {
+            VisualTextSizes.Small => 0d,
+            VisualTextSizes.Large => 4d,
+            _ => 2d
+        };
+        return new Thickness(0, gap, 0, gap);
+    }
+
+    internal void UpdateTodoItemSpacing()
+    {
+        var margin = TodoItemMargin();
+        foreach (var row in _todoRows) row.Margin = margin;
     }
 
     public void UpdateTodoVisualSize()
@@ -136,9 +185,7 @@ public sealed partial class PaperWindow
 
         var rebuildIds = rebuildItemIds?.ToHashSet(StringComparer.Ordinal) ?? [];
         var orderedItems = OrderedItems().ToList();
-        var itemIds = orderedItems
-            .Select(item => item.Id)
-            .ToHashSet(StringComparer.Ordinal);
+        var itemsById = orderedItems.ToDictionary(item => item.Id, StringComparer.Ordinal);
         var existingIds = _todoRows
             .Select(row => row.Tag as string)
             .Where(id => !string.IsNullOrWhiteSpace(id))
@@ -148,7 +195,8 @@ public sealed partial class PaperWindow
         foreach (var row in _todoRows.ToList())
         {
             if (row.Tag is not string itemId ||
-                !itemIds.Contains(itemId) ||
+                !itemsById.TryGetValue(itemId, out var current) ||
+                !ReferenceEquals(row.DataContext, current) ||
                 rebuildIds.Contains(itemId))
             {
                 RemoveTodoRowRegistration(row);
@@ -570,7 +618,7 @@ public sealed partial class PaperWindow
 
         var row = new Border
         {
-            Margin = new Thickness(0, 2, 0, 2),
+            Margin = TodoItemMargin(),
             Padding = new Thickness(2),
             CornerRadius = new CornerRadius(Theme.IsPixelSkin ? 0 : RadiusControl),
             Background = Brushes.Transparent,
@@ -578,6 +626,7 @@ public sealed partial class PaperWindow
             BorderThickness = new Thickness(0, 2, 0, 2),
             AllowDrop = true,
             Tag = item.Id,
+            DataContext = item,
             RenderTransform = new TransformGroup
             {
                 Children = new TransformCollection
@@ -639,6 +688,22 @@ public sealed partial class PaperWindow
         Border? reminderButton = null;
         Border? reminderCountdown = null;
 
+        void RefreshReminderControls()
+        {
+            if (reminderButton != null)
+            {
+                reminderButton.Visibility = !item.Done && !item.ReminderAt.HasValue
+                    ? Visibility.Visible : Visibility.Hidden;
+            }
+            if (reminderCountdown != null && !item.ReminderAt.HasValue)
+            {
+                // The clickable border owns the minimum width, not its text.
+                reminderCountdown.Visibility = Visibility.Collapsed;
+                _todoReminderCountdowns.Remove(item.Id);
+                reminderCountdown = null;
+            }
+        }
+
         var text = new TodoTextBox
         {
             Text = item.Text,
@@ -672,7 +737,14 @@ public sealed partial class PaperWindow
 
         text.TextChanged += (_, _) =>
         {
-            AcknowledgeTriggeredTodoReminder(item, row);
+            if (item.ReminderTriggered)
+            {
+                item.ReminderTriggered = false;
+                item.ReminderAt = null;
+                RefreshReminderControls();
+                UpdateTodoRowBackground(row);
+                _controller.NotifyTodoReminderChanged(saveImmediately: false);
+            }
             item.Text = text.Text;
             InvalidateEdgeCapsulePreviewContent();
             _controller.MarkDirty();
@@ -717,19 +789,13 @@ public sealed partial class PaperWindow
             PushUndoSnapshot();
             var clearedReminder = TodoRules.SetDone(item, true);
             InvalidateEdgeCapsulePreviewContent();
+            RefreshReminderControls();
+            text.IsDone = true;
             if (clearedReminder)
             {
+                UpdateTodoRowBackground(row);
                 _controller.NotifyTodoReminderChanged(saveImmediately: false);
             }
-            if (reminderButton != null)
-            {
-                reminderButton.Visibility = Visibility.Hidden;
-            }
-            if (reminderCountdown != null)
-            {
-                reminderCountdown.Visibility = Visibility.Hidden;
-            }
-            text.IsDone = true;
             text.Foreground = BrightWeakTextBrush;
             foldPreview.SetDone(true);
             _controller.MarkDirty();
@@ -758,16 +824,7 @@ public sealed partial class PaperWindow
             PushUndoSnapshot();
             TodoRules.SetDone(item, false);
             InvalidateEdgeCapsulePreviewContent();
-            if (reminderButton != null)
-            {
-                reminderButton.Visibility = Visibility.Visible;
-            }
-            if (reminderCountdown != null)
-            {
-                reminderCountdown.Visibility = item.ReminderAt.HasValue
-                    ? Visibility.Visible
-                    : Visibility.Hidden;
-            }
+            RefreshReminderControls();
             if (todoRemindersEnabled && item.ReminderAt.HasValue)
             {
                 _controller.NotifyTodoReminderCollectionChanged();
@@ -1154,10 +1211,6 @@ public sealed partial class PaperWindow
             if (showTodoReminderButton)
             {
                 reminderButton = BuildTodoReminderButton(item, metrics);
-                reminderButton.Visibility =
-                    !item.Done && !item.ReminderAt.HasValue
-                        ? Visibility.Visible
-                        : Visibility.Hidden;
                 AttachItemContextMenu(reminderButton);
                 reminderHost.Children.Add(reminderButton);
             }
@@ -1168,6 +1221,7 @@ public sealed partial class PaperWindow
                 reminderHost.Children.Add(reminderCountdown);
             }
 
+            RefreshReminderControls();
             Grid.SetColumn(reminderHost, 3);
             grid.Children.Add(reminderHost);
         }
@@ -1892,7 +1946,7 @@ public sealed partial class PaperWindow
 
         if (!Equals(_activeDropRow, row))
         {
-            row.Background = row.IsMouseOver ? HoverBrush : Brushes.Transparent;
+            UpdateTodoRowBackground(row);
         }
     }
 

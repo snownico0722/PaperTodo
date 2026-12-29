@@ -110,7 +110,22 @@ internal static partial class WorkbenchChecks
         editor.Document.Insert(editor.Document.TextLength, "\nPending desktop edit");
         var pendingText = editor.Text;
         var before = controller.State.Papers.ToDictionary(p => p.Id, Geometry);
-        controller.ExecuteStartupCommand(StartupCommand.Parse(["--canvas"]));
+        if (name == "surface")
+        {
+            var tray = controller.CreateTrayMenu();
+            controller.RebuildTrayMenu(tray);
+            var toolbar = tray.Items.OfType<MenuItem>().Single(item =>
+                System.Windows.Automation.AutomationProperties.GetAutomationId(item) == "TrayPaperToolbar");
+            var canvas = ((Grid)toolbar.Header).Children.OfType<Border>().Single(item =>
+                System.Windows.Automation.AutomationProperties.GetAutomationId(item) == "TrayWorkbench");
+            tray.IsOpen = true;
+            await Until(() => PresentationSource.FromVisual(canvas) != null, "Canvas tray action was not displayed");
+            canvas.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(canvas), 0, Key.Enter)
+                { RoutedEvent = Keyboard.KeyDownEvent });
+            await Until(() => !tray.IsOpen && Application.Current.Windows.OfType<WorkbenchWindow>().Any(w => w.IsVisible),
+                "Activating the Canvas action in the tray did not open the desk");
+        }
+        else controller.ExecuteStartupCommand(StartupCommand.Parse(["--canvas"]));
         var workbench = (WorkbenchWindow)Member(controller, "_workbenchWindow");
         await Until(() => workbench.HostedPaperCount == 3 && controller.WorkbenchLayout.Cards.Count == 3, "Workbench layout did not settle");
         if (name == "surface")

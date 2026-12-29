@@ -159,19 +159,15 @@ public sealed partial class AppController : IDisposable
         UsesNativeMicaWindows = PaperSkins.UsesNativeBackdrop(State.PaperSkin) && NativeMicaBackdrop.IsSupported;
         Theme.Invalidate();
         RefreshApplicationThemeResources();
-        var protectedImageIdsForReuse = TryCollectUnprotectedImages();
-        // Only rebuild free numbers when the same protection scan that gates GC succeeded.
-        // A failed scan leaves reuse disabled so missing-but-referenced ids are never reissued.
-        _imageStore.PrepareReusableImageNumbers(protectedImageIdsForReuse);
-        _imageStore.ProtectPersistedImageReferences(State, protectedImageIdsForReuse,
-            System.IO.File.Exists(_store.FilePath) || System.IO.File.Exists(_store.BackupPath));
+        ProtectWorkspaceImageReferences(_workspace, _imageStore, runStartupMaintenance: true);
         NormalizePaperSystemVisibilitySettings();
         AppTypography.Configure(
             State.UiFontPreset,
             State.Zoom,
             State.CustomFontEnhancedBold,
-            State.TextRenderingProfile);
-        NoteTypography.Configure(State.NoteTextSize, State.NoteTextBold);
+            State.TextRenderingProfile,
+            State.CustomFontEnabled);
+        NoteTypography.Configure(State.NoteTextSize, State.NoteTextBold, State.NoteLineSpacing);
         ToolTipPreferences.Register(() => State.EnableToolTips);
         _paperBodyPlugins = new PaperBodyPluginRegistry();
         _paperBodyPlugins.DataStore.WriteLifetime = _store.WriteLifetime;
@@ -245,6 +241,7 @@ public sealed partial class AppController : IDisposable
         // the ordinary guarded writer. This never runs after a failed/busy load.
         if (_store.NeedsStartupRecoverySave)
             SaveNow(sync: true);
+        NotifyVerifiedWorkspaceRecoveries();
         InitializeGlobalHotkeys();
         _ = Task.Run(ScriptExecutionService.CleanupOldScriptCapsuleTempFiles);
         _ = Application.Current.Dispatcher.BeginInvoke(
@@ -877,6 +874,11 @@ public sealed partial class AppController : IDisposable
     }
 
     public void NotifyPaperDisplayTitleChanged(string? paperId)
+        => RefreshLinkedPaperButtons(paperId);
+
+    // Visibility and display title changes only affect registered link buttons.
+    // A change to the link itself still goes through row reconciliation.
+    internal void RefreshLinkedPaperButtons(string? paperId)
     {
         if (string.IsNullOrWhiteSpace(paperId))
         {
@@ -985,14 +987,12 @@ public sealed partial class AppController : IDisposable
 
                 if (State.CollapseExpandedDeepCapsuleOnClick && window.TryHandleLinkedPaperRepeatedOpenAsDeepCapsuleToggle())
                 {
-                    RefreshTodoRowsForLinkedPaper(paper.Id);
                     RefreshTrayMenu();
                     MarkDirty();
                     return;
                 }
 
                 BringPaperToFront(paper);
-                RefreshTodoRowsForLinkedPaper(paper.Id);
                 return;
             }
 
@@ -1013,7 +1013,7 @@ public sealed partial class AppController : IDisposable
             }
 
             ForceWindowToFront(window);
-            RefreshTodoRowsForLinkedPaper(paper.Id);
+            RefreshLinkedPaperButtons(paper.Id);
             RefreshTrayMenu();
             MarkDirty();
             return;
@@ -1026,7 +1026,6 @@ public sealed partial class AppController : IDisposable
         {
             ForceWindowToFront(window);
         }
-        RefreshTodoRowsForLinkedPaper(paper.Id);
     }
 
     public void BeginPaperLinkDrag(PaperData sourcePaper)
@@ -1361,7 +1360,7 @@ public sealed partial class AppController : IDisposable
             // To prevent a 1-frame DWM cache flash when a window's size changes while hidden,
             // we show it fully transparent first, then restore opacity after layout is complete.
             double originalOpacity = window.Opacity;
-            window.ShowActivated = activate;
+            window.ShowActivated = activate && FullscreenAvoidanceWindowFor(window) == IntPtr.Zero;
             window.Opacity = 0;
             window.Show();
 
@@ -1446,7 +1445,7 @@ public sealed partial class AppController : IDisposable
             ScheduleDeferredShellPrewarm(paper, window);
         }
         RefreshTrayMenu();
-        if (!_suppressDirty) RefreshTodoRowsForLinkedPaper(paper.Id);
+        if (!_suppressDirty) RefreshLinkedPaperButtons(paper.Id);
         MarkDirty();
     }
 
@@ -1929,7 +1928,7 @@ public sealed partial class AppController : IDisposable
 
         ArrangeDeepCapsules(animate: State.EnableAnimations);
         RefreshTrayMenu();
-        RefreshTodoRowsForLinkedPaper(paper.Id);
+        RefreshLinkedPaperButtons(paper.Id);
         MarkDirty();
     }
 
@@ -2045,6 +2044,10 @@ public sealed partial class AppController : IDisposable
 
     public void DeletePaper(PaperData paper)
     {
+        // Confirmation can return after the workspace or its papers have changed.
+        if (IsExiting || IsWorkspaceSwitching || IsDataReloading || !State.Papers.Contains(paper))
+            return;
+
         paper.IsVisible = false;
         NextVisibilityAnimationVersion(paper.Id);
 
@@ -2084,6 +2087,7 @@ public sealed partial class AppController : IDisposable
     // Cross-paper history belongs to entity removal, not plugin-state persistence.
     internal void NotifyPaperRemoved(string paperId)
     {
+        _workspaceCapsuleOverrides?.Remove(paperId);
         RetireWorkbenchContentHistory(paperId);
         WorkbenchModelChanged?.Invoke();
         foreach (var window in _windows.Values)
@@ -2204,29 +2208,6 @@ public sealed partial class AppController : IDisposable
 
         ArrangeDeepCapsules(animate: State.EnableAnimations);
         RefreshTrayMenu();
-    }
-
-    public bool IsPaperEmpty(PaperData paper)
-    {
-        if (paper.WorkspaceMaterials is { } materials)
-            return materials.Items.Count == 0 && materials.Layout.Cards.Count == 0 &&
-                materials.Layout.Groups.Count == 0 && materials.Layout.Connections.Count == 0 &&
-                string.IsNullOrWhiteSpace(paper.Content);
-        if (paper.Type == PaperTypes.Note)
-        {
-            if (!string.Equals(
-                    paper.BodyProviderId,
-                    PaperBodyProviderIds.Markdown,
-                    StringComparison.Ordinal))
-            {
-                return false;
-            }
-            return _windows.TryGetValue(paper.Id, out var window)
-                ? window.IsCurrentNoteEmpty()
-                : string.IsNullOrWhiteSpace(paper.Content);
-        }
-
-        return !paper.Items.Any(TodoRules.HasMeaningfulContent);
     }
 
     public int VisibleDeepCapsuleCount()
@@ -3228,7 +3209,7 @@ public sealed partial class AppController : IDisposable
                         deferInitialPresentation: flushInitialPresentations);
                 }
             }
-            else
+            else if (window.IsWindowAlive)
             {
                 if (!paper.IsVisible && window.IsDeepCapsuleLeavingQueue)
                 {
@@ -3404,7 +3385,9 @@ public sealed partial class AppController : IDisposable
 
     private bool ShouldPaperOccupyDeepCapsuleSlot(PaperData paper, PaperWindow window)
     {
-        if (!paper.IsVisible ||
+        // Body disposal can re-enter layout before the Closed handler removes this window.
+        if (!window.IsWindowAlive ||
+            !paper.IsVisible ||
             !CanPaperDisplayAsCapsule(paper) ||
             window.SuppressesExpandedDeepCapsuleSlot)
         {
@@ -3468,6 +3451,7 @@ public sealed partial class AppController : IDisposable
             if (sync)
             {
                 store.SaveJsonSync(json, version);
+                NotifyVerifiedWorkspaceRecoveries();
                 CompleteStateSaveMaintenance(releaseImageCache: true);
                 _hasShownSaveFailure = false;
             }
@@ -3482,6 +3466,7 @@ public sealed partial class AppController : IDisposable
                         Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                         {
                             _pendingAsyncSaves.Remove((store, version));
+                            NotifyVerifiedWorkspaceRecoveries();
                             if (workspaceGeneration != Interlocked.Read(ref _workspaceGeneration) || IsExiting) return;
                             if (version == Interlocked.Read(ref _saveVersion) &&
                                 stateRevision == Interlocked.Read(ref _stateRevision))
@@ -3547,28 +3532,35 @@ public sealed partial class AppController : IDisposable
         }
     }
 
-    /// <summary>
-    /// Runs startup GC when protection ids can be collected. Returns that set for free-id reuse,
-    /// or null when collection is skipped/failed so reuse must stay off.
-    /// </summary>
-    private IReadOnlySet<string>? TryCollectUnprotectedImages()
+    private static void ProtectWorkspaceImageReferences(
+        WorkspaceSession workspace, NoteImageStore images, bool runStartupMaintenance = false,
+        bool refreshAfterDataReload = false)
     {
-        try
+        IReadOnlySet<string>? protectedIds = null;
+        if (images.NeedsMissingStoreProtection || refreshAfterDataReload)
         {
-            if (!_store.TryCollectProtectedImageIds(State, out var protectedImageIds))
+            if (workspace.Store.TryReadProtectedImageIds(workspace.State, out var ids))
+                protectedIds = ids;
+            else if (refreshAfterDataReload)
+                images.PrepareReusableImageNumbers(null);
+        }
+        else if (runStartupMaintenance && !images.IsWriteDisabled &&
+                 workspace.Store.TryCollectProtectedImageIds(workspace.State, out var idsForMaintenance))
+        {
+            protectedIds = idsForMaintenance;
+            try
             {
-                return null;
+                images.CollectUnprotectedImages(protectedIds);
+                images.PrepareReusableImageNumbers(protectedIds);
             }
-
-            _imageStore.CollectUnprotectedImages(protectedImageIds);
-            return protectedImageIds;
+            catch
+            {
+                // Failed startup maintenance leaves old numbers unavailable for reuse.
+                images.PrepareReusableImageNumbers(null);
+            }
         }
-        catch
-        {
-            // Collection is optional and destructive; any uncertainty keeps the image bytes
-            // and disables free-id reuse for this startup.
-            return null;
-        }
+        images.ProtectPersistedImageReferences(workspace.State, protectedIds,
+            recoveryPending: workspace.Store.HasPendingStartupRecovery);
     }
 
     private void HandleSaveFailure(Exception ex, long? failedVersion = null)

@@ -43,7 +43,7 @@ public sealed partial class PaperWindow
             Strings.Get("ToolTipHideThisPaper"),
             PaperBrush,
             PaperBorderBrush,
-            Theme.CapsuleFocusBorderBrush,
+            Theme.EdgeCapsuleFocusBrush,
             HoverBrush,
             BrightWeakTextBrush,
             TextBrush,
@@ -56,6 +56,7 @@ public sealed partial class PaperWindow
                 _paper.CapsuleMonitorDeviceName) == IntPtr.Zero,
             EdgeCapsulePerformanceDiagnostics.ShortId(_paper.Id)));
         var host = _edgeCapsuleHost;
+        host.UpdateCaptureExclusion(_controller.State.HideCapsulesInCapture);
         ObserveMarkdownPreloadHost(host.MarkdownPreloadLifecycleAnchor);
         _ = MeasureDeepCapsuleIconSlotWidth(DeepCapsuleSlotDpi().PixelsPerDip);
         _edgeCapsule.SetNativeBatchApplyRejectedCallback(
@@ -124,7 +125,7 @@ public sealed partial class PaperWindow
 
     private void RecoverDeferredEdgeCapsuleNativeBatchApply()
     {
-        if (_windowLifecycle != PaperWindowLifecycleState.Alive || IsClosed)
+        if (!IsWindowAlive)
         {
             return;
         }
@@ -210,7 +211,7 @@ public sealed partial class PaperWindow
         _edgeCapsuleHost?.UpdateTheme(
             PaperBrush,
             PaperBorderBrush,
-            Theme.CapsuleFocusBorderBrush,
+            Theme.EdgeCapsuleFocusBrush,
             HoverBrush,
             BrightWeakTextBrush,
             TextBrush,
@@ -535,6 +536,10 @@ public sealed partial class PaperWindow
     private bool ApplyEdgeCapsulePresentationFrame(
         EdgeCapsulePresentationFrame frame)
     {
+        if (!IsWindowAlive)
+        {
+            return true;
+        }
         // A queue proxy owns only the global screen offset. The real bounded
         // host remains live and receives every WPF morph frame while cloaked.
         if (!frame.Visible)
@@ -599,6 +604,10 @@ public sealed partial class PaperWindow
 
     private void InvalidateEdgeCapsule(EdgeCapsuleDirty dirty)
     {
+        if (!IsWindowAlive)
+        {
+            return;
+        }
         if ((dirty & EdgeCapsuleDirty.Pointer) != 0)
         {
             _controller.InvalidateEdgeCapsulePreviewPointerResolution();
@@ -611,6 +620,10 @@ public sealed partial class PaperWindow
 
     private EdgeCapsuleDirty ReconcileEdgeCapsuleCore(EdgeCapsuleDirty dirty, double? retractionTopDip)
     {
+        if (!IsWindowAlive)
+        {
+            return EdgeCapsuleDirty.None;
+        }
         var wasRetracting = IsDeepCapsuleSlotRetracting;
         var wasPointerOver = _edgeCapsule.PointerOverSurface;
         var appliedPresentationVersion =

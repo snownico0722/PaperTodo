@@ -388,7 +388,7 @@ internal static class TodoContextMenuChecks
                 // small button. Aim at its current position before injecting the click.
                 var point = Center();
                 if (!LifecycleInput.IsMouseTarget(window, point)) return false;
-                if (aimedPoint == point && button.IsMouseOver) return true;
+                if (aimedPoint == point) return button.IsMouseOver;
                 LifecycleInput.MoveCursor(point);
                 aimedPoint = point;
                 return false;

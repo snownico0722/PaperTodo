@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -39,7 +40,8 @@ public sealed partial class PaperWindow
                         (_, _) => _controller.RunTopBarScript(InteractionWindow)));
                     break;
                 case PaperTopBarShortcuts.Workspace when
-                    _controller.WorkspaceOptions.Enabled:
+                    _controller.WorkspaceOptions.Enabled &&
+                    (forDeepCapsuleSlot || !IsTopBarCommandVisible(_workspaceButton)):
                     menu.Items.Add(BuildWorkspaceShortcutMenuItem(menu));
                     break;
                 case PaperTopBarShortcuts.NewTodo when
@@ -82,7 +84,11 @@ public sealed partial class PaperWindow
         menu.Items.Add(MenuSeparator());
         menu.Items.Add(MenuHeader(_controller.PaperCapsuleTitle(_paper)));
 
-        if (_paper.Type == PaperTypes.Note)
+        if (_paper.Type == PaperTypes.Note &&
+            (!IsCurrentBodyProviderMarkdown ||
+             _controller.PaperBodyPlugins.Descriptors.Any(descriptor =>
+                 descriptor.Kind != PaperBodyPluginKind.BuiltIn &&
+                 _controller.IsPluginEnabled(descriptor.Id))))
             menu.Items.Add(BuildPaperBodyProviderMenuItem());
 
         if (IsExportablePaper(_paper))
@@ -203,6 +209,10 @@ public sealed partial class PaperWindow
 
     private void OnDeepCapsuleContextMenuOpenChanged(bool open)
     {
+        if (!IsWindowAlive)
+        {
+            return;
+        }
         if (_edgeCapsule.ContextMenuOpen != open)
         {
             SetEdgeCapsuleContextMenuOpen(open);
@@ -255,6 +265,7 @@ public sealed partial class PaperWindow
             System.Windows.Threading.DispatcherPriority.Background);
 
         menu.Resources.Add(typeof(MenuItem), SharedCompactMenuItemStyle);
+        menu.Resources.Add(System.Windows.Controls.MenuItem.SeparatorStyleKey, SharedMenuSeparatorStyle);
         RegisterThemedContextMenu(menu);
     }
 
@@ -337,11 +348,7 @@ public sealed partial class PaperWindow
 
     private static Separator MenuSeparator()
     {
-        return new Separator
-        {
-            Margin = new Thickness(8, 3, 8, 3),
-            Opacity = 0.38
-        };
+        return new Separator();
     }
 
     private static MenuItem MenuHeader(string header)
