@@ -121,7 +121,7 @@ internal static partial class GlobalHotkeyBroker
         }
 
         // Track physical digits even when another app receives the navigation event.
-        internal int TrackKey(int vk, int scan, bool extended, bool released, uint time = 0)
+        internal (int Digit, bool FirstDown) TrackKey(int vk, int scan, bool extended, bool released, uint time = 0)
         {
             var digit = KeypadDigit(scan, extended);
             var shift = vk is 0xA0 or 0xA1;
@@ -135,15 +135,17 @@ internal static partial class GlobalHotkeyBroker
                 _lastKeypadDown = time;
             }
             if (shift) _simulatedShiftUp = simulatedUp;
-            if (digit < 0) return digit;
+            if (digit < 0) return (digit, false);
+            var mask = 1 << digit;
+            var firstDown = !released && (_downDigits & mask) == 0;
             if (released)
             {
-                _downDigits &= ~(1 << digit);
+                _downDigits &= ~mask;
                 if (_downDigits == 0) _simulatedShiftUp = false;
             }
             else
-                _downDigits |= 1 << digit;
-            return digit;
+                _downDigits |= mask;
+            return (digit, firstDown);
         }
 
         private IntPtr OnKeypadNavigation(int code, IntPtr message, IntPtr data)
@@ -152,7 +154,7 @@ internal static partial class GlobalHotkeyBroker
             {
                 int vk = Marshal.ReadInt32(data), scan = Marshal.ReadInt32(data, 4), flags = Marshal.ReadInt32(data, 8);
                 var released = (flags & 0x80) != 0;
-                var digit = TrackKey(vk, scan, (flags & 1) != 0, released, (uint)Marshal.ReadInt32(data, 12));
+                var (digit, firstDown) = TrackKey(vk, scan, (flags & 1) != 0, released, (uint)Marshal.ReadInt32(data, 12));
                 if (digit >= 0)
                 {
                     var mask = 1 << digit;
@@ -161,7 +163,8 @@ internal static partial class GlobalHotkeyBroker
                         if (released) HeldDigits &= ~mask;
                         return 1; // Consume repeats and matching key up only for a handled press.
                     }
-                    if (!released && vk is 0x0C or (>= 0x21 and <= 0x28) or 0x2D)
+                    // If the first down went to the foreground app, so must its repeats and key-up.
+                    if (firstDown && vk is 0x0C or (>= 0x21 and <= 0x28) or 0x2D)
                     {
                         var gesture = new ShortcutGesture(Key.NumPad0 + digit, CurrentModifiers(_simulatedShiftUp));
                         if (Routes.TryGetValue(gesture, out var id))

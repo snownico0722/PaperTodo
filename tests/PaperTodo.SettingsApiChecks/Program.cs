@@ -121,6 +121,14 @@ internal static partial class Program
 
         // Replay hook events without installing a hook or sending input to the desktop.
         var keypad = new GlobalHotkeyBroker.KeypadListener(IntPtr.Zero);
+        // A modifier change can turn an ordinary NumPad1 into End during auto-repeat.
+        Check(keypad.TrackKey(0x61, scans[1], false, false).FirstDown, "First digit can match a shortcut.");
+        keypad.TrackKey(0xA0, 0x2A, false, false);
+        Check(!keypad.TrackKey(0x23, scans[1], false, false).FirstDown &&
+              !keypad.TrackKey(0x23, scans[1], false, true).FirstDown &&
+              keypad.TrackKey(0x23, scans[1], false, false).FirstDown,
+              "Only a fresh press may take over a digit previously passed through.");
+        keypad.TrackKey(0x23, scans[1], false, true);
         keypad.TrackKey(0xA0, 0x22A, false, true); // Windows temporarily releases left Shift.
         keypad.TrackKey(0x23, scans[1], false, false);
         keypad.HeldDigits = 1 << 1; // Only NumPad1 was consumed.
