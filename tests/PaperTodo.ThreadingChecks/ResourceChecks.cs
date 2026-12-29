@@ -8,7 +8,10 @@ namespace PaperTodo.ThreadingChecks;
 
 internal static partial class Program
 {
-    private static readonly string[] PaperResources = ["SharedContextMenuTemplate", "SharedCompactMenuItemStyle"];
+    private static readonly string[] PaperResources =
+    [
+        "SharedContextMenuTemplate", "SharedCompactMenuItemStyle", "SharedMenuSeparatorStyle"
+    ];
     private static readonly string[] TrayResources =
     [
         "SharedTrayMenuTemplate", "SharedSeparatorTemplate", "SharedTrayMenuItemTemplate",
@@ -31,7 +34,10 @@ internal static partial class Program
             else
             {
                 var style = (Style)resource;
-                control = new MenuItem { Header = "Thread test", IsCheckable = true, IsChecked = true, Style = style };
+                control = style.TargetType == typeof(MenuItem)
+                    ? new MenuItem { Header = "Thread test", IsCheckable = true, IsChecked = true }
+                    : (Control)Activator.CreateInstance(style.TargetType)!;
+                control.Style = style;
             }
             Assert(control.ApplyTemplate(), $"{name} did not apply its real WPF template");
             control.Measure(new Size(300, 300));

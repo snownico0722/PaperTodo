@@ -327,10 +327,14 @@ public sealed partial class PaperWindow : Window
     [ThreadStatic]
     private static Style? _sharedCompactMenuItemStyle;
     [ThreadStatic]
+    private static Style? _sharedMenuSeparatorStyle;
+    [ThreadStatic]
     private static double _sharedCompactMenuItemStyleScale;
 
     private static ControlTemplate SharedContextMenuTemplate =>
         _sharedContextMenuTemplate ??= BuildContextMenuTemplate();
+    private static Style SharedMenuSeparatorStyle =>
+        _sharedMenuSeparatorStyle ??= BuildMenuSeparatorStyle();
     private static Style SharedCompactMenuItemStyle
     {
         get
@@ -366,6 +370,25 @@ public sealed partial class PaperWindow : Window
         {
             VisualTree = border
         };
+    }
+
+    private static Style BuildMenuSeparatorStyle()
+    {
+        var border = new FrameworkElementFactory(typeof(Border));
+        border.SetValue(Border.HeightProperty, 1.0);
+        border.SetValue(Border.BackgroundProperty, new DynamicResourceExtension("PaperBorderBrushKey"));
+        border.SetValue(UIElement.SnapsToDevicePixelsProperty, true);
+
+        var template = new ControlTemplate(typeof(Separator))
+        {
+            VisualTree = border
+        };
+
+        var style = new Style(typeof(Separator));
+        style.Setters.Add(new Setter(FrameworkElement.MarginProperty, new Thickness(8, 3, 8, 3)));
+        style.Setters.Add(new Setter(UIElement.OpacityProperty, 0.45));
+        style.Setters.Add(new Setter(Control.TemplateProperty, template));
+        return style;
     }
 
     private static Style BuildCompactMenuItemStyle()
@@ -722,6 +745,9 @@ public sealed partial class PaperWindow : Window
         StateChanged += (_, _) =>
         {
             RefreshSnappedPresentation(forceApply: true);
+            // Minimize and restore change HasExpandedPaperSurface without a ShowPaper/HidePaper call.
+            if (IsWindowAlive && _paper.IsVisible && !_paper.IsCollapsed)
+                _controller.RefreshLinkedPaperButtons(_paper.Id);
             if (_paper.Type == PaperTypes.Note)
             {
                 NotifyCurrentPaperBodyVisibility(
@@ -1009,10 +1035,16 @@ public sealed partial class PaperWindow : Window
             return new IntPtr(HtTransparent);
         }
 
-        // Keep restore/maximize on the default system path; only native minimization is blocked.
+        // Consume the native minimize command even when the paper cannot collapse.
         if (msg == WmSysCommand && (wParam.ToInt64() & SystemCommandMask) == ScMinimize)
         {
             handled = true;
+            if (ShowInTaskbar && HasExpandedPaperSurface &&
+                !_advancedInteractionLocked && !IsExperimentalPassive &&
+                WindowNative.ForegroundWindow == hwnd && CanDisplayAsCapsule())
+            {
+                SetCollapsedState(true);
+            }
             return IntPtr.Zero;
         }
 

@@ -122,7 +122,8 @@ public sealed partial class StateStore
             {
                 var state = ReadLoadDocument(backupBytes);
                 _pendingStartupRecovery = PendingStartupRecovery.FromFixedBackup(
-                    BackupPath, backupBytes, primaryBytes);
+                    BackupPath, backupBytes, primaryBytes,
+                    RecoveryReceipt("WorkspaceRecoverySourceFixed", BackupPath, TryGetSnapshotTimeUtc(BackupPath)));
                 NeedsStartupRecoverySave = true;
                 return state;
             }
@@ -134,7 +135,8 @@ public sealed partial class StateStore
         if (latest != null)
         {
             _pendingStartupRecovery = PendingStartupRecovery.FromTemporary(
-                latest.Path, latest.Bytes, primaryBytes, equivalentPaths.ToArray());
+                latest.Path, latest.Bytes, primaryBytes, equivalentPaths.ToArray(),
+                RecoveryReceipt("WorkspaceRecoverySourceTemporary", latest.Path, latest.LastWriteTimeUtc));
             NeedsStartupRecoverySave = true;
             NormalizedCollapsedStateOnLoad = latest.NormalizedCollapsedState;
             return latest.State;
@@ -158,7 +160,8 @@ public sealed partial class StateStore
                     if (catalog != null) catalog.Active = 1;
                     return new AppState { Workspaces = catalog };
                 }
-                _pendingStartupRecovery = PendingStartupRecovery.FromHistory(snapshot, primaryBytes);
+                _pendingStartupRecovery = PendingStartupRecovery.FromHistory(snapshot, primaryBytes,
+                    RecoveryReceipt("WorkspaceRecoverySourceHistory", snapshot.ArchivePath, snapshot.TimestampUtc));
                 return historicalState!;
             }
 
@@ -424,18 +427,31 @@ public sealed partial class StateStore
             ValidatePendingStartupRecovery();
             beforeReplace?.Invoke();
         }
-        ValidateWrite();
         var completingRecovery = _pendingStartupRecovery != null;
-        PreparePendingStartupRecoveryForSave(ValidateWrite);
-        // Backup recovery or a healthy primary may coexist with a complete,
-        // uncommitted primary temp. Never truncate a DISTINCT full snapshot.
-        var preservedTemporarySource = PreserveDistinctTemporarySource(FilePath + ".tmp", json, ValidateWrite);
-        var bytes = Encoding.UTF8.GetBytes(json);
-        _atomicWriter.Write(FilePath, bytes, beforeReplace: ValidateWrite);
+        bool preservedTemporarySource;
+        byte[] bytes;
+        try
+        {
+            ValidateWrite();
+            PreparePendingStartupRecoveryForSave(ValidateWrite);
+            // Backup recovery or a healthy primary may coexist with a complete,
+            // uncommitted primary temp. Never truncate a DISTINCT full snapshot.
+            preservedTemporarySource = PreserveDistinctTemporarySource(FilePath + ".tmp", json, ValidateWrite);
+            bytes = Encoding.UTF8.GetBytes(json);
+            _atomicWriter.Write(FilePath, bytes, beforeReplace: ValidateWrite);
+        }
+        catch (Exception ex) when (completingRecovery && ex is not OperationCanceledException)
+        {
+            throw new WorkspaceRecoveryCommitException("WorkspaceRecoveryWriteFailed", WorkspaceNumber, FilePath, ex);
+        }
         // Replacement is already durable even if recovery readback fails.
         // Older queued snapshots must not roll back that committed generation.
         _latestWrittenVersion = version;
-        CompletePendingStartupRecovery(bytes);
+        try { CompletePendingStartupRecovery(bytes); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            throw new WorkspaceRecoveryCommitException("WorkspaceRecoveryReadbackFailed", WorkspaceNumber, FilePath, ex);
+        }
         NeedsStartupRecoverySave = false;
         // Ordinary saves with no displaced source do not scan recovery files.
         if (completingRecovery || preservedTemporarySource) TryCleanupOrphanedTempsCore();

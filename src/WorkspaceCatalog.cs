@@ -34,6 +34,16 @@ internal sealed class WorkspaceCatalog
     internal StateStore MainStore => StoreFor(1);
     internal WorkspacePaths PathsFor(int number) => new(_directory, number);
 
+    internal List<WorkspaceRecoveryReceipt>? TakeVerifiedRecoveries()
+    {
+        // Ordinary saves have nothing to announce.
+        List<WorkspaceRecoveryReceipt>? receipts = null;
+        foreach (var store in _stores.Values)
+            if (store.TakeVerifiedRecovery() is { } receipt)
+                (receipts ??= []).Add(receipt);
+        return receipts;
+    }
+
     private WorkspaceConfiguration LoadOptions(AppState main)
     {
         var options = main.Workspaces ?? new();

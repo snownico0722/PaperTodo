@@ -119,6 +119,8 @@ Every paper has two states:
 
 Click the top-right collapse button, press <kbd>Ctrl</kbd> + <kbd>W</kbd>, or **middle-click the top bar** to collapse the active paper. With capsule mode disabled, these actions hide the paper instead of deleting its content.
 
+With capsule mode on, click a paper’s taskbar button to bring it to the foreground. If the paper is already in front and can collapse, clicking the same button folds it into a capsule. Click the capsule to reopen the paper.
+
 ### 2.2 Top Bar and Paper Menu
 
 The top bar contains fixed window controls and configurable built-in shortcuts:
@@ -308,6 +310,8 @@ Bold, italic, strikethrough, and links can be combined, and plain `http://` / `h
 - Right-click the note body and choose **Insert image**.
 
 Images appear as Markdown references in the text while their binary data is stored in the current workspace's image database: `note-assets.lmdb` for the main workspace (1), and `note-assets2.lmdb`–`note-assets5.lmdb` for secondary workspaces 2–5. Right-click a rendered image to copy it or delete its reference. Always back up and migrate a workspace's text data and image database together.
+
+If an image database error prevents insertion, the message shows the workspace, failed operation, and file path. If the database is in use, close the program using it, then reopen the workspace or restart PaperTodo before inserting the image again.
 
 Select note content with images to copy or cut it and paste it into another workspace. Repeated references count as one image. If the distinct images total more than 24 MiB, cutting leaves the original selection in place so you can try a smaller one. Images that cannot be imported on paste are kept as text.
 
@@ -589,6 +593,8 @@ Internal parameters and their algorithms may change between versions, with no pr
 
 Runnable examples in `plugins/` include **Good Lock**, a native clock, Pomodoro timer, review archive, Web clock, **Webhook event forwarding**, and **Codex CLI Bridge**. Copy only the plugins you need.
 
+**Focus timer.** Before starting or while paused, use **−** and **+** beside the countdown to adjust the duration. Hold either button to repeat the adjustment and release it to stop. The remaining time resets to the new duration. Hover over **ⓘ** beside the total at the top right for details on today’s count, the daily goal, all-time totals and linked to-dos. Finishing a focus session marks the linked to-do as done by default. Breaks and skipped sessions leave it unchanged. You can turn off automatic completion in the plugin settings.
+
 The **Webhook event-forwarding plugin** routes paper, todo, note-change, and upcoming todo-reminder events to HTTP(S) URLs by event type. Route changes take effect immediately. See the [Webhook plugin guide](../plugin-samples/PaperTodo.Plugin.Webhook/README.en.md) for installation, configuration, and forwarding details.
 
 **Codex CLI Bridge** requires Codex CLI to be installed and signed in on your computer:
@@ -710,6 +716,8 @@ These archives store the original contents of existing `data.json` and `data2.js
 #### Recovering from Damaged or Unwanted Changes
 
 **Automatic recovery on startup and workspace switches:** PaperTodo loads a healthy primary file, then a healthy fixed backup, then the latest complete temporary snapshot if both are missing or damaged. If the fixed backup cannot be read, the prompt explains the error and offers Retry or Rebuild without automatically searching other sources. When old data remains but no automatic source is usable, PaperTodo offers the latest valid historical backup with its time and target workspace number. Rebuilding explicitly resets that workspace's notes, todos and settings; dismissing the prompt does not authorize replacement. Recovery only covers core data, not images or plugin data, and changes after the backup may be lost.
+
+Once recovered data is written back and verified, a tray notification shows the workspace number, recovery source, and snapshot time. A recovery failure identifies whether write-back or readback verification failed.
 
 To choose an older backup manually or restore images and plugins as well:
 

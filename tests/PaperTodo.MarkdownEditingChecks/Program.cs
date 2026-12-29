@@ -17,6 +17,7 @@ internal static partial class Program
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var failures = 0;
         ClipboardImageChecks.Run(Check);
+        Check("Selection stays straight across blank lines and rounded on text", CheckNoteSelection);
         Check("Line spacing changes wrapped note lines in both modes", CheckNoteLineSpacing);
         Check("All note spacing levels render the installed regular and bold files", CheckCustomFontSpacing);
         Check("Pasting into an existing over-limit note permits corrections and deletions", () =>
@@ -340,6 +341,51 @@ internal static partial class Program
             for (var index = 1; index < expected.Count; index++)
                 Require(expected[index - 1].End <= expected[index].Start, $"collapse cells do not overlap at {caret.CaretOffset}");
         }
+    }
+
+    private static void CheckNoteSelection()
+    {
+        const string source = "可选\r\n\r\n\r\n正文";
+        using var editor = new Editor(source);
+        var box = editor.Box;
+        var view = box.TextArea.TextView;
+        var window = new Window { Content = box, Width = 320, Height = 280, ShowActivated = false, ShowInTaskbar = false };
+        try
+        {
+            window.Show();
+            box.Select(1, source.Length - 1);
+            Pump();
+            window.UpdateLayout();
+            Equal(source[1..], box.SelectedText, "selection includes each line break");
+            Equal(4, view.VisualLines.Count, "both text lines and both blank lines are visible");
+            var layer = view.Layers.OfType<NoteSelectionLayer>().Single();
+            var fills = VisualTreeHelper.GetDrawing(layer)?.Children.OfType<GeometryDrawing>()
+                .Where(d => d.Brush != null).Select(d => d.Geometry).ToArray() ?? [];
+            foreach (var line in view.VisualLines)
+            {
+                var y = line.VisualTop - view.ScrollOffset.Y;
+                if (line.FirstDocumentLine.Length != 0)
+                {
+                    var inside = new Point(line.TextLines[0].Width * 0.75, y + line.Height / 2);
+                    Require(fills.Any(g => g.MayHaveCurves() && g.FillContains(inside)),
+                        "text retains rounded selection");
+                    continue;
+                }
+                foreach (var fraction in new[] { 0.1, 0.5, 0.9 })
+                {
+                    var row = y + line.Height * fraction;
+                    Require(fills.Any(g => g.FillContains(new Point(0.5, row))) &&
+                        !fills.Any(g => g.FillContains(new Point(3, row))), "blank line has a straight thin highlight");
+                }
+            }
+
+            box.TextArea.ClearSelection();
+            Pump();
+            window.UpdateLayout();
+            Require(VisualTreeHelper.GetDrawing(layer) is null or { Bounds.IsEmpty: true },
+                "clearing the selection removes both the text and blank line highlights");
+        }
+        finally { window.Close(); }
     }
 
     private static void CheckNoteLineSpacing()
