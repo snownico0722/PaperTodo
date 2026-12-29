@@ -2024,7 +2024,6 @@ public sealed partial class PaperWindow : Window
         BuildTopBar();
         BuildBody();
         BuildPaperBottomBar();
-        BuildExpandedEditorChrome();
         BuildDragLayer();
 
         BuildCapsuleShell();
@@ -2489,7 +2488,7 @@ public sealed partial class PaperWindow : Window
         actionButtons.Children.Add(_newNoteButton);
         buttons.Children.Add(_moreActionsButton);
         actionButtons.Children.Add(CreateWorkspaceCycleButton());
-        BuildExpandedEditorTopBarControls(buttons, actionButtons);
+        BuildExpandedEditorShortcut(actionButtons);
         // The original close action is the only far-right close/capsule action.
         buttons.Children.Add(_closeButton);
         UpdateTopBarNewPaperButtons();

@@ -440,6 +440,20 @@ internal static class ExpandedEditorChecks
     [DllImport("user32.dll")]
     private static extern bool SystemParametersInfo(uint action, uint parameter, out uint value, uint flags);
 
+    [DllImport("user32.dll")]
+    private static extern bool GetWindowDisplayAffinity(IntPtr hwnd, out uint affinity);
+
+    internal static void CheckCaptureExclusion(Window window, bool excluded)
+    {
+        // Compare against the native result on this same HWND. A session without
+        // display affinity support cannot verify capture exclusion.
+        var hwnd = new WindowInteropHelper(window).Handle;
+        var readable = GetWindowDisplayAffinity(hwnd, out var actual);
+        WindowCaptureExclusion.Apply(window, excluded);
+        if (GetWindowDisplayAffinity(hwnd, out var expected) && (!excluded || expected != 0))
+            Check(readable && actual == expected, "Studio window missed the paper capture preference");
+    }
+
     internal static async Task Run()
     {
         var state = new AppState
@@ -479,7 +493,13 @@ internal static class ExpandedEditorChecks
         var before = controller.State.Papers.ToDictionary(
             paper => paper.Id, paper => (paper.X, paper.Y, paper.Width, paper.Height));
 
+        var toolbar = typeof(PaperWindow).GetField("_editorMarkdownToolbar", Private)!;
+        var timer = typeof(PaperWindow).GetField("_editorStatisticsTimer", Private)!;
+        Check(toolbar.GetValue(a) == null && timer.GetValue(a) == null &&
+              typeof(PaperWindow).GetField("_editorSidebarButton", Private)!.GetValue(a) == null,
+            "Desktop paper allocated Studio controls before the first visit");
         var initialVisibility = controller.State.Papers.ToDictionary(p => p.Id, p => p.IsVisible);
+        controller.State.HidePapersInCapture = true;
         controller.OpenStudio();
         var empty = Application.Current.Windows.OfType<ExpandedEditorWindow>().Single();
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -487,6 +507,7 @@ internal static class ExpandedEditorChecks
             "Opening Studio created a placeholder or did not offer its paper list");
         Check(controller.State.Papers.All(p => p.IsVisible == initialVisibility[p.Id]) && !empty.Topmost,
             "Opening empty Studio changed desktop paper visibility or pinned the window");
+        CheckCaptureExclusion(empty, true);
         empty.WindowState = WindowState.Minimized;
         controller.OpenStudio();
         Check(Application.Current.Windows.OfType<ExpandedEditorWindow>().Count() == 1 &&
@@ -505,10 +526,15 @@ internal static class ExpandedEditorChecks
         var hwnd = new WindowInteropHelper(host).Handle;
         Check(hwnd != IntPtr.Zero && host.IsVisible, "No visible taskbar editor window");
         Check(a.IsExpandedEditorHosted && !a.IsVisible, "The original paper remained visible alongside the editor");
+        controller.State.HidePapersInCapture = false;
+        typeof(AppController).GetMethod("RefreshCaptureExclusion", Private)!.Invoke(controller, null);
+        CheckCaptureExclusion(host, false);
         a.SetExpandedEditorSidebarOpen(true);
         host.UpdateLayout();
         Check(bottomBar.Margin.Left > desktopBarMargin.Left && bottomBar.Margin.Bottom > desktopBarMargin.Bottom,
             "The shared bottom bar overlaps the Studio sidebar or word-count footer");
+        var firstToolbar = (Border)Member(a, "_editorMarkdownToolbar");
+        Check(firstToolbar.IsVisible && timer.GetValue(a) != null, "First visit did not initialize Markdown tools");
         var livePaperList = (ListBox)Member(host, "_editorPaperList");
         var paperB = controller.State.Papers.Single(p => p.Id == "editor-b");
         controller.State.Papers.Single(p => p.Id == "editor-a").AlwaysOnTop = true;
@@ -626,6 +652,8 @@ internal static class ExpandedEditorChecks
 
         // Sweep selection focuses the borrowed shell. Backspace must delete rows
         // through that input route and still form one undoable list edit.
+        Check(toolbar.GetValue(todo) == null && timer.GetValue(todo) == null,
+            "Todo Studio allocated Markdown-only tools");
         var todoData = controller.State.Papers.Single(p => p.Id == "editor-todo");
         var todoShell = (Grid)Member(todo, "_shell");
         typeof(PaperWindow).GetMethod("SelectTodoRange", Private)!.Invoke(todo, ["task-a", "task-b"]);
@@ -667,6 +695,7 @@ internal static class ExpandedEditorChecks
             "Plugin Collapse left a borrowed body inside the editor HWND");
 
         controller.OpenExpandedEditorFor(a);
+        Check(ReferenceEquals(firstToolbar, toolbar.GetValue(a)), "Reopening Studio rebuilt the Markdown toolbar");
         var close = (Button)Member(a, "_closeButton");
         close.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -754,7 +783,20 @@ internal static class ExpandedEditorChecks
         Check(listHost.IsActive &&
               Application.Current.Windows.OfType<ExpandedEditorWindow>().Count() == 2,
             "Studio command did not restore the most recently used window");
-        listHost.CloseWithoutPaperAction();
+        var browsed = listHost.CurrentPaper!;
+        var nextHidden = listHost.CurrentPaperId == "list-0" ? "list-1" : "list-0";
+        controller.SwitchStudioPaper(listHost, nextHidden);
+        var last = listHost.CurrentPaper!;
+        Check(last.PaperId == nextHidden && !browsed.IsExpandedEditorHosted,
+            "Switching hidden papers did not return the previous editor");
+        listHost.Close();
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        foreach (var hidden in new[] { browsed, last })
+        {
+            var data = controller.State.Papers.Single(p => p.Id == hidden.PaperId);
+            Check(!data.IsVisible && !data.IsCollapsed && !hidden.IsVisible && !hidden.IsDeepCapsuleSlotVisible,
+                "Browsing or closing a hidden paper created a desktop capsule");
+        }
         otherHost.CloseWithoutPaperAction();
         controller.State.Papers.RemoveAll(p => p.Id.StartsWith("list-"));
         controller.State.UseCapsuleMode = false;

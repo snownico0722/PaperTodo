@@ -187,7 +187,7 @@ Export is for reading, sharing, or moving text to another editor—it is not a f
 
 ### 2.7 Studio
 
-Choose **Open in Studio** from a paper's title bar or menu. Multiple Studio windows can stay open, each with its own paper list. Selecting a paper already open in another Studio activates that window. Switching papers collapses the previous paper to its capsule, or hides it when capsules are unavailable. Window bounds, maximized state and sidebar visibility are remembered separately from desktop paper geometry; editing keeps the existing document and undo history.
+Choose **Open in Studio** from a paper's title bar or menu. Multiple Studio windows can stay open, each with its own paper list. Selecting a paper already open in another Studio activates that window. When you switch papers or close Studio, hidden papers stay hidden. Visible desktop papers collapse into capsules or hide if capsules are unavailable. Use **Return to paper** to bring a hidden paper back to the desktop. Window bounds, maximized state and sidebar visibility are remembered separately from desktop paper geometry; editing keeps the existing document and undo history.
 
 The tray Studio icon and `PaperTodo.exe --studio` open a blank Studio with the left paper list and New Note / New Todo actions, without creating a placeholder paper. If a Studio already exists, the most recently used window is activated and restored from minimization. Normal cold startup still displays desktop papers normally before activating Studio, without forcing always-on-top.
 
@@ -517,7 +517,7 @@ Right-click the tray icon and choose **Settings**. The sidebar lists **General**
 
 ### 8.1 General, Todo, and Note Settings
 
-- **General** includes the interface language (applied after restart), startup, top-bar shortcuts, capsule behavior, and edge browsing. Set **Yield to fullscreen** in the **Windows** section. **Advanced** adds options for hiding papers from the taskbar and `Alt+Tab` and setting capsule title length. Beneath the window-switcher option, **Hide from capture** offers independent **Papers** and **Capsules** checkboxes, both off by default. Windows versions before Windows 10 version 2004 may leave a blank area where the window was. This uses Windows capture exclusion where supported; transparent windows and third-party capture tools may not honor it, so it is not a privacy guarantee.
+- **General** includes the interface language (applied after restart), startup, top-bar shortcuts, capsule behavior, and edge browsing. Set **Yield to fullscreen** in the **Windows** section. **Advanced** adds options for hiding papers from the taskbar and `Alt+Tab` and setting capsule title length. Beneath the window-switcher option, **Hide from capture** offers independent **Papers** and **Capsules** checkboxes, both off by default. **Papers** also covers Studio and its image export preview. Windows versions before Windows 10 version 2004 may leave a blank area where the window was. This uses Windows capture exclusion where supported; transparent windows and third-party capture tools may not honor it, so it is not a privacy guarantee.
 - The right column of **Notes & Todos** covers the bottom quick-add bar, auto-clear / auto-sink completed items, paper and file link display options, and todo reminders and sounds.
 - The left column of **Notes & Todos** covers the three Markdown rendering levels, Full Render editing animation, and the file extension for external editing. **Advanced** adds large-image compression and script-capsule settings.
 
