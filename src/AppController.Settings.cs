@@ -28,7 +28,6 @@ public sealed partial class AppController
         Labs
     }
 
-    private const string AuthorName = "Designed by trigger";
     private const string AuthorGithubUrl = "https://github.com/snownico0722";
     private SettingsPage _settingsPage;
     private ScrollViewer? _settingsPageScrollViewer;
@@ -1759,7 +1758,7 @@ public sealed partial class AppController
     {
         var signatureText = new TextBlock
         {
-            Text = AuthorName,
+            Text = Strings.Get("SettingsAuthorSignature"),
             Foreground = TrayWeakTextBrush,
             FontSize = AppTypography.Scale(11),
             FontWeight = FontWeights.Medium,

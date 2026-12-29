@@ -12,7 +12,7 @@ public sealed partial class AppController
             value => State.UiLanguage = value,
             SettingEffects.None,
             title: Strings.Get("SettingsUiLanguage"),
-            options: ["system", "zh-CN", "en-US", "ja-JP", "ko-KR"],
+            options: [UiLanguages.System, UiLanguages.ChineseSimplified, UiLanguages.English, UiLanguages.Japanese, UiLanguages.Korean],
             requiresRestart: true);
         yield return DefineSetting<string>("general.data_merge_conflicts",
             () => DataMergeConflictPolicies.Normalize(State.DataMergeConflictPolicy),
@@ -48,7 +48,7 @@ public sealed partial class AppController
             value => State.EnhanceCapsuleActiveOutline = value,
             SettingEffects.CapsuleOutline,
             title: Strings.Get("SettingsCapsuleOutlineEnhancement"),
-            description: "Adds a thin translucent outer rim to active edge capsules without changing their focus color or geometry.");
+            description: Strings.Get("SettingsApiCapsuleOutlineDescription"));
         yield return DefineSetting<string>("appearance.theme",
             () => State.Theme,
             value => State.Theme = value,
@@ -67,14 +67,14 @@ public sealed partial class AppController
             SettingEffects.Theme,
             title: Strings.Get("SettingsPaperSkin"),
             options: PaperSkins.All,
-            description: "Paper surface style. A native style may require restarting a session that was created with layered windows.");
+            description: Strings.Get("SettingsApiPaperSkinDescription"));
         yield return DefineSetting<string>("appearance.material_transparency",
             () => MaterialTransparencyLevels.Normalize(State.MaterialTransparency),
             value => State.MaterialTransparency = value,
             SettingEffects.MaterialTransparency,
             title: Strings.Get("SettingsMaterialTransparency"),
             options: MaterialTransparencyLevels.All,
-            description: "Controls the native material appearance of expanded papers and Settings windows. Capsules and menus keep an opaque lightweight surface; these levels do not enable background transmission for them.");
+            description: Strings.Get("SettingsApiMaterialTransparencyDescription"));
         yield return DefineSetting<bool>("appearance.hide_surface_outline",
             () => State.HideSurfaceOutline,
             value => State.HideSurfaceOutline = value,
@@ -210,7 +210,7 @@ public sealed partial class AppController
             value => State.ExternalMarkdownExtension = value,
             SettingEffects.ExternalExtension,
             title: Strings.Get("SettingsExternalMarkdownExtension"),
-            description: "Filename extension used for external notes; up to 32 characters including the leading dot. Empty restores .md.");
+            description: Strings.Get("SettingsApiExternalExtensionDescription"));
         yield return DefineSetting<bool>("note.compress_large_images",
             () => State.AutoCompressLargeImages,
             value => State.AutoCompressLargeImages = value,
@@ -333,7 +333,7 @@ public sealed partial class AppController
             value => State.CompactMasterCapsule = value,
             SettingEffects.Arrange,
             title: Strings.Get("SettingsCompactMasterCapsule"),
-            description: "Show only the arrow in the master capsule and hide its queue count.");
+            description: Strings.Get("SettingsApiCompactMasterCapsuleDescription"));
         yield return DefineSetting<bool>("capsule.show_while_expanded",
             () => State.ShowDeepCapsuleWhileExpanded,
             value => State.ShowDeepCapsuleWhileExpanded = value,
@@ -368,7 +368,7 @@ public sealed partial class AppController
             minimum: 2,
             maximum: 20,
             step: 1,
-            description: "Full-width character limit; two half-width characters count as one. Lowering it hides excess title text without changing stored titles; renaming uses the current limit.");
+            description: Strings.Get("SettingsApiTitleLengthDescription"));
         yield return DefineSetting<int>("capsule.title_measure_limit",
             () => State.DeepCapsuleTitleMeasureCharacterLimit,
             value => State.DeepCapsuleTitleMeasureCharacterLimit = value,
@@ -377,7 +377,7 @@ public sealed partial class AppController
             minimum: -1,
             maximum: 20,
             step: 1,
-            description: "0 means unlimited; -1 hides title text.");
+            description: Strings.Get("SettingsApiCapsuleTitleLimitDescription"));
         yield return DefineSetting<bool>("edge.preview_enabled",
             () => State.ExperimentalEdgeCapsuleHoverPreview,
             value => State.ExperimentalEdgeCapsuleHoverPreview = value,

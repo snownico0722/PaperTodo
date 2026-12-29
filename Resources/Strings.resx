@@ -3054,4 +3054,108 @@
     <value>工作区设置已切换。如果不重启，部分视觉效果可能并非最佳。是否立即重启？</value>
     <comment>reviewed=true</comment>
   </data>
+  <data name="SettingsApiCapsuleOutlineDescription" xml:space="preserve">
+    <value>为激活的边缘胶囊加一圈半透明细边框，不改变焦点颜色和胶囊尺寸。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
+    <value>设置纸片的外观样式。若当前会话使用分层窗口，切换到原生材质可能需要重启 PaperTodo。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
+    <value>调整展开的纸片和设置窗口的原生材质透明度。胶囊和菜单仍使用轻量的不透明背景，任何档位都不会让背景透出来。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiExternalExtensionDescription" xml:space="preserve">
+    <value>外部打开笔记时使用的文件扩展名，含开头的点在内最多 32 个字符。留空恢复为 .md。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiCompactMasterCapsuleDescription" xml:space="preserve">
+    <value>主胶囊只显示箭头，隐藏当前队列的胶囊数量。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiTitleLengthDescription" xml:space="preserve">
+    <value>标题字数上限按全角字符计算，两个半角字符计作一个全角字符。调低上限只会隐藏超出的文字，不会修改已保存的标题。重命名时按当前上限计算。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiCapsuleTitleLimitDescription" xml:space="preserve">
+    <value>设为 0 时不限字数，设为 -1 时隐藏标题文字。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
+    <value>每侧设置一组快捷键，使用 2 至 3 个修饰键加数字 1。修改修饰键后，该侧数字 1–9 的快捷键会一起更新。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
+    <value>组合修饰键和按键，例如 Ctrl+Alt+K。留空可解除绑定，是否启用需另行设置。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutEnabledDescription" xml:space="preserve">
+    <value>启用或禁用此快捷键或这一侧的整组快捷键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutRecording" xml:space="preserve">
+    <value>请先结束快捷键录制，再通过 API 修改快捷键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutDraft" xml:space="preserve">
+    <value>请先应用或放弃快捷键编辑器中尚未保存的更改。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiInvalidValue" xml:space="preserve">
+    <value>请使用 list_settings 或 get_setting 返回的类型、取值范围和选项。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiDisableSwitcherFirst" xml:space="preserve">
+    <value>请先关闭 window.hide_from_switcher。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiStartupFailed" xml:space="preserve">
+    <value>无法更新 Windows 开机启动设置。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiInvalidShortcut" xml:space="preserve">
+    <value>快捷键组合无效。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiInvalidEdgeGesture" xml:space="preserve">
+    <value>请使用 2 至 3 个修饰键加数字 1 设置侧边快捷键。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiNumpadRequired" xml:space="preserve">
+    <value>这些数字快捷键要求启用 distinguish_numpad。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiShortcutRegistrationFailed" xml:space="preserve">
+    <value>无法注册快捷键 {0}。失败原因：{1}。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiCommitBusy" xml:space="preserve">
+    <value>正在保存其他设置，请稍后再试。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiReadOnly" xml:space="preserve">
+    <value>此设置为只读。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiReloadBusy" xml:space="preserve">
+    <value>PaperTodo 正在重新加载或合并数据，请完成后再试。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiSaveFailed" xml:space="preserve">
+    <value>PaperTodo 无法保存此设置，已恢复原值。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiUnknownSetting" xml:space="preserve">
+    <value>未知的公开设置 ID。请先调用 list_settings。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsApiExiting" xml:space="preserve">
+    <value>PaperTodo 正在退出。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="SettingsAuthorSignature" xml:space="preserve">
+    <value>Designed by trigger</value>
+    <comment>reviewed=true</comment>
+  </data>
 </root>

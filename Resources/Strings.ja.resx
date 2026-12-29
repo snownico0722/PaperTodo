@@ -2960,4 +2960,108 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>ワークスペース設定を切り替えました。再起動しない場合、一部の視覚効果が最適に表示されない可能性があります。今すぐ再起動しますか？</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="SettingsApiCapsuleOutlineDescription" xml:space="preserve">
+    <value>アクティブな画面端のカプセルに半透明の細い外枠を追加します。フォーカス時の色やカプセルの形状は変わりません。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
+    <value>紙片の外観を設定します。現在のセッションでレイヤードウィンドウを使用している場合、ネイティブ素材に切り替えるには PaperTodo の再起動が必要なことがあります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
+    <value>展開した紙片と設定ウィンドウのネイティブ素材の透明度を調整します。カプセルとメニューはどの段階でも軽量な不透明背景のままで、背後は透けません。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExternalExtensionDescription" xml:space="preserve">
+    <value>ノートを外部で開くときの拡張子です。先頭のドットを含めて最大 32 文字です。空欄にすると .md に戻ります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCompactMasterCapsuleDescription" xml:space="preserve">
+    <value>メインカプセルに矢印のみを表示し、現在のキューのカプセル数を非表示にします。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiTitleLengthDescription" xml:space="preserve">
+    <value>タイトルの上限を全角文字数で指定します。半角 2 文字を全角 1 文字として数えます。上限を下げても超過分が非表示になるだけで、保存済みのタイトルは変わりません。名前を変更するときは現在の上限が適用されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleTitleLimitDescription" xml:space="preserve">
+    <value>0 で文字数の制限を解除し、-1 でタイトルの文字を非表示にします。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
+    <value>左右の端ごとに、2～3 個の修飾キーと数字の 1 を組み合わせて設定します。修飾キーを変えると、その側の 1～9 がまとめて更新されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
+    <value>Ctrl+Alt+K のように修飾キーと通常のキーを組み合わせます。空欄にすると割り当てが解除されます。有効・無効は別に設定します。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutEnabledDescription" xml:space="preserve">
+    <value>このショートカット、または画面端の一連のショートカットを有効または無効にします。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRecording" xml:space="preserve">
+    <value>API でショートカットを変更する前に、ショートカットの記録を終了してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutDraft" xml:space="preserve">
+    <value>先にショートカットエディターの変更を適用するか破棄してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidValue" xml:space="preserve">
+    <value>list_settings または get_setting が返す型、範囲、選択肢に従ってください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiDisableSwitcherFirst" xml:space="preserve">
+    <value>先に window.hide_from_switcher を無効にしてください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiStartupFailed" xml:space="preserve">
+    <value>Windows のスタートアップ設定を更新できませんでした。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidShortcut" xml:space="preserve">
+    <value>ショートカットのキーの組み合わせが無効です。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidEdgeGesture" xml:space="preserve">
+    <value>画面端のショートカットには、2～3 個の修飾キーと数字の 1 を組み合わせてください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiNumpadRequired" xml:space="preserve">
+    <value>これらの数字のショートカットには distinguish_numpad を有効にする必要があります。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRegistrationFailed" xml:space="preserve">
+    <value>ショートカット {0} を登録できませんでした。理由：{1}。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCommitBusy" xml:space="preserve">
+    <value>別の設定を保存中です。しばらくしてからもう一度お試しください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReadOnly" xml:space="preserve">
+    <value>この設定は読み取り専用です。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReloadBusy" xml:space="preserve">
+    <value>PaperTodo がデータを再読み込みまたは結合しています。完了後にもう一度お試しください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiSaveFailed" xml:space="preserve">
+    <value>PaperTodo は設定を保存できなかったため、元の値に戻しました。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiUnknownSetting" xml:space="preserve">
+    <value>公開設定の ID が不明です。先に list_settings を呼び出してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExiting" xml:space="preserve">
+    <value>PaperTodo は終了処理中です。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAuthorSignature" xml:space="preserve">
+    <value>Designed by trigger</value>
+    <comment>reviewed=false</comment>
+  </data>
 </root>

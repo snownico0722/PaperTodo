@@ -77,18 +77,18 @@ internal sealed class PaperSettingsService
     internal PaperSettingChangeResult Set(string id, JsonElement value)
     {
         EnsureRunning();
-        if (_changing) throw Error("settings_busy", "Another settings change is being committed.");
+        if (_changing) throw Error("settings_busy", Strings.Get("SettingsApiCommitBusy"));
         var definition = Definition(id);
         var before = Snapshot(definition);
         if (!before.Writable)
-            throw Error("setting_read_only", before.UnavailableReason ?? "This setting is read-only.");
+            throw Error("setting_read_only", before.UnavailableReason ?? Strings.Get("SettingsApiReadOnly"));
         // Validate once before changing state; the persistence owner synchronizes content when saving.
         var normalized = definition.Validate(value);
         if (definition.IsNoOp?.Invoke(normalized) ??
             JsonElement.DeepEquals(before.Value, normalized))
             return new PaperSettingChangeResult(before, before.Value, false);
         if (definition.Commit == null && _coreWriteBusy?.Invoke() == true)
-            throw Error("settings_busy", "PaperTodo is reloading or merging data. Retry after it completes.");
+            throw Error("settings_busy", Strings.Get("SettingsApiReloadBusy"));
         _changing = true;
         try
         {
@@ -97,7 +97,7 @@ internal sealed class PaperSettingsService
             {
                 change.Apply();
                 if (!(definition.Commit ?? _commit)())
-                    throw Error("save_failed", "PaperTodo could not save the setting; the previous value was restored.");
+                    throw Error("save_failed", Strings.Get("SettingsApiSaveFailed"));
             }
             catch
             {
@@ -120,11 +120,11 @@ internal sealed class PaperSettingsService
 
     private PaperSettingDefinition Definition(string id)
         => id != null && _definitions.TryGetValue(id, out var definition)
-            ? definition : throw Error("setting_not_found", "Unknown public setting ID. Call list_settings first.");
+            ? definition : throw Error("setting_not_found", Strings.Get("SettingsApiUnknownSetting"));
 
     private void EnsureRunning()
     {
-        if (!_running()) throw Error("app_exiting", "PaperTodo is exiting.");
+        if (!_running()) throw Error("app_exiting", Strings.Get("SettingsApiExiting"));
     }
 
     internal static PaperSettingsException Error(string code, string message) => new(code, message);

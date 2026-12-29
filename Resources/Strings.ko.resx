@@ -2960,4 +2960,108 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>작업 공간 설정이 변경되었습니다. 다시 시작하지 않으면 일부 시각 효과가 최적으로 표시되지 않을 수 있습니다. 지금 다시 시작할까요?</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="SettingsApiCapsuleOutlineDescription" xml:space="preserve">
+    <value>활성화된 가장자리 캡슐에 얇고 반투명한 외곽선을 추가합니다. 포커스 색상이나 캡슐 모양은 바뀌지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
+    <value>메모의 표면 스타일을 설정합니다. 현재 세션에서 레이어드 창을 사용 중이라면 네이티브 재질을 적용하려면 PaperTodo를 다시 시작해야 할 수 있습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
+    <value>펼친 메모와 설정 창의 네이티브 재질 투명도를 조절합니다. 캡슐과 메뉴는 모든 단계에서 가벼운 불투명 배경을 유지하며 뒤쪽 화면이 비치지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExternalExtensionDescription" xml:space="preserve">
+    <value>노트를 외부에서 열 때 사용할 파일 확장자입니다. 앞의 마침표를 포함해 최대 32자이며 비워 두면 .md로 돌아갑니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCompactMasterCapsuleDescription" xml:space="preserve">
+    <value>메인 캡슐에 화살표만 표시하고 현재 대기열의 캡슐 수를 숨깁니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiTitleLengthDescription" xml:space="preserve">
+    <value>제목 길이 제한은 전각 문자 기준이며 반각 문자 두 개를 전각 문자 하나로 셉니다. 제한을 낮추면 초과한 부분만 숨겨지고 저장된 제목은 바뀌지 않습니다. 이름을 변경할 때는 현재 제한이 적용됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCapsuleTitleLimitDescription" xml:space="preserve">
+    <value>0은 글자 수 제한을 해제하고 -1은 제목 텍스트를 숨깁니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiEdgeGestureDescription" xml:space="preserve">
+    <value>양쪽 가장자리마다 보조 키 2~3개와 숫자 1을 조합해 설정합니다. 보조 키를 변경하면 해당 쪽의 숫자 1~9 단축키가 함께 바뀝니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutGestureDescription" xml:space="preserve">
+    <value>Ctrl+Alt+K처럼 보조 키와 일반 키를 조합합니다. 비워 두면 할당이 해제됩니다. 사용 여부는 별도로 설정합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutEnabledDescription" xml:space="preserve">
+    <value>이 단축키 또는 해당 가장자리의 단축키 그룹을 켜거나 끕니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRecording" xml:space="preserve">
+    <value>API로 단축키를 변경하기 전에 단축키 기록을 종료하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutDraft" xml:space="preserve">
+    <value>먼저 단축키 편집기의 변경 사항을 적용하거나 취소하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidValue" xml:space="preserve">
+    <value>list_settings 또는 get_setting에서 반환한 형식, 범위 및 옵션을 사용하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiDisableSwitcherFirst" xml:space="preserve">
+    <value>먼저 window.hide_from_switcher를 끄세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiStartupFailed" xml:space="preserve">
+    <value>Windows 시작 프로그램 설정을 업데이트하지 못했습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidShortcut" xml:space="preserve">
+    <value>단축키 조합이 올바르지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiInvalidEdgeGesture" xml:space="preserve">
+    <value>가장자리 단축키에는 보조 키 2~3개와 숫자 1을 조합하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiNumpadRequired" xml:space="preserve">
+    <value>이 숫자 단축키를 사용하려면 distinguish_numpad를 켜야 합니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiShortcutRegistrationFailed" xml:space="preserve">
+    <value>단축키 {0}을(를) 등록할 수 없습니다. 사유: {1}.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiCommitBusy" xml:space="preserve">
+    <value>다른 설정을 저장하고 있습니다. 잠시 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReadOnly" xml:space="preserve">
+    <value>이 설정은 읽기 전용입니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiReloadBusy" xml:space="preserve">
+    <value>PaperTodo에서 데이터를 다시 불러오거나 병합하는 중입니다. 완료된 후 다시 시도하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiSaveFailed" xml:space="preserve">
+    <value>PaperTodo에서 설정을 저장하지 못해 이전 값으로 복원했습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiUnknownSetting" xml:space="preserve">
+    <value>알 수 없는 공개 설정 ID입니다. 먼저 list_settings를 호출하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsApiExiting" xml:space="preserve">
+    <value>PaperTodo를 종료하는 중입니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="SettingsAuthorSignature" xml:space="preserve">
+    <value>Designed by trigger</value>
+    <comment>reviewed=false</comment>
+  </data>
 </root>
