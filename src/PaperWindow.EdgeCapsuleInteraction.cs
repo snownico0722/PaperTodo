@@ -125,6 +125,7 @@ public sealed partial class PaperWindow
         try
         {
             PrepareEdgeCapsulePreviewForActivation();
+            if (_controller.IsShortcutPreview(this)) _controller.CancelEdgeShortcut();
             // Preview is a presentation state, not a second activation semantic. Background
             // clicks therefore inherit the standard capsule action, including script execution
             // and the optional "collapse expanded capsule on click" behavior.
