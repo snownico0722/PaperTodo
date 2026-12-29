@@ -170,6 +170,20 @@ internal static class ExpandedEditorChecks
     [DllImport("user32.dll")]
     private static extern bool SystemParametersInfo(uint action, uint parameter, out uint value, uint flags);
 
+    [DllImport("user32.dll")]
+    private static extern bool GetWindowDisplayAffinity(IntPtr hwnd, out uint affinity);
+
+    internal static void CheckCaptureExclusion(Window window, bool excluded)
+    {
+        // Compare against the native result on this same HWND. A session without
+        // display affinity support cannot verify capture exclusion.
+        var hwnd = new WindowInteropHelper(window).Handle;
+        var readable = GetWindowDisplayAffinity(hwnd, out var actual);
+        WindowCaptureExclusion.Apply(window, excluded);
+        if (GetWindowDisplayAffinity(hwnd, out var expected) && (!excluded || expected != 0))
+            Check(readable && actual == expected, "Studio window missed the paper capture preference");
+    }
+
     internal static async Task Run()
     {
         var state = new AppState
@@ -210,6 +224,7 @@ internal static class ExpandedEditorChecks
             paper => paper.Id, paper => (paper.X, paper.Y, paper.Width, paper.Height));
 
         var initialVisibility = controller.State.Papers.ToDictionary(p => p.Id, p => p.IsVisible);
+        controller.State.HidePapersInCapture = true;
         controller.OpenStudio();
         var empty = Application.Current.Windows.OfType<ExpandedEditorWindow>().Single();
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -217,6 +232,7 @@ internal static class ExpandedEditorChecks
             "Opening Studio created a placeholder or did not offer its paper list");
         Check(controller.State.Papers.All(p => p.IsVisible == initialVisibility[p.Id]) && !empty.Topmost,
             "Opening empty Studio changed desktop paper visibility or pinned the window");
+        CheckCaptureExclusion(empty, true);
         empty.WindowState = WindowState.Minimized;
         controller.OpenStudio();
         Check(Application.Current.Windows.OfType<ExpandedEditorWindow>().Count() == 1 &&
@@ -235,6 +251,9 @@ internal static class ExpandedEditorChecks
         var hwnd = new WindowInteropHelper(host).Handle;
         Check(hwnd != IntPtr.Zero && host.IsVisible, "No visible taskbar editor window");
         Check(a.IsExpandedEditorHosted && !a.IsVisible, "The original paper remained visible alongside the editor");
+        controller.State.HidePapersInCapture = false;
+        typeof(AppController).GetMethod("RefreshCaptureExclusion", Private)!.Invoke(controller, null);
+        CheckCaptureExclusion(host, false);
         a.SetExpandedEditorSidebarOpen(true);
         host.UpdateLayout();
         Check(bottomBar.Margin.Left > desktopBarMargin.Left && bottomBar.Margin.Bottom > desktopBarMargin.Bottom,

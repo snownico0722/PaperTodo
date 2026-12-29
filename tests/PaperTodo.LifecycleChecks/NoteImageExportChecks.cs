@@ -290,6 +290,7 @@ internal static class NoteImageExportChecks
         {
             TelemetryEnabled = false, EnableAnimations = false, UseCapsuleMode = false,
             UseDeepCapsuleMode = false, McpEnabled = false, UsePersistentPowerShellProcess = false,
+            HidePapersInCapture = true,
             Workspaces = new() { Enabled = true, Slots = [1, 2] },
             Papers = [new() { Id = "export-note", Type = PaperTypes.Note, Content = "old saved text",
                 IsVisible = true, X = 100, Y = 100, Width = 350, Height = 300 }]
@@ -327,6 +328,10 @@ internal static class NoteImageExportChecks
                 }
                 var artifact = (NoteImageArtifact)Member(preview, "_artifact");
                 Check(preview.Owner == paper.ExpandedEditorHostWindow, "Preview has hidden paper owner");
+                ExpandedEditorChecks.CheckCaptureExclusion(preview, true);
+                controller.State.HidePapersInCapture = false;
+                typeof(AppController).GetMethod("RefreshCaptureExclusion", Private)!.Invoke(controller, null);
+                ExpandedEditorChecks.CheckCaptureExclusion(preview, false);
                 Check(Text(artifact.Drawing).Contains("latest unsaved text"), "Export read the debounced model instead of live editor");
                 Check(Text(artifact.Drawing).Contains("末尾仍然存在"), "Export lost final paragraph");
             }

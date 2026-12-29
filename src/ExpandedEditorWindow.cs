@@ -94,6 +94,7 @@ internal sealed partial class ExpandedEditorWindow : Window
         SizeChanged += (_, _) => _current?.MarkExpandedEditorViewDirty();
         SourceInitialized += (_, _) =>
         {
+            WindowCaptureExclusion.Apply(this, _controller.State.HidePapersInCapture);
             // DWM clips the real non-layered HWND, while WPF clips the inner visual.
             // Rounding only an extra Border left black square corners on the host.
             try

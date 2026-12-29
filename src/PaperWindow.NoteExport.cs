@@ -156,6 +156,8 @@ public sealed partial class PaperWindow
             var cache = new NoteImageExport.ImageSourceCache(images, noteId);
             return NoteImageExport.Compose(title, markdown, cache.Resolve, missing, cancellation);
         });
+        preview.SourceInitialized += (_, _) =>
+            WindowCaptureExclusion.Apply(preview, _controller.State.HidePapersInCapture);
         _paperExportRunning = true;
         try
         {

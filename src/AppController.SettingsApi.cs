@@ -225,6 +225,13 @@ public sealed partial class AppController
     {
         foreach (var paper in _windows.Values.ToArray())
             paper.UpdateCaptureExclusion();
+        // Studio and its preview each have a separate HWND, even with the paper hidden.
+        foreach (var editor in _expandedEditors)
+        {
+            WindowCaptureExclusion.Apply(editor, State.HidePapersInCapture);
+            foreach (var preview in editor.OwnedWindows.OfType<NoteImageExportWindow>())
+                WindowCaptureExclusion.Apply(preview, State.HidePapersInCapture);
+        }
         foreach (var master in _masterCapsules.Values.ToArray())
             master.UpdateCaptureExclusion();
         EdgeCapsuleDragWindow.RefreshPooledCaptureExclusion();
