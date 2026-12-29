@@ -264,13 +264,7 @@ public sealed partial class AppController
     private UIElement CreateUiLanguageSelector()
     {
         return CreateSettingsSelect(
-            [
-                (UiLanguages.System, Strings.Get("UiLanguageSystem")),
-                (UiLanguages.ChineseSimplified, Strings.Get("UiLanguageZhHans")),
-                (UiLanguages.English, Strings.Get("UiLanguageEnglish")),
-                (UiLanguages.Japanese, Strings.Get("UiLanguageJapanese")),
-                (UiLanguages.Korean, Strings.Get("UiLanguageKorean"))
-            ],
+            UiLanguages.Options.Select(option => (option.Id, Strings.Get(option.LabelKey))).ToArray(),
             UiLanguages.Normalize(State.UiLanguage),
             SetUiLanguage);
     }

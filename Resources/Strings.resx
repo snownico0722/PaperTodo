@@ -2630,6 +2630,10 @@
     <value>한국어</value>
     <comment>reviewed=true</comment>
   </data>
+  <data name="UiLanguageCustom" xml:space="preserve">
+    <value>自定义</value>
+    <comment>reviewed=true</comment>
+  </data>
   <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
     <value>区分小键盘数字键</value>
     <comment>reviewed=true</comment>

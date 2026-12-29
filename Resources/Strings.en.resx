@@ -2536,6 +2536,10 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <value>한국어</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="UiLanguageCustom" xml:space="preserve">
+    <value>Custom</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
     <value>Distinguish numpad digits</value>
     <comment>reviewed=false</comment>

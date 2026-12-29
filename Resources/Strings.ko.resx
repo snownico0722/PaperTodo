@@ -2536,6 +2536,10 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>한국어</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="UiLanguageCustom" xml:space="preserve">
+    <value>사용자 지정</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
     <value>숫자 키패드 숫자 구분</value>
     <comment>reviewed=false</comment>

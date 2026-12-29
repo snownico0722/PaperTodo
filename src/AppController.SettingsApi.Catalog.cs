@@ -12,7 +12,7 @@ public sealed partial class AppController
             value => State.UiLanguage = value,
             SettingEffects.None,
             title: Strings.Get("SettingsUiLanguage"),
-            options: [UiLanguages.System, UiLanguages.ChineseSimplified, UiLanguages.English, UiLanguages.Japanese, UiLanguages.Korean],
+            options: UiLanguages.Options.Select(option => option.Id).ToArray(),
             requiresRestart: true);
         yield return DefineSetting<string>("general.data_merge_conflicts",
             () => DataMergeConflictPolicies.Normalize(State.DataMergeConflictPolicy),

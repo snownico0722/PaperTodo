@@ -2536,6 +2536,10 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>한국어</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="UiLanguageCustom" xml:space="preserve">
+    <value>カスタム</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="SettingsDistinguishNumpadShortcutDigits" xml:space="preserve">
     <value>テンキー数字を区別</value>
     <comment>reviewed=false</comment>
