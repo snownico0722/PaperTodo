@@ -13,10 +13,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppStartupFailureMessage" xml:space="preserve">
-    <value>Die Datendatei ({0}) konnte nicht geladen werden.
+    <value>Die Datendatei konnte nicht geladen werden ({0}).
 Der Start wurde abgebrochen, um vorhandene Daten vor dem Überschreiben zu schützen.
 
-Fehler: {1}</value>
+Fehlerdetails: {1}</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ResourceTextVersion" xml:space="preserve">
@@ -136,11 +136,11 @@ Fehler: {0}</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeAvoid" xml:space="preserve">
-    <value>In den Hintergrund</value>
+    <value>Hinten</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="FullscreenTopmostModeStayOnTop" xml:space="preserve">
-    <value>Im Vordergrund</value>
+    <value>Vorn</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="MarkdownPreviewFailure" xml:space="preserve">
@@ -857,7 +857,7 @@ Mit der Stecknadel angeheftete Zettel bleiben im Vordergrund.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipAllowLongLinkedPaperTitles" xml:space="preserve">
-    <value>Gibt dem Titel des verknüpften Zettels mehr Platz, damit er seltener abgeschnitten wird. Bei einzeiligen Aufgaben reicht der Platz für etwa 5 chinesische Schriftzeichen, bei mehrzeiligen für etwa 10.</value>
+    <value>Verknüpfte Titel werden seltener gekürzt. Bei einzeiligen Aufgaben ist Platz für etwa 10 lateinische Zeichen, bei mehrzeiligen für etwa 20. Zeichen voller Breite zählen doppelt.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipHideLinkedPapersFromCapsules" xml:space="preserve">
@@ -951,7 +951,7 @@ Diese Option wird automatisch aktiviert, wenn Sie Zettel beim Fensterwechsel aus
   </data>
   <data name="TipHidePapersFromWindowSwitcher" xml:space="preserve">
     <value>Geöffnete Zettel erscheinen weder bei Alt+Tab noch in der Taskansicht oder der Taskleiste. Sie bleiben über den Infobereich, den Desktop und die Kapseln erreichbar.
-Hinweis: Die Zettel sind dann auf allen virtuellen Desktops sichtbar. Die experimentelle Funktion „Auf aktuellem Desktop anzeigen“ ist damit nicht verfügbar.</value>
+Die Zettel sind dann auf allen virtuellen Desktops sichtbar.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipEnableToolTips" xml:space="preserve">
@@ -1461,20 +1461,20 @@ Der Zoom einzelner Notizen gilt zusätzlich.</value>
   </data>
   <data name="TipImageReferenceText" xml:space="preserve">
     <value>Legt fest, wann die Markdown-Zeichen für Bilder in Notizen sichtbar sind.
-„Nur beim Bearbeiten“ zeigt sie während der Bearbeitung an und blendet sie beim Lesen aus.
-„Immer ausblenden“ verbirgt sie auch beim Bearbeiten. Der Text bleibt dennoch auswählbar.</value>
+„Im Editor“ zeigt sie nur beim Bearbeiten an und blendet sie in der Vorschau aus.
+„Nie“ blendet sie auch beim Bearbeiten aus. Der Text bleibt dennoch auswählbar.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextAlways" xml:space="preserve">
-    <value>Immer anzeigen</value>
+    <value>Immer</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextEditing" xml:space="preserve">
-    <value>Nur beim Bearbeiten</value>
+    <value>Im Editor</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ImageReferenceTextHidden" xml:space="preserve">
-    <value>Immer ausblenden</value>
+    <value>Nie</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsFontSizeLabel" xml:space="preserve"><value>Schriftgröße</value><comment>reviewed=false</comment></data>
@@ -1648,7 +1648,7 @@ Wählen Sie „Unbegrenzt“ oder einen Wert von 0 bis 20. Bei 0 erscheint nur d
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeKeyTip" xml:space="preserve">
-    <value>Drücken Sie 2 bis 3 Zusatztasten (Strg, Alt, Umschalt, Windows) gleichzeitig und lassen Sie sie wieder los. Dieselbe Kombination lässt sich getrennt für die Zahlenreihe und den Ziffernblock verwenden.</value>
+    <value>Drücken Sie 2 bis 3 Zusatztasten gleichzeitig und lassen Sie sie wieder los. Zur Auswahl stehen Ctrl (Strg), Alt, Shift (Umschalt) und Win (Windows-Taste). Dieselbe Kombination lässt sich getrennt für die Zahlenreihe und den Ziffernblock verwenden.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="ShortcutEdgeLeftSequence" xml:space="preserve">
@@ -2153,7 +2153,7 @@ Bei Ordnern und Dateien ohne Endung bleibt der Name sichtbar.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipSkinPixel" xml:space="preserve">
-    <value>Aufgabenansicht im Retro-Stil mit kleinen Stufenecken, einfachem Rahmen, pixelgenau ausgerichteten Symbolen und quadratischen Schaltflächen. Für chinesischen Text bleibt die normale Schriftart erhalten.</value>
+    <value>Aufgabenansicht im Retro-Stil mit kleinen Stufenecken, einfachem Rahmen, pixelgenau ausgerichteten Symbolen und quadratischen Schaltflächen. Die Schrift im Zettel bleibt unverändert.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SkinRestartRequired" xml:space="preserve">
@@ -2523,7 +2523,7 @@ Mit „Arbeitsbereich neu anlegen“ beginnen Sie in Arbeitsbereich {0} ohne bis
     <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureCorrupt" xml:space="preserve">
-    <value>Datendatei beschädigt oder Format ungültig</value>
+    <value>Datei beschädigt oder Format ungültig</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="AppStartupFailureUnknown" xml:space="preserve">
@@ -2687,7 +2687,7 @@ Beheben Sie die Dateisperre oder das Zugriffsproblem und versuchen Sie es erneut
     <comment>reviewed=false</comment>
   </data>
   <data name="UiLanguageSystem" xml:space="preserve">
-    <value>Wie im System</value>
+    <value>Systemsprache</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="UiLanguageZhHans" xml:space="preserve">
@@ -2787,7 +2787,7 @@ Beheben Sie die Dateisperre oder das Zugriffsproblem und versuchen Sie es erneut
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsShortcutOpacityLevel" xml:space="preserve">
-    <value>Transparenzgrad</value>
+    <value>Deckkraft</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsAllPapersTransparent" xml:space="preserve">
@@ -3115,7 +3115,7 @@ Beheben Sie die Dateisperre oder das Zugriffsproblem und versuchen Sie es erneut
     <comment>reviewed=false</comment>
   </data>
   <data name="WorkspaceSwitchToFormat" xml:space="preserve">
-    <value>Zu Arbeitsbereich {0} wechseln?</value>
+    <value>Zu Bereich {0}?</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="CommonYes" xml:space="preserve">
@@ -3139,7 +3139,7 @@ Beheben Sie die Dateisperre oder das Zugriffsproblem und versuchen Sie es erneut
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiPaperSkinDescription" xml:space="preserve">
-    <value>Legt den Stil der Zettel fest. Verwendet die aktuelle Sitzung Fenster mit mehreren Ebenen, kann ein Wechsel zu nativen Materialien einen Neustart von PaperTodo erfordern.</value>
+    <value>Legt den Stil der Zettel fest. Verwendet die aktuelle Sitzung mehrschichtige Fenster (Layered Windows), kann der Wechsel zu nativen Materialien einen Neustart von PaperTodo erfordern.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="SettingsApiMaterialTransparencyDescription" xml:space="preserve">
