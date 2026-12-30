@@ -66,7 +66,7 @@ public sealed partial class MarkdownTextBox
     private static void OnNativeClipboardCopying(object sender, DataObjectCopyingEventArgs e)
     {
         if (sender is not MarkdownTextBox editor || e.IsDragDrop ||
-            editor._imageStore is not { } store || editor.TextArea.Selection is RectangleSelection)
+            editor._imageStore is not NoteMarkdownImageSource store || editor.TextArea.Selection is RectangleSelection)
         {
             return;
         }
@@ -94,7 +94,7 @@ public sealed partial class MarkdownTextBox
                     return;
                 }
 
-                editor.WriteNoteImageClipboard(e.DataObject, store, images);
+                editor.WriteNoteImageClipboard(e.DataObject, store.ClipboardStore, images);
             }
         }
         catch
@@ -135,7 +135,13 @@ public sealed partial class MarkdownTextBox
             return;
         }
 
-        if (string.IsNullOrEmpty(clipboardText))
+        // A paper may supply both its database-only Markdown ID and a bitmap. A file
+        // document can import the bitmap, but must never borrow the paper's database ID.
+        var copiedPaperImage = editor._imageStore?.UsesFilePaths == true &&
+            !string.IsNullOrEmpty(clipboardText) &&
+            MarkdownImageReferences.TryParseReferenceLine(clipboardText, out _) &&
+            HasBitmapDataFormat(e.DataObject);
+        if (copiedPaperImage || string.IsNullOrEmpty(clipboardText))
         {
             if (editor.TryInsertImageFromClipboard(e.DataObject))
                 e.CancelCommand();
@@ -151,6 +157,10 @@ public sealed partial class MarkdownTextBox
             editor.PasteRejected?.Invoke();
             return;
         }
+
+        // File documents paste literal source, including i: links. Only paper notes
+        // apply cross-workspace image-reference rewriting below.
+        if (editor._preserveFileDocumentText) return;
 
         // Leave rectangular replacement to AvalonEdit. Its segmented paste cannot
         // transfer image blocks, so keep their source as plain text.
@@ -460,7 +470,8 @@ public sealed partial class MarkdownTextBox
                     references.Where(reference => images.ContainsKey(reference.ImageId)).ToArray(), images);
             }
 
-            WriteNoteImageClipboard(data, imageStore, images);
+            if (imageStore is NoteMarkdownImageSource noteSource)
+                WriteNoteImageClipboard(data, noteSource.ClipboardStore, images);
             // Keep Markdown as the canonical plain-text representation for other applications.
             data.SetData(DataFormats.UnicodeText, markdown);
             data.SetData(DataFormats.Text, markdown);
@@ -473,7 +484,7 @@ public sealed partial class MarkdownTextBox
         }
     }
 
-    private Dictionary<string, ClipboardImagePayload> ReadClipboardImages(NoteImageStore store,
+    private Dictionary<string, ClipboardImagePayload> ReadClipboardImages(IMarkdownImageSource store,
         IReadOnlyList<MarkdownImageReference> references, out bool tooLarge)
     {
         var owned = new List<NoteImageAsset>();
@@ -533,10 +544,11 @@ public sealed partial class MarkdownTextBox
 
     private string? TryPasteClipboardImage(NoteImageClipboard? source, string imageId)
     {
-        if (_imageStore is not { } store || source?.Images == null ||
+        if (_imageStore is not NoteMarkdownImageSource noteSource || source?.Images == null ||
             !source.Images.TryGetValue(imageId, out var bytes))
             return null;
 
+        var store = noteSource.ClipboardStore;
         try
         {
             if (source.SourceStore == store.ClipboardIdentity && store.TryGetAsset(imageId, out var asset) &&

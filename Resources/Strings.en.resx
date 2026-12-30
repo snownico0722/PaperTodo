@@ -3344,6 +3344,163 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <value>Close Studio</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="StudioStandaloneTitle" xml:space="preserve">
+    <value>studio</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioNew" xml:space="preserve">
+    <value>New document</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioOpen" xml:space="preserve">
+    <value>Open file</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSave" xml:space="preserve">
+    <value>Save</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioUntitled" xml:space="preserve">
+    <value>Untitled</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSaved" xml:space="preserve">
+    <value>Saved</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioReplaceTitle" xml:space="preserve">
+    <value>Replace current document</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioReplaceMessage" xml:space="preserve">
+    <value>Replace the current document? The saved file will remain on disk.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileChanged" xml:space="preserve">
+    <value>The file “{0}” on disk differs from your document. Overwrite it with your version?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileMissing" xml:space="preserve">
+    <value>“{0}” has been moved or deleted. Recreate it at its original location?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioOverwrite" xml:space="preserve">
+    <value>Overwrite</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecreate" xml:space="preserve">
+    <value>Recreate</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioUnsavedTitle" xml:space="preserve">
+    <value>Save changes</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioUnsavedMessage" xml:space="preserve">
+    <value>Unsaved changes will be lost. Save them first?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSaveAndOpen" xml:space="preserve">
+    <value>Save and open</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioDiscardAndOpen" xml:space="preserve">
+    <value>Open without saving</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSaveAndNew" xml:space="preserve">
+    <value>Save and create</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioDiscardAndNew" xml:space="preserve">
+    <value>Create without saving</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioDiscard" xml:space="preserve">
+    <value>Don’t save</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecover" xml:space="preserve">
+    <value>Recover</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecoveryTitle" xml:space="preserve">
+    <value>Recover previous document</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecoveryMessage" xml:space="preserve">
+    <value>studio did not close normally last time. Recover the document and its temporary images?</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioRecoveryFailed" xml:space="preserve">
+    <value>Could not save the recovery copy: {0}</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileErrorTitle" xml:space="preserve">
+    <value>Document operation failed</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileError" xml:space="preserve">
+    <value>The operation could not be completed. Your current document is retained.
+{0}</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSupportedFiles" xml:space="preserve">
+    <value>Supported document formats: .md, .txt, .html, .htm.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioFileFilter" xml:space="preserve">
+    <value>Documents|*.md;*.txt;*.html;*.htm|Markdown|*.md|Plain text|*.txt|HTML source|*.html;*.htm</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioImageFilter" xml:space="preserve">
+    <value>Images|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp;*.tif;*.tiff</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTemporary" xml:space="preserve">
+    <value>Temporary</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTemporarySettingsTip" xml:space="preserve">
+    <value>Setting changes apply only to this run and are not saved after closing.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTextSize" xml:space="preserve">
+    <value>Text size</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSizeSmall" xml:space="preserve">
+    <value>Small</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSizeMedium" xml:space="preserve">
+    <value>Medium</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioSizeLarge" xml:space="preserve">
+    <value>Large</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioBoldText" xml:space="preserve">
+    <value>Bold text</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTheme" xml:space="preserve">
+    <value>Theme</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioClose" xml:space="preserve">
+    <value>Close</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioMaximize" xml:space="preserve">
+    <value>Maximize / restore</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioCut" xml:space="preserve">
+    <value>Cut</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="EditorImageExportMemoryLimit" xml:space="preserve">
     <value>Decoded images for this export would exceed 1 GiB. Remove or shrink some images and try again.</value>
     <comment>reviewed=false</comment>

@@ -81,7 +81,7 @@ public static class Strings
         if (!Tokens(original).ToHashSet(StringComparer.Ordinal).SetEquals(Tokens(value))) return false;
 
         // File dialogs use pipes between labels and patterns. Only the labels are translatable.
-        if (key == "ImageFileDialogFilter")
+        if (key is "ImageFileDialogFilter" or "StudioFileFilter" or "StudioImageFilter")
         {
             var fields = value.Split('|');
             var expected = original.Split('|');

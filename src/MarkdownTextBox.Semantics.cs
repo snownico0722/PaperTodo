@@ -57,7 +57,7 @@ public sealed partial class MarkdownTextBox
     {
         return Document != null &&
             !line.IsDeleted &&
-            MarkdownImageReferences.TryParseReferenceLine(GetMarkerLine(line, "!["), out _);
+            TryParseImageReference(GetMarkerLine(line, "!["), out _);
     }
 
     private void EnableSemanticImagePresentation()
@@ -137,7 +137,7 @@ public sealed partial class MarkdownTextBox
 
         var semantic = snapshot.GetLine(Math.Max(0, line.LineNumber - 1));
         if (semantic.IsCode ||
-            !MarkdownImageReferences.TryParseReferenceLine(GetMarkerLine(line, "!["), out reference))
+            !TryParseImageReference(GetMarkerLine(line, "!["), out reference))
         {
             return false;
         }

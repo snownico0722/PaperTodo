@@ -289,7 +289,8 @@ internal static class NotePortableExport
     internal static void SaveAtomic(string path, byte[] bytes) =>
         SaveAtomic(path, stream => stream.Write(bytes));
 
-    internal static void SaveAtomic(string path, Action<Stream> write, CancellationToken cancellationToken = default)
+    internal static bool SaveAtomic(string path, Action<Stream> write, CancellationToken cancellationToken = default,
+        Func<bool>? canPublish = null)
     {
         var tempPath = TempPath(path);
         try
@@ -300,8 +301,10 @@ internal static class NotePortableExport
                 write(stream);
                 stream.Flush(flushToDisk: true);
             }
+            if (canPublish != null && !canPublish()) return false;
             cancellationToken.ThrowIfCancellationRequested();
             File.Move(tempPath, path, overwrite: true);
+            return true;
         }
         finally { TryDelete(tempPath); }
     }
