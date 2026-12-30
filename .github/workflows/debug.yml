@@ -34,6 +34,17 @@ on:
         required: true
         type: boolean
         default: false
+      retention_days:
+        description: "打包产物保留天数"
+        required: true
+        type: choice
+        default: "1"
+        options:
+          - "1"
+          - "3"
+          - "7"
+          - "14"
+          - "30"
 
 permissions:
   contents: read
@@ -181,4 +192,8 @@ jobs:
           name: ${{ steps.meta.outputs.artifact_name }}
           path: package/${{ steps.meta.outputs.file_name }}
           archive: false
+          retention-days: >-
+            ${{ github.event_name == 'workflow_dispatch' &&
+                contains(fromJSON('["1","3","7","14","30"]'), inputs.retention_days) &&
+                inputs.retention_days || '1' }}
           if-no-files-found: error
