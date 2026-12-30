@@ -13,8 +13,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppStartupFailureMessage" xml:space="preserve">
-    <value>启动失败：无法加载数据文件（{0}）。
-为避免覆盖现有数据，程序已停止启动。
+    <value>无法加载数据文件（{0}）。
+为避免覆盖现有数据，已中止启动。
 
 错误信息：{1}</value>
     <comment>reviewed=true</comment>
@@ -857,7 +857,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="TipAllowLongLinkedPaperTitles" xml:space="preserve">
-    <value>开启后，会为待办后面的关联标题留出更多显示空间，减少文字被截断的情况。单行约 5 个汉字，多行约 10 个汉字。</value>
+    <value>为关联标题留出更多空间。单行待办可显示约 5 个汉字或 10 个半角字符，多行待办可显示约 10 个汉字或 20 个半角字符。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="TipHideLinkedPapersFromCapsules" xml:space="preserve">
@@ -950,8 +950,8 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="TipHidePapersFromWindowSwitcher" xml:space="preserve">
-    <value>开启后，展开的纸片不会出现在 Alt+Tab、任务视图和任务栏中，但仍可以通过托盘、桌面上的纸片和胶囊访问。
-需要注意：开启后，纸片会出现在所有虚拟桌面上，同时无法使用实验室中的「当前桌面唤醒」功能。</value>
+    <value>开启后，展开的纸片不会出现在 Alt+Tab、任务视图和任务栏中，仍可通过托盘、桌面上的纸片和胶囊访问。
+纸片会显示在所有虚拟桌面上。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="TipEnableToolTips" xml:space="preserve">
@@ -2153,7 +2153,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="TipSkinPixel" xml:space="preserve">
-    <value>复古任务面板：紧凑阶梯角、单层外框、像素对齐图标和方形按钮。中文正文仍使用普通字体。</value>
+    <value>复古任务面板采用紧凑的阶梯角、单层外框、像素对齐图标和方形按钮。正文沿用当前字体。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="SkinRestartRequired" xml:space="preserve">
@@ -2523,7 +2523,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="AppStartupFailureCorrupt" xml:space="preserve">
-    <value>数据文件损坏或格式无效</value>
+    <value>内容损坏或格式无效</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="AppStartupFailureUnknown" xml:space="preserve">
@@ -2787,7 +2787,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="LabsShortcutOpacityLevel" xml:space="preserve">
-    <value>透明度值</value>
+    <value>不透明度</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="LabsAllPapersTransparent" xml:space="preserve">
