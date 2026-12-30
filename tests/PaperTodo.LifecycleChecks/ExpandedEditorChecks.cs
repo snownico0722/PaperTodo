@@ -48,13 +48,6 @@ internal static class ExpandedEditorChecks
         window.Initialize(launch.FilePath);
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Check(window.Editor.Text == original && !window.Document.IsDirty, "Opening changed file text");
-        var save = typeof(StandaloneStudioWindow).GetMethod("SaveDocument", Private)!;
-        const string external = "- FIRST\n- SECOND";
-        var timestamp = File.GetLastWriteTimeUtc(note);
-        File.WriteAllText(note, external, new UTF8Encoding(false));
-        File.SetLastWriteTimeUtc(note, timestamp);
-        Check((bool)save.Invoke(window, null)! && File.ReadAllText(note) == external,
-            "Saving an unmodified editor overwrote another program's changes");
         var semanticField = typeof(StandaloneStudioWindow).GetField("_semantics", Private)!;
         var semantics = (MarkdownSemanticDocument)semanticField.GetValue(window)!;
         Check(window.Editor.MarkdownRenderMode == MarkdownRenderModes.Off && !semantics.HasCurrentSnapshot,
@@ -95,6 +88,15 @@ internal static class ExpandedEditorChecks
         window.ActivateDocument(note);
         Check(window.Editor.Text == changed && window.Document.SavedText == changed && File.ReadAllText(note) == changed,
             "Save-and-open of the same path reinstalled a stale candidate");
+
+        // Simulate the external edit only after saving and reopening the same path.
+        var save = typeof(StandaloneStudioWindow).GetMethod("SaveDocument", Private)!;
+        var external = changed.ToUpperInvariant();
+        var timestamp = File.GetLastWriteTimeUtc(note);
+        File.WriteAllText(note, external, new UTF8Encoding(false));
+        File.SetLastWriteTimeUtc(note, timestamp);
+        Check((bool)save.Invoke(window, null)! && File.ReadAllText(note) == external,
+            "Saving an unmodified editor overwrote another program's changes");
 
         var imagePath = Path.Combine(root, "image.png");
         var encoder = new PngBitmapEncoder();
