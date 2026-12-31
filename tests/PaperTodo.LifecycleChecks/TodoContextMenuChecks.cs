@@ -376,20 +376,32 @@ internal static class TodoContextMenuChecks
         LifecycleInput.Focus(window, null);
         await Flush();
         Require(button.IsVisible, "association button is not reachable");
-        // The bound paper can still follow its target as Windows restores it from minimized.
-        Point? lastPoint = null;
-        await Until(() =>
+        Point Center() => button.PointToScreen(new Point(button.ActualWidth / 2, button.ActualHeight / 2));
+        var firstPoint = Center();
+        Point? aimedPoint = null;
+        try
         {
-            var point = button.PointToScreen(new Point(button.ActualWidth / 2, button.ActualHeight / 2));
-            if (!LifecycleInput.IsMouseTarget(window, point)) return false;
-            if (point != lastPoint)
+            await Until(() =>
             {
+                // Restoring the target starts WinEvent/frame-based tether positioning.
+                // A previously sampled point can remain inside the paper but miss this
+                // small button. Aim at its current position before injecting the click.
+                var point = Center();
+                if (!LifecycleInput.IsMouseTarget(window, point)) return false;
+                if (aimedPoint == point) return button.IsMouseOver;
                 LifecycleInput.MoveCursor(point);
-                lastPoint = point;
+                aimedPoint = point;
                 return false;
-            }
-            return button.IsMouseOver;
-        }, "native cursor reaches the association button");
+            }, "native cursor reaches the association button");
+        }
+        catch (TimeoutException ex)
+        {
+            WindowNative.TryGetWindowDeviceBounds(window, out var bounds);
+            WindowNative.TryGetCursorScreenPosition(out var cursor);
+            throw new TimeoutException($"{ex.Message}; first={firstPoint}, current={Center()}, " +
+                $"aimed={aimedPoint}, cursor={cursor}, window={bounds}, " +
+                $"over={Mouse.DirectlyOver?.GetType().Name}, captured={Mouse.Captured?.GetType().Name}", ex);
+        }
     }
 
     private static async Task<ContextMenu> OpenBindingMenu(PaperWindow window, Button button)

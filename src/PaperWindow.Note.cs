@@ -92,7 +92,11 @@ public sealed partial class PaperWindow
 
     internal void FocusNewNoteFromShortcut()
     {
-        if (_noteBox is not { } box || !ShowActivated) return;
+        if (_noteBox is not { } box) return;
+        var hosted = IsWorkbenchHosted;
+        if (!hosted && !ShowActivated) return;
+        var host = InteractionWindow;
+        var previousFocus = Keyboard.FocusedElement;
         var presenter = _notePresenterGeneration;
         var deferred = _noteDeferredWorkGeneration;
 
@@ -100,11 +104,22 @@ public sealed partial class PaperWindow
         // back in read-only preview. Enter edit mode after that work, before typing.
         Dispatcher.InvokeAsync(() =>
         {
-            if (!IsCurrentNoteDeferredWork(presenter, deferred, box) || !IsVisible || _paper.IsCollapsed ||
-                _advancedInteractionLocked || IsExperimentalPassive || box.IsKeyboardFocusWithin ||
-                _controller.FullscreenAvoidanceWindowFor(this) != IntPtr.Zero)
+            if (!IsCurrentNoteDeferredWork(presenter, deferred, box) || hosted != IsWorkbenchHosted ||
+                _advancedInteractionLocked || IsExperimentalPassive || box.IsKeyboardFocusWithin)
                 return;
 
+            if (hosted)
+            {
+                // The desktop HWND is hidden while its body belongs to the desk. Never
+                // activate it, and don't steal focus back after a newer user action.
+                if (ReferenceEquals(host, InteractionWindow) && host.IsActive && box.IsVisible &&
+                    ReferenceEquals(previousFocus, Keyboard.FocusedElement))
+                    _markdownBodySession?.FocusEditor?.Invoke();
+                return;
+            }
+
+            if (!IsVisible || _paper.IsCollapsed || _controller.FullscreenAvoidanceWindowFor(this) != IntPtr.Zero)
+                return;
             if (TryActivateAfterCapsuleInteraction() && IsCurrentNoteDeferredWork(presenter, deferred, box))
                 _markdownBodySession?.FocusEditor?.Invoke();
         }, System.Windows.Threading.DispatcherPriority.Input);
@@ -283,7 +298,7 @@ public sealed partial class PaperWindow
                         }
 
                         if (isPreviewing &&
-                            IsActive &&
+                            InteractionWindow.IsActive &&
                             !IsKeyboardFocusWithin &&
                             _findHost?.IsKeyboardFocusWithin != true &&
                             !IsPaperContextMenuInteractionActive)
@@ -735,7 +750,7 @@ public sealed partial class PaperWindow
                     {
                         return;
                     }
-                    if (IsActive)
+                    if (InteractionWindow.IsActive)
                     {
                         TraceNoteRender("ImageContextMenuClosed: refocus editor");
                         box.Focus();
@@ -903,7 +918,7 @@ public sealed partial class PaperWindow
             CheckFileExists = true
         };
 
-        if (dialog.ShowDialog(this) != true)
+        if (dialog.ShowDialog(InteractionWindow) != true)
         {
             return Array.Empty<string>();
         }
@@ -926,7 +941,7 @@ public sealed partial class PaperWindow
     private void ShowNoteImageImportFailure(Exception ex)
     {
         PaperNoticeDialog.Show(
-            this,
+            InteractionWindow,
             Strings.Get("ImageImportFailureTitle"),
             Strings.Format("ImageImportFailureMessage", ex.Message));
     }
@@ -934,7 +949,7 @@ public sealed partial class PaperWindow
     private void ShowNotePasteRejected()
     {
         PaperNoticeDialog.Show(
-            this,
+            InteractionWindow,
             Strings.Get("NotePasteRejectedTitle"),
             Strings.Get("NotePasteRejectedMessage"));
     }

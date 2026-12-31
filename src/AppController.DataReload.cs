@@ -59,6 +59,7 @@ public sealed partial class AppController
         {
             // Flush edits into MEMORY, never overwrite the candidate file before reading it.
             // Reentrant saves are suppressed while collecting the current UI snapshot.
+            _workbenchWindow?.CommitPendingTitles();
             CommitSettingsExternalMarkdownEditor(saveImmediately: false);
             foreach (var window in _windows.Values.ToArray()) window.CommitPendingEditsForDataReload();
             PrepareExternalPaperOperation();
@@ -114,6 +115,7 @@ public sealed partial class AppController
     {
         var pending = _pendingDataReload;
         if (pending == null || _applyingDataReload || IsExiting) return;
+        SuspendWorkbench();
         _applyingDataReload = true;
         var suppressDirty = _suppressDirty;
         var storageAccepted = !pending.IsMerge; // ordinary #340 reload is already committed by StateStore.
@@ -223,6 +225,7 @@ public sealed partial class AppController
             _suppressDirty = suppressDirty;
             _pendingDataReload = null;
             _applyingDataReload = false;
+            ResumeWorkbench();
             events.Dispose();
             ResumeExitAfterDataReload();
         }
