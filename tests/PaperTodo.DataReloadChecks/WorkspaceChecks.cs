@@ -133,6 +133,28 @@ internal static partial class Program
             "legacy workspace changed behavior");
         Require(!J(main.Store.SerializeState(main.State)).ContainsKey("workspaces"),
             "disabled legacy save added a catalog");
+        using (var upgrade = new Scope())
+        {
+            var old = new AppState
+            {
+                TopBarShortcutOrder = [PaperTopBarShortcuts.ExternalEditor, PaperTopBarShortcuts.Association,
+                    PaperTopBarShortcuts.Workspace, PaperTopBarShortcuts.ExpandedEditor,
+                    PaperTopBarShortcuts.NewNote, PaperTopBarShortcuts.NewTodo],
+                TopBarPinnedCount = 2
+            };
+            upgrade.Store.SaveJsonSync(upgrade.Store.SerializeState(old), 1);
+            var migrated = upgrade.Store.Load();
+            Require(PaperTopBarShortcuts.IsPinned(migrated, PaperTopBarShortcuts.ExpandedEditor) &&
+                    !PaperTopBarShortcuts.IsPinned(migrated, PaperTopBarShortcuts.ExternalEditor),
+                "upgrade must pin the editor and move external editing into the menu");
+            PaperTopBarShortcuts.SetPinned(migrated, PaperTopBarShortcuts.ExpandedEditor, false);
+            PaperTopBarShortcuts.SetPinned(migrated, PaperTopBarShortcuts.ExternalEditor, true);
+            upgrade.Store.SaveJsonSync(upgrade.Store.SerializeState(migrated), 2);
+            var reopened = upgrade.Store.Load();
+            Require(!PaperTopBarShortcuts.IsPinned(reopened, PaperTopBarShortcuts.ExpandedEditor) &&
+                    PaperTopBarShortcuts.IsPinned(reopened, PaperTopBarShortcuts.ExternalEditor),
+                "the upgrade must not overwrite later user choices after saving and restarting");
+        }
         for (var n = 1; n <= 5; n++)
         {
             var suffix = n == 1 ? "" : n.ToString(CultureInfo.InvariantCulture);
@@ -1740,9 +1762,15 @@ internal static partial class Program
 
             var clickPaper = windows["note-a"];
             clickPaper.EnsureShellBuilt();
+            // Exercise the title-bar button here; WorkspacePaperMenuChecks tests overflow at narrow widths.
+            clickPaper.Width = Math.Max(clickPaper.Width, 520);
+            clickPaper.Show();
+            clickPaper.UpdateLayout();
+            await Dispatcher.Yield(DispatcherPriority.Background);
             var cycleButton = Field<Button>(clickPaper, "_workspaceButton");
-            Require(cycleButton.Visibility == Visibility.Visible &&
-                Field<TextBlock>(clickPaper, "_workspaceNumberBadge").Text == "1", "wrong top-bar badge");
+            var badge = Field<TextBlock>(clickPaper, "_workspaceNumberBadge").Text;
+            Require(cycleButton.IsVisible && badge == "1",
+                $"wrong top-bar badge: visible={cycleButton.IsVisible}, badge={badge}, width={clickPaper.ActualWidth}");
             cycleButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             await Until(() => controller.WorkspaceNumber == 2 && !controller.IsWorkspaceSwitching, "top-bar click did not switch");
             Require(await controller.SwitchWorkspaceAsync(1), "return after actual button event failed");

@@ -18,6 +18,9 @@ internal static partial class Program
               <data name="SaveFailureMessage"><value>Bad {9}</value></data>
               <data name="CommonCancel" type="System.Resources.ResXFileRef"><value>ignore</value></data>
               <data name="ImageFileDialogFilter"><value>bad|*.png|filter</value></data>
+              <data name="EditorImageExportPng"><value>bad|*.png</value></data>
+              <data name="EditorImageExportJpeg"><value>bad|*.jpg</value></data>
+              <data name="EditorOpen"><value>Im Studio öffnen</value></data>
             </root>
             """);
         RunFixtureProcess(root, "language-select");
@@ -58,7 +61,9 @@ internal static partial class Program
         {
             Check(Strings.Get("MenuCopyAsMarkdown") == "Als Markdown kopieren" && Strings.Get("HelpImprove") == "Verbessern" &&
                   Strings.Format("NoteExportProgress", 2, 5) == "5 insgesamt, 2 fertig", "The unified pack applies after restart.");
-            var fallback = new[] { "SaveFailureMessage", "CommonCancel", "ImageFileDialogFilter", "SettingsUiLanguage" };
+            Check(Strings.Get("EditorOpen") == "Im Studio öffnen", "A valid editor translation uses the custom pack.");
+            var fallback = new[] { "SaveFailureMessage", "CommonCancel", "ImageFileDialogFilter", "SettingsUiLanguage",
+                "EditorImageExportPng", "EditorImageExportJpeg" };
             var values = fallback.Select(Strings.Get).ToArray();
             UiLanguages.ApplyWorkspacePreference(UiLanguages.English);
             Check(fallback.Select(Strings.Get).SequenceEqual(values) && Strings.Get("MenuCopyAsMarkdown") != "Als Markdown kopieren",

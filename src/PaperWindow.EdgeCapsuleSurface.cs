@@ -88,6 +88,12 @@ public sealed partial class PaperWindow
     internal void ActivateFromEdgeShortcut()
     {
         CloseDeepCapsuleSlotContextMenu();
+        if (_expandedEditorHostWindow is { } editor)
+        {
+            editor.ActivateEditor();
+            QueueExpandedEditorFocus();
+            return;
+        }
         if (TryRunScriptCapsule())
         {
             return;
@@ -158,6 +164,12 @@ public sealed partial class PaperWindow
             return;
         }
         CloseDeepCapsuleSlotContextMenu();
+        if (_expandedEditorHostWindow is { } editor)
+        {
+            editor.ActivateEditor();
+            QueueExpandedEditorFocus();
+            return;
+        }
         if (TryRunScriptCapsule())
         {
             return;

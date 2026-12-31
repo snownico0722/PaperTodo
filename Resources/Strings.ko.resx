@@ -2669,11 +2669,11 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsLockAllPapers" xml:space="preserve">
-    <value>모든 메모 잠금</value>
+    <value>바탕화면 메모 잠금</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsLockAllPapers" xml:space="preserve">
-    <value>일반 및 플러그인 메모를 모두 잠급니다.</value>
+    <value>바탕화면의 일반 및 플러그인 메모를 잠급니다. 편집기에서는 계속 편집할 수 있습니다.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsAllowLockIconUnlock" xml:space="preserve">
@@ -2685,7 +2685,7 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsUnlockAllPapers" xml:space="preserve">
-    <value>모든 메모 잠금 해제</value>
+    <value>바탕화면 메모 잠금 해제</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsShortcutTransparency" xml:space="preserve">
@@ -3158,6 +3158,194 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
   </data>
   <data name="Description" xml:space="preserve">
     <value>익명 앱 버전, 언어, 국가, 모니터 수와 기능 사용 횟수 등의 통계를 전송합니다. 메모 내용이나 개인정보는 전송하지 않습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorOpen" xml:space="preserve">
+    <value>스튜디오에서 열기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorReturn" xml:space="preserve">
+    <value>종이로 돌아가기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarShow" xml:space="preserve">
+    <value>종이 목록 표시</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarHide" xml:space="preserve">
+    <value>종이 목록 닫기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMinimize" xml:space="preserve">
+    <value>최소화</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMaximizeRestore" xml:space="preserve">
+    <value>최대화 / 복원</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorUndo" xml:space="preserve">
+    <value>실행 취소</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorRedo" xml:space="preserve">
+    <value>다시 실행</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorHeading" xml:space="preserve">
+    <value>제목</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBold" xml:space="preserve">
+    <value>굵게</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorItalic" xml:space="preserve">
+    <value>기울임꼴</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStrike" xml:space="preserve">
+    <value>취소선</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBullets" xml:space="preserve">
+    <value>글머리 기호 목록</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNumbers" xml:space="preserve">
+    <value>번호 목록</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorQuote" xml:space="preserve">
+    <value>인용</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCode" xml:space="preserve">
+    <value>코드 블록</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorLink" xml:space="preserve">
+    <value>링크 삽입</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImage" xml:space="preserve">
+    <value>이미지 삽입</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorAllPapers" xml:space="preserve">
+    <value>모든 종이</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorTodo" xml:space="preserve">
+    <value>할 일</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNote" xml:space="preserve">
+    <value>메모</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorPaper" xml:space="preserve">
+    <value>종이</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatistics" xml:space="preserve">
+    <value>텍스트 통계</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsDocument" xml:space="preserve">
+    <value>전체</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSelection" xml:space="preserve">
+    <value>선택 영역</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsLines" xml:space="preserve">
+    <value>줄 수</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsBody" xml:space="preserve">
+    <value>본문 글자 수</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSource" xml:space="preserve">
+    <value>원문 글자 수</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCharacterCount" xml:space="preserve">
+    <value>{0:N0}자</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSelectionCount" xml:space="preserve">
+    <value>{0:N0}자 · 선택 {1:N0}자</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExport" xml:space="preserve">
+    <value>이미지로 내보내기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSave" xml:space="preserve">
+    <value>이미지 저장</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreparing" xml:space="preserve">
+    <value>레이아웃 준비 중…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreview" xml:space="preserve">
+    <value>전체 노트 미리 보기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSize" xml:space="preserve">
+    <value>{0} × {1} 픽셀</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMissing" xml:space="preserve">
+    <value>이미지 {0}개를 불러오지 못했습니다. 해당 위치에 표시했습니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpeg" xml:space="preserve">
+    <value>JPG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve">
+    <value>JPG 이미지의 최대 높이는 65535픽셀입니다. 더 긴 이미지는 PNG를 선택하세요.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSwitchFormat" xml:space="preserve">
+    <value>이미지 형식 전환</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSize" xml:space="preserve">
+    <value>크기: 약 {0}MB</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve">
+    <value>크기: 1MB 미만</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPng" xml:space="preserve">
+    <value>PNG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaving" xml:space="preserve">
+    <value>저장 중…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaved" xml:space="preserve">
+    <value>이미지를 저장했습니다</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTitle" xml:space="preserve">
+    <value>스튜디오</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorClose" xml:space="preserve">
+    <value>스튜디오 닫기</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMemoryLimit" xml:space="preserve">
+    <value>내보내기 이미지의 디코딩 메모리가 1 GiB를 초과하여 중단했습니다. 이미지를 줄이거나 축소한 후 다시 시도하세요.</value>
     <comment>reviewed=false</comment>
   </data>
 </root>

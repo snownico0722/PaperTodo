@@ -88,7 +88,8 @@ public static class Strings
             return fields.Length == expected.Length &&
                 fields.Where((_, i) => i % 2 == 1).SequenceEqual(expected.Where((_, i) => i % 2 == 1));
         }
-        if (key is "NoteExportMarkdownZipType" or "NoteExportHtmlZipType" or "NoteExportMarkdownType" or "NoteExportHtmlType")
+        if (key is "NoteExportMarkdownZipType" or "NoteExportHtmlZipType" or "NoteExportMarkdownType" or "NoteExportHtmlType" or
+            "EditorImageExportPng" or "EditorImageExportJpeg")
             return !value.Contains('|');
 
         return true;

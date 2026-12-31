@@ -87,12 +87,16 @@ static void NewWorkspaceAndLegacyMarkdownDefaults()
         """);
     var customized = store.Load();
     Assert(customized.MarkdownRenderMode == MarkdownRenderModes.Off &&
-           PaperTopBarShortcuts.Pinned(customized).SequenceEqual([PaperTopBarShortcuts.Workspace]),
-        "explicit rendering and top-bar choices must survive loading");
+           PaperTopBarShortcuts.Pinned(customized).SequenceEqual(
+               [PaperTopBarShortcuts.Workspace, PaperTopBarShortcuts.ExpandedEditor]),
+        "the Studio upgrade must retain the saved workspace shortcut and rendering choice");
+    PaperTopBarShortcuts.SetPinned(customized, PaperTopBarShortcuts.ExpandedEditor, false);
     customized.MarkdownRenderMode = MarkdownRenderModes.Basic;
     store.SaveJsonSync(store.SerializeState(customized), version: 2);
-    Assert(store.Load().MarkdownRenderMode == MarkdownRenderModes.Basic,
-        "a saved basic rendering choice must survive a restart");
+    var reopened = store.Load();
+    Assert(reopened.MarkdownRenderMode == MarkdownRenderModes.Basic &&
+           PaperTopBarShortcuts.Pinned(reopened).SequenceEqual([PaperTopBarShortcuts.Workspace]),
+        "custom rendering and moving Studio back to the menu must survive a restart");
 }
 
 static void PaperBackgroundPreferencesAreCoreSettings()

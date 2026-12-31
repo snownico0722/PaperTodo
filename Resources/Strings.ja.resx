@@ -2669,11 +2669,11 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsLockAllPapers" xml:space="preserve">
-    <value>すべての紙をロック</value>
+    <value>デスクトップの紙をロック</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsLockAllPapers" xml:space="preserve">
-    <value>通常およびプラグインの紙をすべてロックします。</value>
+    <value>デスクトップ上の通常・プラグインの紙をロックします。編集ウィンドウでは通常どおり編集できます。</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsAllowLockIconUnlock" xml:space="preserve">
@@ -2685,7 +2685,7 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsUnlockAllPapers" xml:space="preserve">
-    <value>すべての紙のロックを解除</value>
+    <value>デスクトップの紙のロックを解除</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsShortcutTransparency" xml:space="preserve">
@@ -3158,6 +3158,194 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
   </data>
   <data name="Description" xml:space="preserve">
     <value>匿名のアプリ版、言語、国、モニター数、機能の使用回数などを送信します。ノートの内容や個人情報は送信しません。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorOpen" xml:space="preserve">
+    <value>スタジオで開く</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorReturn" xml:space="preserve">
+    <value>紙片に戻る</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarShow" xml:space="preserve">
+    <value>紙片一覧を表示</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarHide" xml:space="preserve">
+    <value>紙片一覧を閉じる</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMinimize" xml:space="preserve">
+    <value>最小化</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMaximizeRestore" xml:space="preserve">
+    <value>最大化 / 元に戻す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorUndo" xml:space="preserve">
+    <value>元に戻す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorRedo" xml:space="preserve">
+    <value>やり直す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorHeading" xml:space="preserve">
+    <value>見出し</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBold" xml:space="preserve">
+    <value>太字</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorItalic" xml:space="preserve">
+    <value>斜体</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStrike" xml:space="preserve">
+    <value>取り消し線</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBullets" xml:space="preserve">
+    <value>箇条書き</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNumbers" xml:space="preserve">
+    <value>番号付きリスト</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorQuote" xml:space="preserve">
+    <value>引用</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCode" xml:space="preserve">
+    <value>コードブロック</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorLink" xml:space="preserve">
+    <value>リンクを挿入</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImage" xml:space="preserve">
+    <value>画像を挿入</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorAllPapers" xml:space="preserve">
+    <value>すべての紙片</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorTodo" xml:space="preserve">
+    <value>ToDo</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNote" xml:space="preserve">
+    <value>ノート</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorPaper" xml:space="preserve">
+    <value>紙片</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatistics" xml:space="preserve">
+    <value>テキスト統計</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsDocument" xml:space="preserve">
+    <value>全文</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSelection" xml:space="preserve">
+    <value>選択範囲</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsLines" xml:space="preserve">
+    <value>行数</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsBody" xml:space="preserve">
+    <value>本文文字数</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSource" xml:space="preserve">
+    <value>原文文字数</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCharacterCount" xml:space="preserve">
+    <value>{0:N0} 文字</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSelectionCount" xml:space="preserve">
+    <value>{0:N0} 文字 · 選択 {1:N0} 文字</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExport" xml:space="preserve">
+    <value>画像として書き出す</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSave" xml:space="preserve">
+    <value>画像を保存</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreparing" xml:space="preserve">
+    <value>レイアウトを作成中…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreview" xml:space="preserve">
+    <value>ノート全体のプレビュー</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSize" xml:space="preserve">
+    <value>{0} × {1} ピクセル</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMissing" xml:space="preserve">
+    <value>{0} 枚の画像を読み込めませんでした。該当箇所に表示しています。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpeg" xml:space="preserve">
+    <value>JPG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve">
+    <value>JPG の高さは最大 65535 ピクセルです。さらに長い画像は PNG を選択してください。</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSwitchFormat" xml:space="preserve">
+    <value>画像形式を切り替え</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSize" xml:space="preserve">
+    <value>容量：約{0}MB</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve">
+    <value>容量：1MB未満</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPng" xml:space="preserve">
+    <value>PNG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaving" xml:space="preserve">
+    <value>保存中…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaved" xml:space="preserve">
+    <value>画像を保存しました</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTitle" xml:space="preserve">
+    <value>スタジオ</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorClose" xml:space="preserve">
+    <value>スタジオを閉じる</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMemoryLimit" xml:space="preserve">
+    <value>書き出し用画像のデコード容量が 1 GiB を超えるため、中止しました。画像を減らすか縮小して再試行してください。</value>
     <comment>reviewed=false</comment>
   </data>
 </root>

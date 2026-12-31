@@ -2669,11 +2669,11 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsLockAllPapers" xml:space="preserve">
-    <value>Lock all papers</value>
+    <value>Lock desktop papers</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="TipLabsLockAllPapers" xml:space="preserve">
-    <value>Toggle interaction lock for all regular and plugin papers.</value>
+    <value>Lock regular and plugin papers on the desktop; expanded editors remain editable.</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsAllowLockIconUnlock" xml:space="preserve">
@@ -2685,7 +2685,7 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsUnlockAllPapers" xml:space="preserve">
-    <value>Unlock all papers</value>
+    <value>Unlock desktop papers</value>
     <comment>reviewed=false</comment>
   </data>
   <data name="LabsShortcutTransparency" xml:space="preserve">
@@ -3158,6 +3158,194 @@ Resolve the file access problem and retry, or choose “Rebuild workspace” to 
   </data>
   <data name="Description" xml:space="preserve">
     <value>Sends anonymous statistics on app version, language, country, monitor count, and feature usage counts. No note content or personal information is sent.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorOpen" xml:space="preserve">
+    <value>Open in Studio</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorReturn" xml:space="preserve">
+    <value>Return to paper</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarShow" xml:space="preserve">
+    <value>Show paper list</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSidebarHide" xml:space="preserve">
+    <value>Hide paper list</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMinimize" xml:space="preserve">
+    <value>Minimize</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorMaximizeRestore" xml:space="preserve">
+    <value>Maximize / Restore</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorUndo" xml:space="preserve">
+    <value>Undo</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorRedo" xml:space="preserve">
+    <value>Redo</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorHeading" xml:space="preserve">
+    <value>Heading</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBold" xml:space="preserve">
+    <value>Bold</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorItalic" xml:space="preserve">
+    <value>Italic</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStrike" xml:space="preserve">
+    <value>Strikethrough</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorBullets" xml:space="preserve">
+    <value>Bullet list</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNumbers" xml:space="preserve">
+    <value>Numbered list</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorQuote" xml:space="preserve">
+    <value>Quote</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCode" xml:space="preserve">
+    <value>Code block</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorLink" xml:space="preserve">
+    <value>Insert link</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImage" xml:space="preserve">
+    <value>Insert image</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorAllPapers" xml:space="preserve">
+    <value>All papers</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorTodo" xml:space="preserve">
+    <value>Todo</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorNote" xml:space="preserve">
+    <value>Note</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorPaper" xml:space="preserve">
+    <value>Paper</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatistics" xml:space="preserve">
+    <value>Text statistics</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsDocument" xml:space="preserve">
+    <value>Document</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSelection" xml:space="preserve">
+    <value>Selection</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsLines" xml:space="preserve">
+    <value>Lines</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsBody" xml:space="preserve">
+    <value>Body characters</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorStatisticsSource" xml:space="preserve">
+    <value>Source characters</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorCharacterCount" xml:space="preserve">
+    <value>{0:N0} characters</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorSelectionCount" xml:space="preserve">
+    <value>{0:N0} characters · {1:N0} selected</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExport" xml:space="preserve">
+    <value>Export as image</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSave" xml:space="preserve">
+    <value>Save image</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreparing" xml:space="preserve">
+    <value>Preparing layout…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPreview" xml:space="preserve">
+    <value>Full note preview</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSize" xml:space="preserve">
+    <value>{0} × {1} pixels</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMissing" xml:space="preserve">
+    <value>{0} image(s) could not be loaded; their positions are marked.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpeg" xml:space="preserve">
+    <value>JPG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve">
+    <value>JPG supports a maximum height of 65535 pixels. Choose PNG for longer images.</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSwitchFormat" xml:space="preserve">
+    <value>Switch image format</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSize" xml:space="preserve">
+    <value>Size: approx. {0} MB</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve">
+    <value>Size: less than 1 MB</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportPng" xml:space="preserve">
+    <value>PNG</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaving" xml:space="preserve">
+    <value>Saving…</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportSaved" xml:space="preserve">
+    <value>Image saved</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="StudioTitle" xml:space="preserve">
+    <value>Studio</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorClose" xml:space="preserve">
+    <value>Close Studio</value>
+    <comment>reviewed=false</comment>
+  </data>
+  <data name="EditorImageExportMemoryLimit" xml:space="preserve">
+    <value>Decoded images for this export would exceed 1 GiB. Remove or shrink some images and try again.</value>
     <comment>reviewed=false</comment>
   </data>
 </root>

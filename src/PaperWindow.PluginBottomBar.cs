@@ -9,6 +9,7 @@ namespace PaperTodo;
 
 public sealed partial class PaperWindow
 {
+    private static readonly Thickness DefaultBottomBarMargin = new(12, 0, 12, 4);
     private PaperBottomBarOverlay? _bottomBar;
     private static readonly Style BottomBarButtonStyle = BuildIconButtonStyle();
 
@@ -16,7 +17,7 @@ public sealed partial class PaperWindow
     {
         _bottomBar = new PaperBottomBarOverlay(this)
         {
-            Margin = new Thickness(12, 0, 12, 4)
+            Margin = DefaultBottomBarMargin
         };
         Grid.SetRow(_bottomBar, 1);
         Panel.SetZIndex(_bottomBar, 20);

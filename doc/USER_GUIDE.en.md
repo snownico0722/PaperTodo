@@ -23,6 +23,7 @@ This manual is for everyday users of PaperTodo. Start with [1. Quick Start](#1-q
   - [2.4 Collapse, Hide, Delete, and Exit](#24-collapse-hide-delete-and-exit)
   - [2.5 Full-Text Search](#25-full-text-search)
   - [2.6 Exporting Todos and Notes](#26-exporting-todos-and-notes)
+  - [2.7 Studio](#27-studio)
 - [3. Todo Papers](#3-todo-papers)
   - [3.1 Adding and Editing Items](#31-adding-and-editing-items)
   - [3.2 Reordering, Deleting, and Batch Actions](#32-reordering-deleting-and-batch-actions)
@@ -134,11 +135,12 @@ The top bar contains fixed window controls and configurable built-in shortcuts:
 | **Drag to Associate** | Built-in shortcut | Drag onto a todo to link this paper; with window binding enabled, drag onto another app's window to bind to it |
 | **Switch Workspace** | Built-in shortcut | Available when multiple workspaces are enabled; cycles to the next workspace, or selects by name when configured |
 | **New Note / New Todo** | Built-in shortcut | Create another paper |
+| **Studio** | Built-in shortcut | Open the current paper in a resizable, maximizable Studio window with its existing document and undo history |
 | **Open externally** | Built-in shortcut | Temporarily export a built-in Markdown note and open it in an external app; see [4.4](#44-opening-in-an-external-editor) |
 
 In "Settings → General → Top-bar shortcuts", drag built-in shortcuts to reorder them or move them between **Show in title bar** and **Show in menu**. Todo and note papers share one layout, and actions that do not apply to the current paper are omitted. Each row has a Hide checkbox that removes its shortcut from title bars, overflow and paper/capsule context menus while preserving its position and keeping the feature enabled.
 
-New installations pin **Drag to Associate**, **Switch Workspace**, **New Note**, and **New Todo** to the top bar. Upgrades keep existing shortcut choices. When the top bar is too narrow, pinned built-in shortcuts move into the `···` menu together. You can hold and drag the association item directly out of the menu as well. Plugins may also add top-bar buttons (such as Codex's `>_`).
+New installations pin **Drag to Associate**, **Switch Workspace**, **Studio**, **New Note**, and **New Todo**. This upgrade moves Studio to the title bar and Open externally to the menu once; later customizations are preserved. When the top bar is too narrow, pinned built-in shortcuts move into the `···` menu together. You can hold and drag the association item directly out of the menu as well. Plugins may also add top-bar buttons (such as Codex's `>_`).
 
 ### 2.3 Moving, Resizing, and Windows Snap
 
@@ -179,6 +181,16 @@ Open the `···` menu (or paper context menu) on a todo paper or built-in Markd
 Todo exports preserve item order, completion states, and multiline text while omitting empty placeholder rows. Plugin bodies are excluded. You can keep editing during export or select **Cancel** in the progress window. Workspace switching becomes available again when all exports finish or cancel. The completion summary reports any missing images, which appear as text placeholders in the exported file.
 
 Export is for reading, sharing, or moving text to another editor—it is not a full data backup. To back up or migrate workspaces, settings, and plugin data, follow [Chapter 10](#10-data-backup-migration-and-recovery).
+
+---
+
+### 2.7 Studio
+
+Choose **Open in Studio** from a paper's title bar or menu. Multiple Studio windows can stay open, each with its own paper list. Selecting a paper already open in another Studio activates that window. When you switch papers or close Studio, hidden papers stay hidden. Visible desktop papers collapse into capsules or hide if capsules are unavailable. Use **Return to paper** to bring a hidden paper back to the desktop. Window bounds, maximized state and sidebar visibility are remembered separately from desktop paper geometry; editing keeps the existing document and undo history.
+
+The tray Studio icon and `PaperTodo.exe --studio` open a blank Studio with the left paper list and New Note / New Todo actions, without creating a placeholder paper. If a Studio already exists, the most recently used window is activated and restored from minimization. Normal cold startup still displays desktop papers normally before activating Studio, without forcing always-on-top.
+
+Built-in notes offer consistent vector formatting tools, line numbers and statistics updated at most every half second, reusing results until the text changes. Click the bottom-right count for document and selection statistics, or preview and export the full note as a JPG or PNG image.
 
 ---
 
@@ -492,7 +504,7 @@ Right-click the tray icon and choose **Settings**. The sidebar lists **General**
 
 ### 8.1 General, Todo, and Note Settings
 
-- **General** includes the interface language (applied after restart), startup, top-bar shortcuts, capsule behavior, and edge browsing. Set **Yield to fullscreen** in the **Windows** section. **Advanced** adds options for hiding papers from the taskbar and `Alt+Tab` and setting capsule title length. Beneath the window-switcher option, **Hide from capture** offers independent **Papers** and **Capsules** checkboxes, both off by default. Windows versions before Windows 10 version 2004 may leave a blank area where the window was. This uses Windows capture exclusion where supported; transparent windows and third-party capture tools may not honor it, so it is not a privacy guarantee.
+- **General** includes the interface language (applied after restart), startup, top-bar shortcuts, capsule behavior, and edge browsing. Set **Yield to fullscreen** in the **Windows** section. **Advanced** adds options for hiding papers from the taskbar and `Alt+Tab` and setting capsule title length. Beneath the window-switcher option, **Hide from capture** offers independent **Papers** and **Capsules** checkboxes, both off by default. **Papers** also covers Studio and its image export preview. Windows versions before Windows 10 version 2004 may leave a blank area where the window was. This uses Windows capture exclusion where supported; transparent windows and third-party capture tools may not honor it, so it is not a privacy guarantee.
 - The right column of **Notes & Todos** covers the bottom quick-add bar, auto-clear / auto-sink completed items, paper and file link display options, and todo reminders and sounds.
 - The left column of **Notes & Todos** covers the three Markdown rendering levels, Full Render editing animation, and the file extension for external editing. **Advanced** adds large-image compression and script-capsule settings.
 
@@ -641,6 +653,7 @@ Use these arguments in shortcuts, scripts, or launchers (visibility and creation
 | `PaperTodo.exe --toggle` | None | Toggle overall visibility |
 | `PaperTodo.exe --new-todo` | `PaperTodo.exe todo` | Create a todo paper |
 | `PaperTodo.exe --new-note` | `PaperTodo.exe note` | Create a note paper |
+| `PaperTodo.exe --studio` | None | Open or activate the most recently used Studio without creating duplicate windows |
 | `PaperTodo.exe --exit` | `PaperTodo.exe quit` | Save and exit |
 | `PaperTodo.exe --mcp` | None | Start the connection process for an MCP client (see [Local MCP interface](#local-mcp-interface)) |
 | `PaperTodo.exe --import-note-image --paper-id <note-id>` | None | Import an image from binary standard input; PaperTodo must already be running with MCP additive writes allowed |

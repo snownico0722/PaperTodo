@@ -231,7 +231,7 @@ public sealed partial class PaperWindow : Window
     // Ordinary collapsed capsules are the main PaperWindow and should still save X/Y.
     // Deep capsules use the slot-host window for docked geometry, so the hidden/parked
     // main window must not overwrite ordinary paper geometry.
-    public bool UsesNonPaperGeometry => _paper.IsCollapsed && HasDeepCapsuleSlotPlacement;
+    public bool UsesNonPaperGeometry => _isExpandedEditorMode || (_paper.IsCollapsed && HasDeepCapsuleSlotPlacement);
     public bool ShouldSaveDeepCapsuleExpandedGeometry => ExpandedFromDeepCapsuleEdge && !_paper.IsCollapsed && _paper.IsVisible;
     public double DesiredCapsuleWindowWidth => CapsuleWindowWidth();
     public double DeepCapsuleRestingVisibleWidth => HoldsDeepCapsuleSlotWhileExpanded
@@ -746,6 +746,7 @@ public sealed partial class PaperWindow : Window
         StateChanged += (_, _) =>
         {
             RefreshSnappedPresentation(forceApply: true);
+            RefreshExpandedEditorTopBarControls();
             // Minimize and restore change HasExpandedPaperSurface without a ShowPaper/HidePaper call.
             if (IsWindowAlive && _paper.IsVisible && !_paper.IsCollapsed)
                 _controller.RefreshLinkedPaperButtons(_paper.Id);
@@ -774,6 +775,7 @@ public sealed partial class PaperWindow : Window
         };
         Deactivated += (_, _) =>
         {
+            if (IsExpandedEditorHosted) return;
             var suppressAutoCollapse = HasExperimentalAutoCollapseBlocker();
             NotifyCurrentPaperBodyDeactivated();
             AbortAllInteractions(InteractionAbortReason.Deactivated);
@@ -885,7 +887,7 @@ public sealed partial class PaperWindow : Window
 
     public void UpdateWindowSwitcherVisibility()
     {
-        if (_controller.State.HidePapersFromWindowSwitcher)
+        if (_controller.State.HidePapersFromWindowSwitcher || IsExpandedEditorHosted)
         {
             WindowNative.ApplyWindowSwitcherVisibility(
                 this,
@@ -907,7 +909,7 @@ public sealed partial class PaperWindow : Window
 
     public void UpdateTaskbarVisibility(bool reapplyShellState = false)
     {
-        var shouldShow = ShouldShowInTaskbar();
+        var shouldShow = ShouldShowInTaskbar() && !IsExpandedEditorHosted;
         if (reapplyShellState && !shouldShow && !ShowInTaskbar)
         {
             ShowInTaskbar = true;
@@ -918,7 +920,7 @@ public sealed partial class PaperWindow : Window
 
     public void ApplySystemVisibility(bool reapplyTaskbarShellState = false)
     {
-        if (_controller.State.HidePapersFromWindowSwitcher)
+        if (_controller.State.HidePapersFromWindowSwitcher || IsExpandedEditorHosted)
         {
             UpdateTaskbarVisibility(reapplyTaskbarShellState);
             UpdateWindowSwitcherVisibility();
@@ -1206,9 +1208,14 @@ public sealed partial class PaperWindow : Window
         var isCapsule = _paper.IsCollapsed && _controller.State.UseCapsuleMode;
         if (_paperChrome is SkinBorder skin) skin.IsCapsule = isCapsule;
         var snappedExpanded = _isSnappedPresentation && !_paper.IsCollapsed;
-        if (_controller.UsesNativeMicaWindows && _topBarHost != null)
+        if (_topBarHost != null)
         {
-            var innerRadius = snappedExpanded ? 0 : Math.Max(0, NativeMicaBackdrop.CornerRadius - _paperChrome.BorderThickness.Left);
+            var innerRadius = _isExpandedEditorMode
+                ? ExpandedEditorCornerRadius
+                : _controller.UsesNativeMicaWindows
+                    ? (snappedExpanded ? 0 : Math.Max(0,
+                        NativeMicaBackdrop.CornerRadius - _paperChrome.BorderThickness.Left))
+                    : RadiusShell;
             _topBarHost.CornerRadius = new CornerRadius(innerRadius, innerRadius, 0, 0);
         }
 
@@ -1231,6 +1238,12 @@ public sealed partial class PaperWindow : Window
         _paperChrome.BeginAnimation(Border.MarginProperty, null);
         _paperChrome.Margin = new Thickness(UsesNativePaperChrome ? 0 : WindowChromeMargin);
         _paperChrome.CornerRadius = targetCorner;
+        if (_topBarHost != null && !_controller.UsesNativeMicaWindows)
+        {
+            var headerRadius = _isExpandedEditorMode ? ExpandedEditorCornerRadius : RadiusShell;
+            _topBarHost.CornerRadius = new CornerRadius(headerRadius, headerRadius, 0, 0);
+        }
+
         ApplyPaperChromeShadowPresentation(isCapsule, suppressShadow: false);
         RefreshPluginBodyClip();
         RefreshNativeMica();
@@ -1672,9 +1685,9 @@ public sealed partial class PaperWindow : Window
         _edgeCapsuleHost?.RefreshSkin();
         _todoCheckBoxStyle = null;
         if (_topBarTitleHost != null) _topBarTitleHost.CornerRadius = new CornerRadius(Theme.IsPixelSkin ? 0 : RadiusControl);
-        if (_newTodoButton != null) _newTodoButton.Content = CreateTopBarNewTodoIcon(_newTodoButton);
-        if (_newNoteButton != null) _newNoteButton.Content = CreateTopBarNewNoteIcon(_newNoteButton);
-        if (_runScriptButton != null) _runScriptButton.Content = CreateTopBarRunScriptIcon(_runScriptButton);
+        if (_newTodoButton != null) _newTodoButton.Content = CreateTopBarNewTodoIcon(_newTodoButton, studio: _isExpandedEditorMode);
+        if (_newNoteButton != null) _newNoteButton.Content = CreateTopBarNewNoteIcon(_newNoteButton, studio: _isExpandedEditorMode);
+        if (_runScriptButton != null) _runScriptButton.Content = CreateTopBarRunScriptIcon(_runScriptButton, studio: _isExpandedEditorMode);
         if (_moreActionsButton != null) _moreActionsButton.Content = CreateTopBarMoreIcon(_moreActionsButton);
         if (_closeButton != null) RefreshCloseButton();
     }
@@ -1743,6 +1756,7 @@ public sealed partial class PaperWindow : Window
         }
 
         RefreshNativeMica(force: true);
+        _expandedEditorHostWindow?.RefreshEditorTheme(this);
         if (!IsPaperFormTransitioning) ApplyPaperChromePresentation();
         ResetWorkspaceCapsuleViewsForTheme();
         RefreshPaperTitle();
@@ -1805,18 +1819,18 @@ public sealed partial class PaperWindow : Window
         }
 
         if (_runScriptButton != null)
-            _runScriptButton.Content = CreateTopBarRunScriptIcon(_runScriptButton);
+            _runScriptButton.Content = CreateTopBarRunScriptIcon(_runScriptButton, studio: _isExpandedEditorMode);
 
         if (_newTodoButton != null)
         {
             _newTodoButton.FontSize = AppTypography.Scale(13);
-            _newTodoButton.Content = CreateTopBarNewTodoIcon(_newTodoButton);
+            _newTodoButton.Content = CreateTopBarNewTodoIcon(_newTodoButton, studio: _isExpandedEditorMode);
         }
 
         if (_newNoteButton != null)
         {
             _newNoteButton.FontSize = AppTypography.Scale(13);
-            _newNoteButton.Content = CreateTopBarNewNoteIcon(_newNoteButton);
+            _newNoteButton.Content = CreateTopBarNewNoteIcon(_newNoteButton, studio: _isExpandedEditorMode);
         }
 
         RefreshPaperIconButton();
@@ -1824,6 +1838,8 @@ public sealed partial class PaperWindow : Window
             _moreActionsButton.Content = CreateTopBarMoreIcon(_moreActionsButton);
         RefreshCloseButton();
 
+        if (_editorStatisticsText != null)
+            _editorStatisticsText.FontSize = AppTypography.Scale(10.5);
         RefreshPaperBottomBar();
 
         if (_paper.Type == PaperTypes.Note)
@@ -2112,6 +2128,16 @@ public sealed partial class PaperWindow : Window
 
     private void BeginTitleBarDragGesture(FrameworkElement dragSource, MouseButtonEventArgs e)
     {
+        if (_expandedEditorHostWindow is { } editor)
+        {
+            if (e.ChangedButton == MouseButton.Left)
+            {
+                if (e.ClickCount == 2) editor.ToggleMaximized();
+                else editor.DragMove();
+                e.Handled = true;
+            }
+            return;
+        }
         if (e.ChangedButton != MouseButton.Left)
         {
             return;
@@ -2140,6 +2166,7 @@ public sealed partial class PaperWindow : Window
 
     private void UpdateTitleBarDragGesture(FrameworkElement dragSource, MouseEventArgs e)
     {
+        if (IsExpandedEditorHosted) return;
         var session = _titleBarDragSession;
         if (session == null || !ReferenceEquals(session.Source, dragSource))
         {
@@ -2229,6 +2256,7 @@ public sealed partial class PaperWindow : Window
             Margin = new Thickness(3, 3, 6, 0),
             Background = Brushes.Transparent
         };
+        top.SizeChanged += (_, _) => UpdateTopBarResponsiveLayout();
 
         top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -2408,16 +2436,16 @@ public sealed partial class PaperWindow : Window
         buttons.Children.Add(actionButtons);
 
         _newTodoButton = IconButton("", Strings.Get("ToolTipNewTodoPaper"));
-        _newTodoButton.Content = CreateTopBarNewTodoIcon(_newTodoButton);
+        _newTodoButton.Content = CreateTopBarNewTodoIcon(_newTodoButton, studio: _isExpandedEditorMode);
         _newTodoButton.Click += (_, _) => _controller.CreatePaper(PaperTypes.Todo, show: true, _paper);
 
         _newNoteButton = IconButton("", Strings.Get("ToolTipNewNotePaper"));
-        _newNoteButton.Content = CreateTopBarNewNoteIcon(_newNoteButton);
+        _newNoteButton.Content = CreateTopBarNewNoteIcon(_newNoteButton, studio: _isExpandedEditorMode);
         _newNoteButton.Click += (_, _) => _controller.CreatePaper(PaperTypes.Note, show: true, _paper);
 
         _runScriptButton = IconButton("", Strings.Get("TopBarRunScript"));
-        _runScriptButton.Content = CreateTopBarRunScriptIcon(_runScriptButton);
-        _runScriptButton.Click += (_, _) => _controller.RunTopBarScript(this);
+        _runScriptButton.Content = CreateTopBarRunScriptIcon(_runScriptButton, studio: _isExpandedEditorMode);
+        _runScriptButton.Click += (_, _) => _controller.RunTopBarScript(InteractionWindow);
         actionButtons.Children.Add(_runScriptButton);
 
         var windowBindingButton = IconButton(
@@ -2445,14 +2473,14 @@ public sealed partial class PaperWindow : Window
         _closeButton = IconButton("", Strings.Get("ToolTipHideThisPaper"));
         _closeButton.Click += (_, _) =>
         {
-            if (CanDisplayAsCapsule())
+            if (_expandedEditorHostWindow is { } host)
             {
-                SetCollapsedState(true);
+                if (CanDisplayAsCapsule()) host.CollapseCurrentPaper();
+                else host.CloseCurrentPaper();
+                return;
             }
-            else
-            {
-                _controller.HidePaper(_paper);
-            }
+            if (CanDisplayAsCapsule()) SetCollapsedState(true);
+            else _controller.HidePaper(_paper);
         };
         RefreshCloseButton();
 
@@ -2460,6 +2488,8 @@ public sealed partial class PaperWindow : Window
         actionButtons.Children.Add(_newNoteButton);
         buttons.Children.Add(_moreActionsButton);
         actionButtons.Children.Add(CreateWorkspaceCycleButton());
+        BuildExpandedEditorShortcut(actionButtons);
+        // The original close action is the only far-right close/capsule action.
         buttons.Children.Add(_closeButton);
         UpdateTopBarNewPaperButtons();
 
@@ -2479,6 +2509,10 @@ public sealed partial class PaperWindow : Window
         _paperChrome.SetBinding(SkinBorder.HeaderHeightProperty,
             new System.Windows.Data.Binding(nameof(ActualHeight)) { Source = topHost });
         topHost.SetResourceReference(Border.BorderBrushProperty, "TitleBarDividerBrushKey");
+        // The borrowed shell leaves _paperChrome behind in the hidden PaperWindow.
+        // Keep its original context menu on the actual visual top bar as well.
+        topHost.ContextMenu = BuildPaperContextMenu();
+        topHost.ContextMenuOpening += OnPaperChromeContextMenuOpening;
         topHost.MouseLeftButtonDown += (_, e) => BeginTitleBarDragGesture(topHost, e);
         topHost.PreviewMouseMove += (_, e) => UpdateTitleBarDragGesture(topHost, e);
         topHost.PreviewMouseLeftButtonUp += (_, _) => EndTitleBarDragGesture(topHost);
@@ -2509,9 +2543,16 @@ public sealed partial class PaperWindow : Window
             var titleMinWidth = Math.Max(_topBarTitleHost.MinWidth,
                 titleChildMin + _topBarTitleHost.Padding.Left + _topBarTitleHost.Padding.Right) +
                 _topBarTitleHost.Margin.Left + _topBarTitleHost.Margin.Right;
+            // New editor chrome must never displace the user's existing pinned controls.
+            // On a small paper the editor entry may overflow into the existing more menu.
+            var editorChromeWidth = _isExpandedEditorMode
+                ? (_editorSidebarButton == null ? 0 : TopBarOuterWidth(_editorSidebarButton)) +
+                    (_editorMinimizeButton == null ? 0 : TopBarOuterWidth(_editorMinimizeButton)) +
+                    (_editorMaximizeButton == null ? 0 : TopBarOuterWidth(_editorMaximizeButton))
+                : 0;
             var fixedWidth = TopBarOuterWidth(_paperIconButton) +
                 TopBarOuterWidth(_moreActionsButton) +
-                TopBarOuterWidth(_closeButton) + TopBarCollisionGap;
+                TopBarOuterWidth(_closeButton) + editorChromeWidth + TopBarCollisionGap;
             var remaining = Math.Max(0, availableWidth - fixedWidth - titleMinWidth);
 
             // Built-in user shortcuts are atomic. Saved order affects placement,
@@ -2579,6 +2620,11 @@ public sealed partial class PaperWindow : Window
         UIElement body = _paper.Type == PaperTypes.Note
             ? CreateAndAttachInitialPaperBody()
             : BuildTodoBody();
+        if (body is FrameworkElement editorBody)
+        {
+            _editorContentElement = editorBody;
+            _editorContentOriginalMargin = editorBody.Margin;
+        }
         Grid.SetRow(body, 1);
         _shell.Children.Add(body);
 
@@ -2602,7 +2648,9 @@ public sealed partial class PaperWindow : Window
 
     internal void RefreshEffectiveTopmost()
     {
-        var shouldBeTopmost = !IsExperimentalPassive &&
+        if (_expandedEditorHostWindow is { } editor)
+            editor.SetPaperTopmost(_paper.AlwaysOnTop);
+        var shouldBeTopmost = !IsExperimentalPassive && !_isExpandedEditorMode &&
             (_paper.AlwaysOnTop ||
              (_controller.State.UseCapsuleMode &&
               _paper.IsCollapsed &&
@@ -2696,6 +2744,7 @@ public sealed partial class PaperWindow : Window
     {
         var title = _controller.PaperDisplayTitle(_paper);
         Title = title;
+        _expandedEditorHostWindow?.RefreshPaperTitle(this);
 
         if (_titleText != null)
         {
@@ -2712,12 +2761,13 @@ public sealed partial class PaperWindow : Window
 
         RefreshCapsuleLabel(invalidatePreview);
         RefreshPaperContextMenus();
+        _controller.RefreshExpandedEditorPaperLists();
     }
 
     private void BeginTitleEdit()
     {
         if (_windowLifecycle != PaperWindowLifecycleState.Alive ||
-            !_paper.IsVisible ||
+            (!_paper.IsVisible && !IsExpandedEditorHosted) ||
             _titleText == null ||
             _titleEditBox == null)
         {
@@ -2784,6 +2834,7 @@ public sealed partial class PaperWindow : Window
 
     private bool CanBeginTitleEditNow()
     {
+        if (IsExpandedEditorHosted) return true;
         return IsVisible &&
             !_paper.IsCollapsed &&
             !IsPaperFormTransitioning &&
@@ -3028,7 +3079,8 @@ public sealed partial class PaperWindow : Window
     private CornerRadius PaperChromeCornerRadiusForState(bool collapsed)
     {
         return new CornerRadius(collapsed ? CapsuleChromeCornerRadius :
-            _controller.UsesNativeMicaWindows ? NativeMicaBackdrop.CornerRadius : ExpandedChromeCornerRadius);
+            _controller.UsesNativeMicaWindows ? NativeMicaBackdrop.CornerRadius :
+            _isExpandedEditorMode ? ExpandedEditorCornerRadius : ExpandedChromeCornerRadius);
     }
 
     private double CapsuleWindowWidth()
@@ -3164,7 +3216,7 @@ public sealed partial class PaperWindow : Window
 
     private void SaveGeometryIfAllowed()
     {
-        if (IsPaperFormTransitioning || SuppressGeometrySave)
+        if (IsPaperFormTransitioning || SuppressGeometrySave || _isExpandedEditorMode)
         {
             return;
         }

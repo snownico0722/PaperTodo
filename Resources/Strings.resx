@@ -2763,11 +2763,11 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="LabsLockAllPapers" xml:space="preserve">
-    <value>锁定全部便签</value>
+    <value>锁定桌面纸片</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="TipLabsLockAllPapers" xml:space="preserve">
-    <value>切换全部普通与插件便签的交互锁定。</value>
+    <value>锁定桌面上的普通与插件纸片，编辑器仍可正常编辑。</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="LabsAllowLockIconUnlock" xml:space="preserve">
@@ -2779,7 +2779,7 @@
     <comment>reviewed=true</comment>
   </data>
   <data name="LabsUnlockAllPapers" xml:space="preserve">
-    <value>解锁全部便签</value>
+    <value>解锁桌面纸片</value>
     <comment>reviewed=true</comment>
   </data>
   <data name="LabsShortcutTransparency" xml:space="preserve">
@@ -3252,6 +3252,194 @@
   </data>
   <data name="Description" xml:space="preserve">
     <value>仅发送应用版本、语言、国家、显示器数量和功能使用次数等匿名统计；不会发送任何笔记内容和个人信息。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorOpen" xml:space="preserve">
+    <value>在工作台中打开</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorReturn" xml:space="preserve">
+    <value>返回纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorSidebarShow" xml:space="preserve">
+    <value>显示纸片列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorSidebarHide" xml:space="preserve">
+    <value>收起纸片列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorMinimize" xml:space="preserve">
+    <value>最小化</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorMaximizeRestore" xml:space="preserve">
+    <value>最大化 / 还原</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorUndo" xml:space="preserve">
+    <value>撤销</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorRedo" xml:space="preserve">
+    <value>重做</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorHeading" xml:space="preserve">
+    <value>标题</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorBold" xml:space="preserve">
+    <value>加粗</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorItalic" xml:space="preserve">
+    <value>斜体</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStrike" xml:space="preserve">
+    <value>删除线</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorBullets" xml:space="preserve">
+    <value>无序列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorNumbers" xml:space="preserve">
+    <value>有序列表</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorQuote" xml:space="preserve">
+    <value>引用</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorCode" xml:space="preserve">
+    <value>代码块</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorLink" xml:space="preserve">
+    <value>插入链接</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImage" xml:space="preserve">
+    <value>插入图片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorAllPapers" xml:space="preserve">
+    <value>所有纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorTodo" xml:space="preserve">
+    <value>待办</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorNote" xml:space="preserve">
+    <value>笔记</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorPaper" xml:space="preserve">
+    <value>纸片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatistics" xml:space="preserve">
+    <value>文字统计</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsDocument" xml:space="preserve">
+    <value>全文</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsSelection" xml:space="preserve">
+    <value>选中</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsLines" xml:space="preserve">
+    <value>行数</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsBody" xml:space="preserve">
+    <value>正文字数</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorStatisticsSource" xml:space="preserve">
+    <value>原文字符数</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorCharacterCount" xml:space="preserve">
+    <value>{0:N0} 字</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorSelectionCount" xml:space="preserve">
+    <value>{0:N0} 字 · 选中 {1:N0} 字</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExport" xml:space="preserve">
+    <value>导出图片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSave" xml:space="preserve">
+    <value>保存图片</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportPreparing" xml:space="preserve">
+    <value>正在排版…</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportPreview" xml:space="preserve">
+    <value>整篇长图预览</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSize" xml:space="preserve">
+    <value>{0} × {1} 像素</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportMissing" xml:space="preserve">
+    <value>有 {0} 张图片无法读取，已在对应位置标注。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportJpeg" xml:space="preserve">
+    <value>JPG</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportJpegHeightLimit" xml:space="preserve">
+    <value>JPG 长图最高支持 65535 像素高度。请改选 PNG 导出。</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSwitchFormat" xml:space="preserve">
+    <value>切换图片格式</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSize" xml:space="preserve">
+    <value>体积：约{0}m</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportEstimatedSizeSmall" xml:space="preserve">
+    <value>体积：小于1m</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportPng" xml:space="preserve">
+    <value>PNG</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSaving" xml:space="preserve">
+    <value>正在保存…</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportSaved" xml:space="preserve">
+    <value>图片已保存</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="StudioTitle" xml:space="preserve">
+    <value>工作台</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorClose" xml:space="preserve">
+    <value>关闭工作台</value>
+    <comment>reviewed=true</comment>
+  </data>
+  <data name="EditorImageExportMemoryLimit" xml:space="preserve">
+    <value>本次导出的图片解码内存将超过 1 GiB，已停止导出。请减少图片或缩小图片后重试。</value>
     <comment>reviewed=true</comment>
   </data>
 </root>
