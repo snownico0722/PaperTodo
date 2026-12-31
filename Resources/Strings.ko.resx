@@ -2584,6 +2584,10 @@ PaperTodo를 수동으로 다시 여세요. 문제가 반복되면 PC를 다시 
     <value>노트는 기본적으로 내장 Markdown 편집기를 사용합니다. 사용자 지정 화면을 제공하는 플러그인을 설치한 뒤 노트를 마우스 오른쪽 버튼으로 클릭하고 ‘본문 유형’을 선택하면 해당 노트를 시계 등의 플러그인 패널로 전환할 수 있습니다. 기존 노트 내용은 보존되며 언제든 Markdown으로 돌아갈 수 있습니다.</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="SettingsUserInjectionOverride" xml:space="preserve">
+    <value>전역 user.json이 덮어쓰고 있습니다. Good Lock에서 재정의를 제거하고 적용하세요. 기존 설정은 유지됩니다.</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="SettingsUiLanguage" xml:space="preserve">
     <value>인터페이스 언어</value>
     <comment>reviewed=false</comment>

@@ -14,6 +14,7 @@ internal static partial class Program
             <root>
               <data name="MenuCopyAsMarkdown"><value>Als Markdown kopieren</value><comment>reviewed=false</comment></data>
               <data name="HelpImprove"><value>Verbessern</value></data>
+              <data name="SettingsUserInjectionOverride"><value>Durch Good Lock überschrieben</value></data>
               <data name="NoteExportProgress"><value>{1} insgesamt, {0} fertig</value></data>
               <data name="SaveFailureMessage"><value>Bad {9}</value></data>
               <data name="CommonCancel" type="System.Resources.ResXFileRef"><value>ignore</value></data>
@@ -57,6 +58,7 @@ internal static partial class Program
         else if (mode == "language-active")
         {
             Check(Strings.Get("MenuCopyAsMarkdown") == "Als Markdown kopieren" && Strings.Get("HelpImprove") == "Verbessern" &&
+                  Strings.Get("SettingsUserInjectionOverride") == "Durch Good Lock überschrieben" &&
                   Strings.Format("NoteExportProgress", 2, 5) == "5 insgesamt, 2 fertig", "The unified pack applies after restart.");
             var fallback = new[] { "SaveFailureMessage", "CommonCancel", "ImageFileDialogFilter", "SettingsUiLanguage" };
             var values = fallback.Select(Strings.Get).ToArray();

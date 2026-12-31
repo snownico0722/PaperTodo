@@ -2678,6 +2678,10 @@
     <value>笔记纸默认使用内置 Markdown 编辑器。安装支持自定义界面的插件后，右键笔记纸选择「正文类型」，即可把这张纸切换成时钟等插件面板。原有笔记内容会安全保留，随时可切回 Markdown。</value>
     <comment>reviewed=true</comment>
   </data>
+  <data name="SettingsUserInjectionOverride" xml:space="preserve">
+    <value>由全局 user.json 覆盖。请在 Good Lock 中移除覆盖并应用；这里保留原设置。</value>
+    <comment>reviewed=true</comment>
+  </data>
   <data name="SettingsUiLanguage" xml:space="preserve">
     <value>界面语言</value>
     <comment>reviewed=true</comment>

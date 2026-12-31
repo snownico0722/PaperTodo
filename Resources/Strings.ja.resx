@@ -2584,6 +2584,10 @@ PaperTodo を手動でもう一度開いてください。問題が繰り返さ�
     <value>ノートは既定で内蔵 Markdown エディターを使用します。独自の画面を提供するプラグインをインストールした後、ノートを右クリックして「本文の種類」を選ぶと、そのノートを時計などのプラグインパネルに切り替えられます。元のノート内容は保持され、いつでも Markdown に戻せます。</value>
     <comment>reviewed=false</comment>
   </data>
+  <data name="SettingsUserInjectionOverride" xml:space="preserve">
+    <value>全体の user.json で上書きされています。Good Lock で上書きを削除して適用してください。元の設定は保持されます。</value>
+    <comment>reviewed=false</comment>
+  </data>
   <data name="SettingsUiLanguage" xml:space="preserve">
     <value>表示言語</value>
     <comment>reviewed=false</comment>

@@ -54,6 +54,8 @@ This log is written for general and power users alike. It focuses on user-facing
 
 #### Plugins & Body Types
 
+- **Global overrides and Good Lock (Plugin API 2.6).** Put a single sparse `user.json` beside PaperTodo to adjust typography, geometry, interaction and selected behaviors across all workspaces. The separately installable Good Lock plugin shows overrides, applies or resets them, and can restart PaperTodo. Removing an override restores the current setting or calculation. Older unsupported keys are kept in the file while the remaining values still apply. See the [parameter guide](doc/USER_INJECTION.en.md).
+
 - **Focus timer.** Hold **−** or **+** beside the countdown to keep decreasing or increasing the duration. Changing the step or display options preserves the adjusted duration. The ⓘ at the top right explains session counts and linked to-dos. Completed focus sessions now mark linked to-dos as done by default. Saved opt-outs still apply. Buttons have rounded corners. Narrow papers keep a stable layout, and the Mini view keeps text and controls clear of the frame.
 - **Paper bottom bar (Plugin API 2.5).** Enable a plugin in Settings → Plugins; it can add items to every matching note or to-do, alongside other plugins. Compact status and action items share the bottom edge with the note zoom indicator.
 
